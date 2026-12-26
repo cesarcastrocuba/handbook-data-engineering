@@ -18,6 +18,8 @@ back: []
 appendices:
   - appendices/appendix-b-artifact-templates.qmd
   - appendices/appendix-c-reference-models-and-viewpoints.qmd
+  - appendices/appendix-e-pattern-and-anti-pattern-catalog.qmd
+  - appendices/appendix-f-decision-catalog.qmd
   - appendices/appendix-g-standards-and-specifications.qmd
   - appendices/appendix-h-glossary.qmd
 references: []
