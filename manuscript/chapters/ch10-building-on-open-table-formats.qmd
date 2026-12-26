@@ -562,7 +562,7 @@ Decide how curated tables evolve.
 | New table version with a view over both | Breaking changes, many readers | Smooth transition; two tables for a time |
 :::
 
-## 10.5 Catalog Integration {#sec-catalog-integration}
+## 10.5 Catalog Integration {#sec-table-catalog-integration}
 
 A catalog says which tables exist and where their current state is. Engines and people find tables
 through it.
