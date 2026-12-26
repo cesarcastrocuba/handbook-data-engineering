@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ t [label="220 till files\nper night (text)"]; r [label="Raw zone:\nkept 13 months"]; c [class="focal", label="Columnar table:\nZstandard, sorted"]; q [label="Queries:\n40 s"]; d [label="Amount parsed\nas floating point"]; t -> r -> c -> q; c -> d [style=dashed, label="first version"];
+}

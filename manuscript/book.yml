@@ -2,6 +2,7 @@
 front: []
 chapters:
   - chapters/ch01-data-engineering-foundations.qmd
+  - chapters/ch02-data-formats-serialization.qmd
 back: []
 appendices: []
 references: []

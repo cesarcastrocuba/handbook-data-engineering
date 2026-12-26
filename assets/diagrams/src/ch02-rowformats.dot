@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ a [label="Avro:\nschema in file\nor registry"]; p [label="Protocol Buffers:\nschema compiled\ninto code"]; j [label="JSON:\nschema optional,\noutside"]; c [class="focal", label="Consumer must\nknow the schema"]; a -> c; p -> c; j -> c;
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ v [label="Column values"]; e [label="Encoding:\ndictionary, run length,\ndelta"]; c [class="focal", label="Compression:\nzstd, snappy,\ngzip, lz4"]; s [label="Pages in\nstorage"]; v -> e -> c -> s;
+}
