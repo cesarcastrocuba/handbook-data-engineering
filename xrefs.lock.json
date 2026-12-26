@@ -100,6 +100,11 @@
       "number": "15.3",
       "title": "15.3 Transactional Outbox and Inbox",
       "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch15-distributed-workflows-resilience.html#sec-outbox-inbox"
+    },
+    "SW:15.4": {
+      "number": "15.4",
+      "title": "15.4 Timeouts, Retries and Circuit Breakers",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch15-distributed-workflows-resilience.html#sec-timeouts-retries-breakers"
     }
   }
 }

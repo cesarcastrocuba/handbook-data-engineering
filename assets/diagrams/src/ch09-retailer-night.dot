@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ j [label="410 jobs chained\nby clock"]; g [class="focal", label="64 graphs with\ndata dependencies"]; b [label="Backfill of stock\nsnapshots: 90 days,\n90 at once"]; w [label="Warehouse\nmanagement database"]; p [label="Morning picking\ndelayed"]; j -> g; g -> b; b -> w [label="90 queries"]; w -> p [style=dashed];
+}

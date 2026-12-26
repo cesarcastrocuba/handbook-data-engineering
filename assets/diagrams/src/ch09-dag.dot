@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ sch [label="Schedule or\nevent trigger"]; s1 [label="Extract orders"]; s2 [label="Extract costs"]; t [class="focal", label="Build margin"]; p [label="Publish to\nreports"]; sch -> s1; sch -> s2; s1 -> t; s2 -> t; t -> p;
+}
