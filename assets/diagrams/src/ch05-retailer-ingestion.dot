@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ db [label="64 databases\n(capture)"]; fl [label="71 files\n(manifests)"]; api [label="48 interfaces"]; ev [label="17 streams"]; lz [class="focal", label="Landing zone:\none structure,\nmetadata, monitors"]; mk [label="Marketing tool:\nconsent changes"]; db -> lz; fl -> lz; api -> lz; ev -> lz; mk -> api [style=dashed, label="late index"];
+}

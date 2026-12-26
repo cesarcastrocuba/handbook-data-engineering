@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ a [label="Application\nwrites"]; d [label="Database:\ntransaction log"]; c [class="focal", label="Capture process:\nreads log,\nkeeps position"]; s [label="Event stream:\ninserts, updates,\ndeletes"]; t [label="Target table:\nmerge by key"]; a -> d -> c -> s -> t;
+}

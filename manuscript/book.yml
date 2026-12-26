@@ -5,6 +5,7 @@ chapters:
   - chapters/ch02-data-formats-serialization.qmd
   - chapters/ch03-working-with-databases-from-code.qmd
   - chapters/ch04-data-modeling-in-practice.qmd
+  - chapters/ch05-ingestion.qmd
 back: []
 appendices: []
 references: []

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Sources"]; l [class="focal", label="Landing zone:\nas received,\nimmutable,\nby source and date"]; b [label="Bronze or raw\ntables: typed,\nwith metadata"]; c [label="Cleaned layer"]; q [label="Quarantine"]; s -> l -> b -> c; b -> q [style=dashed];
+}

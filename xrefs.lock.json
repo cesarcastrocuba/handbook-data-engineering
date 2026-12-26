@@ -57,6 +57,16 @@
       "number": "10.7",
       "title": "10.7 Schema Evolution and Data Migration",
       "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-schema-evolution"
+    },
+    "SW:14": {
+      "number": "14",
+      "title": "14. Messaging and Event-Driven Design",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch14-messaging-events.html#sec-messaging-events"
+    },
+    "SW:15.3": {
+      "number": "15.3",
+      "title": "15.3 Transactional Outbox and Inbox",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch15-distributed-workflows-resilience.html#sec-outbox-inbox"
     }
   }
 }

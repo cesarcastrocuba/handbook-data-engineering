@@ -13,8 +13,8 @@ daily use because they solve real problems. Cheap storage and fast engines have 
 option: wide tables that repeat data to avoid joins. The *Software Architecture Handbook*
 ({SW:10.1}) chooses data models for one system. This chapter builds models for analysis across many
 systems, and shows how to build them in code. It covers dimensional models, slowly changing
-dimensions, Data Vault, wide tables and models for document and key-value stores. The worked example
-builds the retailer's sales star and shows what happens when surrogate keys are not stable.
+dimensions, Data Vault, wide tables and models for document and key-value stores. The closing
+example builds the retailer's sales star and shows what happens when surrogate keys are not stable.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - You build tables that analysts and reports will query for years.
@@ -90,7 +90,7 @@ must be assessed.
 
 **Why it is needed.** The way keys are generated decides whether a model can be rebuilt. Sequence
 keys change when history is reloaded in a different order, and everything that stored the old keys
-breaks. The worked example of this chapter shows that cost in practice.
+breaks. The closing example of this chapter shows that cost in practice.
 
 ### 4.1.4 Building Facts in Code
 

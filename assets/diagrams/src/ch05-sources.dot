@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ db [label="Databases"]; f [label="Files from\npartners"]; a [label="Application\ninterfaces"]; e [label="Event streams"]; c [class="focal", label="Connectors:\ncommon contract,\nstate, retries"]; l [label="Landing zone"]; db -> c; f -> c; a -> c; e -> c; c -> l;
+}

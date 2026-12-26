@@ -12,7 +12,7 @@ read later, by whom and at what cost. They are among the few data engineering ch
 the code that made them, because data written today is read for years. This chapter compares row and
 columnar layouts and explains Parquet and ORC from the inside. It sets Avro, Protocol Buffers and
 JSON side by side and shows how compression and encoding work. It ends with schemas and registries,
-which keep producers and consumers in agreement. The worked example shrinks the retailer's sales
+which keep producers and consumers in agreement. The closing example shrinks the retailer's sales
 files and finds a decimal that had quietly lost a cent.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}

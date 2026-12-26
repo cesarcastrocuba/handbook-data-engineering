@@ -12,7 +12,7 @@ ten rows, and schema changes that stop a shop at lunchtime. The *Software Archit
 ({SW:10.2}) treats persistence inside an application. This chapter takes the view of the engineer
 who reads from and writes to databases owned by others, often at volumes no application ever sees.
 It covers connections and pools, well-written SQL, mappers and query builders, schema migrations,
-and bulk loading and extraction. The worked example splits a column of the order database without
+and bulk loading and extraction. The closing example splits a column of the order database without
 stopping it, and shows what a forgotten reader can do to a careful plan.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
