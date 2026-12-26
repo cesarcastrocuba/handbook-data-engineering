@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ h1 [label="Hub: customer\n(business key)"]; h2 [label="Hub: order"]; l [class="focal", label="Link:\ncustomer places order"]; s1 [label="Satellite:\ncustomer details\nby source"]; s2 [label="Satellite:\norder status"]; h1 -> l; h2 -> l; s1 -> h1; s2 -> h2;
+}

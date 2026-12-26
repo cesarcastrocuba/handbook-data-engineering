@@ -38,6 +38,11 @@
       "title": "14. Data Security Architecture",
       "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch14-data-security-architecture.html#sec-data-security-architecture"
     },
+    "SW:10.1": {
+      "number": "10.1",
+      "title": "10.1 Choosing Data Models and Storage Engines",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-data-models"
+    },
     "SW:10.2": {
       "number": "10.2",
       "title": "10.2 Persistence and Object-Relational Mapping",

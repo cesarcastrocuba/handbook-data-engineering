@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ q [label="Access patterns:\nwho reads what,\nby which key"]; k [class="focal", label="Key design and\ndocument shape"]; d [label="Denormalized\ndocuments"]; i [label="Secondary indexes\nor duplicated views"]; q -> k; k -> d; k -> i;
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ f [class="focal", label="Fact: sales line\n(quantity, amount,\ndiscount)"]; d [label="Date"]; s [label="Store"]; p [label="Product"]; c [label="Customer"]; pr [label="Promotion"]; d -> f; s -> f; p -> f; c -> f; pr -> f;
+}
