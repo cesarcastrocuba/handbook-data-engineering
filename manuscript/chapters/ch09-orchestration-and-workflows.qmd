@@ -121,8 +121,8 @@ task will run, which logging of the rendered command prevents.
 
 ### 9.1.6 Idempotent and Deterministic Tasks
 
-**Definition.** An idempotent task produces the same outputs when rerun with the same parameters,
-and a deterministic task produces the same outputs from the same inputs.
+**Definition.** An idempotent task produces the same outputs when rerun with the same parameters. A
+deterministic task produces the same outputs from the same inputs.
 
 **Purpose.** Together they make reruns, retries and backfills safe and predictable.
 
