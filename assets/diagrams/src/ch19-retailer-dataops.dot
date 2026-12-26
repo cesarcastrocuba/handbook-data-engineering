@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ pr [label="Pull request"]; ci [label="Checks +\ncontracts"]; br [class="focal", label="Branch build +\ncomparison"]; rv [label="Review\n(+ owner approval\nwhen needed)"]; bg [label="Blue-green\nfor critical tables"]; pc [label="Post-release\nchecks"]; pr -> ci -> br -> rv -> bg -> pc;
+}

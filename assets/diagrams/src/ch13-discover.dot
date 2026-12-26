@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Search\nin catalog"]; d [class="focal", label="Product page:\npurpose, contract,\nexamples, status"]; a [label="Access request"]; g [label="Approval by owner\nor policy"]; u [label="First query"]; s -> d -> a -> g -> u;
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ p [label="Producer"]; h [label="Checksums\nper file"]; m [class="focal", label="Signed manifest:\nfiles, sizes, hashes"]; c [label="Consumer verifies\nbefore use"]; a [label="Audit trail"]; p -> h -> m -> c; m -> a [style=dashed];
+}

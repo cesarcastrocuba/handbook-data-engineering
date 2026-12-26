@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ c [label="Consumers\nand their decisions"]; n [label="Needs:\ngrain, freshness,\ninterface"]; p [class="focal", label="Data product\n(owner, contract)"]; u [label="Use and\nfeedback"]; c -> n -> p -> u -> c;
+}

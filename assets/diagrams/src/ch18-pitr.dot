@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ t0 [label="Last good moment"]; b [label="Bad change\n(10:42)"]; r [class="focal", label="Restore to 10:41\n(side by side)"]; c [label="Compare and\nextract fix"]; a [label="Apply fix to live\nor switch over"]; t0 -> b; b -> r [style=dashed]; r -> c -> a;
+}

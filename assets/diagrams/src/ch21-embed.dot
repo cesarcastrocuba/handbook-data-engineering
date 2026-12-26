@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ p [label="New or changed\npassages"]; h [label="Content hash:\nalready embedded?"]; b [class="focal", label="Batch embedding\n(model version)"]; c [label="Cache:\nhash -> vector"]; i [label="Index"]; p -> h; h -> b [label="no"]; h -> c [label="yes"]; b -> c -> i;
+}

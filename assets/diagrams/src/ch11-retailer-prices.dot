@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ b [label="Base price list"]; p [label="Promotions\nper country"]; j [label="Join + uniqueness\ncheck"]; d [class="focal", label="Distribution check:\n>2 % moved >30 %?"]; w [label="Publish to\nweb shop"]; k [label="Keep last good\nprices, page owner"]; c [label="Campaign\ncalendar"]; b -> j; p -> j; j -> d; c -> d [style=dashed]; d -> w [label="no"]; d -> k [label="yes"];
+}

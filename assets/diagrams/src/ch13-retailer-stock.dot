@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ e [label="Events: sales,\nreceipts, transfers,\nreservations"]; p [class="focal", label="Available-stock\nproduct (stream\nprocessing)"]; s [label="Stream port"]; t [label="Table port\n(history)"]; a [label="API port\n(key-value)"]; w [label="Web shop,\napp, marketplace"]; r [label="Replenishment,\nreports"]; c [label="Store app,\ncustomer service"]; e -> p; p -> s; p -> t; p -> a; a -> w; s -> c; t -> r;
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ k [class="focal", label="Key service:\nkey-encryption key\n(never leaves)"]; g [label="Generate data key\n(plain + wrapped)"]; e [label="Encrypt data\nwith plain data key"]; s [label="Store ciphertext +\nwrapped data key"]; d [label="To read: unwrap\ndata key via service"]; k -> g -> e -> s; s -> d; d -> k [style=dashed];
+}

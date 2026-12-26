@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ o [label="Open table formats\nconverge"]; s [label="Single-node engines\nfor smaller data"]; z [label="Fewer copies:\nsharing, zero-ETL"]; a [class="focal", label="AI in every step:\nagents, assistants"]; r [label="Regulation:\ndata sharing,\nportability"]; o -> a [style=dashed]; s -> a [style=dashed]; z -> a [style=dashed]; r -> a [style=dashed];
+}

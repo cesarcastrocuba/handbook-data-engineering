@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ e [label="Engineer:\ntask, review"]; a [class="focal", label="Coding agent:\nwrites models,\ntests, docs"]; c [label="Catalog and\nlineage (context)"]; s [label="Sandbox:\nbranch, masked data"]; p [label="Pull request\nand CI"]; e -> a; c -> a; a -> s -> p -> e;
+}

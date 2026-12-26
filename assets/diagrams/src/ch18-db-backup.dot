@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ f [label="Full backup\n(weekly)"]; i [label="Incremental\n(daily)"]; l [class="focal", label="Transaction log\n(continuous)"]; v [label="Copies: other region\n+ recovery vault"]; r [label="Restore to\nany moment"]; f -> i -> l -> r; f -> v [style=dashed]; l -> v [style=dashed];
+}

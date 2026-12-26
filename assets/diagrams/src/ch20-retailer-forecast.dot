@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Sales history"]; t [label="Training:\ncalendar week\n(Mon-Sun)"]; v [label="Serving (ordering app):\nlast 7 days"]; f [class="focal", label="Feature store:\none definition,\nlast 7 days"]; m [label="Forecast model"]; s -> t [style=dashed]; s -> v [style=dashed]; s -> f; f -> m;
+}

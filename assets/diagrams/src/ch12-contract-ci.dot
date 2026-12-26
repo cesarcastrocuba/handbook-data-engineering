@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ pc [label="Producer change\n(pull request)"]; c [class="focal", label="Contract tests:\nschema, rules,\ncompatibility"]; m [label="Merge and\nrelease"]; r [label="Run-time checks\non real data"]; cc [label="Consumer tests\nagainst contract"]; pc -> c -> m -> r; c -> cc [style=dashed];
+}

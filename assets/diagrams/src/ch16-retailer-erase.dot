@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ r [label="Privacy office\n(verified request)"]; i [label="Identity service:\nall identifiers"]; o [class="focal", label="Orchestrator +\nlineage index"]; p [label="Product hooks\n(23+ data sets)"]; x [label="Search index,\nfeature store"]; t [label="Marketing and\nservice tools"]; b [label="Backups: expire,\nlog re-applied"]; r -> o; o -> i; o -> p; o -> x; o -> t; o -> b [style=dashed];
+}

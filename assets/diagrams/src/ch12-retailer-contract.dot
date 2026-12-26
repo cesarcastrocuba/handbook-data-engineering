@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ pos [label="Point-of-sale\nsoftware"]; reg [class="focal", label="Registry:\nschema v1, v2"]; ct [label="Contract:\nsemantics, freshness,\nowner"]; t1 [label="Topic v1"]; t2 [label="Topic v2\n(90-day overlap)"]; cons [label="14 consumers\nwith declarations"]; pos -> reg; reg -> t1; reg -> t2; ct -> reg [style=dashed]; t1 -> cons; t2 -> cons;
+}

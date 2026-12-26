@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ d [label="14 shared drives +\ndocument system"]; c [label="Change feeds\n(content + ACL)"]; x [label="Layout-aware\nextraction"]; k [label="Structure chunks\n+ headers"]; e [class="focal", label="Embed (cache,\nmodel version)"]; i [label="Index with\npermission fields"]; r [label="Weekly\nreconciliation"]; d -> c -> x -> k -> e -> i; d -> r -> i [style=dashed];
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ t [label="Cost tags in\ninfrastructure code"]; m [label="Cost per pipeline,\nproduct, query"]; g [class="focal", label="Guardrails:\nlimits, budgets,\nauto-stop"]; o [label="Optimization:\nlayout, incremental,\nright-sizing"]; r [label="Review with\nowners"]; t -> m -> g; m -> o; g -> r; o -> r;
+}

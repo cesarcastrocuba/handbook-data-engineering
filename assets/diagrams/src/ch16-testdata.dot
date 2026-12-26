@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ p [label="Production copy\n(clear data)"]; m [label="Masked subset"]; s [class="focal", label="Synthetic data\n(statistical model)"]; h [label="Hand-made fixtures\n(edge cases)"]; p -> m -> s [label="less risk"]; h -> s [style=dashed];
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ d [class="focal", label="Data set\n(table, file, stream)"]; s [label="Schema"]; m [label="Semantics"]; q [label="Quality rules"]; l [label="Service levels"]; o [label="Ownership\nand support"]; p [label="Policy:\nclass, retention"]; s -> d; m -> d; q -> d; l -> d; o -> d; p -> d;
+}
