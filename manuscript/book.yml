@@ -27,8 +27,10 @@ chapters:
   - chapters/ch21-building-ingestion-for-retrieval.qmd
   - chapters/ch22-working-with-vector-and-search-stores.qmd
   - chapters/ch23-evolving-data-platforms.qmd
-back: []
+back:
+  - back-matter/conclusions.qmd
 appendices:
+  - appendices/appendix-a-worked-engineering-cases.qmd
   - appendices/appendix-b-artifact-templates.qmd
   - appendices/appendix-c-reference-models-and-viewpoints.qmd
   - appendices/appendix-d-review-checklist.qmd
@@ -36,4 +38,5 @@ appendices:
   - appendices/appendix-f-decision-catalog.qmd
   - appendices/appendix-g-standards-and-specifications.qmd
   - appendices/appendix-h-glossary.qmd
-references: []
+references:
+  - back-matter/references.qmd

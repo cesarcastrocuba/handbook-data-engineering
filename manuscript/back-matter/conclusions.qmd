@@ -1,0 +1,107 @@
+# Conclusions {.unnumbered}
+
+Data engineering is often described by its tools. A list of engines, formats and services changes
+every year, and the book's market tables will age fastest of all its pages. The twenty-three
+chapters argue that the craft lies elsewhere. A data engineer makes data dependable: complete, on
+time, correct, protected and recoverable. The tools are means to that end, and most of the hard
+problems in the worked examples were not problems of tools.
+
+## Cross-Cutting Principles
+
+::: {.rc2-list-group}
+1. **Every shared thing has an owner.** Tables, jobs, libraries, templates and indexes that nobody
+   owns are where failures wait (Chapters 1 and 13).
+2. **Reruns give the same result.** Idempotent loads, explicit intervals and replace-by-period
+   writes make recovery routine instead of risky (Chapters 5 and 9).
+3. **Time is explicit.** Event time, arrival time and valid time are separate columns, and lateness
+   is measured, not assumed (Chapters 4, 6 and 8).
+4. **Promises are code.** Schemas, contracts, quality rules and metric definitions live in the
+   repository and are checked on every change (Chapters 11, 12 and 15).
+5. **Protections are tested.** A setting that protects data needs a test that fails when it
+   disappears (Chapters 7, 10 and 18).
+6. **Shared sources are protected.** Pools, limits and replicas keep the platform from harming the
+   systems it reads (Chapters 3 and 9).
+7. **Deletion and recovery are designed together.** Every copy can be found, deleted and restored. A
+   restore re-applies the deletions made since the backup (Chapters 16 and 18).
+8. **Data for AI is data.** Features, passages and vectors need the same lineage, tests,
+   permissions and deletions as any table (Chapters 20 to 22).
+:::
+
+## How the Chapters Fit Together
+
+Part I laid the foundations. It described the lifecycle and the formats in which data is stored and
+exchanged. It covered database work in code and the models that give rows a meaning. Without these,
+every
+later chapter rests on guesses about grain, types and time.
+
+Part II built pipelines. Ingestion brought data in unchanged and traceable. Transformation turned
+business rules into tested models. Spark and Hadoop handled scale, and stream processing handled
+speed. Orchestration made runs repeatable, and open table formats gave files the guarantees of
+tables.
+
+Part III built trust. Tests and quality engineering found bad data before readers did. Contracts
+turned expectations between teams into checks. Data products packaged data for reuse, lineage
+showed who depends on what, and serving layers delivered data in the form each consumer needs.
+
+Part IV protected and operated the platform. Privacy engineering detected, masked and deleted
+personal data. Encryption and secrets kept keys and credentials out of reach. Backups and drills
+proved that data can come back. DataOps brought delivery, observability and cost under control.
+
+Part V looked at AI and change. Pipelines for machine learning kept training and serving in step.
+Ingestion for retrieval and work with vector and search stores fed assistants with permitted,
+fresh passages. The last chapter showed how platforms evolve: migrations, retirements and agents
+in the daily work.
+
+## The Reference Scenario as One Story
+
+The retailer's data team began with about 900 pipelines, many without owners, and a shared
+scheduler that nobody could explain. Over the chapters, it moved sales history into open tables and
+retired a Hadoop cluster. It ingested two hundred sources in one structure and turned a night batch
+into graphs with data dependencies. It wrote contracts for store sales, shipped available stock as
+the first enterprise data product and made three reports agree on net sales.
+
+The failures tell the same story from the other side. A shared library shifted exchange rates by
+a day. A watermark computed from results missed consent withdrawals. A template upgrade removed a
+salt count. A cost optimization deleted files that a backfill still needed and shortened the
+snapshot history that a restore depended on. A moved document kept answering questions after it
+was withdrawn. Appendix A brings these failures together. Almost none of them came from a missing
+tool. Almost all came from an untested protection, an unnamed owner or an unknown consumer.
+
+## Putting the Handbook to Work
+
+**Start with the inventory.** List pipelines, tables and their owners. Retire what nobody reads.
+Everything else in the book is easier with fewer things to run.
+
+**Choose by failure.** Take the last five data incidents and find the patterns in Appendix E that
+would have prevented them. Introduce those first.
+
+**Review with the checklist.** Appendix D gives questions and the evidence that a yes answer would
+leave behind. Use it before a pipeline reaches production and once a year for the platform.
+
+**Write decisions down.** Appendix F lists recurring decisions. A short record with the reasons and
+the event that would reopen the decision saves the next team months.
+
+**Practise recovery.** A restore that has never been tried is a hope. Schedule the first drill
+before the next quarter ends.
+
+## Looking Ahead
+
+Several trends will shape the next editions. Open table formats are converging, and catalogs
+matter more than the format itself. Single-node engines handle much of what once needed a cluster,
+so teams can choose smaller tools for smaller data. Copies are giving way to sharing in place.
+Coding agents write and maintain pipelines, which moves the engineer's work further towards
+specifications, tests and reviews. Regulation of data sharing and portability adds duties that
+pipelines must implement.
+
+None of these changes the principles above. A faster engine still needs idempotent writes, and an
+agent still needs tests that fail. The tables of products will be revised each edition; the
+reasoning around them should last longer.
+
+## A Closing Note on the Trilogy
+
+This book is the engineering volume of the data trilogy. The *Data Governance Handbook* decides
+policy: what is kept, protected, shared and deleted, and who answers for it. The *Data
+Architecture Handbook* designs the stores, platforms and recovery that make those policies
+possible. This book builds and runs the code in which both meet the data. Appendix C.9 names the
+seams between the three. A reader who knows all three can follow a rule from a policy through a
+design into a pipeline. The way back matters too, when a pipeline shows that a rule needs to change.

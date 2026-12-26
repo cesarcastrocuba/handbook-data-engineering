@@ -1,0 +1,513 @@
+# References {.unnumbered}
+
+Sources are grouped by the parts of the handbook. They are the works recommended in the Further
+Reading sections of the chapters. A source that serves several chapters is listed once, under the
+part in which it is first used. Laws, standards and specifications are cited in the version that was
+current in December 2026. Online documentation is cited without a date when it is updated
+continuously. Product documentation supports the dated market tables; it is cited as an example, not
+as a recommendation.
+
+## Foundations: Lifecycle, Formats, Databases and Models
+
+- Abadi, D. et al. "The Design and Implementation of Modern Column-Oriented Database Systems".
+  *Foundations and Trends in Databases* 5(3), 2013.
+- Adamson, C. *Star Schema: The Complete Reference*. McGraw-Hill, 2010.
+- Aiven. *Karapace*. github.com/Aiven-Open/karapace.
+- Amazon Web Services. *Amazon DynamoDB Developer Guide: Best Practices for Designing and
+  Architecting*. docs.aws.amazon.com.
+- Amazon Web Services. *Amazon RDS Proxy*. docs.aws.amazon.com.
+- Amazon Web Services. *AWS Glue Schema Registry*. docs.aws.amazon.com.
+- Ambler, S. W. and Sadalage, P. J. *Refactoring Databases: Evolutionary Database Design*.
+  Addison-Wesley, 2006.
+- Apache Software Foundation. *Apache Arrow Columnar Format*. arrow.apache.org.
+- Apache Software Foundation. *Apache Avro Specification*. avro.apache.org.
+- Apache Software Foundation. *Apache ORC Specification*. orc.apache.org.
+- Apache Software Foundation. *Apache Parquet Format Specification*. parquet.apache.org.
+- Apache Software Foundation. *Arrow Database Connectivity (ADBC)*. arrow.apache.org.
+- Apicurio. *Apicurio Registry Documentation*. apicur.io.
+- Ariga. *Atlas Documentation*. atlasgo.io.
+- AutomateDV. *AutomateDV Documentation*. automate-dv.readthedocs.io.
+- Berenson, H. et al. "A Critique of ANSI SQL Isolation Levels". *Proceedings of ACM SIGMOD*, 1995.
+- Bray, T., ed. *The JavaScript Object Notation (JSON) Data Interchange Format*. RFC 8259, IETF,
+  2017.
+- Collet, Y. and Kucherawy, M. *Zstandard Compression and the 'application/zstd' Media Type*. RFC
+  8878, IETF, 2021.
+- Confluent. *Schema Registry Documentation*. docs.confluent.io.
+- Dehghani, Z. *Data Mesh: Delivering Data-Driven Value at Scale*. O'Reilly Media, 2022.
+- Densmore, J. *Data Pipelines Pocket Reference*. O'Reilly Media, 2021.
+- Django Software Foundation. *Django Documentation: Migrations*. docs.djangoproject.com.
+- Forsgren, N., Humble, J. and Kim, G. *Accelerate*. IT Revolution Press, 2018.
+- Fowler, M. *Patterns of Enterprise Application Architecture*. Addison-Wesley, 2002.
+- Google. *Protocol Buffers Documentation: Language Guide (proto 3)*. protobuf.dev.
+- Inmon, W. H. *Building the Data Warehouse*, 4th ed. Wiley, 2005.
+- Johnston, T. *Bitemporal Data: Theory and Practice*. Morgan Kaufmann, 2014.
+- JSON Schema. *JSON Schema Draft 2020-12*. json-schema.org.
+- Karwin, B. *SQL Antipatterns, Volume 1*. Pragmatic Bookshelf, 2022.
+- Kimball, R. and Ross, M. *The Data Warehouse Toolkit*, 3rd ed. Wiley, 2013.
+- Kleppmann, M. *Designing Data-Intensive Applications*. O'Reilly Media, 2017.
+- Kreps, J. "Questioning the Lambda Architecture". O'Reilly Radar, 2014.
+- Linstedt, D. and Olschimke, M. *Building a Scalable Data Warehouse with Data Vault 2.0*. Morgan
+  Kaufmann, 2015.
+- Liquibase. *Liquibase Documentation*. docs.liquibase.com.
+- Marz, N. and Warren, J. *Big Data: Principles and Best Practices of Scalable Realtime Data
+  Systems*. Manning, 2015.
+- Melnik, S. et al. "Dremel: Interactive Analysis of Web-Scale Datasets". *Proceedings of the VLDB
+  Endowment* 3(1), 2010.
+- Microsoft. *Azure Schema Registry in Azure Event Hubs*. learn.microsoft.com.
+- Microsoft. *Entity Framework Core: Migrations Overview*. learn.microsoft.com.
+- Microsoft. *PgBouncer in Azure Database for PostgreSQL Flexible Server*. learn.microsoft.com.
+- MongoDB. *Data Modeling*. mongodb.com/docs.
+- Petrov, A. *Database Internals*. O'Reilly Media, 2019.
+- PgBouncer. *PgBouncer Documentation*. pgbouncer.org.
+- Pgpool Global Development Group. *Pgpool-II Documentation*. pgpool.net.
+- PostgreSQL Global Development Group. *PostgreSQL Documentation: COPY, Explicit Locking, Routine
+  Vacuuming*. postgresql.org.
+- ProxySQL. *ProxySQL Documentation*. proxysql.com.
+- Redgate. *Flyway Documentation*. documentation.red-gate.com.
+- Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly Media, 2022.
+- Scalefree. *datavault4dbt*. github.com/ScalefreeCOM/datavault4dbt.
+- Serra, J. *Deciphering Data Architectures*. O'Reilly Media, 2024.
+- Shafranovich, Y. *Common Format and MIME Type for Comma-Separated Values (CSV) Files*. RFC 4180,
+  IETF, 2005.
+- Skelton, M. and Pais, M. *Team Topologies*. IT Revolution Press, 2019.
+- Snodgrass, R. T. *Developing Time-Oriented Database Applications in SQL*. Morgan Kaufmann, 1999.
+- SQLAlchemy. *Alembic Documentation*. alembic.sqlalchemy.org.
+- VaultSpeed. *VaultSpeed Documentation*. vaultspeed.com.
+- Wheeler, D. E. *Sqitch*. sqitch.org.
+- WhereScape. *WhereScape Data Vault Express*. wherescape.com.
+- Winand, M. *SQL Performance Explained*. Markus Winand, 2012.
+
+## Building Pipelines
+
+- Airbyte. *Airbyte Documentation*. docs.airbyte.com.
+- Akidau, T. et al. "The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and
+  Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing". *Proceedings of the VLDB
+  Endowment* 8(12), 2015.
+- Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O'Reilly Media, 2018.
+- Amazon Web Services. *Amazon EMR Management Guide*. docs.aws.amazon.com.
+- Amazon Web Services. *Amazon Kinesis Data Streams*. docs.aws.amazon.com.
+- Amazon Web Services. *Amazon Managed Service for Apache Flink*. docs.aws.amazon.com.
+- Amazon Web Services. *Amazon Managed Streaming for Apache Kafka (MSK)*. docs.aws.amazon.com.
+- Amazon Web Services. *Amazon Managed Workflows for Apache Airflow*. docs.aws.amazon.com.
+- Amazon Web Services. *Amazon S3 Tables*. docs.aws.amazon.com.
+- Amazon Web Services. *AWS Database Migration Service User Guide*. docs.aws.amazon.com.
+- Amazon Web Services. *AWS Glue Data Catalog*. docs.aws.amazon.com.
+- Amazon Web Services. *AWS Glue Developer Guide*. docs.aws.amazon.com.
+- Amazon Web Services. *AWS Step Functions Developer Guide*. docs.aws.amazon.com.
+- Andreakis, A. and Papapanagiotou, I. "DBLog: A Watermark Based Change-Data-Capture Framework".
+  arXiv 2010.12597, 2020.
+- Apache Software Foundation. *Apache Airflow Documentation*. airflow.apache.org.
+- Apache Software Foundation. *Apache Beam Documentation*. beam.apache.org.
+- Apache Software Foundation. *Apache Flink Documentation*. flink.apache.org.
+- Apache Software Foundation. *Apache Hadoop Documentation*. hadoop.apache.org.
+- Apache Software Foundation. *Apache Hudi Documentation*. hudi.apache.org.
+- Apache Software Foundation. *Apache Iceberg REST Catalog API Specification*. iceberg.apache.org.
+- Apache Software Foundation. *Apache Iceberg Table Spec*. iceberg.apache.org.
+- Apache Software Foundation. *Apache Kafka Documentation*. kafka.apache.org.
+- Apache Software Foundation. *Apache Paimon Documentation*. paimon.apache.org.
+- Apache Software Foundation. *Apache Polaris Documentation*. polaris.apache.org.
+- Apache Software Foundation. *Apache Pulsar Documentation*. pulsar.apache.org.
+- Apache Software Foundation. *Apache Spark Documentation: Performance Tuning and Adaptive Query
+  Execution*. spark.apache.org.
+- Apache Software Foundation. *Kafka Connect*. kafka.apache.org.
+- Apache Software Foundation. *Kafka Streams*. kafka.apache.org.
+- Apache Software Foundation. *Structured Streaming Programming Guide*. spark.apache.org.
+- Argo Project. *Argo Workflows Documentation*. argoproj.github.io.
+- Armbrust, M. et al. "Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores".
+  *Proceedings of the VLDB Endowment* 13(12), 2020.
+- Armbrust, M. et al. "Spark SQL: Relational Data Processing in Spark". *Proceedings of ACM SIGMOD*,
+  2015.
+- Armbrust, M., Ghodsi, A., Xin, R. and Zaharia, M. "Lakehouse: A New Generation of Open Platforms
+  that Unify Data Warehousing and Advanced Analytics". *Proceedings of CIDR*, 2021.
+- Astronomer. *Astro Documentation*. astronomer.io/docs.
+- Beauchemin, M. "Functional Data Engineering: A Modern Paradigm for Batch Data Processing". Medium,
+  2018.
+- Beck, K. *Test-Driven Development: By Example*. Addison-Wesley, 2002.
+- Beyer, B. et al. (eds.) *Site Reliability Engineering*. O'Reilly Media, 2016.
+- Brooker, M. "Timeouts, Retries, and Backoff with Jitter". Amazon Builders' Library, 2019.
+- Carbone, P. et al. "Apache Flink: Stream and Batch Processing in a Single Engine". *Bulletin of
+  the IEEE Computer Society Technical Committee on Data Engineering* 38(4), 2015.
+- Carbone, P. et al. "Lightweight Asynchronous Snapshots for Distributed Dataflows". arXiv
+  1506.08603, 2015.
+- Chambers, B. and Zaharia, M. *Spark: The Definitive Guide*. O'Reilly Media, 2018.
+- Chandy, K. M. and Lamport, L. "Distributed Snapshots: Determining Global States of Distributed
+  Systems". *ACM Transactions on Computer Systems* 3(1), 1985.
+- Cloudera. *Cloudera Data Platform Documentation*. docs.cloudera.com.
+- Coalesce. *Coalesce Documentation*. docs.coalesce.io.
+- Confluent. *Confluent Cloud Documentation*. docs.confluent.io.
+- Dagster Labs. *Dagster Documentation*. docs.dagster.io.
+- Damji, J. S. et al. *Learning Spark*, 2nd ed. O'Reilly Media, 2020.
+- Das, S. et al. "All Aboard the Databus! LinkedIn's Scalable Consistent Change Data Capture
+  Platform". *Proceedings of ACM SoCC*, 2012.
+- Databricks. *Databricks Documentation*. docs.databricks.com.
+- Databricks. *Lakeflow Declarative Pipelines*. docs.databricks.com.
+- Databricks. *Unity Catalog*. docs.databricks.com.
+- dbt Labs. *dbt Documentation*. docs.getdbt.com.
+- Dean, J. and Ghemawat, S. "MapReduce: Simplified Data Processing on Large Clusters". *Proceedings
+  of OSDI*, 2004.
+- Delta Lake Project. *Delta Transaction Log Protocol*. github.com/delta-io/delta.
+- dltHub. *dlt Documentation*. dlthub.com/docs.
+- Fivetran. *Fivetran Documentation*. fivetran.com/docs.
+- Google Cloud. *BigLake Metastore*. cloud.google.com.
+- Google Cloud. *Cloud Composer Documentation*. cloud.google.com.
+- Google Cloud. *Cloud Data Fusion Documentation*. cloud.google.com.
+- Google Cloud. *Dataflow Documentation*. cloud.google.com.
+- Google Cloud. *Dataform Documentation*. cloud.google.com.
+- Google Cloud. *Dataproc Documentation*. cloud.google.com.
+- Google Cloud. *Datastream Documentation*. cloud.google.com.
+- Google Cloud. *Pub/Sub Documentation*. cloud.google.com.
+- Google Cloud. *Workflows Documentation*. cloud.google.com.
+- Handy, T. "What, Exactly, Is dbt?". dbt Labs blog, 2017.
+- Harenslak, B. and de Ruiter, J. *Data Pipelines with Apache Airflow*. Manning, 2021.
+- Hueske, F. and Kalavri, V. *Stream Processing with Apache Flink*. O'Reilly Media, 2019.
+- Karau, H. and Warren, R. *High Performance Spark*. O'Reilly Media, 2017.
+- Kimball, R. and Caserta, J. *The Data Warehouse ETL Toolkit*. Wiley, 2004.
+- Kreps, J. "The Log: What Every Software Engineer Should Know about Real-Time Data's Unifying
+  Abstraction". LinkedIn Engineering, 2013.
+- Kreps, J., Narkhede, N. and Rao, J. "Kafka: A Distributed Messaging System for Log Processing".
+  *Proceedings of NetDB*, 2011.
+- Lee, D. et al. *Delta Lake: The Definitive Guide*. O'Reilly Media, 2024.
+- Materialize. *Materialize Documentation*. materialize.com/docs.
+- Matillion. *Matillion Documentation*. docs.matillion.com.
+- Meltano. *Meltano Documentation and the Singer Specification*. docs.meltano.com.
+- Microsoft. *Apache Spark in Microsoft Fabric*. learn.microsoft.com.
+- Microsoft. *Azure Data Factory Documentation*. learn.microsoft.com.
+- Microsoft. *Azure Event Hubs Documentation*. learn.microsoft.com.
+- Microsoft. *Azure HDInsight Documentation*. learn.microsoft.com.
+- Microsoft. *Azure Stream Analytics Documentation*. learn.microsoft.com.
+- Nygard, M. "Documenting Architecture Decisions". Cognitect blog, 2011.
+- Nygard, M. T. *Release It!*, 2nd ed. Pragmatic Bookshelf, 2018.
+- Oracle. *Oracle GoldenGate Documentation*. docs.oracle.com.
+- Prefect. *Prefect Documentation*. docs.prefect.io.
+- Project Nessie. *Nessie Documentation*. projectnessie.org.
+- Qlik. *Qlik Replicate Documentation*. help.qlik.com.
+- Red Hat. *Debezium Documentation*. debezium.io.
+- Redpanda Data. *Redpanda Documentation*. docs.redpanda.com.
+- Richardson, C. *Microservices Patterns*. Manning, 2018.
+- RisingWave Labs. *RisingWave Documentation*. docs.risingwave.com.
+- Shapira, G. et al. *Kafka: The Definitive Guide*, 2nd ed. O'Reilly Media, 2021.
+- Shiran, T., Hughes, J. and Merced, A. *Apache Iceberg: The Definitive Guide*. O'Reilly Media,
+  2024.
+- Shvachko, K. et al. "The Hadoop Distributed File System". *Proceedings of IEEE MSST*, 2010.
+- Snowflake. *Dynamic Tables*. docs.snowflake.com.
+- Snowflake. *Snowflake Open Catalog*. docs.snowflake.com.
+- Temporal Technologies. *Temporal Documentation*. docs.temporal.io.
+- Tobiko Data. *SQLMesh Documentation*. sqlmesh.readthedocs.io.
+- Unity Catalog. *Unity Catalog Open Source Documentation*. unitycatalog.io.
+- Vavilapalli, V. K. et al. "Apache Hadoop YARN: Yet Another Resource Negotiator". *Proceedings of
+  ACM SoCC*, 2013.
+- Wang, G. et al. "Consistency and Completeness: Rethinking Distributed Stream Processing in Apache
+  Kafka". *Proceedings of ACM SIGMOD*, 2021.
+- White, T. *Hadoop: The Definitive Guide*, 4th ed. O'Reilly Media, 2015.
+- Zaharia, M. et al. "Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory
+  Cluster Computing". *Proceedings of NSDI*, 2012.
+
+## Quality, Contracts and Products
+
+- Adobe. *Real-Time Customer Data Platform*. experienceleague.adobe.com.
+- Alation. *Documentation*. docs.alation.com.
+- Amazon Web Services Labs. *Deequ*. github.com/awslabs/deequ.
+- Amazon Web Services. *Amazon DynamoDB Developer Guide*. docs.aws.amazon.com.
+- Amazon Web Services. *Amazon Redshift*. docs.aws.amazon.com.
+- Anomalo. *Product Documentation*. anomalo.com.
+- Apache Software Foundation. *Apache Atlas*. atlas.apache.org.
+- Apache Software Foundation. *Apache Druid*. druid.apache.org.
+- Apache Software Foundation. *Apache Pinot*. pinot.apache.org.
+- Apache Software Foundation. *Iceberg REST Catalog Specification*. iceberg.apache.org.
+- Atlan. *Documentation*. docs.atlan.com.
+- AtScale. *Documentation*. documentation.atscale.com.
+- Bigeye. *Documentation*. docs.bigeye.com.
+- Bitol project. *Open Data Contract Standard*, version 3. Linux Foundation AI & Data.
+- Breck, E. et al. "Data Validation for Machine Learning". *Proceedings of SysML*, 2019.
+- Cagan, M. *Inspired: How to Create Tech Products Customers Love*, 2nd ed. Wiley, 2017.
+- ClickHouse. *ClickHouse Documentation*. clickhouse.com.
+- Collibra. *Collibra Platform Documentation*. productresources.collibra.com.
+- Cube. *Cube Documentation*. cube.dev/docs.
+- DAMA International. *DAMA-DMBOK: Data Management Body of Knowledge*, 2nd ed. Technics
+  Publications, 2017.
+- Data Contract CLI. *Documentation*. cli.datacontract.com.
+- Databricks. *Databricks SQL*. docs.databricks.com.
+- Databricks. *What is Delta Sharing?*. docs.databricks.com.
+- Databricks. *What is Unity Catalog?*. docs.databricks.com.
+- DataHub Project. *DataHub Documentation*. docs.datahub.com.
+- dbt Labs. "About MetricFlow". docs.getdbt.com.
+- dbt Labs. *Data Tests*. docs.getdbt.com.
+- dbt Labs. *Model Contracts*. docs.getdbt.com.
+- Dehghani, Z. "How to Move Beyond a Monolithic Data Lake to a Distributed Data Mesh".
+  martinfowler.com, 2019.
+- Delta Sharing protocol specification. delta.io.
+- Fielding, R. T. *Architectural Styles and the Design of Network-based Software Architectures*. PhD
+  thesis, University of California, Irvine, 2000.
+- Fivetran. *Census Documentation*. docs.getcensus.com.
+- Google Cloud. *BigQuery Documentation*. docs.cloud.google.com.
+- Google Cloud. *Introduction to BigQuery Sharing*. docs.cloud.google.com.
+- Google Cloud. *Knowledge Catalog Overview*. docs.cloud.google.com.
+- Google Cloud. *LookML*. docs.cloud.google.com.
+- GraphQL Foundation. *GraphQL Specification*. spec.graphql.org.
+- Great Expectations documentation, "Expectations". greatexpectations.io.
+- Great Expectations. *GX Core Documentation*. docs.greatexpectations.io.
+- Halevy, A. et al. "Goods: Organizing Google's Datasets". *Proceedings of SIGMOD*, 2016.
+- Hightouch. *Documentation*. hightouch.com/docs.
+- Ikeda, R. and Widom, J. "Data Lineage: A Survey". Stanford InfoLab Technical Report, 2009.
+- Jones, A. *Driving Data Quality with Data Contracts*. Packt, 2023.
+- Machado, I. A., Costa, C. and Santos, M. Y. "Data Mesh: Concepts and Principles of a Paradigm
+  Shift in Data Architectures". *Procedia Computer Science* 196, 2022.
+- Marquez Project. *Marquez*. marquezproject.ai.
+- Microsoft. *Azure Cosmos DB Documentation*. learn.microsoft.com.
+- Microsoft. *External Data Sharing in Microsoft Fabric*. learn.microsoft.com.
+- Microsoft. *Microsoft Fabric Documentation*. learn.microsoft.com.
+- Microsoft. *Microsoft Purview Unified Catalog*. learn.microsoft.com.
+- Microsoft. *Semantic Models in Power BI*. learn.microsoft.com.
+- Model Context Protocol specification. modelcontextprotocol.io.
+- MongoDB. *MongoDB Manual*. mongodb.com/docs.
+- Monte Carlo. *Documentation*. docs.getmontecarlo.com.
+- Morris, K. *Infrastructure as Code*, 2nd ed. O'Reilly Media, 2020.
+- Moses, B., Gavish, L. and Vorwerck, M. *Data Quality Fundamentals*. O'Reilly Media, 2022.
+- OpenLineage project. *OpenLineage Specification*. Linux Foundation AI & Data, openlineage.io.
+- OpenMetadata. *OpenMetadata Documentation*. docs.open-metadata.org.
+- Preston-Werner, T. *Semantic Versioning 2.0.0*. semver.org.
+- Redis. *Redis Documentation*. redis.io/docs.
+- Redman, T. C. *Data Driven: Profiting from Your Most Important Business Asset*. Harvard Business
+  Press, 2008.
+- Robinson, I. "Consumer-Driven Contracts: A Service Evolution Pattern". martinfowler.com, 2006.
+- RudderStack. *Reverse ETL*. rudderstack.com/docs.
+- Salesforce. *Data Cloud*. help.salesforce.com.
+- Sato, D. "Parallel Change". martinfowler.com, 2014.
+- Schelter, S. et al. "Automating Large-Scale Data Quality Verification". *Proceedings of the VLDB
+  Endowment* 11(12), 2018.
+- Snowflake. *About Secure Data Sharing*. docs.snowflake.com.
+- Snowflake. *Snowflake Documentation*. docs.snowflake.com.
+- Snowflake. *Snowflake Horizon Catalog*. docs.snowflake.com.
+- Soda. *Soda Core and Soda Cloud Documentation*. docs.soda.io.
+- StarRocks. *StarRocks Documentation*. docs.starrocks.io.
+- Strengholt, P. *Data Management at Scale*, 2nd ed. O'Reilly Media, 2023.
+- Tableau. *Tableau Semantics*. help.tableau.com.
+- Tobiko Data. *SQLMesh Audits*. sqlmesh.readthedocs.io.
+- Trino Software Foundation. *Trino Documentation*. trino.io.
+- Twilio. *Segment Documentation*. segment.com/docs.
+- Union.ai. *Pandera Documentation*. pandera.readthedocs.io.
+
+## Protection and Operation
+
+- Amazon Web Services. *Amazon Macie User Guide*. docs.aws.amazon.com.
+- Amazon Web Services. *AWS Backup Developer Guide*. docs.aws.amazon.com.
+- Amazon Web Services. *AWS Encryption SDK Developer Guide*. docs.aws.amazon.com.
+- Amazon Web Services. *AWS Key Management Service Developer Guide*. docs.aws.amazon.com.
+- Apache Iceberg documentation. "Maintenance: Expire Snapshots". iceberg.apache.org.
+- Apache Parquet. "Parquet Modular Encryption". parquet.apache.org.
+- Apache Software Foundation. *Iceberg Branching and Tagging*. iceberg.apache.org.
+- Barker, E. *Recommendation for Key Management, Part 1: General*. NIST Special Publication 800-57
+  Part 1 Rev. 5, 2020.
+- Barman. *Barman Documentation*. pgbarman.org.
+- Bergh, C., Benghiat, G. and Strod, E. *The DataOps Cookbook*, 2nd ed. DataKitchen, 2019.
+- BigID. *Documentation*. bigid.com.
+- CISA. *#StopRansomware Guide*. cisa.gov, 2023.
+- Cohesity. *Documentation*. docs.cohesity.com.
+- Collibra. *Data Classification*. productresources.collibra.com.
+- Commvault. *Documentation*. documentation.commvault.com.
+- Cronk, R. J. *Strategic Privacy by Design*, 2nd ed. IAPP, 2022.
+- Databricks. *Clone a Table*. docs.databricks.com.
+- DataCebo. *Synthetic Data Vault Documentation*. docs.sdv.dev.
+- Datadog. *Documentation*. docs.datadoghq.com.
+- Dworkin, M. *Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and
+  GMAC*. NIST Special Publication 800-38D, 2007.
+- Dworkin, M. *Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving
+  Encryption*. NIST Special Publication 800-38G, 2016.
+- Dynatrace. *Documentation*. docs.dynatrace.com.
+- European Data Protection Board. *Guidelines 01/2025 on Pseudonymisation*, 2025.
+- European Union. Regulation (EU) 2016/679 (General Data Protection Regulation), Articles 4, 12 and
+  17.
+- Explosion. *spaCy Documentation*. spacy.io.
+- Ferguson, N., Schneier, B. and Kohno, T. *Cryptography Engineering*. Wiley, 2010.
+- Google Cloud. *Backup and DR Service*. docs.cloud.google.com.
+- Google Cloud. *Cloud Key Management Service*. docs.cloud.google.com.
+- Google Cloud. *Introduction to Table Clones*. docs.cloud.google.com.
+- Google Cloud. *Sensitive Data Protection*. docs.cloud.google.com.
+- Google. *Tink Cryptographic Library*. developers.google.com/tink.
+- Grafana Labs. *Grafana Documentation*. grafana.com/docs.
+- Harkins, D. *Synthetic Initialization Vector (SIV) Authenticated Encryption Using AES*. RFC 5297,
+  2008.
+- HashiCorp. *Vault Documentation*. developer.hashicorp.com.
+- Humble, J. and Farley, D. *Continuous Delivery*. Addison-Wesley, 2010.
+- Informatica. *Cloud Data Governance and Catalog*. docs.informatica.com.
+- K2view. *Test Data Management*. support.k2view.com.
+- Krawczyk, H., Bellare, M. and Canetti, R. *HMAC: Keyed-Hashing for Message Authentication*. RFC
+  2104, 1997.
+- lakeFS. *lakeFS Documentation*. docs.lakefs.io.
+- libsodium. *libsodium Documentation*. doc.libsodium.org.
+- Majors, C., Fong-Jones, L. and Miranda, G. *Observability Engineering*. O'Reilly Media, 2022.
+- Microsoft Presidio documentation. microsoft.github.io/presidio.
+- Microsoft. *Azure Backup Documentation*. learn.microsoft.com.
+- Microsoft. *Azure Key Vault Documentation*. learn.microsoft.com.
+- Microsoft. *Microsoft Purview Data Classification*. learn.microsoft.com.
+- MOSTLY AI. *Documentation*. mostly.ai/docs.
+- Narayanan, A. and Shmatikov, V. "Robust De-anonymization of Large Sparse Datasets". *IEEE
+  Symposium on Security and Privacy*, 2008.
+- National Cyber Security Centre (UK). "Principles for Ransomware-Resistant Cloud Backups".
+  ncsc.gov.uk, 2023.
+- Neon. *Branching*. neon.com/docs.
+- New Relic. *Documentation*. docs.newrelic.com.
+- Nowok, B., Raab, G. M. and Dibben, C. "synthpop: Bespoke Creation of Synthetic Data in R".
+  *Journal of Statistical Software* 74(11), 2016.
+- OpenBao. *OpenBao Documentation*. openbao.org.
+- OpenTelemetry specification. opentelemetry.io.
+- Oracle. *Database Backup and Recovery User's Guide (RMAN)*. docs.oracle.com.
+- OWASP. *Secrets Management Cheat Sheet*. cheatsheetseries.owasp.org.
+- Percona. *Percona XtraBackup Documentation*. docs.percona.com.
+- Perforce. *Delphix Documentation*. help.delphix.com.
+- pgBackRest. *User Guide*. pgbackrest.org.
+- PlanetScale. *Branching*. planetscale.com/docs.
+- PostgreSQL documentation. "Continuous Archiving and Point-in-Time Recovery". postgresql.org.
+- Preston, W. C. *Modern Data Protection*. O'Reilly Media, 2021.
+- Project Nessie. *Documentation*. projectnessie.org.
+- Prometheus. *Documentation*. prometheus.io/docs.
+- Rescorla, E. *The Transport Layer Security (TLS) Protocol Version 1.3*. RFC 8446, 2018.
+- Rubrik. *Documentation*. docs.rubrik.com.
+- Sifflet. *Documentation*. docs.siffletdata.com.
+- Sigstore project documentation. sigstore.dev.
+- Snowflake. *Cloning Considerations*. docs.snowflake.com.
+- Splunk. *Splunk Observability Cloud*. help.splunk.com.
+- Storment, J. R. and Fuller, M. *Cloud FinOps*, 2nd ed. O'Reilly Media, 2023.
+- Swanson, M. et al. *Contingency Planning Guide for Federal Information Systems*. NIST Special
+  Publication 800-34 Rev. 1, 2010.
+- Sweeney, L. "k-Anonymity: A Model for Protecting Privacy". *International Journal of Uncertainty,
+  Fuzziness and Knowledge-Based Systems* 10(5), 2002.
+- Tonic.ai. *Documentation*. docs.tonic.ai.
+- Veeam. *Help Center*. helpcenter.veeam.com.
+- Xata. *Documentation*. xata.io/docs.
+
+## Data for AI and Evolution
+
+- Amazon Web Services. "Amazon Bedrock Knowledge Bases". docs.aws.amazon.com.
+- Amazon Web Services. *Amazon Bedrock Evaluations*. docs.aws.amazon.com.
+- Amazon Web Services. *Amazon S3 Vectors*. docs.aws.amazon.com.
+- Amazon Web Services. *Amazon SageMaker Feature Store*. docs.aws.amazon.com.
+- Amazon Web Services. *Amazon SageMaker Ground Truth*. docs.aws.amazon.com.
+- Amazon Web Services. *Amazon SageMaker Model Monitor*. docs.aws.amazon.com.
+- Amazon Web Services. *Amazon Textract Developer Guide*. docs.aws.amazon.com.
+- Anthropic. "Introducing Contextual Retrieval". anthropic.com, 2024.
+- Anthropic. *Claude Code Documentation*. code.claude.com/docs.
+- Anysphere. *Cursor Documentation*. cursor.com/docs.
+- Apache Tika documentation. tika.apache.org.
+- Arize AI. *Documentation*. arize.com/docs.
+- Arize AI. *Phoenix Documentation*. arize.com/docs/phoenix.
+- BAAI. *BGE Reranker Models*. huggingface.co/BAAI.
+- Chroma. *Chroma Documentation*. docs.trychroma.com.
+- Cohere. *Rerank*. docs.cohere.com.
+- Confident AI. *DeepEval Documentation*. deepeval.com/docs.
+- Cormack, G. V., Clarke, C. L. A. and Buettcher, S. "Reciprocal Rank Fusion Outperforms Condorcet
+  and Individual Rank Learning Methods". *Proceedings of SIGIR*, 2009.
+- CVAT.ai. *CVAT Documentation*. docs.cvat.ai.
+- Databricks. *Feature Engineering and Serving*. docs.databricks.com.
+- Databricks. *What is a Genie Space?*. docs.databricks.com.
+- deepset. *Haystack Documentation*. docs.haystack.deepset.ai.
+- Docling project documentation. docling-project.github.io.
+- Elastic. *Ingest Pipelines and Connectors*. elastic.co/docs.
+- Elastic. *Vector Search*. elastic.co/docs.
+- Es, S. et al. "RAGAS: Automated Evaluation of Retrieval Augmented Generation". arXiv:2309.15217,
+  2023.
+- European Union. Regulation (EU) 2023/2854 (Data Act).
+- Evidently AI. *Evidently Documentation*. docs.evidentlyai.com.
+- Feast documentation. docs.feast.dev.
+- Feathers, M. *Working Effectively with Legacy Code*. Prentice Hall, 2004.
+- Fiddler AI. *Documentation*. docs.fiddler.ai.
+- Ford, N., Parsons, R., Kua, P. and Sadalage, P. *Building Evolutionary Architectures*, 2nd ed.
+  O'Reilly Media, 2022.
+- Fowler, M. "StranglerFigApplication". martinfowler.com, 2004.
+- Gao, Y. et al. "Retrieval-Augmented Generation for Large Language Models: A Survey".
+  arXiv:2312.10997, 2023.
+- Gebru, T. et al. "Datasheets for Datasets". *Communications of the ACM* 64(12), 2021.
+- GitHub. *GitHub Copilot Documentation*. docs.github.com.
+- Google Cloud. "Agent Search on Gemini Enterprise Agent Platform". cloud.google.com.
+- Google Cloud. *About Feature Store on Gemini Enterprise Agent Platform*. docs.cloud.google.com.
+- Google Cloud. *Conversational Analytics in BigQuery*. docs.cloud.google.com.
+- Google Cloud. *Document AI*. docs.cloud.google.com.
+- Google Cloud. *Gen AI Evaluation Service Overview*. docs.cloud.google.com.
+- Google Cloud. *Model Monitoring Overview*. docs.cloud.google.com.
+- Google Cloud. *Vector Search Overview*. docs.cloud.google.com.
+- Hopsworks. *Hopsworks Documentation*. docs.hopsworks.ai.
+- HumanSignal. *Label Studio Documentation*. labelstud.io.
+- Huyen, C. *Designing Machine Learning Systems*. O'Reilly Media, 2022.
+- Hyndman, R. J. and Athanasopoulos, G. *Forecasting: Principles and Practice*, 3rd ed. OTexts,
+  2021.
+- Järvelin, K. and Kekäläinen, J. "Cumulated Gain-Based Evaluation of IR Techniques". *ACM
+  Transactions on Information Systems* 20(4), 2002.
+- Jégou, H., Douze, M. and Schmid, C. "Product Quantization for Nearest Neighbor Search". *IEEE
+  Transactions on Pattern Analysis and Machine Intelligence* 33(1), 2011.
+- Labelbox. *Documentation*. docs.labelbox.com.
+- LanceDB. *LanceDB Documentation*. lancedb.com/docs.
+- LangChain. *Document Loaders*. docs.langchain.com.
+- LangChain. *LangSmith Documentation*. docs.langchain.com.
+- Langfuse. *Langfuse Documentation*. langfuse.com/docs.
+- Lewis, P. et al. "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks". *Advances in
+  Neural Information Processing Systems* 33, 2020.
+- LlamaIndex. *LlamaIndex Documentation*. developers.llamaindex.ai.
+- LlamaIndex. *LlamaParse Documentation*. docs.cloud.llamaindex.ai.
+- Malkov, Y. A. and Yashunin, D. A. "Efficient and Robust Approximate Nearest Neighbor Search Using
+  Hierarchical Navigable Small World Graphs". *IEEE Transactions on Pattern Analysis and Machine
+  Intelligence* 42(4), 2020.
+- Manning, C. D., Raghavan, P. and Schütze, H. *Introduction to Information Retrieval*. Cambridge
+  University Press, 2008.
+- Microsoft. "Indexers in Azure AI Search". learn.microsoft.com.
+- Microsoft. *Azure Document Intelligence Documentation*. learn.microsoft.com.
+- Microsoft. *Azure Machine Learning Model Monitoring*. learn.microsoft.com.
+- Microsoft. *Evaluate Generative AI Apps in Microsoft Foundry*. learn.microsoft.com.
+- Microsoft. *Fabric Data Agent Concepts*. learn.microsoft.com.
+- Microsoft. *Set Up a Data Labeling Project in Azure Machine Learning*. learn.microsoft.com.
+- Microsoft. *Vector Search in Azure AI Search*. learn.microsoft.com.
+- Milvus. *Milvus Documentation*. milvus.io/docs.
+- MongoDB. *Atlas Vector Search*. mongodb.com/docs.
+- NannyML. *NannyML Documentation*. nannyml.readthedocs.io.
+- OpenAI. *Codex Documentation*. developers.openai.com.
+- OpenSearch Project. *Ingest Pipelines*. docs.opensearch.org.
+- OpenSearch Project. *Vector Search*. docs.opensearch.org.
+- Oracle. *AI Vector Search User's Guide*. docs.oracle.com.
+- pgvector. *pgvector: Open-Source Vector Similarity Search for Postgres*.
+  github.com/pgvector/pgvector.
+- Pinecone. *Documentation*. docs.pinecone.io.
+- Polyzotis, N. et al. "Data Lifecycle Challenges in Production Machine Learning: A Survey". *ACM
+  SIGMOD Record* 47(2), 2018.
+- Pushkarna, M., Zaldivar, A. and Kjartansson, O. "Data Cards: Purposeful and Transparent Dataset
+  Documentation for Responsible AI". *Proceedings of FAccT*, 2022.
+- Qdrant. *Documentation*. qdrant.tech/documentation.
+- Raasveldt, M. and Mühleisen, H. "DuckDB: an Embeddable Analytical Database". *Proceedings of
+  SIGMOD*, 2019.
+- Ragas. *Ragas Documentation*. docs.ragas.io.
+- Robertson, S. and Zaragoza, H. "The Probabilistic Relevance Framework: BM25 and Beyond".
+  *Foundations and Trends in Information Retrieval* 3(4), 2009.
+- Scale AI. *Documentation*. scale.com/docs.
+- Sculley, D. et al. "Hidden Technical Debt in Machine Learning Systems". *Advances in Neural
+  Information Processing Systems* 28, 2015.
+- Settles, B. *Active Learning*. Morgan & Claypool, 2012.
+- Snowflake. *Snowflake Intelligence*. docs.snowflake.com.
+- SuperAnnotate. *Documentation*. doc.superannotate.com.
+- Tecton. *Documentation*. docs.tecton.ai.
+- Unstructured. *Unstructured Documentation*. docs.unstructured.io.
+- Vespa. *Vespa Documentation*. docs.vespa.ai.
+- Voyage AI. *Rerankers*. docs.voyageai.com.
+- Weaviate. *Documentation*. docs.weaviate.io.
+
+## Further Standards and Laws
+
+These works are listed in Appendix G and complete the sources of the chapters.
+
+- AsyncAPI Initiative. *AsyncAPI Specification*, version 3.0.
+- CloudEvents. *CloudEvents Specification*, version 1.0. Cloud Native Computing Foundation.
+- Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union
+  (NIS2 Directive). 2022.
+- ISO 8000. *Data quality*, several parts.
+- ISO 8601-1:2019. *Date and time — Representations for information interchange — Part 1: Basic
+  rules*.
+- ISO/IEC 9075:2023. *Information technology — Database languages SQL*, several parts.
+- ISO/IEC 25012:2008. *Software engineering — Software product Quality Requirements and Evaluation
+  (SQuaRE) — Data quality model*.
+- ISO/IEC 27001:2022. *Information security, cybersecurity and privacy protection — Information
+  security management systems — Requirements*.
+- MLCommons. *Croissant Format Specification*. mlcommons.org.
+- National Institute of Standards and Technology. *Advanced Encryption Standard (AES)*, FIPS 197.
+- National Institute of Standards and Technology. *Guidelines for Media Sanitization*, SP 800-88.
+- OpenAPI Initiative. *OpenAPI Specification*, version 3.1.
+- Regulation (EU) 2022/2554 on digital operational resilience for the financial sector (DORA). 2022.
+- Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial
+  Intelligence Act).
+- W3C. *PROV-O: The PROV Ontology*. Recommendation, 2013.
