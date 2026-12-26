@@ -1,0 +1,269 @@
+# Appendix B — Data Engineering Artifact Templates
+
+The chapters ask for a number of short documents: inventories, sheets, contracts, runbooks and
+records. This appendix gives a template for each. Every template fits on one page. Fields that do
+not
+apply are deleted, not left empty. Templates live in the repository beside the code they describe,
+so that they are reviewed and versioned with it.
+
+The templates are deliberately plain. A team may already have a tool for one of them, such as a
+catalog for data set sheets. It then maps the fields into that tool instead of keeping a second copy.
+
+## B.1 Source Inventory Entry
+
+One entry per source that the platform ingests (Section 5.1).
+
+| Field | Content |
+| :--- | :--- |
+| Source | Name of the system and the objects read |
+| Owner | Owning team and named contact in the source organization |
+| Kind and method | Database, file, interface or stream; capture, query, push or pull |
+| Frequency and volume | How often, how much, peak and average |
+| Classification | Highest class of data held, as defined by governance |
+| Fed data sets | Raw tables and downstream products that depend on it |
+| Freshness agreed | Number and unit, such as 2 minutes or 06:00 daily |
+| Access agreement | Link to the agreement or contract |
+| Last review | Date and reviewer |
+
+: Source inventory entry
+
+## B.2 Access Agreement
+
+One page agreed with the owner of each important source (Section 5.1.6).
+
+| Field | Content |
+| :--- | :--- |
+| Parties | Source team and data team, with contacts for incidents |
+| Interface | Method, identity used and objects permitted |
+| Load limits | Connections, pools, time windows and rate limits |
+| Change notice | Notice period for schema and behaviour changes |
+| Data classification | Classes involved, with rules from governance |
+| Monitoring | What each side monitors and how alerts reach the other |
+| Review | Date of next review |
+
+: Access agreement
+
+## B.3 Model Sheet
+
+One sheet per fact, dimension or wide table (Chapter 4).
+
+| Field | Content |
+| :--- | :--- |
+| Name and layer | Model name, layer and domain |
+| Grain | One sentence: what one row means |
+| Keys | Surrogate key, natural key and how keys are generated |
+| History | Attributes kept as type 2, overwritten as type 1, and any bitemporal columns |
+| Measures | Each measure with its definition reference and additivity |
+| Sources | Upstream models and sources |
+| Tests | Grain, relationships, ranges and reconciliation totals |
+| Owner | Owning team and person |
+| Known limitations | Plain statements, such as "franchise stores report weekly" |
+
+: Model sheet
+
+## B.4 Pipeline Sheet
+
+One sheet per pipeline or orchestration graph (Chapters 5, 6 and 9).
+
+| Field | Content |
+| :--- | :--- |
+| Purpose | What the pipeline produces and for whom |
+| Trigger | Schedule, data dependency or event, with deadline check |
+| Data interval | The period each run processes and its time zone |
+| Idempotency | How a rerun replaces output: partitions, merge keys, staging and swap |
+| Lateness and lookback | Measured lateness per input and the chosen lookback |
+| Protection of sources | Pools, concurrency limits and agreed windows |
+| Retries and timeouts | Classes of failure retried, backoff, limits |
+| Service level | Deadline, target and consumers |
+| Backfill procedure | How to rerun a range, with default concurrency |
+| Owner and on-call | Team, person and escalation |
+
+: Pipeline sheet
+
+## B.5 Data Contract
+
+One contract per published data set or stream with consumers outside the producing team
+(Chapter 12).
+
+| Field | Content |
+| :--- | :--- |
+| Identity and version | Name, version and status |
+| Producer and owner | Team and accountable person |
+| Schema | Fields, types, nullability and keys |
+| Semantics | Meaning of each field and each measure, with glossary references |
+| Quality rules | Rules with thresholds and severity |
+| Service levels | Freshness, completeness and availability |
+| Classification and use | Data classes and permitted uses |
+| Change policy | Compatible changes, notice for breaking changes, overlap period |
+| Consumers | Registered consumers and contacts |
+| Support | Channel and hours |
+
+: Data contract
+
+## B.6 Data Product Sheet
+
+One sheet per data product (Chapter 13).
+
+| Field | Content |
+| :--- | :--- |
+| Product | Name, domain and one-sentence purpose |
+| Owner | Product owner and engineering owner |
+| Ports | Output interfaces: tables, interfaces, streams, files |
+| Contracts | Link to each contract and version |
+| Service levels | Targets and measured attainment |
+| Documentation | Link to documentation and example queries |
+| Lineage | Inputs and main downstream consumers |
+| Metrics | Usage, consumers, incidents, cost |
+| Lifecycle | Launch date, review date, retirement criteria |
+
+: Data product sheet
+
+## B.7 Quality Rule
+
+One entry per rule that protects a critical data set (Chapter 11).
+
+| Field | Content |
+| :--- | :--- |
+| Rule | Plain statement, such as "less than 2 % of prices move by more than 30 % in one run" |
+| Data set and column | Where the rule applies |
+| Kind | Schema, validity, uniqueness, completeness, freshness, volume, distribution |
+| Threshold and severity | Warn and fail levels |
+| Action on failure | Quarantine, stop publication, alert, continue with flag |
+| Owner | Who decides when the rule fails |
+| Origin | The incident or requirement that created the rule |
+
+: Quality rule
+
+## B.8 Backfill Request
+
+Filled before any backfill that touches an operational source or a published product (Section 9.3).
+
+| Field | Content |
+| :--- | :--- |
+| Graph and range | Pipeline and intervals to rerun |
+| Reason | Fix, correction or new pipeline |
+| Concurrency | Number of intervals at once, default two |
+| Sources touched | Operational sources and their pools |
+| Window | Start and end, outside business hours for operational sources |
+| Consumers informed | Owners of downstream assets and the message sent |
+| Verification | Comparison planned after the backfill |
+| Requested and approved by | Names and dates |
+
+: Backfill request
+
+## B.9 Maintenance Policy for Tables
+
+One policy per table class (Section 10.2).
+
+| Field | Content |
+| :--- | :--- |
+| Class | Streaming, batch fact, dimension, archive or other |
+| Compaction | Frequency, target file size and sort order |
+| Snapshot retention | Days and minimum snapshots, with reference to the recovery promise |
+| Orphan removal | Frequency and threshold, longer than the longest write |
+| Metadata maintenance | Manifest or checkpoint rewrites |
+| Monitoring | File counts, average size, planning time |
+| Owner | Team responsible for the policy |
+
+: Maintenance policy for tables
+
+## B.10 Restore Drill Record
+
+One record per restore drill (Chapter 18).
+
+| Field | Content |
+| :--- | :--- |
+| Data set and tier | Data set restored and its recovery tier |
+| Objective | Recovery point and recovery time promised |
+| Scenario | What was assumed lost and why |
+| Steps and timings | Each step with start and end time |
+| Result | Point reached, time taken, data checks passed |
+| Gaps found | Keys, dependencies, retention, documentation |
+| Actions | Owners and dates |
+| Next drill | Date |
+
+: Restore drill record
+
+## B.11 Pipeline Incident Record
+
+One record per incident that affected consumers (Chapter 19).
+
+| Field | Content |
+| :--- | :--- |
+| Summary | What consumers saw, from when to when |
+| Detection | How and by whom it was found |
+| Cause | Technical cause and contributing conditions |
+| Impact | Data sets, reports, decisions and people affected |
+| Recovery | Steps taken, reruns and corrections |
+| Lessons | What changes in code, tests, monitoring or process |
+| Follow-up | Actions with owners and dates |
+
+: Pipeline incident record
+
+## B.12 Retrieval Index Sheet
+
+One sheet per index built for retrieval (Chapters 21 and 22).
+
+| Field | Content |
+| :--- | :--- |
+| Index | Name, purpose and consuming assistant or search |
+| Sources | Storage locations, drives and document types |
+| Extraction and chunking | Methods, sizes, treatment of tables and headings |
+| Embedding model | Name, version and dimension |
+| Freshness | Target from source change to index, and measured value |
+| Permissions | How source permissions are mapped and how often synchronized |
+| Deletion | Time from source deletion to index deletion |
+| Evaluation | Test set, recall measures and last result |
+| Owner | Team and person |
+
+: Retrieval index sheet
+
+## B.13 Decision Record
+
+One record per significant decision about a pipeline, model or platform (Section 6.5.4).
+
+| Field | Content |
+| :--- | :--- |
+| Title and date | Short name of the decision |
+| Context | The problem and its constraints |
+| Options | Options considered, with their consequences, from Appendix F where relevant |
+| Decision | The choice and the reasons |
+| Consequences | What becomes easier and harder |
+| Review trigger | The event or date that would reopen it |
+
+: Decision record
+
+## B.14 Retirement Plan
+
+One plan per pipeline, table, tool or cluster to be retired (Sections 7.5 and 23.2).
+
+| Field | Content |
+| :--- | :--- |
+| Asset | What is retired |
+| Consumers | Found from lineage, logs and statistics over at least 30 days |
+| Replacement | Where each consumer moves |
+| Parallel run | Comparison criteria and end date |
+| Data | Archived, migrated or deleted, with evidence |
+| Switch-off date | Announced date and notice given |
+| Evidence of completion | Logs showing no use, deletion records, updated inventory |
+
+: Retirement plan
+
+## B.15 A Completed Example
+
+The pipeline sheet of the retailer's daily sales by store, after Chapter 9's migration.
+
+| Field | Content |
+| :--- | :--- |
+| Purpose | Daily sales per store and product for store managers and merchandising |
+| Trigger | Data dependency on the cleaned sales table for the day; deadline check at 05:30 |
+| Data interval | One business day in the store's local time zone |
+| Idempotency | Replaces the day's partition; staging and swap |
+| Lateness and lookback | 99.97 % of lines within three days; lookback three days; correction path beyond |
+| Protection of sources | Reads only lakehouse tables; no operational sources |
+| Retries and timeouts | Two retries with backoff and jitter for transient errors; timeout 45 minutes |
+| Service level | Ready by 06:00 on 99 % of days |
+| Backfill procedure | Default concurrency two; consumers informed in the sales channel |
+| Owner and on-call | Commerce data team; weekly on-call rotation |
+
+: Completed pipeline sheet for daily sales by store

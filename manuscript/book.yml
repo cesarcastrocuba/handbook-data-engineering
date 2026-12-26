@@ -15,5 +15,7 @@ chapters:
   - chapters/ch09-orchestration-and-workflows.qmd
   - chapters/ch10-building-on-open-table-formats.qmd
 back: []
-appendices: []
+appendices:
+  - appendices/appendix-b-artifact-templates.qmd
+  - appendices/appendix-c-reference-models-and-viewpoints.qmd
 references: []
