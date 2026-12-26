@@ -604,7 +604,7 @@ fails to read it.
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open contract standards and tools | Data Contract CLI, Open Data Contract Standard (ODCS) | Vendor-neutral files; checks generated from the contract |
-| Contracts in transformation frameworks | dbt model contracts, SQLMesh audits | Enforced at build time for models; limited to tables |
+| Contracts in transformation frameworks | dbt model contracts, SQLMesh column types and audits | Enforced at build time for models; limited to tables |
 | Schema registries | Apicurio Registry, AWS Glue Schema Registry, Azure Schema Registry, Confluent Schema Registry | Event schemas and compatibility; contracts beyond schema need other tools |
 
 Examples, not recommendations; names and offers change, so check the provider's current

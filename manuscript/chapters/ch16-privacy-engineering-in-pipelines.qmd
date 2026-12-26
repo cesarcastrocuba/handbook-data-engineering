@@ -144,7 +144,7 @@ and creates an auditable decision.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source detection libraries | Microsoft Presidio, spaCy-based recognizers | Run in house; rules and models adjustable; operation is yours |
+| Open-source detection libraries | Microsoft Presidio, spaCy (named-entity models) | Run in house; rules and models adjustable; operation is yours |
 | Detection services of cloud providers | Amazon Macie, Google Cloud Sensitive Data Protection, Microsoft Purview | Scans storage in that cloud; managed classifiers |
 | Detection in catalogs and governance suites | BigID, Collibra, Informatica | Detection tied to catalog and policy workflows; licence cost |
 
@@ -433,10 +433,11 @@ encrypted this way and not tokenized.
 | Complexity | Low to medium | Higher | Low |
 
 **Example.** The retailer's warehouse management system needed loyalty numbers in test environments.
-Its screens and interfaces required 13 digits with a check digit. Tokens would have broken the
-validation. The team used format-preserving encryption with a test-only key and a per-field tweak. A
-check digit was recomputed after encryption, so the values passed validation. The test key was kept
-in a separate key service account, with no path to the production key.
+Its screens and interfaces required 13 digits with a check digit. Vault tokens would have needed a
+format-aware token service and a lookup on every screen. The team used format-preserving encryption
+with a test-only key and a per-field tweak. A check digit was recomputed after encryption, so the
+values passed validation. The test key was kept in a separate key service account, with no path to
+the production key.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Encrypting small fields. Applying format-preserving encryption to birth years, short codes or flags

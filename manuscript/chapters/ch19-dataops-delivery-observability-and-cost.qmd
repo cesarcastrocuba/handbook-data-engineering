@@ -254,7 +254,7 @@ its own.
 | :--- | :--- | :--- |
 | Branching for lakes and catalogs | Apache Iceberg branches, lakeFS, Project Nessie | Git-like branches over object storage or tables; merge for publication |
 | Clones in warehouses and lakehouses | BigQuery table clones, Databricks Delta clones, Snowflake zero-copy cloning | Fast clones inside one platform; billed for changed data |
-| Branching for operational databases | Neon, PlanetScale branching, Xata | Copies of databases for tests and previews; engine-specific |
+| Branching for operational databases | Neon (Databricks), PlanetScale branching, Xata | Copies of databases for tests and previews; engine-specific |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.

@@ -226,6 +226,7 @@ as a recommendation.
   Publications, 2024.
 - Data Contract CLI. *Documentation*. cli.datacontract.com.
 - Databricks. *Databricks SQL*. docs.databricks.com.
+- Databricks. *Unity Catalog Metric Views*. docs.databricks.com.
 - Databricks. *What is Delta Sharing?*. docs.databricks.com.
 - DataHub Project. *DataHub Documentation*. docs.datahub.com.
 - dbt Labs. "About MetricFlow". docs.getdbt.com.
@@ -273,6 +274,7 @@ as a recommendation.
 - Schelter, S. et al. "Automating Large-Scale Data Quality Verification". *Proceedings of the VLDB
   Endowment* 11(12), 2018.
 - Snowflake. *About Secure Data Sharing*. docs.snowflake.com.
+- Snowflake. *Semantic Views*. docs.snowflake.com.
 - Snowflake. *Snowflake Documentation*. docs.snowflake.com.
 - Snowflake. *Snowflake Horizon Catalog*. docs.snowflake.com.
 - Soda. *Soda Core and Soda Cloud Documentation*. docs.soda.io.

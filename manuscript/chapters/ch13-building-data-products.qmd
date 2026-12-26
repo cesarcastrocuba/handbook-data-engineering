@@ -245,7 +245,7 @@ also reduce the work of sending files every night.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open sharing protocols | Apache Iceberg REST catalog, Delta Sharing | Readers on many engines; the owner keeps one copy |
+| Open sharing protocols and catalog interfaces | Delta Sharing, Iceberg REST catalogs with credential vending | Readers on many engines; the owner keeps one copy |
 | Sharing within a platform | BigQuery sharing (Google Cloud), Databricks Delta Sharing, Microsoft Fabric external data sharing, Snowflake Secure Data Sharing | Simple inside that platform; readers outside need connectors or copies |
 
 Examples, not recommendations; names and offers change, so check the provider's current

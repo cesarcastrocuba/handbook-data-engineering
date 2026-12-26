@@ -562,7 +562,8 @@ disputed metrics in a quarter ends most arguments. Success with those wins suppo
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Standalone semantic layers | AtScale, Cube | Serve many tools through standard interfaces; another service to run |
-| Semantic layers in transformation frameworks | dbt Semantic Layer (MetricFlow) | Metrics next to models; tool support through integrations |
+| Semantic layers in transformation frameworks | dbt Semantic Layer (MetricFlow, open source) | Metrics next to models; tool support through integrations |
+| Semantic models in data platforms | Databricks metric views, Snowflake semantic views | Defined inside one platform; used by its tools and assistants |
 | Semantic models in reporting tools | Looker (LookML), Power BI semantic models, Tableau semantic layer | Rich inside that tool; other tools reach them less easily |
 
 Examples, not recommendations; names and offers change, so check the provider's current
@@ -801,6 +802,8 @@ divergence only if adding to it is faster than working around it.
 
 ## 15.8 Further Reading
 
+- Databricks. *Unity Catalog Metric Views*. docs.databricks.com.
+- Snowflake. *Semantic Views*. docs.snowflake.com.
 - Kimball, R. and Ross, M. *The Data Warehouse Toolkit*, 3rd ed. Wiley, 2013.
 - Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
   2026.

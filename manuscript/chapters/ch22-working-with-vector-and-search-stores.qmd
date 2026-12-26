@@ -277,7 +277,7 @@ other step.
 | Search engines with vectors | Elasticsearch, OpenSearch, Vespa | Keyword and vector search in one engine; hybrid queries native |
 | Dedicated vector databases | Chroma, LanceDB, Milvus, Pinecone, Qdrant, Weaviate | Built for vectors at scale; filtering and hybrid support vary |
 | Search services of cloud platforms | Amazon S3 Vectors, Azure AI Search, Vector Search in Gemini Enterprise Agent Platform (Google Cloud) | Managed, close to that cloud's storage and models |
-| Rerankers | BGE reranker, Cohere Rerank, Voyage AI rerankers | Service or open weights; added latency per query |
+| Rerankers | BGE reranker, Cohere Rerank, Voyage AI (MongoDB) rerankers | Service or open weights; added latency per query |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
