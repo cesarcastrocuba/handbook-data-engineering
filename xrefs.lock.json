@@ -8,6 +8,14 @@
       "source_sha256": "45cd7b347a39babf73cfa925398d966a563b788ed71fa3b02961f259862c9b3f",
       "tag": "v1.10.0"
     },
+    "SA": {
+      "edition": "6.13.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/",
+      "slug": "solutions-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/book-source.zip",
+      "source_sha256": "a38e56556c5c70a2d9d41bfaebb1d907d0ea614bc8455a7d232457cd08b5ea54",
+      "tag": "v6.13.0"
+    },
     "SEC": {
       "edition": "1.13.0",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-security-architecture/",
@@ -33,10 +41,20 @@
       "title": "10. Enterprise Information and Data Architecture",
       "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-enterprise-information-data"
     },
+    "SA:9.2.6": {
+      "number": "9.2.6",
+      "title": "9.2.6 Data Platforms and Pipelines",
+      "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html#sec_9_2_6"
+    },
     "SEC:14": {
       "number": "14",
       "title": "14. Data Security Architecture",
       "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch14-data-security-architecture.html#sec-data-security-architecture"
+    },
+    "SEC:16.4": {
+      "number": "16.4",
+      "title": "16.4 Retention, Deletion and Sanitization",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch16-privacy-engineering-architecture.html#sec-retention-deletion"
     },
     "SW:10.1": {
       "number": "10.1",
