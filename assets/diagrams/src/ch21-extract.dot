@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Storage:\nobject store, shares,\ncollaboration drives"]; l [label="Listing and\nchange detection"]; x [class="focal", label="Extraction:\ntext, layout,\ntables, images"]; m [label="Metadata:\nowner, version,\npermissions"]; o [label="Structured\ndocument (JSON\nor Markdown)"]; s -> l -> x -> o; l -> m -> o;
+}

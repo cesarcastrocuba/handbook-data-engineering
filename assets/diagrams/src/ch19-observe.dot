@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ l [label="Logs"]; m [label="Metrics:\nduration, rows, lag"]; t [label="Traces:\nruns and steps"]; d [class="focal", label="Data signals:\nfreshness, volume,\nquality"]; o [label="Dashboards,\nalerts, incidents"]; l -> o; m -> o; t -> o; d -> o;
+}

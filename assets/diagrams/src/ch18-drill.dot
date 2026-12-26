@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ p [label="Plan:\nscope, objective"]; r [label="Restore\n(isolated)"]; v [class="focal", label="Verify:\ncounts, checks,\napplication test"]; m [label="Measure:\ntime, data loss"]; i [label="Improve:\nrunbook, settings"]; p -> r -> v -> m -> i -> p;
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ u [label="Consumers"]; c1 [label="Client or\ntool cache"]; c2 [class="focal", label="Result cache\n(semantic layer, API)"]; c3 [label="Materialized\naggregates"]; e [label="Engine"]; u -> c1 -> c2 -> c3 -> e;
+}

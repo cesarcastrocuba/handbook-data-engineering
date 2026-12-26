@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ d [label="Detect:\ncheck, alert,\nconsumer"]; t [label="Triage:\nimpact, severity"]; m [class="focal", label="Mitigate:\nbreaker, rollback,\ncommunicate"]; r [label="Resolve:\nfix, backfill"]; l [label="Learn:\nreview, actions"]; d -> t -> m -> r -> l;
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ h [label="Hiring:\nskills, roles"]; o [label="Onboarding:\nfirst pipeline\nin a week"]; p [class="focal", label="Paved paths:\ntemplates, docs,\nplatform"]; g [label="Guilds and\nreviews"]; c [label="Career paths"]; h -> o -> p; p -> g; g -> c;
+}

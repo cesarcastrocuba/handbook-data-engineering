@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ q [label="Question +\nuser context"]; f [label="Filters:\npermissions,\nlanguage, validity"]; v [label="Vector search"]; k [label="Keyword search"]; u [class="focal", label="Fusion\n(rank-based)"]; r [label="Reranker"]; t [label="Top passages\nto the model"]; q -> f; f -> v; f -> k; v -> u; k -> u; u -> r -> t;
+}

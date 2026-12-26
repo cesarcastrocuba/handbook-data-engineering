@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ a [label="customers\n(id, name, birth_date,\nemail)"]; b [label="orders\n(id, customer_id,\namount)"]; c [class="focal", label="customer_value\n(customer_id, age_band,\ntotal_amount)"]; a -> c [label="birth_date -> age_band"]; b -> c [label="amount -> total_amount"];
+}

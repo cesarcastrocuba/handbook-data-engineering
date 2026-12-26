@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ m [label="Memory:\nvectors, quantization"]; r [label="Replicas\nand shards"]; e [label="Query embedding\nand reranking"]; c [class="focal", label="Latency and\ncost per query"]; t [label="Tiering:\nhot and cold"]; m -> c; r -> c; e -> c; t -> c;
+}

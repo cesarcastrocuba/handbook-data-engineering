@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Source tables"]; j [label="Failed job"]; t [class="focal", label="Broken table"]; d [label="Downstream:\nproducts, reports,\nmodels"]; o [label="Owners notified"]; s -> j -> t -> d -> o; t -> s [style=dashed, label="root cause"];
+}

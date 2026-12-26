@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ o [label="Old KEK version"]; n [class="focal", label="New KEK version"]; w [label="Wrapped data keys\n(per table)"]; r [label="Re-wrap: unwrap old,\nwrap new"]; d [label="Data files\n(unchanged)"]; o -> r; n -> r; w -> r; r -> w [label="updated"]; w -> d [style=dashed];
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ j [label="Job\n(stable identity)"]; r [class="focal", label="Run\n(one execution)"]; i [label="Input data sets"]; o [label="Output data sets"]; f [label="Facets:\nschema, quality,\ncolumn lineage"]; j -> r; i -> r -> o; f -> r [style=dashed]; f -> o [style=dashed];
+}

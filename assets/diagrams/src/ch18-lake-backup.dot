@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ t [class="focal", label="Open table\n(snapshots)"]; v [label="Object versioning\n+ soft delete"]; r [label="Replication to\nother region"]; l [label="Object lock\n(immutable copy)"]; x [label="Recovery vault\n(critical tables)"]; t -> v -> r -> l -> x;
+}

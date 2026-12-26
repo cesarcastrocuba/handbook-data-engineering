@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ r [label="Request\n(verified identity)"]; o [class="focal", label="Deletion\norchestrator"]; s [label="Source systems"]; l [label="Lakehouse tables\n(via lineage)"]; t [label="Operational tools\n(reverse ETL)"]; b [label="Backups:\nexpire by retention"]; e [label="Evidence\nof completion"]; r -> o; o -> s; o -> l; o -> t; o -> b [style=dashed]; s -> e; l -> e; t -> e;
+}

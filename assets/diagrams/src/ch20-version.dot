@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ m [class="focal", label="Model version"]; c [label="Code commit"]; d [label="Training data\nsnapshot"]; f [label="Feature\ndefinitions version"]; l [label="Labels version"]; e [label="Evaluation set\nversion"]; c -> m; d -> m; f -> m; l -> m; e -> m;
+}

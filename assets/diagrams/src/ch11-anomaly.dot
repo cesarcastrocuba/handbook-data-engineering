@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ h [label="History\n(comparable periods)"]; m [label="Model of normal\n(band per metric)"]; n [class="focal", label="New value"]; d [label="Outside band?"]; a [label="Alert with context"]; h -> m -> d; n -> d -> a;
+}

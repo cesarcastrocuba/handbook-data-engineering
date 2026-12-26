@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ r [class="focal", label="Record:\nid, vector,\ntext, metadata"]; i [label="Stable id\n(doc + position)"]; v [label="Vector\n(model version)"]; t [label="Passage text\n+ header"]; m [label="Metadata:\nfilters, permissions,\nversion"]; i -> r; v -> r; t -> r; m -> r;
+}

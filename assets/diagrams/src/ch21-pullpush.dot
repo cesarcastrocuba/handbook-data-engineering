@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Storage:\nfiles"]; ix [label="Indexer of the\nsearch service\n(pull, built-in skills)"]; pp [class="focal", label="Own pipeline:\nextract, chunk,\nembed (push)"]; idx [label="Search or\nvector index"]; s -> ix -> idx; s -> pp -> idx;
+}

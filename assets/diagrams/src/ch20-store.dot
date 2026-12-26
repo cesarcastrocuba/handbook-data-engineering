@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ d [class="focal", label="Feature definitions\n+ registry"]; o [label="Offline store:\nhistory, training"]; n [label="Online store:\nlatest, serving"]; t [label="Training sets\n(point-in-time)"]; m [label="Model serving\n(lookups)"]; d -> o; d -> n; o -> t; n -> m; o -> n [style=dashed, label="materialize"];
+}

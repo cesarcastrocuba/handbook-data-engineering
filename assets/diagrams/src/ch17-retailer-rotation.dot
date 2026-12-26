@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ n [label="New KEK versions\n(per domain, class)"]; e [label="Escrow copy\nto recovery vault"]; j [class="focal", label="Re-wrap job\n(inventory from catalog)"]; t [label="2,400 tables:\nwrapped keys updated"]; v [label="Restore test\nfrom vault"]; o [label="Old versions\ndisabled"]; n -> e -> j -> t -> v -> o;
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Sources\n(38,000 documents)"]; a [label="Index A\n(old model, live)"]; b [class="focal", label="Index B\n(new model)"]; d [label="Dual writes\nduring build"]; t [label="Test set +\nrole tests"]; w [label="Alias switch"]; s -> d; d -> a; d -> b; b -> t -> w;
+}

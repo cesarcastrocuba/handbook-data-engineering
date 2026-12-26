@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ u [label="Usage:\nconsumers, queries"]; r [label="Reliability:\nservice levels met"]; c [label="Cost:\ncompute, storage,\npeople"]; v [class="focal", label="Product review:\ngrow, keep, retire"]; u -> v; r -> v; c -> v;
+}
