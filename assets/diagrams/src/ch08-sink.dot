@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Stream"]; w [class="focal", label="Writer:\nbatches, commits,\nupserts by key"]; t [label="Open table"]; c [label="Compaction and\nmaintenance"]; b [label="Batch readers\nand reconciliation"]; s -> w -> t; t -> c; t -> b;
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ l [label="Libraries inside\napplications"]; e [class="focal", label="Distributed\nstream engines"]; d [label="Streaming databases\nand SQL services"]; o [label="Same tasks:\nfilter, join,\naggregate, state"]; l -> o; e -> o; d -> o;
+}

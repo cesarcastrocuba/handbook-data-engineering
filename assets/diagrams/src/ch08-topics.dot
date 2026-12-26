@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ p [label="Producers"]; t [class="focal", label="Topic:\npartitions 0..n,\nordered by offset"]; g1 [label="Consumer group A:\nstock job"]; g2 [label="Consumer group B:\nlake sink"]; p -> t; t -> g1; t -> g2;
+}

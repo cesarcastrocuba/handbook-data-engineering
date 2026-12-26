@@ -41,6 +41,11 @@
       "title": "10. Enterprise Information and Data Architecture",
       "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-enterprise-information-data"
     },
+    "EA:10.3": {
+      "number": "10.3",
+      "title": "10.3 Data Strategy and Data Products",
+      "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-data-strategy-products"
+    },
     "SA:9.2.6": {
       "number": "9.2.6",
       "title": "9.2.6 Data Platforms and Pipelines",
@@ -80,6 +85,16 @@
       "number": "14",
       "title": "14. Messaging and Event-Driven Design",
       "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch14-messaging-events.html#sec-messaging-events"
+    },
+    "SW:14.3": {
+      "number": "14.3",
+      "title": "14.3 Event Notification, State Transfer and Sourcing",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch14-messaging-events.html#sec-event-forms"
+    },
+    "SW:14.4": {
+      "number": "14.4",
+      "title": "14.4 Event Streams and Stream Processing",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch14-messaging-events.html#sec-event-streams"
     },
     "SW:15.3": {
       "number": "15.3",

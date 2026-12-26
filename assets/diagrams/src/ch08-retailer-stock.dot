@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ t [label="Tills and goods\nmovements\n(~220 stores)"]; k [label="Topic keyed by\nproduct and store"]; w [label="Version 1:\nper-minute windows,\nlate events dropped"]; s [class="focal", label="Version 2:\nkeyed state,\nevery event applied"]; v [label="Key-value store\nfor web shop"]; t -> k; k -> w [style=dashed]; k -> s -> v;
+}

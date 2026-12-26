@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Source offsets"]; o [label="Operator state:\ncounts, windows,\njoin buffers"]; c [class="focal", label="Checkpoint:\nconsistent snapshot\nin durable storage"]; k [label="Transactional sink:\ncommit with\ncheckpoint"]; s -> c; o -> c; c -> k;
+}

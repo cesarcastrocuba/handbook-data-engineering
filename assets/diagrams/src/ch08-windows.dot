@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ e [label="Event time:\nwhen it happened"]; p [label="Processing time:\nwhen it is seen"]; w [class="focal", label="Watermark:\n'no events older\nthan t expected'"]; c [label="Window result\nemitted"]; l [label="Late events:\nupdate, side output\nor drop"]; e -> w; p -> w; w -> c; c -> l [style=dashed];
+}
