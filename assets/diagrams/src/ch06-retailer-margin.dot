@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="Sales lines"]; c [label="Supplier costs\n(corrected up to\n60 days later)"]; i [class="focal", label="Incremental margin\nmodel, lookback\n3 days"]; m [label="Margin by product,\nstore, week"]; f [label="Finance close:\n0.6 % gap"]; s -> i; c -> i; i -> m; m -> f [style=dashed];
+}

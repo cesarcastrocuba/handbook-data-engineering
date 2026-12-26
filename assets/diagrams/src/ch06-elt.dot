@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ e1 [label="ETL: extract"]; t1 [label="Transform on\nETL servers"]; l1 [label="Load into\nwarehouse"]; e2 [label="ELT: extract\nand load raw"]; t2 [class="focal", label="Transform inside\nthe platform (SQL)"]; e1 -> t1 -> l1; e2 -> t2;
+}
