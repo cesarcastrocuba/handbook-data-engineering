@@ -245,6 +245,20 @@ copies leave others. Orphan removal lists all files in the location and deletes 
 by any valid snapshot and older than a safety threshold. The threshold protects files of writes
 still in progress, which are not yet referenced. Defaults of several days exist for this reason.
 
+```yaml
+# Maintenance policy for one table class, kept in code and reviewed
+table_class: history
+compaction:
+  trigger: after_load
+  target_file_size_mb: 512
+snapshot_expiry:
+  keep_days: 35
+orphan_removal:
+  schedule: weekly
+  older_than_hours: 72   # must exceed the longest write, backfills included
+  guard: fail_if_below_longest_run_hours
+```
+
 **Why it is needed.** Orphan removal is the most dangerous maintenance task. With a threshold
 shorter than the longest running write, it deletes files that a running job is about to commit. The
 closing example of this chapter shows the result.
@@ -375,6 +389,15 @@ state, checked, and only then made visible.
 Quality tests run against it, as Chapter 11 describes. If they pass, the data is published by
 fast-forwarding the branch or swapping the snapshot. If they fail, the data stays unpublished, with
 an alert. Readers always see the last good state.
+
+```text
+write-audit-publish, as steps of one orchestrated run:
+1. create branch  audit_<run_id>  from main            (no data copied)
+2. write the new interval to the branch               (readers still see main)
+3. run checks on the branch: uniqueness, totals vs source, freshness
+4a. all critical checks pass  -> fast-forward main to the branch in one commit
+4b. a critical check fails    -> keep main, drop or keep the branch for diagnosis, page the owner
+```
 
 **Why it is needed.** Tests that run after publishing find problems after consumers have read them.
 Write-audit-publish moves the tests before the publication. It turns the circuit breakers of Chapter
@@ -709,7 +732,7 @@ format, with no disruption to readers.
 | Option | Advantage | Reason for the decision |
 | :--- | :--- | :--- |
 | Register existing files in place as a table | No rewrite, fast | Rejected: old files lacked consistent types and sort order |
-| Rewrite all history into a new table in one run | Clean layout | Rejected: 31 hours of compute, one risky cutover |
+| Rewrite all history into a new table in one run | Clean layout | Rejected: one long run that blocks loads, one risky cutover |
 | Rewrite month by month into a new table, readers switched by view | Gradual, verifiable | Chosen |
 
 **Outcome.** History was rewritten in 84 monthly steps over three weekends, each compared with the

@@ -643,8 +643,8 @@ changes last. Ownership at the source moves the check to where the change is mad
 **Example.** A developer in the returns team renamed the field "reason" to "returnReason" in the
 returns event. The producer's build called the registry's compatibility check. It failed under the
 backward rule, because the new field had no default, so readers with the new schema could not read
-old events. The developer added the new field, kept the old one for two releases and announced the
-change. Nothing broke.
+old events. The developer added the new field with a default, kept the old one for two releases and
+announced the change. Nothing broke.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Disabling compatibility to ship. Under pressure, teams switch a subject to "none" to publish a

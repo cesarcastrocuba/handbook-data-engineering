@@ -675,7 +675,7 @@ Domains had hired data engineers on their own. The chief data officer arrived wi
 the *Enterprise Architecture Handbook* ({EA:10}): one cloud lakehouse, one reporting tool and data
 products owned by domains. The first question was how to organize the people. There were 14
 engineers in a central platform team and about 30 in domains, with a budget of 4.2 million euros a
-year.
+year. It covered staff, tools and compute, but not storage.
 
 **Alternatives considered.** Three structures were discussed for six weeks.
 

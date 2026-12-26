@@ -65,6 +65,26 @@ or failed. Data sets have a namespace, such as a database or a bucket, and a nam
 lists its input and output data sets. Repeated runs of a job build a history of what was read and
 written, and when.
 
+```json
+{
+  "eventType": "COMPLETE",
+  "eventTime": "2026-11-03T04:12:09Z",
+  "run": {"runId": "0193f0c2-6b1e-7a55-9d1e-2f6c1a8e4b10"},
+  "job": {"namespace": "orchestrator.prod", "name": "sales.daily_store_sales"},
+  "inputs": [{"namespace": "lakehouse", "name": "raw.pos_sales"}],
+  "outputs": [{
+    "namespace": "lakehouse",
+    "name": "modeled.fct_sales_line",
+    "facets": {"schema": {"fields": [
+      {"name": "sale_line_id", "type": "string"},
+      {"name": "net_amount_eur", "type": "decimal(12,2)"}
+    ]}}
+  }],
+  "producer": "https://example.com/pipelines/sales",
+  "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent"
+}
+```
+
 **Why it is needed.** Design-time lineage tells what a job is supposed to read. Run-time lineage
 tells what it actually read last night. Incidents need the second. The model captures both with
 three simple entities.

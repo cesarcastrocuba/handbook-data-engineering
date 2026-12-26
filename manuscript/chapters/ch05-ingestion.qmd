@@ -603,6 +603,19 @@ Merges by a unique key instead of inserts. Deduplication by key and version in e
 identifiers that let the target ignore a load it has already applied. Outputs written to a temporary
 location and switched atomically.
 
+```sql
+-- Idempotent daily load: replace the whole partition for the run's interval.
+-- :interval_start and :interval_end come from the orchestrator, never from now().
+DELETE FROM raw.pos_sales
+WHERE business_date >= :interval_start AND business_date < :interval_end;
+
+INSERT INTO raw.pos_sales
+SELECT s.*, :batch_id AS batch_id, current_timestamp AS loaded_at
+FROM landing.pos_sales_files s
+WHERE s.business_date >= :interval_start AND s.business_date < :interval_end;
+-- Both statements run in one transaction, or as one partition overwrite.
+```
+
 **Why it is needed.** Retries are automatic in modern orchestrators and connectors. A non-idempotent
 load turns each retry into duplicates. The numbers then grow by a few percent after every bad night,
 and nobody can say why.

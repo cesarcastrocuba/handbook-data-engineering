@@ -622,12 +622,14 @@ rights to access, share and switch data and services.
 
 **Purpose.** It creates new duties and new possibilities for data platforms.
 
-**What it includes.** In the European Union, the Data Act sets rules for access to data from
-connected products. It also sets rules for switching between data processing services. The Data
-Governance Act sets rules for data intermediaries and data altruism. Common European data spaces
-create shared infrastructure for sectors. The AI Act sets data quality and documentation duties for
-some AI systems. The *Data Governance Handbook* treats these laws; engineers build the interfaces
-and exports they require.
+**What it includes.** In the European Union, the Data Act, applicable since 12 September 2025, sets
+rules for access to data from connected products. It also sets rules for switching between data
+processing services, with switching charges phased out by January 2027. The Data Governance Act sets
+rules for data intermediaries and data altruism. Common European data spaces create shared
+infrastructure for sectors. The AI Act sets data quality and documentation duties for high-risk AI
+systems, with obligations applying in phases; check the current timetable, which amendments have
+changed. The *Data Governance Handbook* treats these laws; engineers build the interfaces and
+exports they require.
 
 **Why it is needed.** Portability and switching rules affect how platforms are built: data must
 leave in usable formats, and services must be replaceable. Teams that build on open formats and
@@ -724,7 +726,7 @@ handling and null semantics. All were caught by equivalence checks before cut-ov
 switched off on a Sunday in the sixteenth month. On Monday, no consumer noticed anything.
 
 **Failure scenario.** Two months after switch-off, a partner reported that an annual file had not
-arrived. The file was produced by a job that ran only once a year, in January, for an annual rebate
+arrived. The file was produced by a job that ran only once a year, in May, for an annual rebate
 statement. It had been in the inventory, but its last read output was thirteen months old. The
 one-year usage window had just missed it, and it was retired as unused. Nobody in the business had
 been asked, because no read had been recorded.

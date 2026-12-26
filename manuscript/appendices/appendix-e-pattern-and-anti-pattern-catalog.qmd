@@ -132,7 +132,7 @@ pipelines run well.
 | Anti-pattern | What goes wrong | Better | Section |
 | :--- | :--- | :--- | :--- |
 | Extracting everything because it is possible | Ready-made connectors offer to sync every table and field of a source. The platform then stores personal data it does not need and pays for volumes nobody reads. | Select objects and fields deliberately, and record why each is needed. | 5.1 |
-| Capture without retention limits | A reader that stops forces the database to keep its log. Set a limit on retained log size where the database supports it, and alert long before it is reached. | Losing a few hours of capture is better than stopping the source. | 5.2 |
+| Capture without retention limits | A reader that stops forces the database to keep its log. | Set a limit on retained log size where the database supports it, and alert long before it is reached. Losing a few hours of capture is better than stopping the source. | 5.2 |
 | Overwritten files | A sender that corrects data by replacing yesterday's file destroys the evidence of what was first delivered. | Require new names for corrections, and keep every version in the landing zone. | 5.3 |
 | Business logic in the landing step | Converting currencies or filtering test stores while landing data seems efficient. It destroys the original. | Keep landing dumb and immutable, and put every rule in a later, versioned step. | 5.4 |
 | Watermarks set from results | Storing the maximum timestamp of returned rows as the next starting point loses records that become visible later. | Use an overlap, deduplicate by key and version, and reconcile periodically. | 5.5 |
@@ -141,11 +141,11 @@ pipelines run well.
 | Copying the lookback from an example | A lookback of one day is fine for clicks and wrong for supplier invoices. | Measure lateness for each source, and document why the lookback has its value. | 6.3 |
 | Tests that always pass | Tests with thresholds so loose that they never fail give false comfort. | Review failing and passing tests alike, and tighten thresholds as data stabilizes. | 6.4 |
 | Descriptions that repeat names | A column "net_sales" described as "the net sales" helps nobody. | Describe the rule: what is included, what is excluded and in which currency. | 6.5 |
-| A cluster for a gigabyte | Teams that start every job on a cluster pay start-up time and overhead for data that fits on a laptop. Measure the data first. | Below a few hundred gigabytes, a single-machine engine is often faster. | 7.1 |
+| A cluster for a gigabyte | Teams that start every job on a cluster pay start-up time and overhead for data that fits on a laptop. | Measure the data first. Below a few hundred gigabytes, a single-machine engine is often faster. | 7.1 |
 | Collecting to the driver | Calling collect or converting a large data frame to a local object pulls all data into one process. It works in tests and fails in production. | Write results to storage, or take an explicit sample. | 7.2 |
 | Joining on nulls and defaults | Rows with null or placeholder keys all hash to the same partition. They make one task huge and usually produce no matches anyway. | Filter them before the join, and handle them separately if they matter. | 7.3 |
-| Tuning without a target | Tuning can go on forever. Each job needs a target for runtime and cost from its consumers. | When the job meets it, stop, and spend the effort on the next job. | 7.4 |
-| Migrating jobs before asking who uses them | Teams translate every job and only then discover that a third of the outputs are never read. Check consumers first. A job with no consumer is not migrated. | It is retired. | 7.5 |
+| Tuning without a target |  | Tuning can go on forever. Each job needs a target for runtime and cost from its consumers. When the job meets it, stop, and spend the effort on the next job. | 7.4 |
+| Migrating jobs before asking who uses them | Teams translate every job and only then discover that a third of the outputs are never read. | Check consumers first. A job with no consumer is not migrated. It is retired. | 7.5 |
 | Retention shorter than recovery | A consumer that is down for a long weekend comes back to find its events deleted. | Set retention longer than the longest plausible outage of any consumer, or give consumers a way to rebuild from the lake. | 8.1 |
 | One engine for every stream | A heavy distributed engine for a filter that one service could run adds a platform dependency and an on-call team for nothing. | Match the tool to the pipeline. | 8.2 |
 | Processing time by default | Many examples use processing time because it is simple. Results then depend on how fast the pipeline ran. | Use event time for anything that a person will compare with another report. | 8.3 |
@@ -158,7 +158,7 @@ pipelines run well.
 | Events without a deadline | An event-driven pipeline that receives no event does nothing and says nothing. | Add a scheduled deadline check to every event-driven pipeline that consumers depend on. | 9.5 |
 | Writing around the format | A job that drops files into a table's folder with a plain file writer bypasses the metadata. Readers ignore the files, or a later cleanup deletes them. | Always write through the format's libraries or engines. | 10.1 |
 | Relying on defaults of managed maintenance | Platforms that maintain tables automatically use generic settings. A streaming table may need far more frequent compaction, and a regulated table a longer snapshot retention. | Review the settings per class. | 10.2 |
-| Time travel as a backup | Snapshots live in the same storage, under the same permissions, as the table. A deleted bucket, a compromised account or an over-eager expiry removes them with the table. | Backups belong elsewhere, as Chapter 18 describes. | 10.3 |
+| Time travel as a backup |  | Snapshots live in the same storage, under the same permissions, as the table. | 10.3 |
 | Automatic schema merging on curated tables | A typo in an upstream column name becomes a new, permanent column in a table that many people read. | Enable merging only on raw tables, and evolve curated tables through reviewed changes. | 10.4 |
 | Catalog without backup | Teams back up data files and forget the catalog. If its database is lost, tables exist as files with no pointer to their current state. | Back up the catalog like the most important database of the platform. | 10.5 |
 
@@ -172,13 +172,13 @@ pipelines run well.
 | Hundreds of warnings | A warning that fires every day trains people to ignore all warnings. Make each check blocking, quarantining or deleted. | Keep warnings only for a short trial period with a date to decide. | 11.2 |
 | Turning detection on everywhere at once | Thousands of tables with untrained baselines produce a flood of alerts in the first week. | Start with the most used tables, give baselines time to learn, and add the calendar before widening the scope. | 11.3 |
 | Breakers without an owner | A breaker that opens at night and alerts a shared channel stays open until Monday. | Every breaker needs a named owner, a procedure and a time within which someone must decide. | 11.4 |
-| Scores as targets | When teams are judged by their score, some delete hard checks. Publish scores with the number of checks and the share of incidents found by checks. | A score rising while incidents stay level is a warning sign. | 11.5 |
+| Scores as targets | When teams are judged by their score, some delete hard checks. | Publish scores with the number of checks and the share of incidents found by checks. A score rising while incidents stay level is a warning sign. | 11.5 |
 | A contract as a form | A long template filled once and never read is not a contract. | Start with the parts that machines check, keep the rest short, and review the contract when the data set changes. | 12.1 |
 | Checks only in the producer's build | If run-time data is never checked, a source system can break the contract without any code change. | Enforce the contract on real data too, at least in observe mode, and report violations to the producer. | 12.2 |
 | Changing meaning under the same name | A field that keeps its name and type while its meaning changes passes every check and breaks every consumer. | Give a field with a new meaning a new name. | 12.3 |
 | Consumers reading internal tables | When a consumer reads a producer's working table instead of the published data set, no contract protects either side. | Publish what consumers need, and close access to internal tables. | 12.4 |
 | Building a contract platform before writing contracts | Teams sometimes spend months on tooling and publish no contracts. | Write ten contracts in files first, check them with simple tests and build tooling for what proves painful. | 12.5 |
-| Product as a label | Renaming a folder "products" changes nothing. A product needs a contract, an owner, ports, documentation and metrics. | If a data set lacks them, call it an asset and keep consumers away until it is ready. | 13.1 |
+| Product as a label |  | Renaming a folder "products" changes nothing. | 13.1 |
 | One port for everything | Forcing applications to query an analytical table for lookups overloads it and gives slow answers. | Give applications an API or stream port fed from the same core. | 13.2 |
 | Templates that cannot evolve | A template copied once and never updated leaves early products behind. | Version the template, provide an upgrade path and track which products run old versions. | 13.3 |
 | Documentation written once | A product page written at launch and never updated misleads within months. | Generate pages from the repository and the monitoring, so that they change with the product. | 13.4 |
@@ -263,8 +263,8 @@ If a pattern seems not to work, check whether it was introduced as a sentence.
 **Introduce them one at a time.** Three new patterns in the same month cannot be evaluated. After
 six weeks, ask what has become better and what the pattern costs in compute and attention.
 
-**Ask how a protection could be lost.** In two worked examples, a template upgrade or a new default
-removed a protection (Sections 7.6 and 10.6). Test that each protection is still in force.
+**Ask how a protection could be lost.** Four worked examples lost a protection this way (Sections
+7.6, 10.6, 18.6 and 19.6). Test that each protection is still in force.
 
 **Extend it.** A team that keeps its own list with its own examples will use it. A list from a book
 is only the beginning.

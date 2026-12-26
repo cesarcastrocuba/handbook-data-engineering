@@ -99,7 +99,9 @@ tolerance.
 partitioned collection with a record of how it was derived. Lost partitions are recomputed from that
 lineage instead of being replicated. Higher-level interfaces followed: data frames, SQL and
 structured streaming, all optimized by one query planner. Libraries for machine learning and graph
-processing run on the same engine. Programs are written in Scala, Java, Python, SQL or R.
+processing run on the same engine. Programs are written in Scala, Java, Python or SQL; the R
+interface is deprecated in recent releases, which also make standard SQL error behaviour, called
+ANSI mode, the default.
 
 **Why it is needed.** Spark became the general-purpose engine of data platforms because one model
 served batch, SQL, streaming and machine learning. Understanding its model explains its performance,
@@ -392,6 +394,21 @@ The value runs from zero to n minus one. The small side's matching rows are repl
 for each salt value. The join then spreads the heavy key over n partitions. Salting only heavy keys
 keeps replication small. For aggregations, a two-step aggregation by salted key and then by original
 key achieves the same.
+
+```sql
+-- Two-step aggregation with salt for a heavy key (here, the online store).
+-- Step 1 spreads the heavy key over :salts partitions; step 2 recombines.
+WITH salted AS (
+  SELECT store_id, product_pair,
+         CASE WHEN store_id = 'ONLINE' THEN floor(rand() * :salts) ELSE 0 END AS salt
+  FROM pairs
+), partial AS (
+  SELECT store_id, product_pair, salt, count(*) AS n
+  FROM salted GROUP BY store_id, product_pair, salt
+)
+SELECT store_id, product_pair, sum(n) AS n
+FROM partial GROUP BY store_id, product_pair;
+```
 
 **Why it is needed.** Salting is a manual technique with a cost in complexity. Adaptive execution
 handles many skewed joins today. Salting remains useful where automatic handling does not apply,
@@ -713,10 +730,11 @@ Decide how Hadoop jobs are moved.
 
 **Context and constraints.** Every night, the retailer computed basket affinity: which products are
 bought together, per store, over the last 13 weeks. The results fed product recommendations in the
-app and store planning. The job joined about 200 million sales lines with themselves by receipt and
-aggregated pairs of products per store. It ran on a job cluster of 40 machines and took about nine
-hours. It often finished after the 07:00 deadline, and the app then showed yesterday's
-recommendations. Its compute cost was about 140,000 euros a year.
+app and store planning. The job read about 300 million sales lines from all channels. Within a
+window partitioned by store, it paired products bought on the same receipt and counted the pairs. It
+ran on a job cluster of 40 machines and took about nine hours. It often finished after the 07:00
+deadline, and the app then showed yesterday's recommendations. Its compute cost was about 140,000
+euros a year.
 
 **Alternatives considered.** The team had three ideas.
 

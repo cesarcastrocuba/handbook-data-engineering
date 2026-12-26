@@ -459,10 +459,12 @@ passages.
 
 **Purpose.** They summarize test results in numbers that can be compared and tracked.
 
-**What it includes.** Recall at k: share of questions for which a relevant passage appears in the
-top k. Precision at k: share of the top k that are relevant. Mean reciprocal rank: how high the
-first relevant result appears. Normalized discounted cumulative gain: quality of the whole ranking
-with graded relevance. Metrics per segment, such as language or role, to find weak spots.
+**What it includes.** Recall at k: share of all relevant passages for a question that appear in the
+top k, averaged over questions. Hit rate at k is the share of questions with a relevant passage in
+the top k. Retrieval work often calls it recall, loosely. Precision at k: share of the top k that
+are relevant. Mean reciprocal rank: how high the first relevant result appears. Normalized
+discounted cumulative gain: quality of the whole ranking with graded relevance. Metrics per segment,
+such as language or role, to find weak spots.
 
 **Why it is needed.** One overall number hides problems. Recall may rise overall while it falls for
 Portuguese or for questions with codes. Metrics per segment show who a change helps and who it
@@ -529,7 +531,7 @@ documentation.
 
 | Metric | Measures | Good for |
 | :--- | :--- | :--- |
-| Recall at k | Relevant passage in top k | Overall retrieval coverage |
+| Recall at k | Share of relevant passages in top k | Overall retrieval coverage |
 | Precision at k | Share of top k relevant | Noise given to the model |
 | Mean reciprocal rank | Position of first relevant | Ranking quality |
 | nDCG | Ranking with graded relevance | Fine comparisons |
@@ -540,8 +542,8 @@ documentation.
 month, it added 180 questions sampled from real use, reviewed by four store operations experts. Each
 question had one to three relevant passages. The 300 questions covered five languages and five
 roles. A change to the text cleaner, meant to remove page footers, also removed lines that started
-with numbers. Recall at 10 dropped from 0.80 to 0.75 in the pull request report. The change was
-fixed before merge.
+with numbers. In the second month, recall at 10 dropped from 0.80 to 0.75 in the pull request
+report. The change was fixed before merge.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Testing with remembered questions. A handful of questions that the team knows by heart are not a

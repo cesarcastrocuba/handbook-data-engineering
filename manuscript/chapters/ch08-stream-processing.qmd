@@ -96,10 +96,11 @@ offset records how far each has read.
 rereading events.
 
 **What it includes.** In a classic consumer group, each partition is assigned to one consumer. Newer
-share groups, as in Kafka 4, let several consumers share a partition with queue semantics. When
-consumers join or leave, partitions are reassigned. Consumers commit offsets after processing.
-Committing before processing risks loss, and committing after risks duplicates on restart. Lag, the
-distance between the latest offset and the committed one, is the main health measure of a consumer.
+share groups, in recent broker versions, let several consumers share a partition with queue
+semantics. When consumers join or leave, partitions are reassigned. Consumers commit offsets after
+processing. Committing before processing risks loss, and committing after risks duplicates on
+restart. Lag, the distance between the latest offset and the committed one, is the main health
+measure of a consumer.
 
 **Why it is needed.** Lag shows trouble before results go stale. A consumer whose lag grows steadily
 will eventually exceed retention. Monitoring lag per group is the first alert every streaming
@@ -681,10 +682,12 @@ for incidents.
 consumers notice quickly. A streaming pipeline without on-call ownership is a promise nobody keeps.
 
 **Example.** The retailer's web shop shows stock per store for click-and-collect. The stock job
-writes to a key-value store keyed by product and store, with the event time of the latest update. If
-a value is more than five minutes old, the shop shows "availability to be confirmed" instead of a
-number. In the first month, this appeared for 0.2 % of views, mostly for stores with network
-problems.
+writes to a key-value store keyed by product and store, with the event time of the latest update.
+The job also writes a heartbeat per store: the event time of the last sale it processed from that
+store. If a store's heartbeat is more than five minutes old, the shop shows "availability to be
+confirmed" for that store instead of a number. In the first month, this appeared for 0.2 % of views,
+mostly for stores with network problems. A product that simply has not sold for hours keeps its
+number.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Commit intervals of seconds into tables. Very frequent commits create millions of small files and

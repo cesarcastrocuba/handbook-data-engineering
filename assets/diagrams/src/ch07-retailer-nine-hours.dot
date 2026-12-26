@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- s [label="200 M sales lines\n(13 weeks)"]; j [label="Window and pairs\nby store"]; o [class="focal", label="Online 'store':\n28 % of lines,\none task"]; f [label="Salted and\nfiltered: 50 min"]; r [label="Regression:\nsalt count reset"]; s -> j -> o; o -> f [label="fix"]; f -> r [style=dashed, label="month 5"];
+ s [label="300 M sales lines\n(13 weeks, all channels)"]; j [label="Window and pairs\nby store"]; o [class="focal", label="Online 'store':\n28 % of lines,\none task"]; f [label="Salted and\nfiltered: 50 min"]; r [label="Regression:\nsalt count reset"]; s -> j -> o; o -> f [label="fix"]; f -> r [style=dashed, label="month 5"];
 }

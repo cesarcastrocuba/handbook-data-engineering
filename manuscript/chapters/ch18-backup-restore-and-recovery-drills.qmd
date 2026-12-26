@@ -798,7 +798,7 @@ touch the same setting, and both owners must see the change.
 - Preston, W. C. *Modern Data Protection*. O'Reilly Media, 2021.
 - Swanson, M. et al. *Contingency Planning Guide for Federal Information Systems*. NIST Special
   Publication 800-34 Rev. 1, 2010.
-- National Cyber Security Center (UK). "Principles for Ransomware-Resistant Cloud Backups".
+- National Cyber Security Centre (UK). "Principles for Ransomware-Resistant Cloud Backups".
   ncsc.gov.uk, 2023.
 - CISA. *#StopRansomware Guide*. cisa.gov, 2023.
 - Beyer, B. et al. (eds.) *Site Reliability Engineering*, Chapter 26 "Data Integrity". O'Reilly

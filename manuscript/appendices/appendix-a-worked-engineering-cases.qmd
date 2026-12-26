@@ -17,9 +17,9 @@ stores. It sells through a web shop, a mobile app and a marketplace, in nine cou
 members.
 
 **The data estate.** The retailer stores about 2.1 petabytes. The lakehouse holds 0.9 petabytes in
-about 2,400 tables. About 310 database instances run on nine engines. About 200 sources feed the
-platform, and about 900 pipelines are scheduled. Four data domains match the business domains, and a
-data governance office under a chief data officer sets policy.
+about 2,400 tables. About 310 database instances run on several engines. About 200 sources feed the
+platform, and about 900 pipelines are scheduled. Four data domains match the business domains; three
+of them appear most in the cases. A data governance office under a chief data officer sets policy.
 
 **The data team.** A platform team of 14 people offers ingestion, orchestration, storage and the
 catalog as products. Engineers embedded in the domains build pipelines and data products on them.
@@ -114,7 +114,8 @@ orchestrated deletion cut the mean time to erase from 19 days to four. A restore
 database brought back 43 erased customers, because the deletion log did not cover it.
 
 **Rotating the lake's keys (Chapter 17).** A re-wrap job rotated the key-encryption keys of about
-2,400 tables in about three hours. A streaming job that cached an old data key failed.
+2,400 tables in about three hours. A streaming job failed because its checkpoint held a data key
+wrapped by the retired key version.
 
 **The quarterly restore drill (Chapter 18).** The order database came back in 3 hours 10 minutes,
 within its four-hour objective. Two lakehouse tables could not, because their snapshot expiry was
@@ -167,9 +168,9 @@ document.
 
 | Fact | Value | Chapter |
 | :--- | :--- | :--- |
-| Stores | About 180 own, 40 acquired, 62 franchise | 1 |
-| Data stored | About 2.1 petabytes; lakehouse 0.9 petabytes in about 2,400 tables | 10, 17 |
-| Database instances | About 310 on nine engines | 18 |
+| Stores | About 180 own, 40 acquired, 62 franchise | 4 |
+| Data stored | About 2.1 petabytes; lakehouse 0.9 petabytes in about 2,400 tables | 1, 10, 17 |
+| Database instances | About 310 | 18 |
 | Sources | About 200: 64 databases, 71 file feeds, 48 interfaces, 17 streams | 5 |
 | Scheduled pipelines | About 900 | 14 |
 | Old shared scheduler | 410 jobs, 96 without owner, 55 switched off | 1, 9 |
@@ -210,7 +211,7 @@ document.
 | 14 | Finding Who Reads a Column | Calculated report field escaped lineage |
 | 15 | Metrics that Agree | Dashboard formula reintroduced tax |
 | 16 | Erasing a Customer Everywhere | Restored database brought back erased customers |
-| 17 | Rotating the Lake's Keys | Streaming job held an old data key |
+| 17 | Rotating the Lake's Keys | Job checkpoint held a key wrapped by the retired version |
 | 18 | The Quarterly Restore Drill | Snapshot expiry shorter than the recovery window |
 | 19 | From Weekly Releases to Daily | Macro change broke models not selected for build |
 | 20 | Features for the Fresh-Food Forecast | Changed ordering days, skew checks green |

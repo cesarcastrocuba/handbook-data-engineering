@@ -184,6 +184,46 @@ convention, such as contracts beside models. A version number inside the file. R
 consuming teams added automatically when the file changes. Generated documentation for the catalog.
 Open standards define the file layout, so that tools can read contracts from different teams.
 
+```yaml
+# contracts/store_sales.yaml, in the style of the Open Data Contract Standard v3
+apiVersion: v3.0.2
+kind: DataContract
+id: sales.store_sales
+name: Store sales events
+version: 2.0.0
+status: active
+domain: commerce
+schema:
+  - name: store_sales
+    logicalType: object
+    properties:
+      - name: sale_id
+        logicalType: string
+        required: true
+        primaryKey: true
+      - name: store_id
+        logicalType: string
+        required: true
+      - name: discount_amount_eur
+        logicalType: number
+        required: true
+        description: Discount per line, rounded half up to the cent at line level.
+      - name: event_time
+        logicalType: timestamp
+        required: true
+    quality:
+      - rule: duplicateCount
+        mustBe: 0
+slaProperties:
+  - property: latency
+    value: 30
+    unit: s
+    element: store_sales.event_time
+team:
+  - username: pos-data-owner
+    role: owner
+```
+
 **Why it is needed.** A contract kept in a wiki changes without the code, and the code changes
 without it. In the repository, a pull request that renames a column must also change the contract.
 The diff shows reviewers exactly what the promise loses.
@@ -669,8 +709,8 @@ rejected incompatible schemas on the producer side.
 
 | Measure | Year before | Year after |
 | :--- | :--- | :--- |
-| Unannounced breaking changes | 3 | 0 |
-| Versioned breaking changes | n/a | 2, each with 90-day overlap |
+| Unannounced breaking changes | 3 | 1, a change of meaning (see the failure scenario) |
+| Versioned breaking changes | n/a | 3, each with 90-day overlap |
 | Consumers with declared dependencies | 0 | 14 |
 | Mean time to answer "who uses this field" | days | minutes |
 | Incidents in sales-based reports | 7 | 2 |

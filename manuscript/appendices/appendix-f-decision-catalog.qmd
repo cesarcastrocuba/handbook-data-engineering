@@ -1,23 +1,12 @@
 # Appendix F — Decision Catalog
 
-This catalog lists the recurring decisions from the Decision & Trade-off callouts of each chapter,
-with the options that the chapter compares. It is a starting point for a decision record. Find the
-decision, and read the options and their consequences in the cited section. Then record the choice
-with its reasons, the origin of its numbers and the event that would reopen it.
+This catalog lists the recurring decisions from the Decision & Trade-off callouts of each chapter, with the options that the chapter compares. It is a starting point for a decision record. Find the decision, and read the options and their consequences in the cited section. Then record the choice with its reasons, the origin of its numbers and the event that would reopen it.
 
-**Using the catalog.** Go through one part of the book per meeting. Mark the decisions that your
-team has already taken without noticing. These are the interesting ones. The default setting of a
-tool or a template is a decision as well, taken by somebody who did not know your data (Section
-7.6).
+**Using the catalog.** Go through one part of the book per meeting. Mark the decisions that your team has already taken without noticing. These are the interesting ones. The default setting of a tool or a template is a decision as well, taken by somebody who did not know your data (Section 7.6).
 
-**Which decisions are hard to reverse.** Most choices in this catalog can be changed within weeks,
-provided that pipelines are in code and tested. A few cannot. They concern published contracts and
-schemas, keys and the encryption of stored data, the layout of large tables, and deletions. Spend
-the time on these.
+**Which decisions are hard to reverse.** Most choices in this catalog can be changed within weeks, provided that pipelines are in code and tested. A few cannot. They concern published contracts and schemas, keys and the encryption of stored data, the layout of large tables, and deletions. Spend the time on these.
 
-**Which decisions expire.** Choices of engines and services are valid for a few years at most.
-Decisions on grain, contracts, ownership and retention last much longer. Write the expiry into the
-record.
+**Which decisions expire.** Choices of engines and services are valid for a few years at most. Decisions on grain, contracts, ownership and retention last much longer. Write the expiry into the record.
 
 ## F.1 Chapter 1: Data Engineering Foundations
 

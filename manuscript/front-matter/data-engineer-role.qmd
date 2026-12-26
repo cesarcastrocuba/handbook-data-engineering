@@ -30,6 +30,8 @@ applied to data that changes without asking.
    time (Chapter 18).
 8. **Operation.** Run pipelines with delivery practices, observability, on-call and cost control
    (Chapter 19).
+9. **Data for AI.** Feed models and assistants with point-in-time features, permitted passages and
+   tested indexes (Chapters 20–22).
 :::
 
 The engineer is accountable for the pipelines and products the team owns. The data itself has an

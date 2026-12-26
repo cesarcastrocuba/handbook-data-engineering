@@ -77,7 +77,7 @@ parallelism tends to grow.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source poolers run in house | PgBouncer, Pgpool-II, ProxySQL | Self-operated; PgBouncer and Pgpool-II for PostgreSQL, ProxySQL for MySQL-compatible servers |
+| Open-source poolers run in house | PgBouncer, Pgpool-II, ProxySQL | Self-operated; PgBouncer and Pgpool-II for PostgreSQL, ProxySQL for MySQL-compatible servers and, in recent versions, PostgreSQL |
 | Poolers in managed database services | Amazon RDS Proxy, PgBouncer built into Azure Database for PostgreSQL | Nothing to operate; tied to the provider's database service |
 
 Examples, not recommendations; names and offers change, so check the provider's current
@@ -688,7 +688,7 @@ peak season, eight weeks away.
 | 2 Dual write | Order service writes old and new columns | 1 week in production |
 | 3 Backfill | Parse old addresses in batches of 5,000 rows | 9 nights |
 | 4 Switch readers | Each reader moves to new columns | 3 weeks |
-| 5 Contract | Stop writing old column; drop it a month later | 1 day, then a month |
+| 5 Contract | Stop writing old column a month after the switch, then drop it | 1 day after a month of dual writes |
 
 ![Figure 3.6 — Five releases of the address change, and the reader that was missed](../../assets/diagrams/rendered/ch03-retailer-migration.png){#fig-3-6 width="100%"}
 

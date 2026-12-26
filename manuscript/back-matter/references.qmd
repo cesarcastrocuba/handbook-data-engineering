@@ -301,6 +301,8 @@ as a recommendation.
 - Cohesity. *Documentation*. docs.cohesity.com.
 - Collibra. *Data Classification*. productresources.collibra.com.
 - Commvault. *Documentation*. documentation.commvault.com.
+- Court of Justice of the European Union. *EDPS v SRB*, Case C-413/23 P, judgment of 4 September
+  2025.
 - Cronk, R. J. *Strategic Privacy by Design*, 2nd ed. IAPP, 2022.
 - Databricks. *Clone a Table*. docs.databricks.com.
 - DataCebo. *Synthetic Data Vault Documentation*. docs.sdv.dev.
@@ -341,7 +343,7 @@ as a recommendation.
 - MOSTLY AI. *Documentation*. mostly.ai/docs.
 - Narayanan, A. and Shmatikov, V. "Robust De-anonymization of Large Sparse Datasets". *IEEE
   Symposium on Security and Privacy*, 2008.
-- National Cyber Security Center (UK). "Principles for Ransomware-Resistant Cloud Backups".
+- National Cyber Security Centre (UK). "Principles for Ransomware-Resistant Cloud Backups".
   ncsc.gov.uk, 2023.
 - National Institute of Standards and Technology. *Module-Lattice-Based Key-Encapsulation Mechanism
   Standard*, FIPS 203. 2024.
@@ -501,15 +503,20 @@ These works are listed in Appendix G and complete the sources of the chapters.
 - ISO 8000. *Data quality*, several parts.
 - ISO 8601-1:2019. *Date and time — Representations for information interchange — Part 1: Basic
   rules*.
-- ISO/IEC 9075:2023. *Information technology — Database languages SQL*, several parts.
 - ISO/IEC 25012:2008. *Software engineering — Software product Quality Requirements and Evaluation
   (SQuaRE) — Data quality model*.
 - ISO/IEC 27001:2022. *Information security, cybersecurity and privacy protection — Information
   security management systems — Requirements*.
+- ISO/IEC 9075:2023. *Information technology — Database languages SQL*, several parts.
 - MLCommons. *Croissant Format Specification*. mlcommons.org.
 - National Institute of Standards and Technology. *Advanced Encryption Standard (AES)*, FIPS 197.
-- National Institute of Standards and Technology. *Guidelines for Media Sanitization*, SP 800-88.
-- OpenAPI Initiative. *OpenAPI Specification*, version 3.1.
+- National Institute of Standards and Technology. *Guidelines for Media Sanitization*, SP 800-88
+  Rev. 2. 2025.
+- National Institute of Standards and Technology. *Module-Lattice-Based Digital Signature Standard*,
+  FIPS 204. 2024.
+- National Institute of Standards and Technology. *Stateless Hash-Based Digital Signature Standard*,
+  FIPS 205. 2024.
+- OpenAPI Initiative. *OpenAPI Specification*, version 3.2. 2025.
 - Regulation (EU) 2022/2554 on digital operational resilience for the financial sector (DORA). 2022.
 - Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial
   Intelligence Act).

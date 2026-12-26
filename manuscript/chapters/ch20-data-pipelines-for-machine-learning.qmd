@@ -350,9 +350,10 @@ identifier or timestamp.
 **Purpose.** They give data versioning on lakehouse tables without copying data.
 
 **What it includes.** Training jobs that record the snapshot identifier of each table they read.
-Retention of those snapshots for as long as the model is in use, overriding normal expiry. Tags on
-snapshots, such as the model name. Reading by snapshot to reproduce a training set. Chapter 10
-describes the mechanics; Chapter 18 warns about expiry.
+Retention of those snapshots for as long as the model is in use, overriding normal expiry, except
+for erasures: tables with personal data are rebuilt without erased people, or the privacy office
+approves a recorded exception. Tags on snapshots, such as the model name. Reading by snapshot to
+reproduce a training set. Chapter 10 describes the mechanics; Chapter 18 warns about expiry.
 
 **Why it is needed.** Snapshots are almost free when data does not change. Recording the snapshot
 identifier costs one line in the training job. Without that line, the snapshot expires and the

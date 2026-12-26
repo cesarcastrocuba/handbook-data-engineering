@@ -47,8 +47,9 @@ person. Data protection law, such as the General Data Protection Regulation, set
 payment tokens. Indirect identifiers such as date of birth, postcode, device identifiers and IP
 addresses, which identify people in combination. Behavioural data linked to a person, such as
 purchases and app events. Special categories such as health data, which have stricter rules. Data
-about employees as well as customers. Pseudonymized data remains personal data under the law,
-because it can be linked back.
+about employees as well as customers. Pseudonymized data remains personal data for the company that
+can link it back. In 2025, the EU Court of Justice held (case C-413/23 P) that it may not be
+personal for a recipient unable to re-identify anyone.
 
 **Why it is needed.** Engineers often think of personal data as names and e-mails only. A table of
 purchases by loyalty number is personal data too. Under-counting the scope leaves most of the risk
@@ -761,11 +762,11 @@ system without an interface still needed a manual ticket. Daily batching of dele
 kept compute costs low, at about 600 euros a month for rewrites and clean-up.
 
 **Failure scenario.** In the ninth month, the support desk restored a customer service database
-after a faulty upgrade. The restore used a backup from 12 days earlier. The team re-applied the
-deletion log, as planned. But the log covered only deletions from the lakehouse and products, not
-from the service database itself, which had its own deletion path. Forty-three erased customers
-reappeared in the service tool. Their records then flowed back into the lakehouse through the next
-night's ingestion.
+after a faulty upgrade. The upgrade had also corrupted the archived logs, so the last clean point
+was a backup from 12 days earlier. The team re-applied the deletion log, as planned. But the log
+covered only deletions from the lakehouse and products, not from the service database itself, which
+had its own deletion path. Forty-three erased customers reappeared in the service tool. Their
+records then flowed back into the lakehouse through the next night's ingestion.
 
 A data engineer noticed when the orchestrator flagged identifiers it had already deleted. The team
 extended the deletion log to every system with a hook, including the source systems. The restore
@@ -809,6 +810,8 @@ rejoins the present.
 
 ## 16.8 Further Reading
 
+- Court of Justice of the European Union. *EDPS v SRB*, Case C-413/23 P, judgment of 4 September
+  2025.
 - European Union. Regulation (EU) 2016/679 (General Data Protection Regulation), Articles 4, 12 and
   17.
 - Dworkin, M. *Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving
