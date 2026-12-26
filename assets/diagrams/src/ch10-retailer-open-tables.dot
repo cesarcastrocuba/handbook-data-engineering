@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ f [label="Date folders\n(6 billion lines)"]; m [label="84 monthly\nrewrites"]; t [class="focal", label="Open table:\nsnapshots, clustering,\nrow-level deletes"]; o [label="Orphan cleanup:\nthreshold 1 hour"]; b [label="3-hour backfill\nwrite in progress"]; f -> m -> t; o -> b [label="deleted files", style=dashed]; b -> t [label="commit to\nmissing files", style=dashed];
+}

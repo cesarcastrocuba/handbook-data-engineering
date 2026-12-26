@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s1 [label="Snapshot 101:\nMonday load"]; s2 [label="Snapshot 102:\nTuesday load"]; s3 [class="focal", label="Snapshot 103:\nbad write"]; r [label="Rollback:\ncurrent = 102"]; q [label="Query as of\nMonday"]; s1 -> s2 -> s3; s3 -> r [style=dashed]; q -> s1 [style=dashed];
+}

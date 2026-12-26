@@ -10,6 +10,7 @@ chapters:
   - chapters/ch07-distributed-processing-spark-hadoop.qmd
   - chapters/ch08-stream-processing.qmd
   - chapters/ch09-orchestration-and-workflows.qmd
+  - chapters/ch10-building-on-open-table-formats.qmd
 back: []
 appendices: []
 references: []
