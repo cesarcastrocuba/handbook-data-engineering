@@ -1,16 +1,16 @@
 # Appendix F — Decision Catalog
 
-This catalogue lists the recurring decisions from the Decision & Trade-off callouts of each chapter,
+This catalog lists the recurring decisions from the Decision & Trade-off callouts of each chapter,
 with the options that the chapter compares. It is a starting point for a decision record. Find the
 decision, and read the options and their consequences in the cited section. Then record the choice
 with its reasons, the origin of its numbers and the event that would reopen it.
 
-**Using the catalogue.** Go through one part of the book per meeting. Mark the decisions that your
+**Using the catalog.** Go through one part of the book per meeting. Mark the decisions that your
 team has already taken without noticing. These are the interesting ones. The default setting of a
 tool or a template is a decision as well, taken by somebody who did not know your data (Section
 7.6).
 
-**Which decisions are hard to reverse.** Most choices in this catalogue can be changed within weeks,
+**Which decisions are hard to reverse.** Most choices in this catalog can be changed within weeks,
 provided that pipelines are in code and tested. A few cannot. They concern published contracts and
 schemas, keys and the encryption of stored data, the layout of large tables, and deletions. Spend
 the time on these.
@@ -119,7 +119,7 @@ record.
 
 | Decision | Options compared | Section |
 | :--- | :--- | :--- |
-| How pipelines are modelled in the orchestrator | Task-centric graphs; Asset-centric definitions; Mixed, assets for data and tasks for operations | 9.1 |
+| How pipelines are modeled in the orchestrator | Task-centric graphs; Asset-centric definitions; Mixed, assets for data and tasks for operations | 9.1 |
 | How the orchestrator is operated | Managed service; Self-hosted on the platform; Platform's built-in scheduling | 9.2 |
 | How cross-team pipelines wait for each other | Wait on published data with completeness checks; Trigger downstream graphs from upstream; Fixed time windows agreed between teams | 9.3 |
 | What happens when a critical step fails at night | Stop downstream and alert on-call; Publish with a flag of incompleteness; Publish previous day's output | 9.4 |
@@ -193,7 +193,7 @@ record.
 | :--- | :--- | :--- |
 | The serving layer for a new consumer | Analytical layer; Low-latency copy; Real-time analytical store | 15.1 |
 | How an application reads platform data | Interface over a low-latency store; Generated interface over tables; Direct query to the analytical layer | 15.2 |
-| How data reaches an operational tool | Reverse ETL from modelled tables; Events from a product's stream port; Manual exports | 15.3 |
+| How data reaches an operational tool | Reverse ETL from modeled tables; Events from a product's stream port; Manual exports | 15.3 |
 | Where governed metrics are defined | A standalone semantic layer; The transformation framework's semantic layer; The main reporting tool's model | 15.4 |
 | How frequent aggregate queries are made fast | Materialized aggregates; Result cache keyed by request and permission; Larger engine or more compute | 15.5 |
 

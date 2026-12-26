@@ -1,12 +1,12 @@
 # Appendix E — Pattern and Anti-Pattern Catalog
 
-This catalogue collects the patterns and anti-patterns that the chapters describe. A pattern is a
+This catalog collects the patterns and anti-patterns that the chapters describe. A pattern is a
 solution to a recurring problem that has worked in a known context, with known consequences. An
 anti-pattern looks reasonable at the beginning and leads to the same trouble again and again. The
 entries are short on purpose. The cited section gives the reasons and the conditions.
 
-**Using the catalogue.** Start from the problem and not from the name. Each pattern has a price,
-often in storage, compute or one more thing to operate. Use the anti-patterns as questions in a
+**Using the catalog.** Start from the problem and not from the name. Each pattern has a price, often
+in storage, compute or one more thing to operate. Use the anti-patterns as questions in a
 retrospective: "Are we doing this?" Almost every team does several of them, including teams whose
 pipelines run well.
 
@@ -23,7 +23,7 @@ pipelines run well.
 | Expand and contract | A schema change breaks readers | Add, migrate, switch readers, then remove | 3.4.2 |
 | Declared grain | Duplicates and wrong totals | State what one row means and test it | 4.1.1 |
 | Type 2 history with validity | Past reports change after updates | New row per change with valid-from and valid-to | 4.2.2, 4.2.3 |
-| Access-pattern model | A document store modelled like a relational one | Design from the queries, embed or reference by use | 4.5.1, 4.5.2 |
+| Access-pattern model | A document store modeled like a relational one | Design from the queries, embed or reference by use | 4.5.1, 4.5.2 |
 
 : Patterns for foundations
 
@@ -250,7 +250,7 @@ pipelines run well.
 
 : Anti-patterns in Part V
 
-## E.11 Using the Catalogue in Practice
+## E.11 Using the Catalog in Practice
 
 **Choose by failure.** Take the last five data incidents and the last ten corrections of reports.
 Look for the pattern that would have prevented each of them. Two or three will appear several times,

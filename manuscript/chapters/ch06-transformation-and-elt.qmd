@@ -80,7 +80,7 @@ data.
 **What it includes.** A staging layer with one model per source object, renaming, typing and lightly
 cleaning. An intermediate layer that joins and reshapes. A marts layer with facts, dimensions and
 wide tables for consumers. Rules state which layer may read which: marts read intermediate and
-staging models, never raw sources directly. The layers map onto the cleaned and modelled layers of
+staging models, never raw sources directly. The layers map onto the cleaned and modeled layers of
 Chapter 5.
 
 **Why it is needed.** Without layering rules, a report reads a raw table, a mart reads another

@@ -21,6 +21,7 @@ above all for catalogs, lakehouses and data products. Ask for the meaning before
 | Backfill | A run that processes past intervals, for a new pipeline or after a fix. | 9.3.4 |
 | Backpressure | A signal that slows producers when consumers cannot keep up. | 8.2.6 |
 | Batch processing | Processing of a bounded set of records in one run. | 1.2.1 |
+| Bitemporal data | Data that records both valid time and transaction time. | 4.2.5 |
 | Blue-green re-indexing | Building a new index beside the old one and switching readers in one step. | 22.3.2 |
 | Bridge table | A table that resolves many-to-many relations between facts and dimensions. | 4.3.4 |
 | Broadcast join | A join that copies a small table to every worker instead of shuffling both sides. | 7.3.3 |
@@ -40,6 +41,7 @@ above all for catalogs, lakehouses and data products. Ask for the meaning before
 | Consumer-driven contract test | A test written from a consumer's needs and run against the producer. | 12.2.4 |
 | Contextual header | Text added to a chunk that names the document and section it comes from. | 21.2.3 |
 | Copy-on-write | A table write strategy that rewrites whole files when rows change. | 10.1.5 |
+| Crypto-agility | The ability to change cryptographic algorithms by configuration instead of rewriting code. | 17.5.6 |
 | Data contract | An agreement in code on schema, meaning, quality and service levels of a data set. | 12.1 |
 | Data drift | A change in the distribution of input data of a model. | 20.5.2 |
 | Data interval | The period of data that one run of a pipeline processes. | 9.1.2 |
@@ -70,6 +72,7 @@ above all for catalogs, lakehouses and data products. Ask for the meaning before
 | Indexer (built-in) | A service feature that pulls documents from storage into a search index. | 21.4.1 |
 | Keyed hashing | Hashing with a secret key so values cannot be guessed by hashing candidates. | 16.2.4 |
 | Keyed state | State kept per key in a stream job. | 8.4.1 |
+| Lakehouse | A platform that stores tables in open formats on object storage and serves both analysis and processing. | 10.1.1 |
 | Landing zone | Storage where data arrives exactly as delivered. | 5.4.1 |
 | Late event | An event that arrives after its window was computed. | 8.3.4 |
 | Lazy evaluation | Building a plan of operations and running it only when a result is needed. | 7.1.5 |
@@ -91,7 +94,9 @@ above all for catalogs, lakehouses and data products. Ask for the meaning before
 | Point-in-time correctness | Using only data known at the time of each training example. | 20.1.5 |
 | Port | The way consumers read from or producers write to a data product. | 13.2 |
 | Predicate pushdown | Skipping files or row groups whose statistics exclude a filter. | 2.2.3 |
+| Quantization | Storing vectors with fewer bits to save memory, at some cost in recall. | 22.5.2 |
 | Quarantine | Holding records that fail checks apart from published data. | 11.4.1 |
+| Recall at k | The share of questions for which a relevant passage appears in the top k results. | 22.4.2 |
 | Reconciliation | Comparing counts or totals between a source and a target. | 5.5.5 |
 | Reranking | Reordering retrieved results with a stronger model. | 22.2.5 |
 | Restore drill | A planned restore that proves backups work and measures recovery time. | 18.4 |
@@ -118,6 +123,10 @@ above all for catalogs, lakehouses and data products. Ask for the meaning before
 | Tokenization | Replacing a value with a token and keeping the mapping in a vault. | 16.2.3 |
 | Tombstone | A record that marks a deletion. | 5.2.4 |
 | Training-serving skew | A difference between features at training and at inference. | 20.2.3 |
+| Transaction time | The time at which the platform recorded a fact. | 4.2.5 |
+| Untrusted content | Text in indexed documents that could mislead or instruct a model reading it. | 21.1.7 |
+| Valid time | The period during which a fact was true in the business. | 4.2.5 |
+| Vector store | A store that indexes embeddings for similarity search, often with filters and keyword search. | 22.1 |
 | Watermark (incremental) | The highest position already loaded by an incremental pipeline. | 6.3.2 |
 | Watermark (stream) | An estimate that no earlier events are still to come. | 8.3.3 |
 | Wide table | A denormalized table that joins facts with their dimensions. | 4.4.1 |
@@ -148,7 +157,7 @@ above all for catalogs, lakehouses and data products. Ask for the meaning before
 | OLAP | Online analytical processing | 15.1.2 |
 | OLTP | Online transaction processing | 15.1.1 |
 | ORM | Object-relational mapper | 3.3.3 |
-| PITR | Point-in-time recovery | 18.1.3 |
+| PITR | Point-in-time recovery | 18.3.1 |
 | RAG | Retrieval-augmented generation | 21 |
 | RPO | Recovery point objective | 18.4.4 |
 | RTO | Recovery time objective | 18.4.4 |

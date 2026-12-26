@@ -392,7 +392,7 @@ source.
 | Wide-column | Token-range scan | Change data capture tables | Full scans across a cluster |
 | Search | Scroll or point-in-time read | Usually none, re-read source | Index treated as the source of truth |
 
-**Example.** The retailer's product catalogue lived in a document store. The first export flattened
+**Example.** The retailer's product catalog lived in a document store. The first export flattened
 each product into one row and stored variants as a text column. Analysts parsed the text in every
 query. The export was rewritten to keep variants as a nested list and to produce a second table at
 variant grain. Queries on variants dropped from minutes to seconds, and the parsing code disappeared
@@ -515,7 +515,7 @@ cannot be restored by a script. The safest rollback is a design where the destru
 last and late.
 
 **Example.** A team at the retailer changed the type of a product identifier from integer to text in
-the catalogue database, in one migration. The change data capture stream failed on the first record
+the catalog database, in one migration. The change data capture stream failed on the first record
 with the new type. The lakehouse table stopped updating for nine hours on a Saturday. The repair
 took the form of expand and contract: a new column, a new field in the stream and a switch two weeks
 later.
@@ -707,12 +707,12 @@ For one night, orders were released without the address comparison. The fraud te
 manually the next day and found two suspicious orders, both already shipped. The loss was 1,140
 euros.
 
-The team had listed readers from three sources: the service's code, the integration catalogue and
-the lakehouse lineage. The fraud job connected directly to the database with a shared read-only
-user, created years earlier for "reporting". It appeared in none of the lists. The database's own
-audit records would have shown it. The contract step now includes a query of the database's
-statement statistics for any use of the column in the previous 30 days. The shared user was replaced
-by one identity per consumer. Three more unknown readers surfaced in the process.
+The team had listed readers from three sources: the service's code, the integration catalog and the
+lakehouse lineage. The fraud job connected directly to the database with a shared read-only user,
+created years earlier for "reporting". It appeared in none of the lists. The database's own audit
+records would have shown it. The contract step now includes a query of the database's statement
+statistics for any use of the column in the previous 30 days. The shared user was replaced by one
+identity per consumer. Three more unknown readers surfaced in the process.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Working with Databases from Code"}
 - [ ] Each pipeline has its own database identity with least privilege.

@@ -10,7 +10,7 @@ confirmation. The second column names something that would exist if the answer w
 at most five findings, each with a reason, an owner and a date.
 
 **Who reviews.** Somebody who did not build it. A tool or an agent can collect evidence, such as
-lineage, test coverage and run history. The judgement on what matters stays with people.
+lineage, test coverage and run history. The judgment on what matters stays with people.
 
 **Combined reviews.** Policy questions, such as retention classes and legal holds, are examined with
 the *Data Governance Handbook*. The design of stores, platforms and recovery is examined with the

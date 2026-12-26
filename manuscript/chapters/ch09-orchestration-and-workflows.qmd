@@ -153,7 +153,7 @@ produces. A short description and an owner on each graph.
 **Why it is needed.** A single graph of 2,000 tasks fails as a whole, renders slowly and has no
 single owner. Many small graphs that depend on data can be owned, changed and rerun separately.
 
-**Example.** The retailer's first orchestrated graph for sales had 180 tasks, one per store and
+**Example.** The retailer's first orchestrated graph for sales had 180 tasks, one per country and
 step. A failure in one store's task blocked the whole graph's downstream steps. The team
 restructured it into one task per step that processed all stores, with store-level failures written
 to quarantine. The graph shrank to 12 tasks, and a single store's bad file no longer delayed the
@@ -165,7 +165,7 @@ last Tuesday. Pass the data interval as a parameter from the orchestrator, alway
 :::
 
 ::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
-Decide how pipelines are modelled in the orchestrator.
+Decide how pipelines are modeled in the orchestrator.
 
 | Option | Choose when | Consequences |
 | :--- | :--- | :--- |
@@ -249,7 +249,7 @@ workflows. Durable execution handles them without a tangle of state tables.
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source data orchestrators | Apache Airflow, Dagster, Prefect | Graphs in Python; Dagster centers on assets; run in house or as a service |
-| Managed orchestration services | Amazon Managed Workflows for Apache Airflow, Astronomer, Google Cloud Composer, Dagster+, Prefect Cloud | Operated by a provider; upgrades and scaling handled |
+| Managed orchestration services | Amazon Managed Workflows for Apache Airflow, Astronomer, Dagster+, Google Cloud Composer, Prefect Cloud | Operated by a provider; upgrades and scaling handled |
 | Cloud workflow and integration services | AWS Step Functions, Azure Data Factory, Google Cloud Workflows | State machines or visual pipelines native to one cloud |
 | Container workflows and durable execution | Argo Workflows, Temporal | Steps as containers on Kubernetes; workflows that resume after failures |
 
@@ -687,8 +687,8 @@ morning reports.
 | Derive dependencies from the tables each job reads and writes, confirm with owners | Objective, complete | Chosen |
 
 **Outcome.** Query logs showed which tables each job read and wrote. From them, the team built a
-graph of 410 jobs and 1,180 dependencies, then confirmed it with owners. Jobs without consumers were
-retired, as Chapter 1 described. The rest became 64 graphs with data dependencies.
+graph of 410 jobs and 1,180 dependencies, then confirmed it with owners. Jobs without owners or
+consumers were retired, as Chapter 1 described. The rest became 64 graphs with data dependencies.
 
 | Measure | Before | After |
 | :--- | :--- | :--- |
@@ -708,12 +708,12 @@ was switched off in month eleven.
 engineer started a backfill on a Tuesday at 05:30, before going on a morning break. The graph had no
 concurrency limit, and the orchestrator started all 90 intervals at once. Each interval ran a heavy
 query against a replica of the warehouse management database, the system that directs picking in the
-distribution centre.
+distribution center.
 
 The replica could not serve 90 heavy queries. Replication fell behind, and the database's
 configuration made the primary wait for the replica under load, a setting chosen years earlier for
 safety. Write latency on the primary rose from milliseconds to seconds. Hand scanners in the
-distribution centre began to time out. The morning shift's picking started 40 minutes late, and
+distribution center began to time out. The morning shift's picking started 40 minutes late, and
 about 300 store deliveries left late that day.
 
 The warehouse team traced the load to the replica within 20 minutes and killed the queries. The data

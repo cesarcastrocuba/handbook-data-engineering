@@ -36,7 +36,7 @@ every stage.
 | Landing | Files and batches as received | Immutable, restricted, retention by policy | Ingestion, operators |
 | Raw | Typed records with ingestion metadata | Append only, no business rules | Data engineers |
 | Cleaned | Deduplicated, conformed, tested | Contracts with producers | Engineers, some analysts |
-| Modelled | Facts, dimensions, wide tables | Tests on grain, history and totals | Analysts, tools |
+| Modeled | Facts, dimensions, wide tables | Tests on grain, history and totals | Analysts, tools |
 | Products and serving | Published data sets, interfaces, indexes | Contracts with consumers, service levels | Consumers inside and outside the domain |
 
 : Layers of a data platform
@@ -82,7 +82,7 @@ A pipeline that others can rely on has the same eight properties, whatever its e
 | Completeness | Every store sent its sales for the day | Ingestion, reconciliation | 5, 11 |
 | Validity | Amounts are decimals within a range | Raw to cleaned | 2, 11 |
 | Uniqueness | One row per sales line | Every model | 4, 6 |
-| Consistency | Facts find their dimension rows | Modelled layer | 4, 11 |
+| Consistency | Facts find their dimension rows | Modeled layer | 4, 11 |
 | Accuracy | Totals match the general ledger | Reconciliation with owners | 6, 11 |
 | Freshness | Stock is at most 60 seconds old | Serving and monitoring | 8, 19 |
 
@@ -121,16 +121,17 @@ controls in stores and platforms. This book implements them in pipelines.
 ## C.8 Classes of Failure
 
 The failures of the worked examples fall into recurring classes. Appendix A.7 groups the cases of
-this book.
+this book by these classes. Silent incompleteness and duplication, the most common symptoms, appear
+inside several of them.
 
 | Class | Typical signal | First defence |
 | :--- | :--- | :--- |
-| Silent incompleteness | Totals low, no error | Reconciliation, freshness and volume monitors |
-| Duplication | Totals high after a retry | Idempotent writes, deduplication by key |
-| Wrong time | Results shift between periods | Event time, explicit time zones, measured lateness |
-| Unowned shared thing | Nobody can approve a fix | Ownership of every shared asset |
-| Protection not in force | A setting reset, a limit missing | Settings in code with tests, policies with guardrails |
-| Unknown consumer | A change breaks someone not on the list | Lineage, statistics, contracts |
+| Unknown consumer | A change breaks someone not on the list | Lineage, access statistics, notice periods |
+| Protection lost | A setting reset, a limit or retention shortened | Settings in code with tests that fail when they disappear |
+| Wrong time | Results shift between periods, late data vanishes | Event time, explicit time semantics, measured lateness |
+| Meaning changed under a stable schema | Totals drift while every schema check passes | Semantics in contracts, metrics defined once |
+| Copy or path not covered | One copy, instance or job outside the process | Reconciliation across every copy and instance |
+| Unowned or untested shared thing | Nobody can approve a fix, an edge case fails | Owners, tests with edge cases, pools |
 
 : Classes of failure
 

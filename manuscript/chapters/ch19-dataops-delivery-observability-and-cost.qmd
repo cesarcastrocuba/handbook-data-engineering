@@ -395,7 +395,7 @@ jobs. A trace shows which step took longer than usual. Without it, engineers che
 | :--- | :--- | :--- |
 | Open telemetry standards and backends | Grafana, OpenTelemetry, Prometheus | Open formats, self-hosted or managed; dashboards and alerts to build |
 | Commercial observability platforms | Datadog, Dynatrace, New Relic, Splunk Observability | Broad integrations, managed; cost grows with data volume |
-| Data observability services | Monte Carlo, Bigeye, Sifflet | Data signals, lineage-aware alerts; complement infrastructure monitoring |
+| Data observability services | Bigeye, Monte Carlo, Sifflet | Data signals, lineage-aware alerts; complement infrastructure monitoring |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -782,7 +782,7 @@ change can reach, not only the files it touches.
 - Majors, C., Fong-Jones, L. and Miranda, G. *Observability Engineering*. O'Reilly Media, 2022.
 - Apache Software Foundation. *Iceberg Branching and Tagging*. iceberg.apache.org.
 - lakeFS. *lakeFS Documentation*. docs.lakefs.io.
-- Project Nessie. *Documentation*. projectnessie.org.
+- Project Nessie. *Nessie Documentation*. projectnessie.org.
 - Google Cloud. *Introduction to Table Clones*. docs.cloud.google.com.
 - Databricks. *Clone a Table*. docs.databricks.com.
 - Snowflake. *Cloning Considerations*. docs.snowflake.com.

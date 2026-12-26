@@ -54,8 +54,8 @@ in the daily work.
 
 ## The Reference Scenario as One Story
 
-The retailer's data team began with about 900 pipelines, many without owners, and a shared
-scheduler that nobody could explain. Over the chapters, it moved sales history into open tables and
+The retailer's data team began with a shared scheduler of 410 jobs, 96 of them without owners, that
+nobody could fully explain. Over the chapters, it moved sales history into open tables and
 retired a Hadoop cluster. It ingested two hundred sources in one structure and turned a night batch
 into graphs with data dependencies. It wrote contracts for store sales, shipped available stock as
 the first enterprise data product and made three reports agree on net sales.

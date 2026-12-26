@@ -95,10 +95,11 @@ offset records how far each has read.
 **Purpose.** Groups allow parallel consumption, and offsets allow restarts without losing or
 rereading events.
 
-**What it includes.** Each partition is assigned to one consumer in a group. When consumers join or
-leave, partitions are reassigned. Consumers commit offsets after processing. Committing before
-processing risks loss, and committing after risks duplicates on restart. Lag, the distance between
-the latest offset and the committed one, is the main health measure of a consumer.
+**What it includes.** In a classic consumer group, each partition is assigned to one consumer. Newer
+share groups, as in Kafka 4, let several consumers share a partition with queue semantics. When
+consumers join or leave, partitions are reassigned. Consumers commit offsets after processing.
+Committing before processing risks loss, and committing after risks duplicates on restart. Lag, the
+distance between the latest offset and the committed one, is the main health measure of a consumer.
 
 **Why it is needed.** Lag shows trouble before results go stale. A consumer whose lag grows steadily
 will eventually exceed retention. Monitoring lag per group is the first alert every streaming
@@ -704,12 +705,12 @@ Decide where streaming results are served from.
 ## 8.6 Worked Example — Live Stock from Store Sales {#sec-live-stock-from-store-sales}
 
 **Context and constraints.** The retailer's web shop and app promised click-and-collect and delivery
-from stores. Stock per product and store was computed nightly, so customers bought items that had
-sold out in the morning. About 4 % of click-and-collect orders failed at picking. The *Enterprise
-Architecture Handbook* ({EA:10.3}) had named available stock the first enterprise data product, with
-a freshness of 60 seconds from a store sale. This chapter shows the stream processing. The data
-product itself is built in Chapter 13, and the *Data Architecture Handbook* describes its
-architecture.
+from stores. Store stock per product was computed nightly, so customers bought items that had sold
+out in the morning. Only the web shop's own warehouse feed was fresher, at about 15 minutes. About 4
+% of click-and-collect orders failed at picking. The *Enterprise Architecture Handbook* ({EA:10.3})
+had named available stock the first enterprise data product, with a freshness of 60 seconds from a
+store sale. This chapter shows the stream processing. The data product itself is built in Chapter
+13, and the *Data Architecture Handbook* describes its architecture.
 
 **Alternatives considered.** Three designs were compared.
 

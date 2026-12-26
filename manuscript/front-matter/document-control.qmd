@@ -58,6 +58,6 @@ scripts in the repository are licensed under the MIT License.
 This handbook is a professional reference. It is not legal, regulatory, audit or contractual advice.
 Numeric targets and examples are illustrative and describe a fictitious company. Standards,
 frameworks, formats and product names cited are the property of their respective owners and appear
-only as labelled examples. Apache, Apache Spark, Apache Kafka, Apache Iceberg, Apache Parquet and
+only as labeled examples. Apache, Apache Spark, Apache Kafka, Apache Iceberg, Apache Parquet and
 related names are trademarks of the Apache Software Foundation. ISO and IEC standards are the
 property of their publishers.

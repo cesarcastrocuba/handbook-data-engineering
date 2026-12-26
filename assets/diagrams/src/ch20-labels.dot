@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- s [label="Unlabelled\nexamples"]; q [label="Selection:\nsampling, active\nlearning"]; a [class="focal", label="Annotation:\nguidelines, tools,\nannotators"]; c [label="Quality:\nagreement, review"]; l [label="Versioned\nlabels"]; s -> q -> a -> c -> l; c -> a [style=dashed, label="feedback"];
+ s [label="Unlabeled\nexamples"]; q [label="Selection:\nsampling, active\nlearning"]; a [class="focal", label="Annotation:\nguidelines, tools,\nannotators"]; c [label="Quality:\nagreement, review"]; l [label="Versioned\nlabels"]; s -> q -> a -> c -> l; c -> a [style=dashed, label="feedback"];
 }

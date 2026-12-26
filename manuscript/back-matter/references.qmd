@@ -44,7 +44,8 @@ as a recommendation.
 - JSON Schema. *JSON Schema Draft 2020-12*. json-schema.org.
 - Karwin, B. *SQL Antipatterns, Volume 1*. Pragmatic Bookshelf, 2022.
 - Kimball, R. and Ross, M. *The Data Warehouse Toolkit*, 3rd ed. Wiley, 2013.
-- Kleppmann, M. *Designing Data-Intensive Applications*. O'Reilly Media, 2017.
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
+  2026.
 - Kreps, J. "Questioning the Lambda Architecture". O'Reilly Radar, 2014.
 - Linstedt, D. and Olschimke, M. *Building a Scalable Data Warehouse with Data Vault 2.0*. Morgan
   Kaufmann, 2015.
@@ -145,6 +146,7 @@ as a recommendation.
 - dbt Labs. *dbt Documentation*. docs.getdbt.com.
 - Dean, J. and Ghemawat, S. "MapReduce: Simplified Data Processing on Large Clusters". *Proceedings
   of OSDI*, 2004.
+- Debezium project (Commonhaus Foundation). *Debezium Documentation*. debezium.io.
 - Delta Lake Project. *Delta Transaction Log Protocol*. github.com/delta-io/delta.
 - dltHub. *dlt Documentation*. dlthub.com/docs.
 - Fivetran. *Fivetran Documentation*. fivetran.com/docs.
@@ -181,7 +183,6 @@ as a recommendation.
 - Prefect. *Prefect Documentation*. docs.prefect.io.
 - Project Nessie. *Nessie Documentation*. projectnessie.org.
 - Qlik. *Qlik Replicate Documentation*. help.qlik.com.
-- Red Hat. *Debezium Documentation*. debezium.io.
 - Redpanda Data. *Redpanda Documentation*. docs.redpanda.com.
 - Richardson, C. *Microservices Patterns*. Manning, 2018.
 - RisingWave Labs. *RisingWave Documentation*. docs.risingwave.com.
@@ -207,13 +208,11 @@ as a recommendation.
 - Adobe. *Real-Time Customer Data Platform*. experienceleague.adobe.com.
 - Alation. *Documentation*. docs.alation.com.
 - Amazon Web Services Labs. *Deequ*. github.com/awslabs/deequ.
-- Amazon Web Services. *Amazon DynamoDB Developer Guide*. docs.aws.amazon.com.
 - Amazon Web Services. *Amazon Redshift*. docs.aws.amazon.com.
 - Anomalo. *Product Documentation*. anomalo.com.
 - Apache Software Foundation. *Apache Atlas*. atlas.apache.org.
 - Apache Software Foundation. *Apache Druid*. druid.apache.org.
 - Apache Software Foundation. *Apache Pinot*. pinot.apache.org.
-- Apache Software Foundation. *Iceberg REST Catalog Specification*. iceberg.apache.org.
 - Atlan. *Documentation*. docs.atlan.com.
 - AtScale. *Documentation*. documentation.atscale.com.
 - Bigeye. *Documentation*. docs.bigeye.com.
@@ -223,12 +222,11 @@ as a recommendation.
 - ClickHouse. *ClickHouse Documentation*. clickhouse.com.
 - Collibra. *Collibra Platform Documentation*. productresources.collibra.com.
 - Cube. *Cube Documentation*. cube.dev/docs.
-- DAMA International. *DAMA-DMBOK: Data Management Body of Knowledge*, 2nd ed. Technics
-  Publications, 2017.
+- DAMA International. *DAMA-DMBOK: Data Management Body of Knowledge*, 2nd ed., revised. Technics
+  Publications, 2024.
 - Data Contract CLI. *Documentation*. cli.datacontract.com.
 - Databricks. *Databricks SQL*. docs.databricks.com.
 - Databricks. *What is Delta Sharing?*. docs.databricks.com.
-- Databricks. *What is Unity Catalog?*. docs.databricks.com.
 - DataHub Project. *DataHub Documentation*. docs.datahub.com.
 - dbt Labs. "About MetricFlow". docs.getdbt.com.
 - dbt Labs. *Data Tests*. docs.getdbt.com.
@@ -244,7 +242,6 @@ as a recommendation.
 - Google Cloud. *Knowledge Catalog Overview*. docs.cloud.google.com.
 - Google Cloud. *LookML*. docs.cloud.google.com.
 - GraphQL Foundation. *GraphQL Specification*. spec.graphql.org.
-- Great Expectations documentation, "Expectations". greatexpectations.io.
 - Great Expectations. *GX Core Documentation*. docs.greatexpectations.io.
 - Halevy, A. et al. "Goods: Organizing Google's Datasets". *Proceedings of SIGMOD*, 2016.
 - Hightouch. *Documentation*. hightouch.com/docs.
@@ -261,7 +258,7 @@ as a recommendation.
 - Model Context Protocol specification. modelcontextprotocol.io.
 - MongoDB. *MongoDB Manual*. mongodb.com/docs.
 - Monte Carlo. *Documentation*. docs.getmontecarlo.com.
-- Morris, K. *Infrastructure as Code*, 2nd ed. O'Reilly Media, 2020.
+- Morris, K. *Infrastructure as Code*, 3rd ed. O'Reilly Media, 2025.
 - Moses, B., Gavish, L. and Vorwerck, M. *Data Quality Fundamentals*. O'Reilly Media, 2022.
 - OpenLineage project. *OpenLineage Specification*. Linux Foundation AI & Data, openlineage.io.
 - OpenMetadata. *OpenMetadata Documentation*. docs.open-metadata.org.
@@ -271,7 +268,7 @@ as a recommendation.
   Press, 2008.
 - Robinson, I. "Consumer-Driven Contracts: A Service Evolution Pattern". martinfowler.com, 2006.
 - RudderStack. *Reverse ETL*. rudderstack.com/docs.
-- Salesforce. *Data Cloud*. help.salesforce.com.
+- Salesforce. *Data 360*. help.salesforce.com.
 - Sato, D. "Parallel Change". martinfowler.com, 2014.
 - Schelter, S. et al. "Automating Large-Scale Data Quality Verification". *Proceedings of the VLDB
   Endowment* 11(12), 2018.
@@ -279,7 +276,6 @@ as a recommendation.
 - Snowflake. *Snowflake Documentation*. docs.snowflake.com.
 - Snowflake. *Snowflake Horizon Catalog*. docs.snowflake.com.
 - Soda. *Soda Core and Soda Cloud Documentation*. docs.soda.io.
-- SQLMesh project. *SQLMesh Audits*. github.com/SQLMesh/sqlmesh.
 - StarRocks. *StarRocks Documentation*. docs.starrocks.io.
 - Strengholt, P. *Data Management at Scale*, 2nd ed. O'Reilly Media, 2023.
 - Tableau. *Tableau Semantics*. help.tableau.com.
@@ -312,7 +308,7 @@ as a recommendation.
 - Dworkin, M. *Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and
   GMAC*. NIST Special Publication 800-38D, 2007.
 - Dworkin, M. *Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving
-  Encryption*. NIST Special Publication 800-38G, 2016.
+  Encryption*. NIST Special Publication 800-38G, 2016, and Rev. 1 second public draft, 2025.
 - Dynatrace. *Documentation*. docs.dynatrace.com.
 - European Data Protection Board. *Guidelines 01/2025 on Pseudonymisation*, 2025.
 - European Union. Regulation (EU) 2016/679 (General Data Protection Regulation), Articles 4, 12 and
@@ -340,11 +336,15 @@ as a recommendation.
 - Microsoft. *Azure Backup Documentation*. learn.microsoft.com.
 - Microsoft. *Azure Key Vault Documentation*. learn.microsoft.com.
 - Microsoft. *Microsoft Purview Data Classification*. learn.microsoft.com.
+- Moody, D. et al. *Transition to Post-Quantum Cryptography Standards*. NIST IR 8547, initial public
+  draft, 2024.
 - MOSTLY AI. *Documentation*. mostly.ai/docs.
 - Narayanan, A. and Shmatikov, V. "Robust De-anonymization of Large Sparse Datasets". *IEEE
   Symposium on Security and Privacy*, 2008.
-- National Cyber Security Centre (UK). "Principles for Ransomware-Resistant Cloud Backups".
+- National Cyber Security Center (UK). "Principles for Ransomware-Resistant Cloud Backups".
   ncsc.gov.uk, 2023.
+- National Institute of Standards and Technology. *Module-Lattice-Based Key-Encapsulation Mechanism
+  Standard*, FIPS 203. 2024.
 - Neon. *Branching*. neon.com/docs.
 - New Relic. *Documentation*. docs.newrelic.com.
 - Nowok, B., Raab, G. M. and Dibben, C. "synthpop: Bespoke Creation of Synthetic Data in R".
@@ -359,7 +359,6 @@ as a recommendation.
 - PlanetScale. *Branching*. planetscale.com/docs.
 - PostgreSQL documentation. "Continuous Archiving and Point-in-Time Recovery". postgresql.org.
 - Preston, W. C. *Modern Data Protection*. O'Reilly Media, 2021.
-- Project Nessie. *Documentation*. projectnessie.org.
 - Prometheus. *Documentation*. prometheus.io/docs.
 - Rescorla, E. *The Transport Layer Security (TLS) Protocol Version 1.3*. RFC 8446, 2018.
 - Rubrik. *Documentation*. docs.rubrik.com.
@@ -425,6 +424,9 @@ as a recommendation.
 - Google Cloud. *Gen AI Evaluation Service Overview*. docs.cloud.google.com.
 - Google Cloud. *Model Monitoring Overview*. docs.cloud.google.com.
 - Google Cloud. *Vector Search Overview*. docs.cloud.google.com.
+- Greshake, K. et al. "Not What You've Signed Up For: Compromising Real-World LLM-Integrated
+  Applications with Indirect Prompt Injection". *Proceedings of the ACM Workshop on Artificial
+  Intelligence and Security (AISec)*, 2023.
 - Hopsworks. *Hopsworks Documentation*. docs.hopsworks.ai.
 - HumanSignal. *Label Studio Documentation*. labelstud.io.
 - Huyen, C. *Designing Machine Learning Systems*. O'Reilly Media, 2022.
@@ -462,6 +464,7 @@ as a recommendation.
 - OpenSearch Project. *Ingest Pipelines*. docs.opensearch.org.
 - OpenSearch Project. *Vector Search*. docs.opensearch.org.
 - Oracle. *AI Vector Search User's Guide*. docs.oracle.com.
+- OWASP GenAI Security Project. *OWASP Top 10 for LLM Applications 2025*. 2024.
 - pgvector. *pgvector: Open-Source Vector Similarity Search for Postgres*.
   github.com/pgvector/pgvector.
 - Pinecone. *Documentation*. docs.pinecone.io.

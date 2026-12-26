@@ -78,7 +78,7 @@ engineering, and the *AI Software Engineering Handbook* treats the practice in d
 
 | Area | Foundation | Practitioner | Lead |
 | :--- | :--- | :--- | :--- |
-| SQL and modelling | Writes correct queries with tests | Designs stars and incremental models | Sets modelling standards across domains |
+| SQL and modeling | Writes correct queries with tests | Designs stars and incremental models | Sets modeling standards across domains |
 | Programming | Writes clean scripts and modules | Builds connectors, jobs and libraries | Designs frameworks and platform interfaces |
 | Distributed systems | Understands partitions and files | Tunes jobs and streams | Chooses engines and designs for scale |
 | Quality and contracts | Writes data tests | Owns contracts with consumers | Builds quality into the platform |

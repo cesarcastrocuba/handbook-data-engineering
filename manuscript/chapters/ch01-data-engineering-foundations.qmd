@@ -13,7 +13,7 @@ adds a difficulty that ordinary software does not have: the input changes withou
 output is trusted by people who never see the code. This chapter describes the lifecycle that every
 pipeline follows and the three rhythms of processing. It then covers the concerns under every stage,
 the roles that share the work and the daily tools. It closes with the retailer's data team, which
-reorganized itself twice in one year and learned what a pipeline without an owner costs.
+reorganized itself in one year and learned what a pipeline without an owner costs.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - You build, review or lead work that moves data between systems.
@@ -80,7 +80,7 @@ application.
 
 **What it includes.** Cleaning, typing and standardizing values. Joining sources and resolving
 identities. Applying business rules such as "a sale is net of returns within 30 days". Aggregating
-and modelling for analysis, as Chapters 4 and 6 describe. Transformations are code, and they deserve
+and modeling for analysis, as Chapters 4 and 6 describe. Transformations are code, and they deserve
 the same review, tests and version control as application code.
 
 **Why it is needed.** The business rules live here, often nowhere else. When a rule is buried in a
@@ -109,7 +109,7 @@ lifecycle.
 
 **Purpose.** It makes each stage independent of the speed and availability of the others.
 
-**What it includes.** Object storage holds raw and modelled files. Databases serve operational and
+**What it includes.** Object storage holds raw and modeled files. Databases serve operational and
 serving needs. Streaming logs hold events in motion, and caches give fast reads. The choice of store
 and its resilience belongs to the *Data Architecture Handbook*. The data engineer decides how data
 is laid out within it: formats, partitions, file sizes and retention of intermediate results.
@@ -436,7 +436,7 @@ hundred sources.
 **Definition.** An analytics engineer transforms clean data into models that analysts and business
 users can query directly.
 
-**Purpose.** The role brings software practices to the modelling layer.
+**Purpose.** The role brings software practices to the modeling layer.
 
 **What it includes.** Dimensional models, metric definitions, tests on models, documentation and
 semantic layers. The analytics engineer works mostly in SQL and transformation frameworks, close to
@@ -626,8 +626,8 @@ for years.
 
 **Purpose.** It balances fit, skills, cost and the ability to leave.
 
-**What it includes.** Criteria come in six groups. Open formats and standard interfaces. Support for
-version control and testing. Operational maturity. Community and skills in the market. Licence,
+**What it includes.** Criteria come in five groups. Open formats and standard interfaces. Support
+for version control and testing. Operational maturity. Community and skills in the market. Licence,
 total cost and an exit path. The *Data Architecture Handbook* decides platforms. Teams still choose
 libraries, frameworks and development tools, and the same criteria apply.
 
@@ -757,7 +757,8 @@ products, and four were copied into the domains that used them.
 ## 1.8 Further Reading
 
 - Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly Media, 2022.
-- Kleppmann, M. *Designing Data-Intensive Applications*. O'Reilly Media, 2017.
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
+  2026.
 - Kimball, R. and Ross, M. *The Data Warehouse Toolkit*, 3rd ed. Wiley, 2013.
 - Kreps, J. "Questioning the Lambda Architecture". O'Reilly Radar, 2014.
 - Marz, N. and Warren, J. *Big Data: Principles and Best Practices of Scalable Realtime Data

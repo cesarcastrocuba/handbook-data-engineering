@@ -7,7 +7,8 @@ apply are deleted, not left empty. Templates live in the repository beside the c
 so that they are reviewed and versioned with it.
 
 The templates are deliberately plain. A team may already have a tool for one of them, such as a
-catalog for data set sheets. It then maps the fields into that tool instead of keeping a second copy.
+catalog for data set sheets. It then maps the fields into that tool instead of keeping a second
+copy.
 
 ## B.1 Source Inventory Entry
 
@@ -29,7 +30,7 @@ One entry per source that the platform ingests (Section 5.1).
 
 ## B.2 Access Agreement
 
-One page agreed with the owner of each important source (Section 5.1.6).
+One page agreed with the owner of each important source (Section 5.1.5).
 
 | Field | Content |
 | :--- | :--- |
@@ -240,7 +241,7 @@ One plan per pipeline, table, tool or cluster to be retired (Sections 7.5 and 23
 | Field | Content |
 | :--- | :--- |
 | Asset | What is retired |
-| Consumers | Found from lineage, logs and statistics over at least 30 days |
+| Consumers | Found from lineage, logs and statistics over at least 30 days and over the asset's full schedule, such as a yearly run, confirmed with the business |
 | Replacement | Where each consumer moves |
 | Parallel run | Comparison criteria and end date |
 | Data | Archived, migrated or deleted, with evidence |

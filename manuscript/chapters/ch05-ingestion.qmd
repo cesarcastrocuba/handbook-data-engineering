@@ -491,7 +491,7 @@ rules for each layer: what is allowed, who may read it and which tests apply.
 | Landing | Files and batches as received | Immutable, restricted | Ingestion, operators |
 | Raw or bronze | Typed records with metadata | Append, no business rules | Data engineers |
 | Cleaned or silver | Deduplicated, conformed, tested | Contracts with producers | Engineers, some analysts |
-| Modelled or gold | Facts, dimensions, products | Contracts with consumers | Analysts, tools, applications |
+| Modeled or gold | Facts, dimensions, products | Contracts with consumers | Analysts, tools, applications |
 
 **Why it is needed.** Without layers, every consumer starts from raw data and repeats the cleaning.
 With layers that have rules, cleaning happens once, and each layer can be trusted for what it
@@ -793,13 +793,14 @@ overlap.
 1. Which details does a source inventory record, and why (Section 5.1)?
 2. Why can a stopped capture reader endanger the source database (Section 5.2)?
 3. How can incremental requests to an interface miss records (Section 5.3)?
-4. What rules distinguish the layers from landing to modelled data (Section 5.4)?
+4. What rules distinguish the layers from landing to modeled data (Section 5.4)?
 5. Which two changes closed the gap in consent records (Section 5.6)?
 
 ## 5.8 Further Reading
 
 - Reis, J. and Housley, M. *Fundamentals of Data Engineering*, Chapter 7. O'Reilly Media, 2022.
-- Kleppmann, M. *Designing Data-Intensive Applications*, Chapters 10 and 11. O'Reilly Media, 2017.
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
+  2026.
 - Kreps, J. "The Log: What Every Software Engineer Should Know about Real-Time Data's Unifying
   Abstraction". LinkedIn Engineering, 2013.
 - Das, S. et al. "All Aboard the Databus! LinkedIn's Scalable Consistent Change Data Capture
@@ -807,7 +808,7 @@ overlap.
 - Andreakis, A. and Papapanagiotou, I. "DBLog: A Watermark Based Change-Data-Capture Framework".
   arXiv 2010.12597, 2020.
 - Richardson, C. *Microservices Patterns*. Manning, 2018.
-- Red Hat. *Debezium Documentation*. debezium.io.
+- Debezium project (Commonhaus Foundation). *Debezium Documentation*. debezium.io.
 - Apache Software Foundation. *Kafka Connect*. kafka.apache.org.
 - Airbyte. *Airbyte Documentation*. docs.airbyte.com.
 - dltHub. *dlt Documentation*. dlthub.com/docs.

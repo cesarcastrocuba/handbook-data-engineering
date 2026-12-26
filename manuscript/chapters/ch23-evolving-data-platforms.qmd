@@ -142,8 +142,8 @@ behind.
 **Example.** The retailer's migration of 46 Hadoop jobs to the lakehouse started with an inventory.
 Lineage and access logs showed that 14 jobs fed outputs nobody had read in a year. They were retired
 after notice. Twenty-two were rehosted by translating their queries to the lakehouse engine. Ten
-were rebuilt, because their logic duplicated rules already in the modelled core. Parallel running
-for one month found 31 differences. Nineteen were bugs in the old jobs, documented and accepted by
+were rebuilt, because their logic duplicated rules already in the modeled core. Parallel running for
+one month found 31 differences. Nineteen were bugs in the old jobs, documented and accepted by
 owners. Twelve were translation errors, fixed before cut-over.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
@@ -441,7 +441,7 @@ evolve.
 
 **What it includes.** Software engineering basics: version control, testing, review, delivery. SQL
 and one general language, often Python. Distributed processing and streaming concepts. Data
-modelling. Privacy and security in code. Cost awareness. Working with AI agents: giving context,
+modeling. Privacy and security in code. Cost awareness. Working with AI agents: giving context,
 reviewing output, setting guardrails. Communication with business owners. Depth in some areas,
 breadth in all.
 
@@ -723,9 +723,9 @@ compute. Review of agent translations found errors in about one in seven jobs, m
 handling and null semantics. All were caught by equivalence checks before cut-over. The tool was
 switched off on a Sunday in the sixteenth month. On Monday, no consumer noticed anything.
 
-**Failure scenario.** Two months after switch-off, a partner reported that a monthly file had not
+**Failure scenario.** Two months after switch-off, a partner reported that an annual file had not
 arrived. The file was produced by a job that ran only once a year, in January, for an annual rebate
-statement. It had been in the inventory, but its last read output was eleven months old. The
+statement. It had been in the inventory, but its last read output was thirteen months old. The
 one-year usage window had just missed it, and it was retired as unused. Nobody in the business had
 been asked, because no read had been recorded.
 

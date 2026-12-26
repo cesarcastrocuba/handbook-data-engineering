@@ -196,9 +196,9 @@
       "styled_source_sha256": "9ab83267bbaae14998a43402047453b9a757f4bd490f8f84ae95f7debdab4d7e"
     },
     "ch07-retailer-nine-hours": {
-      "png_sha256": "29b41ec9abefa397b48c7733fc9a63d3f874e8c90d2a3ed04d3ae7f073f80010",
-      "source_sha256": "cd4e609ca30976bfcf58633c21813b3c4cc267385e2cd59d393b5276b3c237ba",
-      "styled_source_sha256": "5c9b5ed7a35ae9b1df3bcdc796aa5ec1086cb96618864fcf210cb9a16a0a1dc6"
+      "png_sha256": "55541c492073d82eec822d3edbda7ece764d1fba4ca4a4136e7028c241f039b4",
+      "source_sha256": "dbd50896fc8c9c41c2971b10106973697af5a11972bb289e50acb12dac2dce66",
+      "styled_source_sha256": "d4215b6719ef847f4b345805e11f0b0764e41a682749823a037af4f20d5aa917"
     },
     "ch07-skew": {
       "png_sha256": "e34fb547e3a3f95a0ae8ed0d5281a51a22159f4fdcafb926b50b26942dea93a2",
@@ -431,24 +431,24 @@
       "styled_source_sha256": "72b3f1023b40d0b2a8c3759120cf6c91e53151371d23079f185db0d0b8f1b175"
     },
     "ch15-retailer-metrics": {
-      "png_sha256": "b88304357b0373a3daa0486563248f1864810cbfae54ad8fe85eb810644e4dd6",
-      "source_sha256": "d5b0811e1ce6562ae5c2b91b8695a839dc732733c6058d19f01c4130878674a1",
-      "styled_source_sha256": "2289abc3583e8a22cdccaf4a1b389adad9ad453b71181fd01ddcb1776a09e116"
+      "png_sha256": "ab5fefe88494699dd9ebd7be635ddcd4d3580ca0f617d835f6415614cf8ee7cc",
+      "source_sha256": "1f8adc432b6b4f298e1543b2114add8be27b927a536c2f108aa394f87bd45f84",
+      "styled_source_sha256": "076e2f7444c680036bd55daf767697adccec61053708a457ed9c6981ffef300b"
     },
     "ch15-reverse": {
-      "png_sha256": "f3b8fa0a945fe8ccf34a5bb45a2db0939ce035f49f7310b10da13c0280678a65",
-      "source_sha256": "645986ba706c602bb6d0c27fcf0422cba3ce318f8f79753bb8b22a8e02873909",
-      "styled_source_sha256": "38479c6b4f43ca2e9db77f9c72b5ff62af236343359de478e843ad3042a53ac2"
+      "png_sha256": "6d74a92b116861c7202c5d0fe7babb89dca460c5adddc7034456d43ef04f29aa",
+      "source_sha256": "3609865ea849107b37f1ac2df3876c3b1c33264f2f4d46f555601a3c2214c14d",
+      "styled_source_sha256": "82100fe5853b80e0c736579e481088173eef858d608b1574fc2585f0121602a9"
     },
     "ch15-semantic": {
-      "png_sha256": "0c96aa2fabfcef528bec9f9daf3a59413d792bdef6086ff105b0b642b29181b2",
-      "source_sha256": "1febcf9b0496378b45c7743442be47f7c69ce149b621c691c3212f2ac98d41d0",
-      "styled_source_sha256": "40f4a8834df284a870927327c6cb6a2d60aac52c7ed776b73d1d6d4a76fceb83"
+      "png_sha256": "442b5b55d315ebfb384684754337147b34ecba303189e43bd3b4fd711316e820",
+      "source_sha256": "6b69945ca39ff434af95f29051546ba74b3b0e0812cc0fd1f1dd9c40fc197e6a",
+      "styled_source_sha256": "301b159fbd4e0dd21bd43f6b7f5ff0e7ec4f93feb1e09714ef9695f45a26dde9"
     },
     "ch15-serving": {
-      "png_sha256": "813d4dc5ee8c084cb468b51e3ea18180e358bc283555b3b3c9e3085b1959e964",
-      "source_sha256": "d436b67fafb088c4c38c5a1eb6aaa3740aca6e331a5582f0fa3b6142537a8fad",
-      "styled_source_sha256": "e86d1eb6bec4859043ece1821af7b2c7641aa42757828e67366c2d79dde6d43e"
+      "png_sha256": "ecd98581635a5370846510be4e45ecefc8b67f9ed9029c67d0ba4d7ca9b1fb98",
+      "source_sha256": "08d9d96f7c595dd17ae65544f7c0f7711ca0c73a44e28fbc874759f8de258d0c",
+      "styled_source_sha256": "ad492b885fa8d4014eb07b7772bac498395752240611d604a2755fe02889c68f"
     },
     "ch16-detect": {
       "png_sha256": "1fad4dd31f2b7386b83aa59b872a4d20ca24120e3cbbdc8b7a8c6ccd0fb311b8",
@@ -581,9 +581,9 @@
       "styled_source_sha256": "726af3b343e136a83243fa3de5fce4f4e99ad228cfe146fe8f01244de9148bc5"
     },
     "ch20-labels": {
-      "png_sha256": "db19fcbd59ef50833e1046d6ca59d08483b4ff7890f3fb7858875b3dd73e30c0",
-      "source_sha256": "231946bb984575f061198f61b158ea4e367d863e342b9894071cc355a84e6810",
-      "styled_source_sha256": "bfb541925b32db8e9596afc08e1cfb390b5c196ffb9f2306c8845c1641b5575c"
+      "png_sha256": "b0da784a28d1ba4dae17f3cd3d7428c03522bbc1839316dd28aa738eca0fdf9e",
+      "source_sha256": "7c09167cabe5b942722a2c9ff57403607cc92a2945ad8f6802d11b878974b4f2",
+      "styled_source_sha256": "9b427a8a2d8bd3c7d22621ebb11f0196642400066eb29affd249d8526a9f08f3"
     },
     "ch20-retailer-forecast": {
       "png_sha256": "e16c0d4965e7f578919193f34ed0a8ad2453e4321172ac66abc897e780be33e4",

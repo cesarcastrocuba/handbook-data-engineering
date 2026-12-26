@@ -509,7 +509,9 @@ to reduce rewrites.
 
 **Why it is needed.** A delete in an open table first hides the row; old files still contain it.
 Until snapshots expire, time travel can bring it back. A deletion is complete only when maintenance
-has removed those files. The retention period must fit within the legal deadline.
+has removed those files. The snapshot retention of personal tables must fit within the legal
+deadline. Their longer recovery window, required by Chapter 18, comes from table-level backups that
+expire on their own schedule, with deletions re-applied after any restore.
 
 ### 16.4.4 Deleting in Streams and Derived Data
 
@@ -571,11 +573,10 @@ can be told when and where deletion happened.
 | Operational tools | Delete through tool interface | Tool confirms |
 | Backups | Expire by retention; re-apply after restore | Retention passes |
 
-**Example.** The retailer's first audit of deletion picked 20 erased customers at random. Fourteen
-still appeared somewhere in the lakehouse. Most cases were derived tables built before lineage
-existed. Two were in a marketing tool fed by a weekly file. The team built the orchestrator, added
-deletion hooks to products and limited time travel on personal tables to 7 days. A second audit, six
-months later, found none of 20 sampled customers in any data set.
+**Example.** The retailer's deletion orchestrator sends each request to 23 deletion hooks. Each hook
+returns a receipt with the data set, the rows removed and the time. A request closes only when every
+hook has answered and maintenance has removed the old files. A receipt missing after three days
+pages the owning team. Auditors receive the receipts, never the customers' data.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Deleting rows but keeping history. A delete in an open table hides the row while snapshots still
@@ -811,7 +812,7 @@ rejoins the present.
 - European Union. Regulation (EU) 2016/679 (General Data Protection Regulation), Articles 4, 12 and
   17.
 - Dworkin, M. *Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving
-  Encryption*. NIST Special Publication 800-38G, 2016.
+  Encryption*. NIST Special Publication 800-38G, 2016, and Rev. 1 second public draft, 2025.
 - Sweeney, L. "k-Anonymity: A Model for Protecting Privacy". *International Journal of Uncertainty,
   Fuzziness and Knowledge-Based Systems* 10(5), 2002.
 - Narayanan, A. and Shmatikov, V. "Robust De-anonymization of Large Sparse Datasets". *IEEE

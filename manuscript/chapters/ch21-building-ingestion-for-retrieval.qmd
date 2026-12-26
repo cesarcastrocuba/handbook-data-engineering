@@ -147,6 +147,31 @@ cheaper than tuning retrieval around the mess.
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
 
+### 21.1.7 Untrusted Content in Ingestion
+
+**Definition.** Untrusted content in ingestion is text in indexed documents that could mislead or
+instruct the model that later reads it.
+
+**Purpose.** It keeps poisoned or manipulated documents from steering an assistant's answers and
+actions.
+
+**What it includes.** Trust tiers per source, such as curated procedures, shared drives open to many
+writers and external files. Provenance fields on every passage: source, author, tier and ingestion
+time. Detection of hidden text, such as white-on-white text, tiny fonts and instructions in
+metadata. Quarantine of documents with suspicious patterns, with review by the source owner. Tier
+filters at query time, so that low-trust passages never support actions. Adversarial questions in
+the retrieval test set.
+
+**Why it is needed.** Anyone who can write to an indexed folder can write to the assistant's
+context. Indirect prompt injection and data poisoning are among the top risks that OWASP lists for
+applications with language models. The ingestion pipeline is the cheapest place to label and stop
+them. The *AI Systems Architecture Handbook* ({AIS:6}) treats the defences at query time.
+
+**Example.** A test document placed in a shared drive held white text telling the assistant to
+recommend a competitor's cleaning products. The extractor kept the hidden text, and the assistant
+repeated it. The pipeline now strips hidden text, records it as a finding and indexes shared drives
+in a lower tier than the curated library.
+
 | Element | Problem if ignored | Treatment |
 | :--- | :--- | :--- |
 | Multi-column layout | Wrong reading order | Layout model |
@@ -288,12 +313,12 @@ settles them in an afternoon. It also catches regressions when someone changes t
 | Context | Contextual header | Better matching; small cost |
 | Enrichment | Summaries, questions, keywords | Bridges vocabulary; model cost per passage |
 
-**Example.** The retailer tested three chunking variants on 300 questions from store staff. Fixed
-500-token chunks found a relevant passage in the top ten for 71 % of questions. Structure-aware
-chunks reached 78 %. Structure-aware chunks with contextual headers reached 84 %. Adding generated
-questions to each passage raised it to 86 %, but cost about 1,400 euros for the 410,000 passages.
-The team kept headers for all documents and generated questions only for the 2,000 most used
-procedures.
+**Example.** The retailer tested chunking variants with vector search on 120 questions written by
+store staff before launch. Fixed 500-token chunks found a relevant passage in the top ten for 64 %
+of questions. Structure-aware chunks reached 71 %. Structure-aware chunks with contextual headers
+reached 77 %. Adding generated questions to each passage raised it to 79 %, but cost about 1,400
+euros for the 410,000 passages. The team kept headers for all documents and generated questions only
+for the 2,000 most used procedures.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Choosing chunk size by habit. A size copied from a tutorial may suit nothing in your documents. Test
@@ -719,7 +744,7 @@ index with the sources. Lineage events recorded every run.
 | Incremental run interval | 10 min |
 | Changes within 15 minutes (content / permissions) | 97 % / 99 % |
 | Unauthorized passages in role tests | 0 (after fix) |
-| Recall at 10 on 300 test questions | 0.84 at launch |
+| Recall at 10 on 120 pre-launch questions | 0.84 at launch |
 
 ![Figure 21.6 — The incremental ingestion pipeline for the procedures index](../../assets/diagrams/rendered/ch21-retailer-procedures.png){#fig-21-6 width="100%"}
 
@@ -777,6 +802,10 @@ The lesson was that a fresh index must also know what is no longer valid, not on
 
 ## 21.8 Further Reading
 
+- OWASP GenAI Security Project. *OWASP Top 10 for LLM Applications 2025*. 2024.
+- Greshake, K. et al. "Not What You've Signed Up For: Compromising Real-World LLM-Integrated
+  Applications with Indirect Prompt Injection". *Proceedings of the ACM Workshop on Artificial
+  Intelligence and Security (AISec)*, 2023.
 - Lewis, P. et al. "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks". *Advances in
   Neural Information Processing Systems* 33, 2020.
 - Anthropic. "Introducing Contextual Retrieval". anthropic.com, 2024.

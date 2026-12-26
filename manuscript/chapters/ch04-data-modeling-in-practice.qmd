@@ -116,14 +116,14 @@ arrives after its period was loaded.
 
 **Purpose.** Handling it explicitly keeps facts complete and dimensions correct.
 
-**What it includes.** A sale of a new product may arrive before the product appears in the catalogue
+**What it includes.** A sale of a new product may arrive before the product appears in the catalog
 feed. The fact then points to an "inferred" dimension member with only the natural key filled in.
 When the product record arrives, the inferred row is completed, not duplicated. Late facts are
 written into their own date partition, which is rebuilt or merged. Each case needs a counter, so
 that the team sees how often it happens and how long rows stay inferred.
 
 **Why it is needed.** Dropping facts with missing dimensions loses revenue in reports. Assigning
-them silently to "unknown" forever hides real problems in the catalogue feed. Inferred members with
+them silently to "unknown" forever hides real problems in the catalog feed. Inferred members with
 monitoring keep the facts and expose the gap.
 
 ### 4.1.6 Conformed Dimensions across Domains
@@ -243,6 +243,9 @@ FROM stg_store s
 LEFT JOIN dim_store d ON d.store_nk = s.store_nk AND d.is_current
 WHERE d.store_nk IS NULL;
 ```
+
+The initial load gives each store's first version a valid_from of 1900-01-01, or the source's
+effective date. Older facts then also find a version.
 
 **Why it is needed.** Hand-written type 2 logic often works on the first load. It fails on the first
 rerun, when the same change is applied twice. A load that is idempotent, with tests on intervals,
@@ -450,9 +453,10 @@ Marts serve people. Keeping the two apart lets each be designed for its audience
 
 **Example.** The acquired chain brought about 1.4 million customer accounts from its own systems.
 Many customers existed in both. The retailer's team loaded both customer sources into one customer
-hub keyed by normalized e-mail, with one satellite per source. Rules for which source won were
-applied in the Business Vault. When the rules changed twice in four months, only the mart was
-rebuilt. The raw vault stayed untouched.
+hub keyed by loyalty number, with one satellite per source. Accounts without a loyalty number were
+matched on normalized e-mail as an attribute, never as the key, because e-mails change and are
+personal data. Rules for which source won were applied in the Business Vault. When the rules changed
+twice in four months, only the mart was rebuilt. The raw vault stayed untouched.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Database keys as business keys. Loading internal identifiers into hubs is easy and wrong. Each

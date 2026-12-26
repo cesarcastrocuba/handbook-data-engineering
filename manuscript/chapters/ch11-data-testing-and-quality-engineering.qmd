@@ -765,13 +765,12 @@ beginning.
 - Redman, T. C. *Data Driven: Profiting from Your Most Important Business Asset*. Harvard Business
   Press, 2008.
 - Breck, E. et al. "Data Validation for Machine Learning". *Proceedings of SysML*, 2019.
-- Great Expectations documentation, "Expectations". greatexpectations.io.
 - Amazon Web Services Labs. *Deequ*. github.com/awslabs/deequ.
 - Great Expectations. *GX Core Documentation*. docs.greatexpectations.io.
 - Union.ai. *Pandera Documentation*. pandera.readthedocs.io.
 - Soda. *Soda Core and Soda Cloud Documentation*. docs.soda.io.
 - dbt Labs. *Data Tests*. docs.getdbt.com.
-- SQLMesh project. *SQLMesh Audits*. github.com/SQLMesh/sqlmesh.
+- SQLMesh project. *SQLMesh*. Linux Foundation. github.com/SQLMesh/sqlmesh.
 - Anomalo. *Product Documentation*. anomalo.com.
 - Bigeye. *Documentation*. docs.bigeye.com.
 - Monte Carlo. *Documentation*. docs.getmontecarlo.com.

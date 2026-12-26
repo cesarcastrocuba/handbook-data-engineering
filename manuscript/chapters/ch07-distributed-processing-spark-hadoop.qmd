@@ -683,7 +683,7 @@ Archive what retention requires. Delete the rest according to policy, with evide
 before disposal, following the sanitization rules that the *Security Architecture Handbook*
 describes ({SEC:16.4}). Update the inventory and catalog.
 
-**Why it is needed.** Clusters "turned off" but not retired keep data on disks in a data centre.
+**Why it is needed.** Clusters "turned off" but not retired keep data on disks in a data center.
 Some are turned back on years later by someone who needed one old table. Retirement with evidence
 closes the chapter.
 
@@ -728,13 +728,13 @@ recommendations. Its compute cost was about 140,000 euros a year.
 
 **Outcome.** The stage view showed one stage taking seven of the nine hours, and within it one task.
 The online channel was represented as a single "store" in the sales data. Online receipts were far
-larger, and the online store had about 28 % of all lines. The self-join by store and receipt put
-almost all online data into one partition.
+larger, and the online store had about 28 % of all lines. The job built product pairs with a window
+partitioned by store, which put almost all online data into one partition.
 
 | Change | Effect on runtime |
 | :--- | :--- |
 | Filter lines to products sold at least 20 times in the period | 9 h to 6 h 40 min |
-| Salt the online store's receipts across 64 partitions | 6 h 40 min to 1 h 30 min |
+| Salt the online store's rows across 64 partitions, in two aggregation steps | 6 h 40 min to 1 h 30 min |
 | Broadcast the small product filter table | 1 h 30 min to 1 h 10 min |
 | Enable adaptive execution, remove copied settings | 1 h 10 min to 50 min |
 
@@ -751,9 +751,9 @@ configuration with the template's. Adaptive execution was still on, but the salt
 configuration, and the new file did not have it. The code used a default of one, which meant no
 salting at all.
 
-Adaptive execution could not save the job, because the skew sat in an aggregation over a window
-function, a case it does not split. For four nights, recommendations were late. Nobody alerted,
-because the job did not fail. It only finished late, and the app silently kept the old data.
+Adaptive execution could not save the job, because the skew sat in the window partitioned by store,
+a case it does not split. For four nights, recommendations were late. Nobody alerted, because the
+job did not fail. It only finished late, and the app silently kept the old data.
 
 The team took three steps. The salt count moved from configuration into code. A test runs the job on
 a sample containing a heavy key and checks the maximum task input. The job got a runtime alert at

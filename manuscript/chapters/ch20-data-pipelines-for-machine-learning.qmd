@@ -12,7 +12,7 @@ data a model receives. Data scientists design the model. Data engineers build th
 make it work day after day. The *AI Systems Architecture Handbook* ({AIS:5}) designs data for AI
 systems at the solution level. The *AI Software Engineering Handbook* treats the code of AI
 applications. This chapter covers the pipelines underneath: feature pipelines, feature stores in
-code, versioning of training data, labelling and annotation, and monitoring of model data. It closes
+code, versioning of training data, labeling and annotation, and monitoring of model data. It closes
 with the features for the retailer's fresh-food forecast, which worked in training and failed in the
 stores.
 
@@ -436,12 +436,12 @@ Decide how training data is versioned.
 | Full copies of training sets | Small sets, strict audit needs | Simplest to reason about; storage cost |
 :::
 
-## 20.4 Labelling and Annotation {#sec-labelling-and-annotation}
+## 20.4 Labeling and Annotation {#sec-labeling-and-annotation}
 
-Supervised models learn from labelled examples. Labels are data, and their pipelines need the same
+Supervised models learn from labeled examples. Labels are data, and their pipelines need the same
 care as any other.
 
-![Figure 20.4 — A labelling pipeline with quality checks and feedback](../../assets/diagrams/rendered/ch20-labels.png){#fig-20-4 width="100%"}
+![Figure 20.4 — A labeling pipeline with quality checks and feedback](../../assets/diagrams/rendered/ch20-labels.png){#fig-20-4 width="100%"}
 
 ### 20.4.1 Sources of Labels
 
@@ -471,8 +471,8 @@ ambiguous cases. A process for raising questions and updating guidelines. Versio
 linked to the labels produced under each version. Training for annotators with a test set.
 
 **Why it is needed.** Two annotators without guidelines will disagree on many examples. The model
-learns their disagreement. Clear guidelines, updated as cases arise, turn labelling into a
-repeatable process.
+learns their disagreement. Clear guidelines, updated as cases arise, turn labeling into a repeatable
+process.
 
 ### 20.4.3 Label Quality
 
@@ -485,9 +485,9 @@ as Cohen's kappa. Review of a sample by experts. Gold examples with known labels
 annotation work. Detection of suspicious labels with models that flag disagreement. Correction loops
 that fix labels and record changes.
 
-**Why it is needed.** Suppose 15 % of the labels are wrong. The model then cannot be more than 85 %
-right on that task, however good its architecture. Measuring label quality tells the team where
-effort pays off.
+**Why it is needed.** Suppose 15 % of the evaluation labels are wrong. Measured accuracy is then
+capped near 85 %, whatever the model's true quality, and noisy training labels limit what it can
+learn. Measuring label quality tells the team where effort pays off.
 
 ### 20.4.4 Active Learning and Sampling
 
@@ -500,7 +500,7 @@ examples the model is least sure about. Diversity sampling: cover different regi
 Samples of rare cases, such as unusual products. Balance between active learning for training and
 random samples for evaluation.
 
-**Why it is needed.** Labelling a million random examples spends most effort on easy cases the model
+**Why it is needed.** Labeling a million random examples spends most effort on easy cases the model
 already gets right. Choosing examples carefully gets the same improvement for a fraction of the
 cost.
 
@@ -509,7 +509,7 @@ cost.
 **Definition.** Annotation with language models is the use of large models to propose or produce
 labels, with human review.
 
-**Purpose.** It speeds up labelling while keeping humans responsible for quality.
+**Purpose.** It speeds up labeling while keeping humans responsible for quality.
 
 **What it includes.** Models that classify text, extract fields or tag images under the same
 guidelines as people. Human review of model labels, fully for samples and spot checks for volume.
@@ -543,7 +543,7 @@ produced them.
 | :--- | :--- | :--- |
 | Open-source annotation tools | CVAT, Label Studio | Run in house; text, image and audio tasks; workforce is yours |
 | Annotation platforms and services | Labelbox, Scale AI, SuperAnnotate | Tools plus managed workforces; data processed by the vendor |
-| Labelling in cloud ML platforms | Amazon SageMaker Ground Truth, Azure Machine Learning data labeling | Integrated with that platform's training; less portable |
+| Labeling in cloud ML platforms | Amazon SageMaker Ground Truth, Azure Machine Learning data labeling | Integrated with that platform's training; less portable |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -739,11 +739,12 @@ the stores, error was 30 %, almost no better than before.
 
 **Outcome.** The team logged the features served to the model for every prediction for a week. It
 compared them with offline values for the same products, stores and dates. Most features matched.
-One did not: "sales in the last week". Training computed it from the offline store, by calendar week
-from Monday to Sunday. The serving path computed it in the ordering application, as the last seven
-days up to yesterday. On Tuesdays the two values were close; on Fridays they differed by up to a
-third. The team moved the feature into the feature store with one definition, the last seven days,
-used by both training and serving. It retrained the model on that definition.
+One did not: "sales in the last week". The ordering application had been built before the shared
+feature module existed, and nobody had moved it over. Training computed it from the offline store,
+by calendar week from Monday to Sunday. The serving path computed it in the ordering application, as
+the last seven days up to yesterday. On Tuesdays the two values were close; on Fridays they differed
+by up to a third. The team moved the feature into the feature store with one definition, the last
+seven days, used by both training and serving. It retrained the model on that definition.
 
 | Measure | Offline, before fix | Stores, before fix | Stores, after fix |
 | :--- | :--- | :--- | :--- |
@@ -779,7 +780,8 @@ but only monitoring of outcomes by segment shows when the world itself has moved
 - [ ] Served features are logged and compared with offline values to measure skew.
 - [ ] Every model version records the versions of its code, data, features, labels and evaluation
   sets.
-- [ ] Snapshots used for training are exempt from expiry while the model is deployed.
+- [ ] Snapshots used for training are exempt from expiry while the model is deployed; erasures
+  trigger a rebuild or a recorded exception.
 - [ ] Labels follow written guidelines, and their agreement is measured.
 - [ ] Labels from language models are reviewed on samples and marked as such.
 - [ ] Inputs, predictions and outcomes are monitored, with breakdowns by segment.

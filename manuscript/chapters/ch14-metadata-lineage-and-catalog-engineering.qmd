@@ -522,9 +522,10 @@ confidential, from input columns to the output columns derived from them.
 **Purpose.** It keeps protection on data as it is transformed and copied.
 
 **What it includes.** Rules for each kind of dependency: a copy inherits the tag; a transformation
-usually inherits it; an aggregation above a threshold may remove it; a filter does not pass it.
-Suggestions to owners rather than silent changes, for cases that need judgment. Review of propagated
-tags in pull requests. Integration with policy engines that apply masking by tag.
+usually inherits it; an aggregation above a threshold may remove it; a filter or join passes a
+weaker tag, because it still reveals something about the person. Suggestions to owners rather than
+silent changes, for cases that need judgment. Review of propagated tags in pull requests.
+Integration with policy engines that apply masking by tag.
 
 **Why it is needed.** A date of birth copied into a new table without its tag loses its protection.
 Propagation through column lineage catches such copies automatically. It also finds derived fields,
@@ -797,8 +798,8 @@ the gaps need their own list.
 - Ikeda, R. and Widom, J. "Data Lineage: A Survey". Stanford InfoLab Technical Report, 2009.
 - Halevy, A. et al. "Goods: Organizing Google's Datasets". *Proceedings of SIGMOD*, 2016.
 - Strengholt, P. *Data Management at Scale*, 2nd ed. O'Reilly Media, 2023.
-- DAMA International. *DAMA-DMBOK: Data Management Body of Knowledge*, 2nd ed. Technics
-  Publications, 2017.
+- DAMA International. *DAMA-DMBOK: Data Management Body of Knowledge*, 2nd ed., revised. Technics
+  Publications, 2024.
 - Model Context Protocol specification. modelcontextprotocol.io.
 - Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly Media, 2022.
 - Apache Software Foundation. *Apache Atlas*. atlas.apache.org.
@@ -809,7 +810,7 @@ the gaps need their own list.
 - Atlan. *Documentation*. docs.atlan.com.
 - Collibra. *Collibra Platform Documentation*. productresources.collibra.com.
 - Amazon Web Services. *AWS Glue Data Catalog*. docs.aws.amazon.com.
-- Databricks. *What is Unity Catalog?*. docs.databricks.com.
+- Databricks. *Unity Catalog*. docs.databricks.com.
 - Google Cloud. *Knowledge Catalog Overview*. docs.cloud.google.com.
 - Microsoft. *Microsoft Purview Unified Catalog*. learn.microsoft.com.
 - Snowflake. *Snowflake Horizon Catalog*. docs.snowflake.com.

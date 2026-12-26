@@ -535,7 +535,7 @@ tools can read it.
 
 **What it includes.** Declarative files in YAML or JSON with sections for schema, quality, service
 levels and ownership. Open standards maintained by foundations, which define the sections and their
-fields. Extensions for company-specific attributes, such as cost centre. Schema languages for
+fields. Extensions for company-specific attributes, such as cost center. Schema languages for
 events, such as Avro or Protobuf, referenced from the contract. A choice of one format across the
 company.
 
@@ -688,9 +688,9 @@ the schema, and no consumer declaration failed. Margin figures shifted by about 
 that had the new release. A finance analyst found it during a monthly reconciliation. The contract
 had defined discount amounts but not their rounding. The team added rounding rules to the semantics
 of every amount and a reconciliation check between the sales events and the point-of-sale daily
-totals. The rounding change was then republished as a minor version with notice, since consumers
-could adapt within a week. The lesson was that the semantic part of a contract is never finished;
-each incident shows what it still leaves unsaid.
+totals. The rounding change was then republished as a new major version beside the old one, as the
+contract requires for a change of meaning. The lesson was that the semantic part of a contract is
+never finished; each incident shows what it still leaves unsaid.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Data Contracts in Code"}
 - [ ] Each contract states schema, grain, owner, freshness and classification at least.
@@ -731,7 +731,8 @@ each incident shows what it still leaves unsaid.
 - Bitol project. *Open Data Contract Standard*, version 3. Linux Foundation AI & Data.
 - Robinson, I. "Consumer-Driven Contracts: A Service Evolution Pattern". martinfowler.com, 2006.
 - Sato, D. "Parallel Change". martinfowler.com, 2014.
-- Kleppmann, M. *Designing Data-Intensive Applications*. O'Reilly Media, 2017.
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
+  2026.
 - Dehghani, Z. *Data Mesh: Delivering Data-Driven Value at Scale*. O'Reilly Media, 2022.
 - Preston-Werner, T. *Semantic Versioning 2.0.0*. semver.org.
 - Data Contract CLI. *Documentation*. cli.datacontract.com.
@@ -740,4 +741,4 @@ each incident shows what it still leaves unsaid.
 - Amazon Web Services. *AWS Glue Schema Registry*. docs.aws.amazon.com.
 - Microsoft. *Azure Schema Registry in Azure Event Hubs*. learn.microsoft.com.
 - Confluent. *Schema Registry Documentation*. docs.confluent.io.
-- SQLMesh project. *SQLMesh Audits*. github.com/SQLMesh/sqlmesh.
+- SQLMesh project. *SQLMesh*. Linux Foundation. github.com/SQLMesh/sqlmesh.

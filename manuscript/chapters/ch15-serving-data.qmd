@@ -34,7 +34,7 @@ code. Two definitions of one metric will eventually produce two numbers.
 A serving layer is the store and interface from which consumers read. Different access patterns need
 different layers.
 
-![Figure 15.1 — Serving layers by access pattern, all fed from the modelled core](../../assets/diagrams/rendered/ch15-serving.png){#fig-15-1 width="100%"}
+![Figure 15.1 — Serving layers by access pattern, all fed from the modeled core](../../assets/diagrams/rendered/ch15-serving.png){#fig-15-1 width="100%"}
 
 ### 15.1.1 Access Patterns
 
@@ -46,7 +46,7 @@ latency and concurrency.
 **What it includes.** Scans and aggregates over large ranges, typical of reports and analysis.
 Lookups of single records by key, typical of applications. Fresh aggregates with many concurrent
 users, typical of operational dashboards and user-facing analytics. Text and similarity search,
-typical of catalogues and assistants. Bulk exports to tools. Each pattern is written down with
+typical of catalogs and assistants. Bulk exports to tools. Each pattern is written down with
 numbers: rows per query, answers per second, latency at the 95th percentile.
 
 **Why it is needed.** Engines are built for patterns. An analytical engine scans a billion rows well
@@ -55,13 +55,13 @@ pattern produces a system that works in tests and fails at peak.
 
 ### 15.1.2 The Analytical Layer
 
-**Definition.** The analytical layer serves scans and aggregates over modelled tables to analysts,
+**Definition.** The analytical layer serves scans and aggregates over modeled tables to analysts,
 reports and models.
 
 **Purpose.** It answers broad questions over large history at acceptable cost.
 
 **What it includes.** Warehouse or lakehouse engines over columnar tables, as Chapters 2 and 10
-describe. Modelled tables such as stars and wide tables from Chapter 4. Partitioning and clustering
+describe. Modeled tables such as stars and wide tables from Chapter 4. Partitioning and clustering
 for common filters. Materialized aggregates for frequent queries. Workload isolation so that heavy
 analysis does not slow scheduled reports. Concurrency limits and queues for peaks such as month-end.
 
@@ -76,11 +76,11 @@ to applications.
 
 **Purpose.** It lets applications use platform data without querying analytical engines.
 
-**What it includes.** Key-value or document stores, or relational databases, loaded from the
-modelled core. Keys chosen for the application's lookups, such as product and store. Loading by
-stream for freshness or by batch for daily data. Replication across zones for availability. Clear
-separation from the analytical layer, so that application load never competes with analysis. The
-*Data Architecture Handbook* compares the store families.
+**What it includes.** Key-value or document stores, or relational databases, loaded from the modeled
+core. Keys chosen for the application's lookups, such as product and store. Loading by stream for
+freshness or by batch for daily data. Replication across zones for availability. Clear separation
+from the analytical layer, so that application load never competes with analysis. The *Data
+Architecture Handbook* compares the store families.
 
 **Why it is needed.** An application calling an analytical engine for each page view will be slow
 and costly at peak. A low-latency copy built for its keys answers in milliseconds. The
@@ -107,7 +107,7 @@ stores fill that gap.
 **Definition.** Search and vector layers serve text, attribute and similarity queries over documents
 and records.
 
-**Purpose.** They support catalogue search, internal search and retrieval for assistants.
+**Purpose.** They support catalog search, internal search and retrieval for assistants.
 
 **What it includes.** Search engines with text indexes, facets and ranking. Vector indexes for
 similarity over embeddings. Hybrid queries that combine both. Loading from the core or from document
@@ -120,12 +120,12 @@ bending other stores to a job they do badly.
 ### 15.1.6 One Core, Many Layers
 
 **Definition.** One core, many layers is the principle that every serving layer is loaded from the
-same modelled data, not built separately from sources.
+same modeled data, not built separately from sources.
 
 **Purpose.** It keeps answers consistent across layers.
 
-**What it includes.** The modelled core in the lakehouse as the single place where business rules
-are applied. Each layer loaded by a pipeline that adds only what the layer needs, such as keys or
+**What it includes.** The modeled core in the lakehouse as the single place where business rules are
+applied. Each layer loaded by a pipeline that adds only what the layer needs, such as keys or
 indexes. Reconciliation between layers, such as counts and totals. Contracts per layer, as ports of
 a product in Chapter 13. Layers that can be rebuilt from the core.
 
@@ -311,24 +311,24 @@ Decide how an application reads platform data.
 
 ## 15.3 Reverse ETL {#sec-reverse-etl}
 
-Reverse ETL sends modelled data from the platform back into operational tools, so that the people
-who act on data see it where they work.
+Reverse ETL sends modeled data from the platform back into operational tools, so that the people who
+act on data see it where they work.
 
-![Figure 15.3 — Reverse ETL from the modelled core to operational tools](../../assets/diagrams/rendered/ch15-reverse.png){#fig-15-3 width="100%"}
+![Figure 15.3 — Reverse ETL from the modeled core to operational tools](../../assets/diagrams/rendered/ch15-reverse.png){#fig-15-3 width="100%"}
 
 ### 15.3.1 What Reverse ETL Does
 
-**Definition.** Reverse ETL is the synchronization of modelled data from the data platform into
+**Definition.** Reverse ETL is the synchronization of modeled data from the data platform into
 operational applications such as marketing, sales and service tools.
 
 **Purpose.** It puts the platform's insights into the tools where people act.
 
-**What it includes.** Sources: modelled tables such as customer segments, scores and product
+**What it includes.** Sources: modeled tables such as customer segments, scores and product
 attributes. Destinations: marketing automation, customer relationship management, support desks and
 advertising platforms. Mapping of fields to the destination's objects. Synchronization of changes
 only, by comparing with the last sent state. Monitoring of failures per record.
 
-**Why it is needed.** A churn score in the warehouse helps nobody if the contact centre cannot see
+**Why it is needed.** A churn score in the warehouse helps nobody if the contact center cannot see
 it during a call. Reverse ETL closes that gap. Without it, teams build fragile exports, or copy data
 by hand from reports into tools.
 
@@ -401,7 +401,7 @@ them, and syncing them by event wastes effort.
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Reverse ETL services | Census (Fivetran), Hightouch, RudderStack | Connectors to many tools, change detection, audiences; data passes through the service |
-| Customer data platforms reading the warehouse | Adobe Real-Time CDP, Salesforce Data Cloud, Twilio Segment | Profiles and activation inside a marketing suite; the platform holds a copy of profiles |
+| Customer data platforms reading the warehouse | Adobe Real-Time CDP, Salesforce Data 360, Twilio Segment | Profiles and activation inside a marketing suite; the platform holds a copy of profiles |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -432,7 +432,7 @@ Decide how data reaches an operational tool.
 
 | Option | Choose when | Consequences |
 | :--- | :--- | :--- |
-| Reverse ETL from modelled tables | Daily segments and scores | Simple and controlled; not real time |
+| Reverse ETL from modeled tables | Daily segments and scores | Simple and controlled; not real time |
 | Events from a product's stream port | Changes must act within seconds | Fresh; ordering and duplicates to handle |
 | Manual exports | Rare, one-off needs | Cheap to start; error-prone and unrecorded |
 :::
@@ -442,12 +442,12 @@ Decide how data reaches an operational tool.
 A metric defined in five reports will have five values. A semantic layer defines metrics once, in
 code, and lets every tool use the same definition.
 
-![Figure 15.4 — A semantic layer between modelled tables and every consumer](../../assets/diagrams/rendered/ch15-semantic.png){#fig-15-4 width="100%"}
+![Figure 15.4 — A semantic layer between modeled tables and every consumer](../../assets/diagrams/rendered/ch15-semantic.png){#fig-15-4 width="100%"}
 
 ### 15.4.1 What a Semantic Layer Holds
 
 **Definition.** A semantic layer is a model in code that defines business entities, dimensions and
-metrics over modelled tables and translates requests into queries.
+metrics over modeled tables and translates requests into queries.
 
 **Purpose.** It gives every tool one shared definition of each metric.
 
@@ -480,10 +480,14 @@ metrics:
     owner: finance-reporting
     description: >
       Value of items sold, after line and basket discounts,
-      before returns, excluding tax, in euros.
+      before returns, excluding tax, gift card sales
+      and deposit lines, in euros, by business date.
     type: sum
     measure: sales_lines.net_amount_eur
-    filter: "sales_lines.is_test_transaction = false"
+    filter: >
+      sales_lines.is_test_transaction = false
+      and sales_lines.is_gift_card = false
+      and sales_lines.is_deposit_line = false
     time_dimension: sales_lines.business_date
 ```
 
@@ -763,7 +767,7 @@ divergence only if adding to it is faster than working around it.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Serving Data"}
 - [ ] Each consumer's access pattern is written down with numbers before choosing a layer.
-- [ ] Every serving layer is loaded from one modelled core and reconciled with it.
+- [ ] Every serving layer is loaded from one modeled core and reconciled with it.
 - [ ] Applications and partners read through interfaces with limits and identity-based filters.
 - [ ] Assistants read data through narrow tools that apply the user's permissions.
 - [ ] Reverse ETL sends only fields allowed for the destination's purpose and filters by consent.
@@ -798,7 +802,8 @@ divergence only if adding to it is faster than working around it.
 ## 15.8 Further Reading
 
 - Kimball, R. and Ross, M. *The Data Warehouse Toolkit*, 3rd ed. Wiley, 2013.
-- Kleppmann, M. *Designing Data-Intensive Applications*. O'Reilly Media, 2017.
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
+  2026.
 - Fielding, R. T. *Architectural Styles and the Design of Network-based Software Architectures*. PhD
   thesis, University of California, Irvine, 2000.
 - GraphQL Foundation. *GraphQL Specification*. spec.graphql.org.
@@ -809,7 +814,8 @@ divergence only if adding to it is faster than working around it.
 - Apache Software Foundation. *Apache Pinot*. pinot.apache.org.
 - ClickHouse. *ClickHouse Documentation*. clickhouse.com.
 - StarRocks. *StarRocks Documentation*. docs.starrocks.io.
-- Amazon Web Services. *Amazon DynamoDB Developer Guide*. docs.aws.amazon.com.
+- Amazon Web Services. *Amazon DynamoDB Developer Guide: Best Practices for Designing and
+  Architecting*. docs.aws.amazon.com.
 - Microsoft. *Azure Cosmos DB Documentation*. learn.microsoft.com.
 - MongoDB. *MongoDB Manual*. mongodb.com/docs.
 - Redis. *Redis Documentation*. redis.io/docs.
@@ -823,7 +829,7 @@ divergence only if adding to it is faster than working around it.
 - Hightouch. *Documentation*. hightouch.com/docs.
 - RudderStack. *Reverse ETL*. rudderstack.com/docs.
 - Adobe. *Real-Time Customer Data Platform*. experienceleague.adobe.com.
-- Salesforce. *Data Cloud*. help.salesforce.com.
+- Salesforce. *Data 360*. help.salesforce.com.
 - Twilio. *Segment Documentation*. segment.com/docs.
 - AtScale. *Documentation*. documentation.atscale.com.
 - Cube. *Cube Documentation*. cube.dev/docs.

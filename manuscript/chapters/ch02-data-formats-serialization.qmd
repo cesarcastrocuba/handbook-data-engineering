@@ -246,10 +246,10 @@ zones. Different engines have historically interpreted some timestamp types diff
 timestamp written as local time and read as universal time shifts every sale by an hour. Neither
 raises an error. Both appear in a reconciliation weeks later.
 
-**Example.** The retailer's sales history in Parquet had 210,000 files for three years, most below 5
-megabytes. Planning a query took longer than running it. The data was compacted into files of about
-512 megabytes, sorted by store and date within each partition. Daily files dropped from about 190 to
-6. A typical store-level query read 3 % of the bytes it had read before.
+**Example.** The online division's clickstream table in Parquet had 210,000 files for three years,
+most below 5 megabytes. Planning a query took longer than running it. The data was compacted into
+files of about 512 megabytes, sorted by store and date within each partition. Daily files dropped
+from about 190 to 6. A typical store-level query read 3 % of the bytes it had read before.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Trusting the defaults. Writers choose row group sizes, encodings and timestamp types by default.
@@ -441,7 +441,7 @@ is recorded in the file, and readers must support it.
 
 | Codec | Speed | Ratio | Typical use |
 | :--- | :--- | :--- | :--- |
-| Snappy | Very fast | Moderate | Older defaults, hot data |
+| Snappy | Very fast | Moderate | Common default in many engines, hot data |
 | LZ4 | Very fast | Moderate | Streams, low latency |
 | gzip | Slow | Good | Compatibility, archives of text |
 | Zstandard | Tunable | Good to very good | Modern default for files and streams |
@@ -641,9 +641,10 @@ version, a period of parallel publishing and a retirement date.
 changes last. Ownership at the source moves the check to where the change is made.
 
 **Example.** A developer in the returns team renamed the field "reason" to "returnReason" in the
-returns event. The producer's build called the registry's compatibility check. It failed, because
-the field had no default and consumers required it. The developer added the new field, kept the old
-one for two releases and announced the change. Nothing broke.
+returns event. The producer's build called the registry's compatibility check. It failed under the
+backward rule, because the new field had no default, so readers with the new schema could not read
+old events. The developer added the new field, kept the old one for two releases and announced the
+change. Nothing broke.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Disabling compatibility to ship. Under pressure, teams switch a subject to "none" to publish a
@@ -679,8 +680,8 @@ data team had three weeks and could not change the till systems.
 | Parquet with Zstandard, partitioned by date, sorted by store and product | 4.2 GB | Chosen |
 
 **Outcome.** History was rewritten in the chosen layout. Raw files stayed in the raw zone for 13
-months, as required by the retention policy. The analysis table moved to an open table format so
-that compaction and sorting ran as maintenance.
+months, as required by the retention policy. The move of the analysis table to an open table format
+followed later, as Chapter 10 describes.
 
 | Measure | Before | After |
 | :--- | :--- | :--- |
@@ -688,7 +689,7 @@ that compaction and sorting ran as maintenance.
 | Typical month query | 12 min | 40 s |
 | Bytes read by typical query | 54 GB | 1.3 GB |
 | Daily files in the table | 220 | 4 |
-| Storage cost of the table per year | ~33,000 EUR | ~3,100 EUR |
+| Storage cost of the table per year | ~4,100 EUR | ~400 EUR |
 
 ![Figure 2.6 — From till files to compact columnar history, and the decimal that slipped](../../assets/diagrams/rendered/ch02-retailer-sales.png){#fig-2-6 width="100%"}
 
@@ -701,18 +702,19 @@ the general ledger. The new table was 1,184 euros lower over seven years. The di
 proportion, but finance did not accept unexplained differences of any size.
 
 The cause was the parser. Its first version had read amounts as floating-point numbers and converted
-them to decimals afterward. A value such as 2.675 became 2.67499999 before conversion, and was then
-rounded down. Across 6 billion lines, a fraction of a cent here and there added up. The old text
-table had kept amounts as strings, and the reporting tool had parsed them correctly.
+them to decimals afterward. A value such as 0.29 became 0.28999999 as a floating-point number, and
+the conversion truncated it to 0.28. Across 6 billion lines, a fraction of a cent here and there
+added up. The old text table had kept amounts as strings, and the reporting tool had parsed them
+correctly.
 
 The tests had compared sample rows by eye and checked row counts per day. They had not compared
 sums. The parser was changed to read amounts directly as decimals with precision 12 and scale 2. A
 new test compared the total amount per store and day between raw files and the table, to the cent.
-History was rewritten again in one night. The 1,184 euros reappeared, and the reconciliation matched
-to the cent for the first time in seven years. The old text table had been off as well, by 37 euros,
-through a different rounding in the reporting tool. The test now runs after every load. It caught a
-second problem three months later, when one store's new till firmware began writing amounts with
-three decimals.
+History was rewritten again over a weekend. The 1,184 euros reappeared, and the reconciliation
+matched to the cent for the first time in seven years. The old text table had been off as well, by
+37 euros, through a different rounding in the reporting tool. The test now runs after every load. It
+caught a second problem three months later, when one store's new till firmware began writing amounts
+with three decimals.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Data Formats and Serialization"}
 - [ ] Raw data is kept as received before any conversion.
