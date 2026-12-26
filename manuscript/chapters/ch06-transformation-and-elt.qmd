@@ -292,9 +292,9 @@ every model and macro. Criteria written down at the start keep the decision expl
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source frameworks | dbt Core, SQLMesh | Models as files; run anywhere; SQLMesh tracks model versions and state natively |
+| Open-source frameworks | dbt Core, SQLMesh | Models as files; run anywhere; SQLMesh, now hosted by the Linux Foundation, tracks model versions and state natively |
 | Managed or commercial platforms | Coalesce, dbt platform (dbt Labs), Matillion | Hosted development, scheduling and governance features; licences |
-| Declarative pipelines in data platforms | Dataform (Google Cloud), Dynamic Tables (Snowflake), Lakeflow Declarative Pipelines (Databricks) | Integrated with one platform's engine and catalog |
+| Declarative pipelines in data platforms | Dataform (Google Cloud), Dynamic Tables (Snowflake), Lakeflow Spark Declarative Pipelines (Databricks) | Integrated with one platform's engine and catalog |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -784,9 +784,9 @@ input, not only the main one.
 - Beck, K. *Test-Driven Development: By Example*. Addison-Wesley, 2002.
 - Nygard, M. "Documenting Architecture Decisions". Cognitect blog, 2011.
 - dbt Labs. *dbt Documentation*. docs.getdbt.com.
-- Tobiko Data. *SQLMesh Documentation*. sqlmesh.readthedocs.io.
+- SQLMesh project. *SQLMesh*. Linux Foundation. github.com/SQLMesh/sqlmesh.
 - Coalesce. *Coalesce Documentation*. docs.coalesce.io.
 - Matillion. *Matillion Documentation*. docs.matillion.com.
 - Google Cloud. *Dataform Documentation*. cloud.google.com.
 - Snowflake. *Dynamic Tables*. docs.snowflake.com.
-- Databricks. *Lakeflow Declarative Pipelines*. docs.databricks.com.
+- Databricks. *Lakeflow Spark Declarative Pipelines*. docs.databricks.com.

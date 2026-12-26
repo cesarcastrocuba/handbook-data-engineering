@@ -740,4 +740,4 @@ each incident shows what it still leaves unsaid.
 - Amazon Web Services. *AWS Glue Schema Registry*. docs.aws.amazon.com.
 - Microsoft. *Azure Schema Registry in Azure Event Hubs*. learn.microsoft.com.
 - Confluent. *Schema Registry Documentation*. docs.confluent.io.
-- Tobiko Data. *SQLMesh Audits*. sqlmesh.readthedocs.io.
+- SQLMesh project. *SQLMesh Audits*. github.com/SQLMesh/sqlmesh.

@@ -771,7 +771,7 @@ beginning.
 - Union.ai. *Pandera Documentation*. pandera.readthedocs.io.
 - Soda. *Soda Core and Soda Cloud Documentation*. docs.soda.io.
 - dbt Labs. *Data Tests*. docs.getdbt.com.
-- Tobiko Data. *SQLMesh Audits*. sqlmesh.readthedocs.io.
+- SQLMesh project. *SQLMesh Audits*. github.com/SQLMesh/sqlmesh.
 - Anomalo. *Product Documentation*. anomalo.com.
 - Bigeye. *Documentation*. docs.bigeye.com.
 - Monte Carlo. *Documentation*. docs.getmontecarlo.com.

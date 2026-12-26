@@ -140,7 +140,7 @@ as a recommendation.
 - Das, S. et al. "All Aboard the Databus! LinkedIn's Scalable Consistent Change Data Capture
   Platform". *Proceedings of ACM SoCC*, 2012.
 - Databricks. *Databricks Documentation*. docs.databricks.com.
-- Databricks. *Lakeflow Declarative Pipelines*. docs.databricks.com.
+- Databricks. *Lakeflow Spark Declarative Pipelines*. docs.databricks.com.
 - Databricks. *Unity Catalog*. docs.databricks.com.
 - dbt Labs. *dbt Documentation*. docs.getdbt.com.
 - Dean, J. and Ghemawat, S. "MapReduce: Simplified Data Processing on Large Clusters". *Proceedings
@@ -191,8 +191,8 @@ as a recommendation.
 - Shvachko, K. et al. "The Hadoop Distributed File System". *Proceedings of IEEE MSST*, 2010.
 - Snowflake. *Dynamic Tables*. docs.snowflake.com.
 - Snowflake. *Snowflake Open Catalog*. docs.snowflake.com.
+- SQLMesh project. *SQLMesh*. Linux Foundation. github.com/SQLMesh/sqlmesh.
 - Temporal Technologies. *Temporal Documentation*. docs.temporal.io.
-- Tobiko Data. *SQLMesh Documentation*. sqlmesh.readthedocs.io.
 - Unity Catalog. *Unity Catalog Open Source Documentation*. unitycatalog.io.
 - Vavilapalli, V. K. et al. "Apache Hadoop YARN: Yet Another Resource Negotiator". *Proceedings of
   ACM SoCC*, 2013.
@@ -279,10 +279,10 @@ as a recommendation.
 - Snowflake. *Snowflake Documentation*. docs.snowflake.com.
 - Snowflake. *Snowflake Horizon Catalog*. docs.snowflake.com.
 - Soda. *Soda Core and Soda Cloud Documentation*. docs.soda.io.
+- SQLMesh project. *SQLMesh Audits*. github.com/SQLMesh/sqlmesh.
 - StarRocks. *StarRocks Documentation*. docs.starrocks.io.
 - Strengholt, P. *Data Management at Scale*, 2nd ed. O'Reilly Media, 2023.
 - Tableau. *Tableau Semantics*. help.tableau.com.
-- Tobiko Data. *SQLMesh Audits*. sqlmesh.readthedocs.io.
 - Trino Software Foundation. *Trino Documentation*. trino.io.
 - Twilio. *Segment Documentation*. segment.com/docs.
 - Union.ai. *Pandera Documentation*. pandera.readthedocs.io.
