@@ -112,6 +112,19 @@ comparison by business dimensions. Classification of each difference, with old-p
 documented rather than reproduced. Sign-off by the output's owner. Automated reports, as Chapter 19
 describes for output comparisons.
 
+```sql
+-- Equivalence check between the old and the new output for one closing period.
+SELECT coalesce(o.account, n.account) AS account,
+       o.amount_eur AS old_amount, n.amount_eur AS new_amount,
+       coalesce(n.amount_eur, 0) - coalesce(o.amount_eur, 0) AS difference
+FROM old_etl.finance_closing o
+FULL OUTER JOIN modeled.finance_closing n
+  ON o.account = n.account AND o.period = n.period
+WHERE coalesce(o.period, n.period) = :period
+  AND coalesce(o.amount_eur, -1) <> coalesce(n.amount_eur, -1);
+-- Finance outputs must return no rows; every other difference is explained or fixed.
+```
+
 **Why it is needed.** Some differences are fixes: the old pipeline was wrong. Others are new bugs.
 Without classification, teams either reproduce old bugs to make numbers match or ship new ones
 because "the old one was wrong too". Owners decide with evidence.

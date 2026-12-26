@@ -562,6 +562,25 @@ describes. Retries and escalation for failures. Status per request and per syste
 without keeping the personal data itself, such as a hash of the request identifier. Reports of time
 to complete and of failures.
 
+```python
+# Interface that every data product and tool implements for erasure.
+from dataclasses import dataclass
+from datetime import datetime
+
+@dataclass
+class DeletionReceipt:
+    request_id: str
+    data_set: str
+    rows_removed: int
+    files_purged_after: datetime   # when maintenance removes old files
+    completed_at: datetime
+
+class DeletionHook:
+    def delete(self, request_id: str, subject_ids: list[str]) -> DeletionReceipt:
+        """Delete every row for the subjects; idempotent for the same request."""
+        raise NotImplementedError
+```
+
 **Why it is needed.** Manual deletion by tickets to each team takes weeks and leaves no proof. An
 orchestrator with hooks finishes in days and records each step. Auditors and the people concerned
 can be told when and where deletion happened.

@@ -397,6 +397,18 @@ default. Scripts for table rollback with lineage-driven order. Runbooks with ste
 checks, kept beside the code. Required approvals for switching over production. Practice in drills,
 as the next section describes. Runbooks updated after every real recovery.
 
+```text
+runbook: restore order database to a point in time (side by side)
+1. pause pipelines that read the order database        orchestrator: pause tag=orders
+2. choose the target time from the incident timeline    e.g. 2026-11-03T02:14:00Z
+3. restore to a NEW instance from backup plus logs      never over the original
+4. verify: row counts, order totals vs payment references, latest order time
+5. switch the application, or copy the missing rows back, as the owner decides
+6. reset change capture to a new snapshot; backfill downstream models for the gap
+7. re-apply deletions logged since the target time
+8. resume pipelines; record times against the recovery objectives
+```
+
 **Why it is needed.** At three in the morning, an engineer who has never restored a database will
 make mistakes. A tested script with clear checks reduces them. The runbook also tells the engineer
 when to stop and call someone.

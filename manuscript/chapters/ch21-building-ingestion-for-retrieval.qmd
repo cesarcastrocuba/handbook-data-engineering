@@ -518,6 +518,23 @@ language and validity dates. Permission fields for security trimming. Identifier
 document and version. Schema versioned in code, with changes deployed by creating a new index and
 switching, as Chapter 22 describes.
 
+```json
+{
+  "name": "store-procedures-v3",
+  "fields": [
+    {"name": "passage_id", "type": "string", "key": true},
+    {"name": "document_id", "type": "string", "filterable": true},
+    {"name": "text", "type": "string", "searchable": true},
+    {"name": "embedding", "type": "vector", "dimensions": 1024},
+    {"name": "allowed_groups", "type": "string[]", "filterable": true},
+    {"name": "country", "type": "string", "filterable": true},
+    {"name": "trust_tier", "type": "string", "filterable": true},
+    {"name": "valid_from", "type": "datetime", "filterable": true},
+    {"name": "embedding_model", "type": "string", "filterable": true}
+  ]
+}
+```
+
 **Why it is needed.** A filter that does not exist as a field cannot be applied at query time.
 Adding it later means rebuilding the index. Designing the schema with retrieval tests and security
 in mind avoids early rebuilds.

@@ -233,6 +233,18 @@ few results when filters are selective. Stores that integrate filtering into the
 Performance testing of selective filters, such as a small store type. Permission filters always
 pre-filtered, as Chapter 21 requires.
 
+```json
+{
+  "search": "what does E17 mean on the oven",
+  "vector": {"field": "embedding", "k": 40},
+  "filter": {"allowed_groups": {"any_of": ["store-staff", "country-es"]},
+             "trust_tier": "curated"},
+  "fusion": "reciprocal_rank",
+  "rerank": {"top": 40},
+  "top": 10
+}
+```
+
 **Why it is needed.** Take a user who can see 2 % of documents. A post-filtered query may return two
 results out of ten requested, or none. Pre-filtering returns ten permitted results. For permissions,
 post-filtering also risks leaks through logs and caches.
