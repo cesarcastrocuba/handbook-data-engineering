@@ -3,6 +3,7 @@ front: []
 chapters:
   - chapters/ch01-data-engineering-foundations.qmd
   - chapters/ch02-data-formats-serialization.qmd
+  - chapters/ch03-working-with-databases-from-code.qmd
 back: []
 appendices: []
 references: []

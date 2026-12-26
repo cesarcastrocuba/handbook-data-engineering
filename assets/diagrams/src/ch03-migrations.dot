@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ v1 [label="Version 41"]; m1 [label="Migration 42:\nadd column"]; m2 [label="Migration 43:\nbackfill"]; m3 [class="focal", label="Migration 44:\nswitch readers"]; m4 [label="Migration 45:\ndrop old column"]; v1 -> m1 -> m2 -> m3 -> m4;
+}

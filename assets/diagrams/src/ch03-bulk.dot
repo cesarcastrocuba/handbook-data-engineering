@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ f [label="Files in\nobject storage"]; c [class="focal", label="Bulk load:\ncopy commands,\nloaders"]; d [label="Database\ntable"]; x [label="Bulk export:\nunload, dump,\nsnapshot"]; f -> c -> d; d -> x -> f;
+}

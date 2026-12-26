@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ e [label="1 Expand:\nnew columns"]; w [label="2 Dual write"]; b [label="3 Backfill\nin batches"]; s [class="focal", label="4 Switch readers:\nservice, warehouse,\ncustomer service, lakehouse"]; c [label="5 Contract"]; x [label="Fraud scoring query\n(not in any list)"]; e -> w -> b -> s -> c; c -> x [style=dashed, label="broke"];
+}

@@ -15,6 +15,14 @@
       "source": "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/download/v1.13.0/book-source.zip",
       "source_sha256": "ba7288c868c7c90590252790488b184f2a18535efcc005a4d4a8f0d4f0f392de",
       "tag": "v1.13.0"
+    },
+    "SW": {
+      "edition": "1.10.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-software-architecture/",
+      "slug": "software-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/book-source.zip",
+      "source_sha256": "8da5989800f5f4760ad8b6238005589508abd30f90f767030ff021cbc5aa34ef",
+      "tag": "v1.10.0"
     }
   },
   "companions": [],
@@ -29,6 +37,21 @@
       "number": "14",
       "title": "14. Data Security Architecture",
       "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch14-data-security-architecture.html#sec-data-security-architecture"
+    },
+    "SW:10.2": {
+      "number": "10.2",
+      "title": "10.2 Persistence and Object-Relational Mapping",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-persistence-orm"
+    },
+    "SW:10.3": {
+      "number": "10.3",
+      "title": "10.3 Transactions, Isolation and Consistency",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-transactions"
+    },
+    "SW:10.7": {
+      "number": "10.7",
+      "title": "10.7 Schema Evolution and Data Migration",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-schema-evolution"
     }
   }
 }
