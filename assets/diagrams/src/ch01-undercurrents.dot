@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ l [class="focal", label="Lifecycle:\ningest, transform, serve"]; s [label="Security\nand privacy"]; q [label="Quality\nand contracts"]; o [label="Orchestration"]; m [label="Metadata\nand lineage"]; d [label="DataOps"]; s -> l; q -> l; o -> l; m -> l; d -> l;
+}

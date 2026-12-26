@@ -1,0 +1,34 @@
+{
+  "books": {
+    "EA": {
+      "edition": "1.10.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/",
+      "slug": "enterprise-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/releases/download/v1.10.0/book-source.zip",
+      "source_sha256": "45cd7b347a39babf73cfa925398d966a563b788ed71fa3b02961f259862c9b3f",
+      "tag": "v1.10.0"
+    },
+    "SEC": {
+      "edition": "1.13.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-security-architecture/",
+      "slug": "security-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/download/v1.13.0/book-source.zip",
+      "source_sha256": "ba7288c868c7c90590252790488b184f2a18535efcc005a4d4a8f0d4f0f392de",
+      "tag": "v1.13.0"
+    }
+  },
+  "companions": [],
+  "schema_version": "1.1",
+  "targets": {
+    "EA:10": {
+      "number": "10",
+      "title": "10. Enterprise Information and Data Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-enterprise-information-data"
+    },
+    "SEC:14": {
+      "number": "14",
+      "title": "14. Data Security Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch14-data-security-architecture.html#sec-data-security-architecture"
+    }
+  }
+}

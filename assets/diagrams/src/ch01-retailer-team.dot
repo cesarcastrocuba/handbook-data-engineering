@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ cdo [label="Chief data officer"]; p [class="focal", label="Platform team (14):\ningestion, orchestration,\nstorage, catalog"]; d [label="Domain engineers (~30):\npipelines and products"]; o [label="Owners of\n60 critical data sets"]; g [label="Shared library:\nno owner"]; cdo -> p; cdo -> d; p -> d [label="paved paths"]; d -> o; p -> g [style=dashed]; d -> g [style=dashed];
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ c [class="focal", label="Code:\nSQL, Python,\nJVM languages"]; v [label="Version control\nand CI"]; e [label="Engines:\nwarehouse,\nSpark, streams"]; o [label="Orchestrator"]; t [label="Tests and\nquality"]; m [label="Catalog\nand lineage"]; c -> v; c -> e; o -> e; t -> e; e -> m;
+}
