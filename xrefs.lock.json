@@ -1,5 +1,13 @@
 {
   "books": {
+    "AIS": {
+      "edition": "1.8.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/",
+      "slug": "ai-systems-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-ai-systems-architecture/releases/download/v1.8.0/book-source.zip",
+      "source_sha256": "843a08c9a6b7851c3dcdc8db3698939d83960876723886d74a4ddd52333d53fa",
+      "tag": "v1.8.0"
+    },
     "EA": {
       "edition": "1.10.0",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/",
@@ -36,6 +44,16 @@
   "companions": [],
   "schema_version": "1.1",
   "targets": {
+    "AIS:5": {
+      "number": "5",
+      "title": "5. Data Architecture for AI Systems",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch05-data-architecture-for-ai-systems.html#sec-data-architecture-ai"
+    },
+    "AIS:6": {
+      "number": "6",
+      "title": "6. Retrieval and Knowledge Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch06-retrieval-and-knowledge-architecture.html#sec-retrieval-knowledge"
+    },
     "EA:10": {
       "number": "10",
       "title": "10. Enterprise Information and Data Architecture",
@@ -45,6 +63,11 @@
       "number": "10.3",
       "title": "10.3 Data Strategy and Data Products",
       "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-data-strategy-products"
+    },
+    "SA:9": {
+      "number": "9",
+      "title": "9. Data Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html#sec_ch_9"
     },
     "SA:9.2.6": {
       "number": "9.2.6",
@@ -56,10 +79,30 @@
       "title": "14. Data Security Architecture",
       "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch14-data-security-architecture.html#sec-data-security-architecture"
     },
+    "SEC:15": {
+      "number": "15",
+      "title": "15. Cryptography and Key Management",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch15-cryptography-and-key-management.html#sec-cryptography-key-management"
+    },
+    "SEC:16": {
+      "number": "16",
+      "title": "16. Privacy Engineering Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch16-privacy-engineering-architecture.html#sec-privacy-engineering-architecture"
+    },
     "SEC:16.4": {
       "number": "16.4",
       "title": "16.4 Retention, Deletion and Sanitization",
       "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch16-privacy-engineering-architecture.html#sec-retention-deletion"
+    },
+    "SEC:21": {
+      "number": "21",
+      "title": "21. Cyber Resilience Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch21-cyber-resilience-architecture.html#sec-cyber-resilience-architecture"
+    },
+    "SW:10": {
+      "number": "10",
+      "title": "10. Data Design Inside the System",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-data-design"
     },
     "SW:10.1": {
       "number": "10.1",
