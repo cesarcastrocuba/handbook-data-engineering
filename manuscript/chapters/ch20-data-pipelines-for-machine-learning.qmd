@@ -340,7 +340,9 @@ requests that must know which models used a person's data. Debugging of a model 
 behavior after retraining.
 
 **Why it is needed.** "Which data was this model trained on?" is a question asked months later.
-Without versions, the answer is a guess. With versions, it is a lookup.
+Without versions, the answer is a guess. With versions, it is a lookup. For high-risk systems, the
+EU AI Act (Article 10) requires governed training, validation and testing data, and versioned
+snapshots are how engineers show it.
 
 ### 20.3.2 Snapshots in Table Formats
 
@@ -724,11 +726,11 @@ Decide when a model is retrained.
 ## 20.6 Worked Example — Features for the Fresh-Food Forecast {#sec-fresh-food-features}
 
 **Context and constraints.** The retailer forecast demand for about 6,000 fresh variants in about
-220 stores every day: fruit, vegetables, bakery, dairy and ready meals. Forecasts set orders, and
-errors meant either waste or empty shelves. The data science team built a new forecasting model with
-features for recent sales, promotions, weather, holidays and stock-outs. Offline, it reduced
-weighted absolute percentage error from 31 % to 23 % against the old model. In its first month in
-the stores, error was 30 %, almost no better than before.
+220 stores for their daily fresh orders: fruit, vegetables, bakery, dairy and ready meals. Forecasts
+set orders, and errors meant either waste or empty shelves. The data science team built a new
+forecasting model with features for recent sales, promotions, weather, holidays and stock-outs.
+Offline, it reduced weighted absolute percentage error from 31 % to 23 % against the old model. In
+its first month in the stores, error was 30 %, almost no better than before.
 
 **Alternatives considered.** The teams debated what to do.
 
@@ -765,10 +767,10 @@ valued well above the project's cost.
 
 **Failure scenario.** Three months later, error in ready meals rose again, to 29 %. Skew checks were
 green. Monitoring of outcomes by segment showed the rise in stores that had changed their ordering
-day from Monday to Wednesday. The model had been trained when all stores ordered on Mondays. It had
-learned patterns tied to that day, and none of its features described the ordering schedule. The
-skew check could not catch this: training and serving computed the same values, but the world had
-changed under both.
+day from Monday to Wednesday. The model had been trained when all stores placed their main weekly
+fresh order on Mondays. It had learned patterns tied to that day, and none of its features described
+the ordering schedule. The skew check could not catch this: training and serving computed the same
+values, but the world had changed under both.
 
 The team added the ordering day and days until the next delivery as features. It also added to the
 data card a list of operational assumptions in the training data, with an owner for each. Changes to

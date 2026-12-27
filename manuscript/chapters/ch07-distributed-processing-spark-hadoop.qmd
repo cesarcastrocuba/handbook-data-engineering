@@ -397,17 +397,17 @@ key achieves the same. Some work needs whole groups, such as all lines of a rece
 comes from a hash of the group's key instead of a random value.
 
 ```python
-# Before: lines.repartition("store_id"), because the pair builder works per
-# partition and needs whole receipts. The online "store" became one huge task.
-# After: a salt from a hash of the receipt spreads the heavy store; since the
-# salt depends only on the receipt, every receipt still lands in one partition.
+# Before: lines.groupBy("store_id").applyInPandas(...), because the pair builder
+# needs whole receipts. The online "store" became one huge group and one task.
+# After: a salt from a hash of the receipt splits the heavy store into groups;
+# since the salt depends only on the receipt, every receipt stays in one group.
 from pyspark.sql import functions as F
 
 salted = lines.withColumn("salt",
     F.when(F.col("store_id") == "ONLINE", F.pmod(F.hash("receipt_id"), F.lit(SALTS)))
      .otherwise(F.lit(0)))
-partial = (salted.repartition("store_id", "salt")
-                 .mapInPandas(build_pair_counts, schema=PAIR_COUNT_SCHEMA))
+partial = (salted.groupBy("store_id", "salt")
+                 .applyInPandas(build_pair_counts, schema=PAIR_COUNT_SCHEMA))
 counts = (partial.groupBy("store_id", "product_a", "product_b")   # recombine salts
                  .agg(F.sum("n").alias("n")))
 ```
@@ -440,9 +440,9 @@ two. The team filtered empty keys out of the join and handled them in a separate
 took four minutes.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
-Joining on nulls and defaults. Rows with null or placeholder keys all hash to the same partition.
-They make one task huge and usually produce no matches anyway. Filter them before the join, and
-handle them separately if they matter.
+Joining on nulls and defaults. Rows with placeholder keys, or with null keys in outer joins, all
+hash to the same partition. They make one task huge and usually produce no matches anyway. Filter
+them before the join, and handle them separately if they matter.
 :::
 
 ::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
@@ -733,8 +733,8 @@ Decide how Hadoop jobs are moved.
 **Context and constraints.** Every night, the retailer computed basket affinity: which products are
 bought together, per store, over the last 13 weeks. The results fed product recommendations in the
 app and store planning. The job read about 300 million sales lines from all channels. A pair
-builder, run on each partition, paired products bought on the same receipt and counted the pairs. It
-needed whole receipts, so the code repartitioned the lines by store. It ran on a job cluster of 40
+builder, run on each group, paired products bought on the same receipt and counted the pairs. It
+needed whole receipts, so the code grouped the lines by store. It ran on a job cluster of 40
 machines and took about nine hours. It often finished after the 07:00 deadline, and the app then
 showed yesterday's recommendations. Its compute cost was about 140,000 euros a year.
 
@@ -772,9 +772,10 @@ configuration with the template's. Adaptive execution was still on, but the salt
 configuration, and the new file did not have it. The code used a default of one, which meant no
 salting at all.
 
-Adaptive execution could not save the job, because the stage was explicitly repartitioned by store,
-a case it does not split. For four nights, recommendations were late. Nobody alerted, because the
-job did not fail. It only finished late, and the app silently kept the old data.
+Adaptive execution could not save the job, because the stage grouped whole stores for a function
+over each group, a case it does not split. For four nights, recommendations were late. Nobody
+alerted, because the job did not fail. It only finished late, and the app silently kept the old
+data.
 
 The team took three steps. The salt count moved from configuration into code. A test runs the job on
 a sample containing a heavy key and checks the maximum task input. The job got a runtime alert at

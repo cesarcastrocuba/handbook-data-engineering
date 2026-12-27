@@ -680,7 +680,7 @@ peak season, eight weeks away.
 | New table for addresses, filled by a trigger | No change to existing readers | Rejected: hidden logic in the database, hard to test |
 | Expand and contract in five releases | Each step reversible, readers move at their own pace | Chosen |
 
-**Outcome.** The five steps ran over about seven weeks.
+**Outcome.** The five steps ran over about six weeks.
 
 | Step | Change | Duration |
 | :--- | :--- | :--- |
@@ -688,7 +688,7 @@ peak season, eight weeks away.
 | 2 Dual write | Order service writes old and new columns | 1 week in production |
 | 3 Backfill | Parse old addresses in batches of 5,000 rows | 9 nights |
 | 4 Switch readers | Each reader moves to new columns | 3 weeks |
-| 5 Contract | Stop writing the old column; drop it a week later, once the four listed readers had moved | 1 week |
+| 5 Contract | Stop writing and drop the old column in one release, once the four listed readers had moved | 1 day |
 
 ![Figure 3.6 — Five releases of the address change, and the reader that was missed](../../assets/diagrams/rendered/ch03-retailer-migration.png){#fig-3-6 width="100%"}
 
@@ -711,8 +711,9 @@ The team had listed readers from three sources: the service's code, the integrat
 lakehouse lineage. The fraud job connected directly to the database with a shared read-only user,
 created years earlier for "reporting". It appeared in none of the lists. The database's own audit
 records would have shown it. The contract step now includes a query of the database's statement
-statistics for any use of the column in the previous 30 days. The shared user was replaced by one
-identity per consumer. Three more unknown readers surfaced in the process.
+statistics for any use of the column in the previous 30 days. The query runs before writes stop, and
+the drop follows a release later. The shared user was replaced by one identity per consumer. Three
+more unknown readers surfaced in the process.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Working with Databases from Code"}
 - [ ] Each pipeline has its own database identity with least privilege.

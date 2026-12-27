@@ -436,11 +436,11 @@ be reproduced.
 **Why it is needed.** An auditor asks which data produced a figure in last year's report. A tag and
 a snapshot identifier answer precisely. Without them, the team reconstructs and hopes.
 
-**Example.** A merge into the retailer's product table used a key that had become non-unique after a
-source change. It updated 180,000 rows with values from the wrong variants. The data quality test on
-the next model failed 20 minutes later. The on-call engineer rolled the product table back to the
-previous snapshot, fixed the key and reran the merge. Downstream models rebuilt automatically. The
-incident lasted 50 minutes, and no report was affected.
+**Example.** A merge into the retailer's product table matched on a variant code that the source had
+started to reuse for new variants. It updated 180,000 rows of old variants with the new variants'
+values. The data quality test on the next model failed 20 minutes later. The on-call engineer rolled
+the product table back to the previous snapshot, fixed the key and reran the merge. Downstream
+models rebuilt automatically. The incident lasted 50 minutes, and no report was affected.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Time travel as a backup. Snapshots live in the same storage, under the same permissions, as the
@@ -723,11 +723,11 @@ Decide where table permissions are enforced.
 ## 10.6 Worked Example — Moving Sales History to Open Tables {#sec-moving-sales-history-to-open-tables}
 
 **Context and constraints.** After Chapter 2's work, the retailer's sales history was 0.35 terabytes
-of compressed Parquet in date folders. It held about six billion lines over seven years. It was read
-by four engines and written by a nightly job and a late-data job. Twice in a year, readers had seen
-half-written days. Deleting a customer's loyalty identifier, as erasure requests required, meant
-rewriting folders by hand. The task was to move sales history into the platform's chosen open table
-format, with no disruption to readers.
+of compressed Parquet in date folders. It held about six billion store sales lines over seven years.
+It was read by four engines and written by a nightly job and a late-data job. Twice in a year,
+readers had seen half-written days. Deleting a customer's loyalty identifier, as erasure requests
+required, meant rewriting folders by hand. The task was to move sales history into the platform's
+chosen open table format, with no disruption to readers.
 
 **Alternatives considered.** Three migration paths were considered.
 

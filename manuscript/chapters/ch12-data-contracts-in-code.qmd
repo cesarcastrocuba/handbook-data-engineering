@@ -208,7 +208,7 @@ schema:
       - name: discount_amount_eur
         logicalType: number
         required: true
-        description: Discount per line, rounded half up to the cent at line level.
+        description: Discount per basket, rounded half up to the cent, then allocated to lines.
       - name: event_time
         logicalType: timestamp
         required: true
@@ -221,6 +221,7 @@ slaProperties:
     value: 30
     unit: s
     element: store_sales.event_time
+    description: 95 % of events; all within 24 hours for offline stores
 team:
   name: pos-data
   members:

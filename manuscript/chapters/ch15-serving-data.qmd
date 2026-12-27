@@ -734,8 +734,8 @@ minutes of reconciling numbers.
 | A semantic layer with governed metrics, owned by finance | One definition, many tools | Chosen |
 
 **Outcome.** Finance owned the definition of net sales: after discounts, before returns, excluding
-tax and gift card sales, by business date. Returns became a separate metric, and "net sales after
-returns" a third. All three were defined in the semantic layer, with tests and a monthly
+tax, gift card sales and deposit lines, by business date. Returns became a separate metric, and "net
+sales after returns" a third. All three were defined in the semantic layer, with tests and a monthly
 reconciliation with the ledger. The three reports were rebuilt on the layer. An assistant for
 managers used the same metrics through a metric tool.
 
@@ -757,8 +757,8 @@ result cache reduced warehouse cost for the reports by about a third.
 **Failure scenario.** In the seventh month, the online team created a new dashboard for a
 marketplace launch. It needed net sales by seller, a dimension not yet in the semantic layer. An
 analyst wrote a formula in the dashboard instead, copied from an old report. The formula included
-tax. For six weeks, the marketplace seemed to sell 21 % more than reported elsewhere. The difference
-surfaced when the commercial director compared the two numbers in a meeting.
+tax. For six weeks, the marketplace seemed to sell about a fifth more than reported elsewhere. The
+difference surfaced when the commercial director compared the two numbers in a meeting.
 
 The team added the seller dimension to the layer within a week. It added a check that scanned new
 dashboards for formulas named like governed metrics. Dashboards with such formulas were flagged to
@@ -797,8 +797,8 @@ divergence only if adding to it is faster than working around it.
 2. What protects a data interface from showing one supplier another's data (Section 15.2)?
 3. When should a destination receive events instead of reverse ETL syncs (Section 15.3)?
 4. How does a semantic layer help an assistant answer numeric questions (Section 15.4)?
-5. Why did the marketplace dashboard show 21 % more sales, and what changed afterwards (Section
-   15.6)?
+5. Why did the marketplace dashboard show about a fifth more sales, and what changed afterwards
+   (Section 15.6)?
 
 ## 15.8 Further Reading
 

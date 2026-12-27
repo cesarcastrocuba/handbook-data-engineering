@@ -710,9 +710,10 @@ with it.
 
 **Example.** The retailer ran its first clean-up from lineage and access logs in the second year. It
 found 610 tables with no reader in 90 days and 140 jobs that wrote only to them. After notices to
-owners, 520 tables and 118 jobs were retired. Storage fell by about 60 terabytes, and the nightly
-batch finished 40 minutes earlier. Twelve of the retired tables held copies of customer data.
-Removing them also removed them from the scope of future deletion requests.
+owners and a check of periodic schedules, 520 tables and 118 jobs were retired. Storage fell by
+about 60 terabytes, and the nightly batch finished 40 minutes earlier. Twelve of the retired tables
+held copies of customer data. Removing them also removed them from the scope of future deletion
+requests.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Lineage only for incidents. A graph consulted only when something breaks is rarely trusted, because

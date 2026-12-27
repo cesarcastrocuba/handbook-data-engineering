@@ -352,8 +352,8 @@ alphabet as its input.
 example, every ten-digit number maps to another ten-digit number. A key and an optional tweak, which
 changes the output for the same key, such as one tweak per field. Reversal with the key.
 Standardized modes in NIST Special Publication 800-38G, of which FF1 is the one in general use. The
-2019 draft revision replaced FF3 with FF3-1 after attacks; the 2025 second draft removes FF3-1 too
-and raises the minimum domain to one million values.
+2019 draft revision replaced FF3 with FF3-1 after attacks and set a minimum domain of one million
+values; the 2025 second draft removes FF3-1 too.
 
 **Why it is needed.** Legacy systems validate lengths and characters. A column defined as ten digits
 cannot hold a 44-character encrypted string. Format-preserving encryption protects the value without
@@ -383,10 +383,10 @@ of possible input values is small.
 **Purpose.** It warns engineers against protecting values that can be guessed.
 
 **What it includes.** A domain of a million values, such as six-digit numbers, is the smallest the
-2025 draft allows. Anyone with encryption access can still enumerate it. Larger domains are safer.
-Fields such as birth years, postcodes or two-digit codes are too small to protect by encryption
-alone. Combining fields or using tweaks per record changes the domain but must be analysed. For
-small domains, generalization or redaction is safer.
+draft revision allows. Anyone with encryption access can still enumerate it. Larger domains are
+safer. Fields such as birth years, postcodes or two-digit codes are too small to protect by
+encryption alone. Combining fields or using tweaks per record changes the domain but must be
+analysed. For small domains, generalization or redaction is safer.
 
 **Why it is needed.** Encrypting a field with a hundred possible values gives a false sense of
 safety. An attacker with a few known pairs can rebuild the mapping. Knowing the domain size avoids
@@ -506,9 +506,10 @@ data is physically gone after maintenance.
 
 **What it includes.** Delete statements by key in table formats that support row-level deletes, as
 Chapter 10 describes. Deletion vectors or rewrites that mark rows deleted. Snapshot expiry and file
-clean-up that physically remove old files after a retention period. Time travel limited to that
-period, so that deleted data is not readable through history. Batching of requests, such as daily,
-to reduce rewrites.
+clean-up that physically remove old files after a retention period. With deletion vectors or delete
+files, the row stays in a live data file until a rewrite or compaction removes it. Time travel
+limited to that period, so that deleted data is not readable through history. Batching of requests,
+such as daily, to reduce rewrites.
 
 **Why it is needed.** A delete in an open table first hides the row; old files still contain it.
 Until snapshots expire, time travel can bring it back. A deletion is complete only when maintenance
@@ -589,16 +590,17 @@ can be told when and where deletion happened.
 | Location | Deletion method | Completes when |
 | :--- | :--- | :--- |
 | Source system | Application delete or anonymize | Source confirms |
-| Open table | Row-level delete, then expiry and clean-up | Old files removed |
+| Open table | Row-level delete, rewrite of affected files, then expiry | Old files removed |
 | Event topic | Retention or compaction marker | Retention passes or compaction runs |
 | Search and vector index | Delete by document or record id | Index refreshed |
 | Operational tools | Delete through tool interface | Tool confirms |
 | Backups | Expire by retention; re-apply after restore | Retention passes |
 
 **Example.** The retailer's deletion orchestrator sends each request to 23 deletion hooks. Each hook
-returns a receipt with the data set, the rows removed and the time. A request closes only when every
-hook has answered and maintenance has removed the old files. A receipt missing after three days
-pages the owning team. Auditors receive the receipts, never the customers' data.
+returns a receipt with the data set, the rows removed and the time. A request closes when every hook
+has answered. Each receipt records when maintenance will physically remove the old files, and a
+follow-up check confirms it. A receipt missing after three days pages the owning team. Auditors
+receive the receipts, never the customers' data.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Deleting rows but keeping history. A delete in an open table hides the row while snapshots still

@@ -730,7 +730,7 @@ version, with keyed state, followed six weeks later.
 | :--- | :--- | :--- |
 | Freshness, 95th percentile | ~18 hours | 41 seconds |
 | Click-and-collect orders failing at picking | ~4 % | ~0.7 % |
-| Peak stock updates per second | n/a | ~3,000 |
+| Peak stock movements per second (sales, receipts, transfers, counts) | n/a | ~3,000 |
 | Product-location pairs kept in state | n/a | ~19 million |
 
 ![Figure 8.6 — Live stock from store movements, and the quiet store whose sales were dropped](../../assets/diagrams/rendered/ch08-retailer-stock.png){#fig-8-6 width="100%"}

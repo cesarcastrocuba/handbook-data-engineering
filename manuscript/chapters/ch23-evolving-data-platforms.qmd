@@ -743,9 +743,10 @@ switched off on a Sunday in the sixteenth month. On Monday, no consumer noticed 
 
 **Failure scenario.** In May, after switch-off, a partner reported that an annual file had not
 arrived. The file was produced by a job that ran only once a year, in May, for an annual rebate
-statement. It had been in the inventory. At the usage check of its wave the previous June, its last
-read output was thirteen months old. The one-year usage window had just missed it, and it was
-retired as unused. Nobody in the business had been asked, because no read had been recorded.
+statement. It had been in the inventory. At the usage check of its wave, in mid-May, days before
+that year's run, its last read output was just over twelve months old. The 365-day usage window had
+just missed it, and it was retired as unused. Nobody in the business had been asked, because no read
+had been recorded.
 
 The team rebuilt the job from the archived metadata export in two days, and the partner received the
 file a week late. The retirement checklist gained a rule: jobs with yearly, quarterly or irregular
@@ -792,7 +793,7 @@ past, and calendars must be read too before something is declared unused.
 - Fowler, M. "StranglerFigApplication". martinfowler.com, 2004.
 - Ford, N., Parsons, R., Kua, P. and Sadalage, P. *Building Evolutionary Architectures*, 2nd ed.
   O'Reilly Media, 2022.
-- Skelton, M. and Pais, M. *Team Topologies*. IT Revolution Press, 2019.
+- Skelton, M. and Pais, M. *Team Topologies*, 2nd ed. IT Revolution Press, 2025.
 - Raasveldt, M. and Mühleisen, H. "DuckDB: an Embeddable Analytical Database". *Proceedings of
   SIGMOD*, 2019.
 - European Union. Regulation (EU) 2023/2854 (Data Act).

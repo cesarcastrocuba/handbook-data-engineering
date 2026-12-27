@@ -699,9 +699,10 @@ catalog. Domain engineers built pipelines on them. Each critical data set got an
 ![Figure 1.6 — The retailer's data organization after the change, and the gap that remained](../../assets/diagrams/rendered/ch01-retailer-team.png){#fig-1-6 width="100%"}
 
 **Costs and measures.** The change took nine months. Two engineers moved from domains into the
-platform team, and three new ones were hired. The old ingestion frameworks were retired one by one,
-each after its last pipeline moved. Platform costs rose by about 6 % in the first year, mainly for
-parallel running. They fell below the starting level in the second year.
+platform team, and three new ones were hired, which brought it to its present 14. The old ingestion
+frameworks were retired one by one, each after its last pipeline moved. Platform costs rose by about
+6 % in the first year, mainly for parallel running. They fell below the starting level in the second
+year.
 
 **Failure scenario.** In the eighth month, a pipeline in the Commerce domain began producing wrong
 currency conversions for Swiss stores. The domain engineer traced the cause to a shared library of
@@ -763,7 +764,7 @@ products, and four were copied into the domains that used them.
 - Kreps, J. "Questioning the Lambda Architecture". O'Reilly Radar, 2014.
 - Marz, N. and Warren, J. *Big Data: Principles and Best Practices of Scalable Realtime Data
   Systems*. Manning, 2015.
-- Skelton, M. and Pais, M. *Team Topologies*. IT Revolution Press, 2019.
+- Skelton, M. and Pais, M. *Team Topologies*, 2nd ed. IT Revolution Press, 2025.
 - Dehghani, Z. *Data Mesh: Delivering Data-Driven Value at Scale*. O'Reilly Media, 2022.
 - Densmore, J. *Data Pipelines Pocket Reference*. O'Reilly Media, 2021.
 - Forsgren, N., Humble, J. and Kim, G. *Accelerate*. IT Revolution Press, 2018.

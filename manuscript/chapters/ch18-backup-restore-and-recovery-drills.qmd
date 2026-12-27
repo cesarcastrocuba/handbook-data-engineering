@@ -735,12 +735,13 @@ isolated environment.
 | Lake tables only, by time travel | Quick | Rejected: tested snapshots, not backups |
 | Database and lake tables to the same moment, from backups | Realistic, tests consistency | Chosen |
 
-**Outcome.** The order database (2.3 terabytes) was restored to the chosen moment in 3 hours 10
-minutes, within its objective. Verification passed: counts matched, and orders reconciled with
-payment references. Three of the five lakehouse tables were restored from table-level backups to the
-same moment. Two could not be: they were curated tables that had been classed for recomputation, and
-their snapshot expiry was seven days. Recomputation from raw data was possible but would take nine
-hours, beyond the day's drill.
+**Outcome.** The order database (2.3 terabytes) was restored to the chosen moment and verified in 3
+hours 10 minutes, within its objective: 2 hours 30 minutes of restore and 40 minutes of checks.
+Verification passed: counts matched, and orders reconciled with payment references. Three of the
+five lakehouse tables were restored from table-level backups to the same moment. Two could not be:
+they were curated tables that had been classed for recomputation, and their snapshot expiry was
+seven days. Recomputation from raw data was possible but would take nine hours, beyond the day's
+drill.
 
 | Measure | Objective | Result |
 | :--- | :--- | :--- |
@@ -748,7 +749,7 @@ hours, beyond the day's drill.
 | Order database recovery point | 15 min | 5 min |
 | Lake tables restorable to day minus 12 | 5 of 5 | 3 of 5 |
 | Recomputation time for the two missing tables | n/a | ~9 h (estimated) |
-| Reconciliation orders vs payments | exact | exact after 2 h of matching |
+| Reconciliation orders vs payments | exact | exact after 40 min of matching |
 
 ![Figure 18.6 — The drill: what restored in time and what did not](../../assets/diagrams/rendered/ch18-retailer-drill.png){#fig-18-6 width="100%"}
 

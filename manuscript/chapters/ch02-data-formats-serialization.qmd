@@ -249,7 +249,7 @@ raises an error. Both appear in a reconciliation weeks later.
 **Example.** The online division's clickstream table in Parquet had 210,000 files for three years,
 most below 5 megabytes. Planning a query took longer than running it. The data was compacted into
 files of about 512 megabytes, sorted by store and date within each partition. Daily files dropped
-from about 190 to 6. A typical store-level query read 3 % of the bytes it had read before.
+from about 190 to 2. A typical store-level query read 3 % of the bytes it had read before.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Trusting the defaults. Writers choose row group sizes, encodings and timestamp types by default.
@@ -705,8 +705,9 @@ proportion, but finance did not accept unexplained differences of any size.
 The cause was the parser. Discount lines from the acquired chain's tills carried amounts with three
 decimals. The first version read them as floating-point numbers and rounded to two decimals
 afterward. A halfway value such as 0.145 is stored in binary slightly below 0.145, so it became 0.14
-instead of 0.15. About 240,000 such lines in seven years, each half a cent short, added up. The old
-text table had kept amounts as strings, and the reporting tool had parsed them correctly.
+instead of 0.15. The tills rounded half up, so each of about 118,400 such lines in seven years came
+out one cent short. The old text table had kept amounts as strings, and the reporting tool had
+parsed them correctly.
 
 The tests had compared sample rows by eye and checked row counts per day. They had not compared
 sums. The parser was changed to read amounts directly as decimals and round half up to two decimals,

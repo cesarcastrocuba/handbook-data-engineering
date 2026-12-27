@@ -149,13 +149,13 @@ Conformed dimensions move that disagreement to the design table.
 | Online orders | Yes, fulfilling store | Yes | Yes | Yes |
 | Stock snapshots | Yes | Yes | No | No |
 | Returns | Yes | Yes | Yes | No |
-| Labour hours | Yes | No | No | No |
+| Labor hours | Yes | No | No | No |
 
-**Example.** The retailer's first bus matrix covered five processes and five dimensions. It showed
-that online orders used a product dimension of their own, built by the online division. The two
-product dimensions disagreed on the category of about 9,000 variants. Merchandising became owner of
-the single product dimension, and the online version was retired after three months of parallel
-running.
+**Example.** The retailer's first bus matrix covered five processes and five dimensions; the table
+shows date and store in one column. It showed that online orders used a product dimension of their
+own, built by the online division. The two product dimensions disagreed on the category of about
+9,000 variants. Merchandising became owner of the single product dimension, and the online version
+was retired after three months of parallel running.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Grain by accident. A fact table built from a convenient source query inherits whatever grain that
@@ -754,7 +754,7 @@ of Chapter 15.
 | Data Vault, then marts | Full audit, flexible integration | Rejected for sales: few sources, stable keys; used for customers |
 | Star at sales-line grain with conformed dimensions | Clear grain, history, reuse | Chosen |
 
-**Outcome.** The star had one fact table and six dimensions. Wide tables for store managers were
+**Outcome.** The star had one fact table and five dimensions. Wide tables for store managers were
 derived from it.
 
 | Element | Design | Size |

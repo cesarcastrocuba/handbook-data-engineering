@@ -489,7 +489,7 @@ rules for each layer: what is allowed, who may read it and which tests apply.
 | Layer | Content | Rules | Readers |
 | :--- | :--- | :--- | :--- |
 | Landing | Files and batches as received | Immutable, restricted | Ingestion, operators |
-| Raw or bronze | Typed records with metadata | Append, no business rules | Data engineers |
+| Raw or bronze | Typed records with metadata | Append or replace whole partitions; no business rules | Data engineers |
 | Cleaned or silver | Deduplicated, conformed, tested | Contracts with producers | Engineers, some analysts |
 | Modeled or gold | Facts, dimensions, products | Contracts with consumers | Analysts, tools, applications |
 
