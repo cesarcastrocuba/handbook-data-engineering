@@ -237,11 +237,11 @@ MERGE INTO dim_store d
 USING stg_store s
   ON d.store_nk = s.store_nk AND d.is_current
 WHEN MATCHED AND d.attr_hash <> s.attr_hash THEN
-  UPDATE SET valid_to = s.loaded_at, is_current = FALSE;
+  UPDATE SET valid_to = s.effective_at, is_current = FALSE;
 
 INSERT INTO dim_store (store_sk, store_nk, region, attr_hash, valid_from, valid_to, is_current)
-SELECT hash_key(s.source_system, s.store_nk, s.loaded_at), s.store_nk, s.region, s.attr_hash,
-       s.loaded_at, TIMESTAMP '9999-12-31', TRUE
+SELECT hash_key(s.source_system, s.store_nk, s.effective_at), s.store_nk, s.region, s.attr_hash,
+       s.effective_at, TIMESTAMP '9999-12-31', TRUE
 FROM stg_store s
 LEFT JOIN dim_store d ON d.store_nk = s.store_nk AND d.is_current
 WHERE d.store_nk IS NULL;
@@ -262,10 +262,10 @@ variants combine types for specific needs.
 **Purpose.** They answer narrower questions about history at lower cost than full versioning.
 
 **What it includes.** Type 3 adds a "previous region" column, which supports comparisons between the
-old and new organization. Type 4 moves frequently changing attributes to a separate history table.
-Type 6 combines types 1, 2 and 3, keeping full history while also showing the current value on every
-row. Each variant serves a question. Most teams need type 1 and type 2 and, occasionally, a
-current-value column on type 2 rows.
+old and new organization. Type 4 moves frequently changing attributes into a mini-dimension
+referenced from the fact. Type 6 combines types 1, 2 and 3, keeping full history while also showing
+the current value on every row. Each variant serves a question. Most teams need type 1 and type 2
+and, occasionally, a current-value column on type 2 rows.
 
 **Why it is needed.** Variants are useful but multiply complexity. A dimension that mixes four
 techniques confuses its users. Choose per attribute, document the choice in the model and keep the
@@ -663,8 +663,8 @@ table. Monotonic keys, such as timestamps alone, concentrate writes on one parti
 avoided or salted.
 
 **Why it is needed.** A popular key can overload one partition while others stay idle. The online
-store in a table keyed by store is a typical case. Key design is the most important performance
-decision in these stores, and it is hard to change later.
+channel, recorded as one store, is a typical hot key in a table partitioned by store. Key design is
+the most important performance decision in these stores, and it is hard to change later.
 
 ### 4.5.4 Feeding Serving Stores from the Platform
 

@@ -715,6 +715,9 @@ consumers were retired, as Chapter 1 described. The rest became 64 graphs with d
 
 ![Figure 9.6 — 410 clock-chained jobs became 64 data-dependency graphs, and a backfill without a pool reached the warehouse](../../assets/diagrams/rendered/ch09-retailer-night.png){#fig-9-6 width="100%"}
 
+The remaining gap to the 99 % target came mostly from late source files, which the team then took up
+with their owners.
+
 **Costs and measures.** The migration took about 300 engineer-days over ten months. Graphs moved
 domain by domain, each with two weeks of parallel running and output comparison. The old scheduler
 was switched off in month eleven.
@@ -777,7 +780,7 @@ for backfills, and it is now the most read page in the platform's documentation.
 
 ## 9.8 Further Reading
 
-- de Ruiter, J. et al. *Data Pipelines with Apache Airflow*, 2nd ed. Manning. manning.com.
+- de Ruiter, J. et al. *Data Pipelines with Apache Airflow*, 2nd ed. Manning, 2025.
 - Beauchemin, M. "Functional Data Engineering: A Modern Paradigm for Batch Data Processing". Medium,
   2018.
 - Nygard, M. T. *Release It!*, 2nd ed. Pragmatic Bookshelf, 2018.

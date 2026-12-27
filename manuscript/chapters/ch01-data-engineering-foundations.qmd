@@ -512,12 +512,12 @@ the pipeline and ownership of the data may differ, and both must be written down
 **Why it is needed.** Data sets without owners do not disappear. They keep running, cost money and
 occasionally break something important. Ownership is the cheapest control a data team has.
 
-**Example.** The retailer had a central platform team of 14 and about 30 data engineers in domains.
-A survey of the old shared scheduler found 410 jobs. Of them, 96 had no owner in any record. The
-team gave each a sixty-day notice in the job's alert channel. Forty-one jobs found owners.
-Fifty-five were switched off, and only two were missed. One fed a quarterly tax report and was
-restored within a day. The other copied files for a supplier who had left four years earlier. The
-switch-off saved about 7 % of the platform's compute bill.
+**Example.** The retailer's platform team, then nine engineers, worked beside about 30 data
+engineers in domains. A survey of the old shared scheduler found 410 jobs. Of them, 96 had no owner
+in any record. The team gave each a sixty-day notice in the job's alert channel. Forty-one jobs
+found owners. Fifty-five were switched off, and only two were missed. One fed a quarterly tax report
+and was restored within a day. The other copied files for a supplier who had left four years
+earlier. The switch-off saved about 7 % of the platform's compute bill.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Ownership by job title. "The data team owns it" names nobody. When an incident happens at night, a

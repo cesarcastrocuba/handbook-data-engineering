@@ -379,7 +379,8 @@ CREATE TABLE sales_events (
 SELECT store_id, window_start, window_end, sum(amount_eur) AS sales_eur
 FROM TABLE(TUMBLE(TABLE sales_events, DESCRIPTOR(event_time), INTERVAL '1' MINUTE))
 GROUP BY store_id, window_start, window_end;
--- Events behind the watermark are late: count them, and route them to a side output.
+-- In SQL, events behind the watermark are dropped; to count or route them,
+-- use the programming interface's side output or a separate late-data query.
 ```
 
 **Why it is needed.** Watermarks are the dial between freshness and completeness. Setting them
@@ -768,10 +769,11 @@ The team recognized that stock is not an aggregate over time windows. It is a st
 movement changes, however late the movement arrives. The second version keeps a stock value per
 product and store and applies movements regardless of lateness, with no windows. Movements are
 deltas, applied in any order. Stock counts are absolute and carry their event time. A late delta
-older than the last applied count is already in that count, so it is logged and skipped; all others
-are applied. An alert fires when any store's heartbeat is more than five minutes old during opening
-hours. The shop uses the same threshold, and the alert would have caught the outage. The nightly
-reconciliation against store counts now runs per store, and differences above 2 % open a ticket.
+older than the last applied count is already in that count, so it is logged and skipped. A late
+count is applied as of its event time, and the deltas after it are reapplied. An alert fires when
+any store's heartbeat is more than five minutes old during opening hours. The shop uses the same
+threshold, and the alert would have caught the outage. The nightly reconciliation against store
+counts now runs per store, and differences above 2 % open a ticket.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Stream Processing"}
 - [ ] Streams carry event time, a unique identifier and a schema from a registry.

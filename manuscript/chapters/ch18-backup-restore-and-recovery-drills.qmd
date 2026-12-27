@@ -288,7 +288,7 @@ Archiving makes that rebuild possible.
 | Table snapshots | Bad writes within days | Deleted bucket, short retention | Low |
 | Object versioning | Accidental deletes, overwrites | Account compromise | Low to medium |
 | Replication without deletes | Region loss, deletions | Corruption written to both | Medium |
-| Table-level backup copy | Storage or table loss | Nothing within retention | Medium |
+| Table-level backup copy | Storage or table loss | Corruption copied before detection; same-account compromise | Medium |
 | Immutable vault copy | Ransomware, insider deletion | Data never copied | Higher |
 
 **Example.** The retailer classified its 2,400 lakehouse tables for backup. About 160 raw tables
@@ -754,15 +754,15 @@ drill.
 
 **Costs and measures.** The drill took a day for six people from the data team, the order system
 team and security. Restore compute and storage in the isolated environment cost about 2,000 euros.
-The findings led to two changes. Both curated tables were moved from recomputation to table backups,
-with 35-day snapshot retention. Tables with personal data keep their 7-day snapshot expiry from
+The findings led to two changes. Both curated tables were moved from recomputation to table-level
+backups with 35-day copy retention. Tables with personal data keep their 7-day snapshot expiry from
 Chapter 16 and meet the window with table backups instead. A rule followed: any table listed as
 critical in the governance register must have a backup promise of at least its recovery window,
 checked nightly.
 
 **Failure scenario.** The nightly check, once deployed, found 14 more tables in the register whose
-snapshot expiry was shorter than their recovery window. All had been set to seven days by a cost
-optimization a year earlier. That change had been reviewed for cost, not for recovery. The team
+backup copy retention was shorter than their recovery window. All had been set to seven days by a
+cost optimization a year earlier. That change had been reviewed for cost, not for recovery. The team
 restored the longer retention, at about 3,000 euros a month in extra storage. They linked the
 retention settings in infrastructure code to the governance register. A pull request that lowers
 retention below a critical table's window now fails. The lesson was that cost and recovery decisions

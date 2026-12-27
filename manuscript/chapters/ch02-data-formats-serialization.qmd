@@ -219,11 +219,11 @@ the most common filter column is often the cheapest optimization available.
 
 **Purpose.** They balance parallelism, compression and the overhead of opening files.
 
-**What it includes.** Common guidance is files of a few hundred megabytes up to about one gigabyte,
-and row groups of 64 to 512 megabytes. Streaming ingestion and frequent small writes create many
-tiny files, sometimes thousands of a few kilobytes. Each file costs a request to object storage and
-a footer read. Compaction, described in Chapter 10, rewrites small files into large ones. Writers
-can also buffer data to reach a target size.
+**What it includes.** Common guidance is files of a few hundred megabytes up to about one gigabyte.
+Row groups range from 64 megabytes to 1 gigabyte, depending on engine and memory. Streaming
+ingestion and frequent small writes create many tiny files, sometimes thousands of a few kilobytes.
+Each file costs a request to object storage and a footer read. Compaction, described in Chapter 10,
+rewrites small files into large ones. Writers can also buffer data to reach a target size.
 
 ```python
 # Write a day of sales as Parquet: sorted for skipping, sized row groups,
@@ -236,7 +236,7 @@ def write_day(table, path):
                                               ("product_id", "ascending")])
     pq.write_table(table.take(order), path,
                    compression="zstd", compression_level=3,
-                   row_group_size=1_000_000,      # rows; aim for 64-512 MB groups
+                   row_group_size=4_000_000,      # rows; check written size, aim 64 MB-1 GB
                    write_statistics=True)
 ```
 
@@ -734,9 +734,9 @@ proportion, but finance did not accept unexplained differences of any size.
 The cause was the parser. Discount lines from the acquired chain's tills carried amounts with three
 decimals. The first version read them as floating-point numbers and rounded to two decimals
 afterward. A halfway value such as 0.145 is stored in binary slightly below 0.145, so it became 0.14
-instead of 0.15. The tills rounded half up, so each of about 118,400 such lines in seven years came
-out one cent short. The old text table had kept amounts as strings, and the reporting tool had
-parsed them correctly.
+instead of 0.15. The tills rounded half up. About 118,400 halfway values whose binary form fell just
+below the decimal came out one cent short; the others rounded correctly. The old text table had kept
+amounts as strings.
 
 The tests had compared sample rows by eye and checked row counts per day. They had not compared
 sums. The parser was changed to read amounts directly as decimals and round half up to two decimals,

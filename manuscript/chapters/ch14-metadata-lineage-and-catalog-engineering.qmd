@@ -824,7 +824,8 @@ the gaps need their own list.
 - Strengholt, P. *Data Management at Scale*, 2nd ed. O'Reilly Media, 2023.
 - DAMA International. *DAMA-DMBOK: Data Management Body of Knowledge*, 2nd ed., revised. Technics
   Publications, 2024.
-- Model Context Protocol specification. modelcontextprotocol.io.
+- Agentic AI Foundation. *Model Context Protocol Specification*, version 2026-07-28.
+  modelcontextprotocol.io.
 - Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly Media, 2022.
 - Apache Software Foundation. *Apache Atlas*. atlas.apache.org.
 - DataHub Project. *DataHub Documentation*. docs.datahub.com.

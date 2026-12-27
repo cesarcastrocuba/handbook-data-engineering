@@ -767,10 +767,11 @@ change made at 10:58 could appear in the index at 11:03 with its original time. 
 already returned a record changed at 10:59, the watermark stood at 10:59. The 10:58 change was never
 returned.
 
-A key-set comparison over the full consent list found 2,870 records out of date out of about 4.6
-million. Most changes were harmless, such as new consents not yet counted. About 600 were
-withdrawals. The team corrected the data the same day and informed the data protection officer. The
-officer decided with the governance office how to handle the affected customers.
+The newsletter went to loyalty members only. A key-set comparison over the full consent list found
+2,870 records out of date out of about 4.6 million. Most changes were harmless, such as new consents
+not yet counted. About 600 were withdrawals. The team corrected the data the same day and informed
+the data protection officer. The officer decided with the governance office how to handle the
+affected customers.
 
 The connector now uses a 30-minute overlap window and deduplicates by record key and version. A full
 comparison of consent keys runs every night, and any difference above zero raises an alert. Seven

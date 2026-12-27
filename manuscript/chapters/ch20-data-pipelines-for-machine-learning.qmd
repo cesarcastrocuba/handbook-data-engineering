@@ -283,7 +283,7 @@ existing one. It is a feature like any other, with the extra need to track which
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source feature stores | Feast, Hopsworks | Registry, offline and online stores, run in house or managed by a vendor |
-| Feature stores of data and cloud platforms | Amazon SageMaker Feature Store, Databricks Feature Store, Feature Store on Gemini Enterprise Agent Platform (Google Cloud) | Integrated with that platform's training and serving; less portable |
+| Feature stores of data and cloud platforms | Amazon SageMaker Feature Store, Databricks Feature Engineering in Unity Catalog, Feature Store on Gemini Enterprise Agent Platform (Google Cloud) | Integrated with that platform's training and serving; less portable |
 | Commercial feature platforms | Tecton (Databricks) | Streaming and real-time features managed; license and platform dependency |
 
 Examples, not recommendations; check the provider's current documentation.
@@ -724,11 +724,12 @@ Decide when a model is retrained.
 ## 20.6 Worked Example — Features for the Fresh-Food Forecast {#sec-fresh-food-features}
 
 **Context and constraints.** The retailer forecast demand for about 6,000 fresh variants in about
-220 stores for their daily fresh orders: fruit, vegetables, bakery, dairy and ready meals. Forecasts
-set orders, and errors meant either waste or empty shelves. The data science team built a new
-forecasting model with features for recent sales, promotions, weather, holidays and stock-outs.
-Offline, it reduced weighted absolute percentage error from 31 % to 23 % against the old model. In
-its first month in the stores, error was 30 %, almost no better than before.
+220 own and acquired stores: fruit, vegetables, bakery, dairy and ready meals. Stores ordered daily,
+with a main weekly order on Mondays. Forecasts set orders, and errors meant either waste or empty
+shelves. The data science team built a new forecasting model with features for recent sales,
+promotions, weather, holidays and stock-outs. Offline, it reduced weighted absolute percentage error
+from 31 % to 23 % against the old model. In its first month in the stores, error was 30 %, almost no
+better than before.
 
 **Alternatives considered.** The teams debated what to do.
 

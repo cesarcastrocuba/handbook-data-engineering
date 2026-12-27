@@ -147,7 +147,7 @@ Examples, not recommendations; check the provider's current documentation.
 | :--- | :--- | :--- | :--- | :--- |
 | Analytical | Scans, aggregates | Seconds | Minutes to a day | Analysts, reports |
 | Low-latency | Lookups by key | Milliseconds | Seconds to a day | Applications |
-| Real-time OLAP | Fresh aggregates, many users | Sub-second | Seconds | Operational dashboards |
+| Real-time online analytical processing (OLAP) | Fresh aggregates, many users | Sub-second | Seconds | Operational dashboards |
 | Search and vector | Relevance, similarity | Tens of milliseconds | Minutes | Search, assistants |
 | Reverse ETL | Records to tools | Minutes to hours | Hours | Marketing, sales, service |
 
@@ -809,7 +809,8 @@ divergence only if adding to it is faster than working around it.
 - GraphQL Foundation. *GraphQL Specification*. spec.graphql.org.
 - Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly Media, 2022.
 - dbt Labs. "About MetricFlow". docs.getdbt.com.
-- Model Context Protocol specification. modelcontextprotocol.io.
+- Agentic AI Foundation. *Model Context Protocol Specification*, version 2026-07-28.
+  modelcontextprotocol.io.
 - Apache Software Foundation. *Apache Druid*. druid.apache.org.
 - Apache Software Foundation. *Apache Pinot*. pinot.apache.org.
 - ClickHouse. *ClickHouse Documentation*. clickhouse.com.

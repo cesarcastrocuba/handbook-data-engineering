@@ -66,8 +66,8 @@ connection has a maximum lifetime and a validation check before reuse. Pools exi
 applications as libraries and outside them as proxies between many clients and the server. External
 poolers can share a small number of server connections among thousands of clients. Their modes
 assign a server connection per session, per transaction or per statement. Transaction-level pooling
-breaks features that depend on session state, such as prepared statements in some drivers and
-temporary tables.
+breaks features that depend on session state, such as temporary tables and SQL-level prepared
+statements; protocol-level prepared statements work only where the pooler supports them.
 
 **Why it is needed.** The maximum pool size is a promise to the database owner. It states how much
 of the server one client may take. Without it, the pipeline's parallelism decides the load, and

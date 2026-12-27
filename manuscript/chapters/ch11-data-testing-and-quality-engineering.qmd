@@ -249,9 +249,9 @@ promise.
 
 **What it includes.** The maximum event time or load time in a table, compared with the current
 time. A threshold per table, taken from its service level, such as 60 seconds for available stock or
-8 a.m. for yesterday's sales. A check that runs on a schedule independent of the pipeline it
-watches, so that it fires even when the pipeline never started. Freshness is the cheapest check and
-often the most valuable.
+06:00 for yesterday's sales. A check that runs on a schedule independent of the pipeline it watches,
+so that it fires even when the pipeline never started. Freshness is the cheapest check and often the
+most valuable.
 
 **Why it is needed.** The most dangerous table is the one that stopped updating and still looks
 plausible. Chapter 1 told of a dashboard frozen for a year. A freshness check would have caught it
@@ -601,12 +601,12 @@ accuracy, with a target and a period.
 
 **Purpose.** It turns quality from an opinion into a commitment that can be checked.
 
-**What it includes.** Indicators such as the share of days on which the table was fresh by 8 a.m.
+**What it includes.** Indicators such as the share of days on which the table was fresh by 06:00.
 Objectives such as 99 % of days in a quarter. Error budgets that allow some failures and trigger
 action when spent. Service levels are agreed in the contract of Chapter 12 and reported here. They
 follow the practice of service level objectives described in site reliability engineering.
 
-**Why it is needed.** "The data should be fresh" invites endless debate. "Fresh by 8 a.m. on 99 % of
+**Why it is needed.** "The data should be fresh" invites endless debate. "Fresh by 06:00 on 99 % of
 days" can be measured and met. When it is missed, the error budget tells the team to stop adding
 features and fix reliability.
 
@@ -679,8 +679,9 @@ not null, positive, below 50,000 euros. It had no volume or distribution check. 
 morning, a supplier change in one country left two promotion rows for each affected product. The
 join doubled the rows, and a later aggregation summed them. About 11,800 sellable variants showed
 double prices for 2 hours 40 minutes. Every value check passed. A customer service agent noticed
-after three complaints. By then, 214 orders had been placed. The retailer honored the shown price or
-cancelled with a voucher, at a cost of about 31,000 euros.
+after three complaints. By then, 214 orders had been placed. Customers kept their orders at the
+correct price, with a refund of the difference and a voucher. Others cancelled with a larger
+voucher. The cost was about 31,000 euros.
 
 **Alternatives considered.** The review discussed three responses.
 
@@ -699,18 +700,18 @@ calendar and raise the limit for their run.
 | Measure | Before | After one year |
 | :--- | :--- | :--- |
 | Checks on the price pipeline | 9 | 23 |
-| Faults reaching the web shop | 3 in the year before | 0 |
-| Breaker openings | n/a | 7, of which 5 real faults |
+| Faults reaching the web shop | 3 in the year before | 0, and one 50-minute gap caused by the breaker |
+| Breaker openings | n/a | 8: 5 real faults, 2 campaigns, 1 launch |
 | Mean time to detect a price fault | ~2 h | under 15 min |
 | Planned campaigns blocked by mistake | n/a | 2, both missing from the calendar |
 
 ![Figure 11.6 — The price pipeline after the change: the checks, the breaker rule, who acts, and the launch fault it had to learn](../../assets/diagrams/rendered/ch11-retailer-prices.png){#fig-11-6 width="100%"}
 
 **Costs and measures.** The work took three weeks of one engineer and a pricing analyst. The
-distribution check adds about 40 seconds to each run. The breaker opened seven times in the first
+distribution check adds about 40 seconds to each run. The breaker opened eight times in the first
 year. Five openings were real faults, including a currency file with rates inverted. Two were
-planned campaigns that someone forgot to enter in the calendar. Both were released within 20 minutes
-after the owner confirmed them.
+planned campaigns that someone forgot to enter in the calendar; both were released within 20 minutes
+after the owner confirmed them. The eighth came at a country launch, described below.
 
 **Failure scenario.** In the tenth month, a new country joined the web shop. Its prices were loaded
 for the first time, so every price "moved" from nothing to a value. The breaker opened on the launch

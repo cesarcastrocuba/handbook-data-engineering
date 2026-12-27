@@ -186,7 +186,7 @@ Open standards define the file layout, so that tools can read contracts from dif
 
 ```yaml
 # contracts/store_sales.yaml, simplified in the style of the Open Data Contract
-# Standard v3; validate real files against the current schema (v3.1 since late 2025)
+# Standard; v3.1.0 shown, v3.2 is current (2026); validate against the schema
 apiVersion: v3.1.0
 kind: DataContract
 id: sales.store_sales
@@ -690,12 +690,12 @@ Decide the contract format.
 
 ## 12.6 Worked Example — A Contract for Store Sales {#sec-contract-for-store-sales}
 
-**Context and constraints.** Store sales flow as events from about 220 stores, including the 40 of
-the acquired chain. Fourteen consumers read them: stock, replenishment, finance, loyalty, pricing,
-the margin model and eight reports. The point-of-sale team released new software four times a year.
-About three releases a year contained a change that broke at least one consumer without notice. The
-worst one moved discounts from a separate field into the item amount. Margin reports overstated
-discounts for two weeks before anyone saw it.
+**Context and constraints.** Store sales flow as events from about 220 own and acquired stores; the
+62 franchise stores report weekly through a separate feed. Fourteen consumers read them: stock,
+replenishment, finance, loyalty, pricing, the margin model and eight reports. The point-of-sale team
+released new software four times a year. About three releases a year contained a change that broke
+at least one consumer without notice. The worst one moved discounts from a separate field into the
+item amount. Margin reports overstated discounts for two weeks before anyone saw it.
 
 **Alternatives considered.** The teams weighed three approaches.
 
@@ -773,7 +773,7 @@ never finished; each incident shows what it still leaves unsaid.
 ## 12.8 Further Reading
 
 - Jones, A. *Driving Data Quality with Data Contracts*. Packt, 2023.
-- Bitol project. *Open Data Contract Standard*, version 3.1. Linux Foundation AI & Data, 2025.
+- Bitol project. *Open Data Contract Standard*, version 3.2. Linux Foundation AI & Data, 2026.
 - Robinson, I. "Consumer-Driven Contracts: A Service Evolution Pattern". martinfowler.com, 2006.
 - Sato, D. "Parallel Change". martinfowler.com, 2014.
 - Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,

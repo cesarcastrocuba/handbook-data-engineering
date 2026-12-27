@@ -40,7 +40,7 @@ for retrieval, vector and search stores, and the evolution of platforms.
 **Out of scope.** Data policy, regulation and ownership, which the *Data Governance Handbook*
 covers.
 The choice of stores and platforms and their resilience, which the *Data Architecture Handbook*
-covers. Software design inside one system, which the *Software Architecture Handbook* describes in
+covers. Data design inside one system, which the *Software Architecture Handbook* describes in
 {SW:10}. The training of models and the theory of machine learning. Tutorials for one tool, cloud or
 framework, which are outdated before a book is printed.
 

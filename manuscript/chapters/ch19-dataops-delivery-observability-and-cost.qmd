@@ -82,7 +82,8 @@ tables read through zero-copy clones or branches, or from masked subsets, as Cha
 Tests and expectations run on the outputs. Temporary environments removed after merge.
 
 ```yaml
-# CI job for a pull request with state-based selection (neutral form)
+# CI job for a pull request with state-based selection (neutral form),
+# as changed after the failure in Section 19.6
 on: pull_request
 steps:
   - name: changed models and everything downstream

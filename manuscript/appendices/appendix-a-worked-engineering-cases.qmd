@@ -168,12 +168,13 @@ document.
 
 | Fact | Value | Chapter |
 | :--- | :--- | :--- |
-| Stores | About 180 own, 40 acquired, 62 franchise, in nine countries | 4 |
+| Stores | About 180 own, 40 acquired, 62 franchise, in nine countries and three time zones | Introduction, 2, 4 |
 | Staff | About 7,200 | Introduction |
 | Customers | About 7.2 million accounts; about 4.6 million loyalty members | Introduction, 4 |
 | Data function | Governance office of 5; platform team of 14; about 30 domain data engineers | Introduction, 1 |
 | Platform budget | About 4.2 million euros a year | 1 |
-| Data stored | About 2.1 petabytes; lakehouse 0.9 petabytes in about 2,400 tables | 1, 10, 17 |
+| Data stored | About 2.1 petabytes; lakehouse 0.9 petabytes in about 2,400 tables | 1, 17, 18 |
+| Critical data sets | 60, each with a named owner | 1, 12, 18 |
 | Database instances | About 310, on nine engines | 18 |
 | Sources | About 200: 64 databases, 71 file feeds, 48 interfaces, 17 streams | 5 |
 | Scheduled pipelines | About 900 | 14 |
@@ -191,7 +192,7 @@ document.
 | Restore drill | Order database restored in 3 hours 10 minutes | 18 |
 | Releases | Weekly to daily; change failures from 18 % to 6 % | 19 |
 | Fresh-food forecast | About 6,000 variants in about 220 stores | 20 |
-| Procedures index | About 38,000 documents, 410,000 passages; 15-minute freshness target, runs every 10 minutes | 21, 22 |
+| Procedures index | About 38,000 documents on 14 shared drives, 410,000 passages; 15-minute freshness target, runs every 10 minutes; five languages | 21, 22 |
 | Old ETL tool | About 1,150 jobs; license about 380,000 euros a year | 23 |
 
 : Canonical facts of the reference scenario

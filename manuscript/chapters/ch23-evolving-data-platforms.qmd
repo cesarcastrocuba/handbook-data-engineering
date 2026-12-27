@@ -743,9 +743,10 @@ switched off on a Sunday in the sixteenth month. On Monday, no consumer noticed 
 
 **Failure scenario.** In the project's second May, a partner reported that an annual file had not
 arrived. The file was produced by a job that ran only once a year, at the end of May, for an annual
-rebate statement. It had been in the inventory. At the usage check of its wave, in mid-May, its last
-read output was just over twelve months old. The 365-day usage window had just missed it, and it was
-retired as unused. Nobody in the business had been asked, because no read had been recorded.
+rebate statement. It had been in the inventory. At the usage check of its wave, in mid-May, the last
+recorded read of its output was just over twelve months old. The 365-day usage window had just
+missed it, and it was retired as unused. Nobody in the business had been asked, because no read had
+been recorded.
 
 The team rebuilt the job from the archived metadata export in two days, and the partner received the
 file a week late. The retirement checklist gained a rule: jobs with yearly, quarterly or irregular
@@ -796,7 +797,8 @@ past, and calendars must be read too before something is declared unused.
 - Raasveldt, M. and Mühleisen, H. "DuckDB: an Embeddable Analytical Database". *Proceedings of
   SIGMOD*, 2019.
 - European Union. Regulation (EU) 2023/2854 (Data Act).
-- Model Context Protocol specification. modelcontextprotocol.io.
+- Agentic AI Foundation. *Model Context Protocol Specification*, version 2026-07-28.
+  modelcontextprotocol.io.
 - Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly Media, 2022.
 - Anthropic. *Claude Code Documentation*. code.claude.com/docs.
 - Anysphere. *Cursor Documentation*. cursor.com/docs.

@@ -293,7 +293,7 @@ every model and macro. Criteria written down at the start keep the decision expl
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source frameworks | dbt Core, SQLMesh | Models as files; run anywhere; SQLMesh, now hosted by the Linux Foundation, tracks model versions and state natively |
-| Managed or commercial platforms | Coalesce, dbt platform (dbt Labs), Matillion | Hosted development, scheduling and governance features; licenses |
+| Managed or commercial platforms | Coalesce, dbt platform (dbt Labs, merged with Fivetran in 2026), Matillion | Hosted development, scheduling and governance features; licenses |
 | Declarative pipelines in data platforms | Dataform (Google Cloud), Dynamic Tables (Snowflake), Lakeflow Spark Declarative Pipelines (Databricks) | Integrated with one platform's engine and catalog |
 
 Examples, not recommendations; check the provider's current documentation.

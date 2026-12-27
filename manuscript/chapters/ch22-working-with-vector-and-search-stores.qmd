@@ -256,7 +256,7 @@ that reads the question and each passage together.
 
 **Purpose.** It improves the order of the final passages given to the language model.
 
-**What it includes.** Retrieval of a larger candidate set, such as 50 passages. A cross-encoder or
+**What it includes.** Retrieval of a larger candidate set, such as 40 passages. A cross-encoder or
 reranking model that scores each pair of question and passage. Selection of the top few, such as 5
 to 10, for the model. Added latency and cost per query. Rerankers offered as services or as
 open-weight models run in house.
@@ -705,11 +705,11 @@ questions with judged passages in five languages. On it, the model in use scored
 
 **Outcome.** The team tested three candidate models on the test set. One raised recall at 10 from
 0.78 to 0.86 overall, with the largest gains in the two weak languages. The new model also produced
-1,024-dimension vectors, so the index schema stayed the same; the team built a new index beside the
-old one. The full re-embedding of 410,000 passages took about five hours. During the build and two
-days of evaluation, the pipeline wrote every change to both indexes. Role tests confirmed that
-permission filters worked on the new index. The alias switched on a Tuesday morning, and the old
-index was kept for two weeks.
+1,024-dimension vectors, so the index schema stayed the same. The team still built a new index
+beside the old one, because vectors from different models cannot share one. The full re-embedding of
+410,000 passages took about five hours. During the build and two days of evaluation, the pipeline
+wrote every change to both indexes. Role tests confirmed that permission filters worked on the new
+index. The alias switched on a Tuesday morning, and the old index was kept for two weeks.
 
 | Measure | Old model | New model |
 | :--- | :--- | :--- |

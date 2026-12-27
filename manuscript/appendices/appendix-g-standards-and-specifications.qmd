@@ -52,7 +52,7 @@ a clause or a date.
 
 | Specification | Issuer and edition | Use in pipelines | See |
 | :--- | :--- | :--- | :--- |
-| Open Data Contract Standard | Bitol project, Linux Foundation AI & Data, version 3.1 (2025) | Contracts as files with schema, quality and service levels | 12 |
+| Open Data Contract Standard | Bitol project, Linux Foundation AI & Data, version 3.2 (2026) | Contracts as files with schema, quality and service levels | 12 |
 | OpenLineage | Linux Foundation AI & Data, specification 2 | Lineage events for jobs, runs and data sets | 14 |
 | OpenTelemetry | Cloud Native Computing Foundation, specification 1.x | Traces, metrics and logs of pipelines | 19 |
 | DCAT* | W3C Recommendation, version 3, 2024 | Data sets and services described in catalogs | 13, 14 |
