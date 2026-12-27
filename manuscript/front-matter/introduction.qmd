@@ -201,7 +201,7 @@ following assumptions matter:
 
 - The retailer sells through about 180 own stores, about 40 stores of an acquired chain and 62
   franchise stores. It also sells through a web shop, a mobile app and a marketplace, in nine
-  countries. It has about 7.2
+  countries, with about 7,200 staff. It has about 7.2
   million customer accounts and about 4.6 million loyalty members.
 - Its data estate holds about 2.1 petabytes. Around 200 sources feed the data platform, and about
   310 database instances run on nine engines.
