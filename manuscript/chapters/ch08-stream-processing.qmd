@@ -368,6 +368,20 @@ partitions can hold watermarks back, so engines offer idleness detection. A wate
 aggressive produces early, incomplete results. One that is too conservative delays results and keeps
 more state.
 
+```sql
+-- Streaming SQL: sales per store in one-minute event-time windows.
+-- The watermark trails the latest event time by five minutes, measured lateness.
+CREATE TABLE sales_events (
+  store_id STRING, amount_eur DECIMAL(12,2), event_time TIMESTAMP(3),
+  WATERMARK FOR event_time AS event_time - INTERVAL '5' MINUTE
+) WITH (...);
+
+SELECT store_id, window_start, window_end, sum(amount_eur) AS sales_eur
+FROM TABLE(TUMBLE(TABLE sales_events, DESCRIPTOR(event_time), INTERVAL '1' MINUTE))
+GROUP BY store_id, window_start, window_end;
+-- Events behind the watermark are late: count them, and route them to a side output.
+```
+
 **Why it is needed.** Watermarks are the dial between freshness and completeness. Setting them
 requires knowing how late events really arrive, which means measuring, as Chapter 6 recommends for
 lookback windows.

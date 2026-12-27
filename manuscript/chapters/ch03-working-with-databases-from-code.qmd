@@ -308,6 +308,18 @@ such as table names cannot be parameters and must come from an allowed list. Str
 concatenating user input or configuration values into SQL are the classic injection risk, also in
 pipelines that read table names from files.
 
+```python
+ALLOWED_TABLES = {"sales.orders", "sales.returns"}       # identifiers: allowed list
+
+def extract(conn, table: str, since):
+    if table not in ALLOWED_TABLES:
+        raise ValueError(f"table not allowed: {table}")
+    sql = f"SELECT * FROM {table} WHERE updated_at >= %s"   # value: placeholder
+    with conn.cursor() as cur:
+        cur.execute(sql, (since,))       # the driver sends the value separately
+        yield from cur
+```
+
 **Why it is needed.** Injection is not only a web problem. A pipeline that builds queries from a
 configuration file can be steered by anyone who can change that file. Parameters and allowed lists
 close that door.

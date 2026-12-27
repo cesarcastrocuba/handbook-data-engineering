@@ -392,6 +392,22 @@ limited capacity among tasks that use the same resource.
 per source system, such as "warehouse database: 4 slots", shared by all graphs that read from it.
 Priorities so that daily runs go before backfills. Quotas per team on shared compute.
 
+```yaml
+# Orchestration settings, in a neutral form; each tool has its own syntax.
+pools:
+  warehouse_db_replica: {slots: 4, owner: warehouse-team}   # agreed with the owner
+graphs:
+  stock_snapshot:
+    schedule: daily
+    max_active_runs: 2            # backfills run two intervals at a time
+    tasks:
+      extract_stock:
+        pool: warehouse_db_replica
+        priority: 10              # nightly runs go before backfills (priority 1)
+        params: {interval_start: "{{ data_interval_start }}",
+                 interval_end: "{{ data_interval_end }}"}
+```
+
 **Why it is needed.** An orchestrator that can start a hundred tasks at once will. Without pools, a
 backfill competes with the normal night and with the source's own users. The closing example of this
 chapter shows how far that can go.
