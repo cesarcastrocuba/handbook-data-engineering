@@ -83,10 +83,11 @@ wave with an owner, a plan and success criteria.
 **Why it is needed.** Migrating the hardest pipeline first stalls the migration for months.
 Migrating only the easy ones leaves the hard ones forever. Waves balance learning, value and risk.
 
-### 23.1.4 Parallel Running
+### 23.1.4 Parallel Running of Old and New Pipelines
 
 **Definition.** Parallel running operates the old and new pipelines side by side on the same inputs
-for a period before cut-over.
+for a period before cut-over; Section 12.3.4 covers the related case of two versions of one data
+set.
 
 **Purpose.** It proves that the new pipeline produces the same results under real conditions.
 

@@ -381,12 +381,12 @@ across many tables at once, which allows multi-table changes to be tested and pu
 happen, including mistakes. Branches give data the workflow that code has had for years: change,
 check and then merge.
 
-### 10.3.4 Write-Audit-Publish
+### 10.3.4 Branches and Staged Commits for Publication
 
-**Definition.** Write-audit-publish is a pattern in which new data is written to an unpublished
-state, checked, and only then made visible.
+**Definition.** Branches and staged commits are the table-format features that let a write stay
+invisible until it is published, the mechanism behind write-audit-publish (Section 11.4.3).
 
-**Purpose.** It keeps bad data from ever reaching readers.
+**Purpose.** They make publication one atomic metadata change instead of a copy.
 
 **What it includes.** The pipeline writes to a branch, a staging snapshot or a staging table.
 Quality tests run against it, as Chapter 11 describes. If they pass, the data is published by

@@ -383,10 +383,10 @@ moved. A removal date that is kept.
 and costs grow. A deprecation with a date and usage data ends on time, with the last consumers
 contacted by name.
 
-### 12.3.4 Parallel Running
+### 12.3.4 Parallel Versions during the Notice Period
 
-**Definition.** Parallel running is the publication of the old and the new version side by side
-during the notice period.
+**Definition.** Parallel versions are the old and the new version of a data set published side by
+side during the notice period.
 
 **Purpose.** It lets consumers compare results and switch when they are ready.
 
@@ -398,10 +398,10 @@ defined end.
 **Why it is needed.** Consumers trust a new version when they can compare it with the old one.
 Parallel running provides that proof. It costs money, and the notice period limits that cost.
 
-### 12.3.5 Expand and Contract
+### 12.3.5 Field Changes without a New Version
 
-**Definition.** Expand and contract is a sequence for changing a data set in which new forms are
-added first and old forms removed last.
+**Definition.** A field change without a new version applies expand and contract (Section 3.4.2) to
+a published data set. Consumers' declarations decide when the old field goes.
 
 **Purpose.** It turns many breaking changes into a series of safe ones.
 
@@ -588,10 +588,10 @@ from the contract. A choice of one format across the company.
 open standard gives a shared layout, tools that already understand it and a format that survives a
 change of vendor.
 
-### 12.5.2 Schema Registries
+### 12.5.2 Registries as Contract Enforcement
 
-**Definition.** A schema registry is a service that stores versions of event and message schemas and
-checks compatibility of new versions.
+**Definition.** A registry used for contracts is the schema registry of Section 2.5.3. It is
+configured to check, at the producer, the compatibility that each contract promises.
 
 **Purpose.** It enforces the schema part of contracts for streams at the point of production.
 

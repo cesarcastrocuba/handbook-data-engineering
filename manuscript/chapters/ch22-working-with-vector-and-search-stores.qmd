@@ -498,7 +498,7 @@ Software Engineering Handbook* treats evaluation of AI applications in depth.
 Evaluating answers shows that. Evaluating retrieval separately shows whether the fault lies in
 finding or in answering.
 
-### 22.4.4 Tests in Continuous Integration
+### 22.4.4 Retrieval Tests in Continuous Integration
 
 **Definition.** Retrieval tests in continuous integration run the test set on every change to
 ingestion, chunking, embeddings or query logic.
