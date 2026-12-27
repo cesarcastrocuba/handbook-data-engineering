@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ t [label="Table after\nmany commits"]; c [label="Compaction:\nsmall files\ninto large"]; e [class="focal", label="Expire snapshots:\ndrop old versions"]; o [label="Remove orphan files:\nunreferenced data"]; m [label="Rewrite manifests\nor checkpoints"]; t -> c; t -> e; t -> o; t -> m;
+}

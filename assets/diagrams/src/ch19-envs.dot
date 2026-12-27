@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ d [label="Developer sandbox\n(fixtures, synthetic)"]; c [label="CI environment\n(per pull request)"]; s [class="focal", label="Staging\n(masked or cloned)"]; p [label="Production"]; d -> c -> s -> p;
+}

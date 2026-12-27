@@ -1,0 +1,171 @@
+# Appendix C — Reference Models and Viewpoints
+
+This appendix gathers the models that the chapters use repeatedly. Each is short enough to draw on a
+whiteboard. Together they give a team a shared vocabulary for designing and reviewing pipelines and
+data products.
+
+## C.1 The Lifecycle and Its Undercurrents
+
+The lifecycle of Chapter 1 has four stages with storage under all of them. Five concerns run under
+every stage.
+
+| Stage | Question | Main chapters |
+| :--- | :--- | :--- |
+| Generation | Who produces the data, and how does it change? | 3, 5 |
+| Ingestion | How does data enter the platform unchanged and traceable? | 5, 8 |
+| Transformation | How do business rules become tested code? | 4, 6, 7 |
+| Serving | How do consumers receive data with promises? | 13, 15, 20–22 |
+| Storage | How is data laid out, kept and expired? | 2, 10, 18 |
+
+: Stages of the lifecycle
+
+| Undercurrent | Question | Main chapters |
+| :--- | :--- | :--- |
+| Security and privacy | Who may see what, and how is it protected? | 16, 17 |
+| Quality and contracts | What is promised, and how is it proven? | 11, 12 |
+| Orchestration | When does each step run, and how does it recover? | 9 |
+| Metadata and lineage | Where does data come from and go? | 14 |
+| DataOps | How do changes reach production safely? | 19 |
+
+: Undercurrents of the lifecycle
+
+## C.2 Layers from Landing to Products
+
+| Layer | Content | Rules | Typical readers |
+| :--- | :--- | :--- | :--- |
+| Landing | Files and batches as received | Immutable, restricted, retention by policy | Ingestion, operators |
+| Raw | Typed records with ingestion metadata | Append only, no business rules | Data engineers |
+| Cleaned | Deduplicated, conformed, tested | Contracts with producers | Engineers, some analysts |
+| Modeled | Facts, dimensions, wide tables | Tests on grain, history and totals | Analysts, tools |
+| Products and serving | Published data sets, interfaces, indexes | Contracts with consumers, service levels | Consumers inside and outside the domain |
+
+: Layers of a data platform
+
+The names of the layers vary between organizations. The rules for each layer matter more than the
+names. A model reads only from the same or earlier layers, never from a later one.
+
+## C.3 Five Clocks of Data
+
+Data carries several times. Confusing them causes most errors with late data, history and
+reproducibility.
+
+| Clock | Meaning | Used for | Chapters |
+| :--- | :--- | :--- | :--- |
+| Event time | When it happened in the world | Business results, windows | 4, 8 |
+| Arrival time | When the platform received it | Partitioning raw data, reprocessing | 5 |
+| Processing time | When a job processed it | Operational metrics only | 8 |
+| Valid time | When a fact was true in the business | History, prices, contracts | 4 |
+| Transaction time | When the platform recorded it | Audit, reproducing past reports, time travel | 4, 10 |
+
+: Five clocks of data
+
+## C.4 Anatomy of a Dependable Pipeline
+
+A pipeline that others can rely on has the same eight properties, whatever its engine.
+
+::: {.rc2-list-group}
+1. **Declared input and output.** Each run names the data it reads and writes (Section 9.1).
+2. **Interval as a parameter.** Each run processes a named period, never "now" (Section 9.1.2).
+3. **Idempotent writes.** Reruns replace output rather than add to it (Section 5.5).
+4. **Measured lateness.** The lookback covers how late every input really arrives (Section 6.3).
+5. **Checks before publication.** Tests run before readers see new data (Sections 10.3 and 11.4).
+6. **Protection of sources.** Pools and limits cap what any run takes from shared systems
+   (Section 9.3).
+7. **Observability.** Freshness, volume, failures and cost are monitored (Chapter 19).
+8. **Ownership.** A team and a person answer for it (Section 1.4).
+:::
+
+## C.5 Quality Dimensions and Where They Are Checked
+
+| Dimension | Example rule | Typical place of the check | Chapter |
+| :--- | :--- | :--- | :--- |
+| Completeness | Every store sent its sales for the day | Ingestion, reconciliation | 5, 11 |
+| Validity | Amounts are decimals within a range | Raw to cleaned | 2, 11 |
+| Uniqueness | One row per sales line | Every model | 4, 6 |
+| Consistency | Facts find their dimension rows | Modeled layer | 4, 11 |
+| Accuracy | Totals match the general ledger | Reconciliation with owners | 6, 11 |
+| Freshness | Stock is at most 60 seconds old | Serving and monitoring | 8, 19 |
+
+: Quality dimensions
+
+## C.6 Anatomy of a Data Product
+
+| Element | Content | Chapter |
+| :--- | :--- | :--- |
+| Owner | Accountable product owner in a domain and an engineering owner | 13 |
+| Ports | Tables, interfaces, streams or files through which consumers read | 13, 15 |
+| Contract | Schema, semantics, quality rules, service levels and change policy | 12 |
+| Documentation | Purpose, grain, definitions, limitations and examples | 6, 13 |
+| Lineage and metadata | Inputs, consumers and technical metadata | 14 |
+| Controls | Classification, access, masking and retention | 16, 17 |
+| Metrics | Usage, attainment of service levels, incidents and cost | 13, 19 |
+
+: Elements of a data product
+
+## C.7 Protection in Pipelines
+
+The *Data Governance Handbook* sets classes and rules. The *Data Architecture Handbook* designs the
+controls in stores and platforms. This book implements them in pipelines.
+
+| Concern | Rule comes from | Implemented in pipelines by | Chapter |
+| :--- | :--- | :--- | :--- |
+| Who may see data | Classification and access policy | Identities per pipeline, catalog grants, masks | 3, 10, 16 |
+| Personal data | Privacy rules | Detection, masking, tokenization, test data without personal data | 16 |
+| Encryption | Encryption standard and key ownership (12) | Key hierarchy and key services (17) | Envelope encryption and rotation in code (17) |
+| Secrets | Security standards | Secrets services, short-lived credentials | 17 |
+| Deletion | Retention and erasure rules | Deletion in pipelines, expiry, crypto-shredding where designed | 10, 16 |
+| Recovery | Recovery objectives and tiers per data set (17) | Backup, replication and recovery designs (18) | Backups as code and restore drills (18) |
+
+: Protection in pipelines
+
+## C.8 Classes of Failure
+
+The failures of the worked examples fall into recurring classes. Appendix A.7 groups the cases of
+this book by these classes. Silent incompleteness and duplication, the most common symptoms, appear
+inside several of them.
+
+| Class | Typical signal | First defense |
+| :--- | :--- | :--- |
+| Unknown consumer | A change breaks someone not on the list | Lineage, access statistics, notice periods |
+| Protection lost | A setting reset, a limit or retention shortened | Settings in code with tests that fail when they disappear |
+| Wrong time | Results shift between periods, late data vanishes | Event time, explicit time semantics, measured lateness |
+| Meaning changed under a stable schema | Totals drift while every schema check passes | Semantics in contracts, metrics defined once |
+| Copy or path not covered | One copy, instance or job outside the process | Reconciliation across every copy and instance |
+| Unowned or untested shared thing | Nobody can approve a fix, an edge case fails | Owners, tests with edge cases, pools |
+
+: Classes of failure
+
+## C.9 Seams Between the Books of the Data Trilogy
+
+| Subject | *Data Governance Handbook* decides | *Data Architecture Handbook* designs | This book builds |
+| :--- | :--- | :--- | :--- |
+| Retention | Retention classes and legal holds (16) | Storage tiers and lifecycle rules (4) | Expiry jobs, legal holds in code, snapshot retention, deletion proofs (10, 16) |
+| Classification | Classes and their rules (6, 11) | Controls in stores and platforms (16) | Detection, masking and tokenization in pipelines (16) |
+| Encryption | Encryption standard and key ownership (12) | Key hierarchy and key services (17) | Envelope encryption and rotation in code (17) |
+| Recovery | Recovery objectives and tiers per data set (17) | Backup, replication and recovery designs (18) | Backups as code and restore drills (18) |
+| Quality | Critical data sets, owners, thresholds (3, 7) | Platforms for quality and observability (22) | Tests, contracts and circuit breakers (11, 12) |
+| Metadata | Glossary, catalog policy (5) | Catalog platform and lineage design (22) | Emission of metadata and lineage from pipelines (14) |
+| Data products | Ownership and approval (3) | Platform and ports (15) | Building, packaging and operating products (13) |
+| Data for AI | Rules for use of data in AI (19) | Retrieval and feature architectures (20, 21) | Ingestion, chunking, embedding, indexing, features (20 to 22) |
+
+: Seams between the books of the data trilogy (chapter numbers of each book in brackets)
+
+The other trilogies meet this book at further seams. The *Software Architecture Handbook* ({SW:10})
+treats data inside one system. The *Security Architecture Handbook* ({SEC:14}) treats data security
+architecture. The *AI Systems Architecture Handbook* ({AIS:6}) treats retrieval architecture. Each
+chapter names the book and the chapter or section it continues.
+
+## C.10 Viewpoints
+
+| Viewpoint | Concern | Model or artifact | Audience |
+| :--- | :--- | :--- | :--- |
+| Lifecycle | Where each pipeline sits from source to consumer | Lifecycle diagram (C.1) | Team, new members |
+| Flow | Which data moves where, how often | Lineage graph | Engineers, owners |
+| Model | What rows mean and how history is kept | Model sheets (B.3) | Analysts, engineers |
+| Contract | What is promised to consumers | Contracts (B.5) | Producers, consumers |
+| Operation | When pipelines run and how they recover | Pipeline sheets (B.4), service levels | On-call, consumers |
+| Protection | How data is protected and deleted | Protection table (C.7) | Security, privacy, audit |
+| Recovery | Recovery objectives and tiers per data set (17) | Backup, replication and recovery designs (18) | Backups as code and restore drills (18) |
+| Cost | What pipelines and tables cost | Cost reports by owner | Leads, finance |
+
+: Viewpoints for data engineering

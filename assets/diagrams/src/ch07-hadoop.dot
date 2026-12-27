@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ hd [label="HDFS"]; hv [label="Hive tables\nand queries"]; mr [label="MapReduce\nand Pig jobs"]; o [class="focal", label="Object storage +\nopen table formats"]; e [label="Spark and SQL\nengines"]; hd -> o; hv -> o; hv -> e; mr -> e;
+}

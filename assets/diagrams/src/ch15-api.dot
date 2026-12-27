@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ c [label="Client:\napp or partner"]; g [label="Gateway:\nauth, limits"]; a [class="focal", label="Data API\n(contract)"]; k [label="Cache"]; s [label="Serving store"]; c -> g -> a; a -> k; a -> s;
+}

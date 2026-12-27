@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ c [label="Catalog:\npointer to current\nmetadata"]; m [class="focal", label="Metadata:\nsnapshots, schema,\npartition spec"]; f [label="Manifests or log:\nwhich files\nbelong"]; d [label="Data files\n(Parquet)"]; c -> m -> f -> d;
+}

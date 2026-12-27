@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ r [class="focal", label="Product repository:\ncode, contract,\ninfrastructure, docs"]; b [label="Build and tests"]; d [label="Deploy to\nenvironments"]; c [label="Register in\ncatalog"]; m [label="Monitoring\nand metrics"]; r -> b -> d -> c; d -> m;
+}

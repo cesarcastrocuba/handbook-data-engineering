@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ q [label="Real questions\n(sampled, reviewed)"]; a [label="Relevant passages\n(judged by experts)"]; s [class="focal", label="Versioned\ntest set"]; r [label="Run retrieval\nvariant"]; m [label="Metrics:\nrecall@k, MRR,\nnDCG"]; q -> s; a -> s; s -> r -> m;
+}

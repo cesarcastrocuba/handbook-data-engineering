@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ o [label="File lands in\nobject storage"]; t [label="Upstream table\nupdated"]; s [label="Message on\na topic"]; trg [class="focal", label="Trigger:\nstart run for\nthis data"]; r [label="Pipeline run"]; o -> trg; t -> trg; s -> trg; trg -> r;
+}

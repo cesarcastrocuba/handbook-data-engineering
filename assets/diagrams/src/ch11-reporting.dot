@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ r [label="Check results\n(every run)"]; s [class="focal", label="Quality scores\nper data set"]; d [label="Dashboards\nfor owners"]; c [label="Badges in\nthe catalog"]; m [label="Trends for\nmanagement"]; r -> s; s -> d; s -> c; s -> m;
+}

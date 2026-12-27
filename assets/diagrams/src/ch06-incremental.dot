@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ t [label="Existing table"]; n [label="New and changed\nsource rows\n(since watermark\nminus lookback)"]; m [class="focal", label="Merge or\nreplace partitions"]; r [label="Updated table"]; t -> m; n -> m; m -> r;
+}

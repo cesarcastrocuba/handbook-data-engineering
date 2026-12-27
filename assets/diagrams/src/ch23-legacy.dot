@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ t [label="Legacy ETL tool\n(jobs, mappings)"]; k [label="Extract logic:\nmetadata export,\ndocumentation"]; m [class="focal", label="Migrate in waves\n(retire, rehost,\nrebuild)"]; f [label="Freeze new\ndevelopment"]; o [label="Switch off,\narchive, end license"]; t -> k -> m -> o; f -> m [style=dashed];
+}

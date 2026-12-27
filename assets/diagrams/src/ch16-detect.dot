@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; s [label="New data:\ntables, files, text"]; d [class="focal", label="Detection:\nrules, dictionaries,\nmodels"]; r [label="Review by owner"]; c [label="Classification\nin catalog"]; p [label="Protection:\nmasking, access"]; s -> d -> r -> c -> p;
+}

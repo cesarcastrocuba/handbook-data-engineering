@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ d [label="Disk and storage\nencryption"]; f [label="File-level\nencryption"]; c [class="focal", label="Column-level\nencryption"]; a [label="Application:\ntokens, FPE"]; t1 [label="Stolen media"]; t2 [label="Bucket misread"]; t3 [label="Broad table access"]; d -> t1 [style=dashed]; f -> t2 [style=dashed]; c -> t3 [style=dashed]; d -> f -> c -> a;
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ s [label="SQL strings\nwith parameters"]; q [class="focal", label="Query builders"]; m [label="Object-relational\nmappers"]; d [label="Data frame\nlibraries"]; s -> q -> m; q -> d [style=dashed];
+}

@@ -1,0 +1,187 @@
+# Appendix D — Data Engineering Review Checklist
+
+This appendix turns the review criteria of the chapters into one checklist. It serves three kinds of
+review: of a single pipeline, of a data product and of the practice of a data team. D.1 and D.2
+decide how deep a review should be. D.3 to D.10 examine the parts. D.11 lists the sentences at
+which an experienced reviewer asks again.
+
+**How to use it.** Choose the parts that fit the occasion. Ask for evidence and not for
+confirmation. The second column names something that would exist if the answer were yes. Close with
+at most five findings, each with a reason, an owner and a date.
+
+**Who reviews.** Somebody who did not build it. A tool or an agent can collect evidence, such as
+lineage, test coverage and run history. The judgment on what matters stays with people.
+
+**Combined reviews.** Policy questions, such as retention classes and legal holds, are examined with
+the *Data Governance Handbook*. The design of stores, platforms and recovery is examined with the
+*Data Architecture Handbook*. A team should answer each question once.
+
+## D.1 Occasion and Depth
+
+| Occasion | Parts | Duration |
+| :--- | :--- | :--- |
+| New pipeline before production | D.3, D.4, D.5, D.6 | Two hours with the owner |
+| New data product | D.6, D.7 | Half a day with producer and consumers |
+| New source with personal data | D.4, D.8 | One hour with privacy |
+| New retrieval index or feature pipeline | D.10 | Two hours |
+| After a serious data incident | The part where the incident started, then D.9 | Half a day |
+| Once a year for the platform | D.5, D.8, D.9, then the weakest part | One day |
+
+: Occasion and depth of a review
+
+## D.2 Eight Questions for the First Ten Minutes
+
+| Question | A good sign | Section |
+| :--- | :--- | :--- |
+| Who owns this pipeline and its output? | Two names and a team | 1.4.6 |
+| What does one row of the output mean? | One sentence, with a test | 4.1.1 |
+| What happens if you rerun yesterday? | "Same result" | 5.5.1 |
+| How late does each input arrive? | A measured number | 6.3.3 |
+| What stops bad data before readers see it? | A named check that blocks | 11.4.2 |
+| Who reads this, and how would you know? | Lineage with consumers | 14.5.1 |
+| When was the last restore of this data? | A date in the last quarter | 18.4 |
+| What does it cost per month? | A number by owner | 19.5.1 |
+
+: Eight questions for the first ten minutes
+
+## D.3 Foundations: Formats, Databases and Models
+
+| Question | Evidence | Section |
+| :--- | :--- | :--- |
+| Are analytical files columnar, with sensible sizes? | File and row group statistics | 2.2.4 |
+| Are money and quantities decimals end to end? | Schemas with decimal types | 2.2.5 |
+| Are time zones explicit in every file and table? | Timestamp types with offsets or UTC | 2.4.5 |
+| Do schemas have a compatibility rule and an owner? | Registry settings, owner field | 2.5.2, 2.5.5 |
+| Are connection pools sized for parallel jobs? | Pool settings and job parallelism side by side | 3.1.3 |
+| Do jobs read from replicas where possible? | Connection strings, replica lag monitor | 3.1.5 |
+| Are schema changes expand and contract? | Migration history in steps | 3.4.2 |
+| Is the grain declared and tested? | Uniqueness test on the key | 4.1.1 |
+| Is history kept as the consumers need it? | Type 2 tests on validity ranges | 4.2.6 |
+
+: Foundations
+
+## D.4 Ingestion
+
+| Question | Evidence | Section |
+| :--- | :--- | :--- |
+| Is every source in the inventory with an owner and an agreement? | Inventory entry | 5.1.2, 5.1.5 |
+| Does every record carry ingestion metadata? | Columns for source, batch and arrival time | 5.1.6 |
+| Are deletes captured? | Tombstones or delete flags in raw tables | 5.2.4 |
+| Is capture lag monitored, with a log retention limit? | Alert definition | 5.2.5 |
+| Do file deliveries have completeness markers? | Manifest files, check in the loader | 5.3.2 |
+| Is landing immutable and restricted? | Storage policy, access list | 5.4.1, 5.4.5 |
+| Are loads idempotent? | Replace by period, keys for merge | 5.5.1 |
+| Are counts reconciled with the source? | Reconciliation results | 5.5.5 |
+
+: Ingestion
+
+## D.5 Transformation, Processing and Orchestration
+
+| Question | Evidence | Section |
+| :--- | :--- | :--- |
+| Are models in version control with tests in continuous integration? | Pull request checks | 6.4.6 |
+| Does the lookback cover measured lateness? | Lateness report, lookback setting | 6.3.2 |
+| Is there a scheduled full refresh or drift check? | Schedule, comparison results | 6.3.4 |
+| Are business rules tested with fixed inputs? | Unit tests with owners' cases | 6.4.2, 6.4.5 |
+| Are skew protections in code with a test? | Salting setting, test that fails without it | 7.3.5 |
+| Is cost per job known? | Cost report | 7.4.6 |
+| Do stream jobs handle late events explicitly? | Allowed lateness, late-event counter | 8.3.4 |
+| Can stateful jobs be upgraded without losing state? | Savepoint procedure, tested | 8.4.5 |
+| Does every run receive its data interval? | Run parameters | 9.1.2 |
+| Are backfills limited by pools on shared sources? | Pool configuration | 9.3.5 |
+| Are retries bounded, with timeouts? | Task settings | 9.4.2, 9.4.3 |
+
+: Transformation, processing and orchestration
+
+## D.6 Tables and Quality
+
+| Question | Evidence | Section |
+| :--- | :--- | :--- |
+| Is table maintenance owned and scheduled? | Maintenance jobs with owners | 10.2.6 |
+| Are orphan removal and expiry thresholds safe for the longest write? | Settings compared with run durations | 10.2.4 |
+| Are critical tables published with write-audit-publish? | Branches or staging, checks before publication | 10.3.4 |
+| Are quality rules declared as code with severities? | Expectation files | 11.2.6, 6.4.4 |
+| Do volume and freshness monitors exist for each critical table? | Monitor list | 11.3.1 |
+| Can a circuit breaker stop publication? | Breaker in the graph, last trip | 11.4.2 |
+| Are quality results stored and reported to owners? | Results table, report | 11.5.1, 11.5.4 |
+
+: Tables and quality
+
+## D.7 Contracts, Products, Metadata and Serving
+
+| Question | Evidence | Section |
+| :--- | :--- | :--- |
+| Is there a contract file for each shared data set? | Contract in the repository | 12.2.1 |
+| Do pull requests check compatibility with the contract? | Failing check on a breaking change | 12.2.2 |
+| Is there a deprecation policy with notice periods? | Policy in the contract | 12.3.3 |
+| Does the product have an owner, ports and a product page? | Product page | 13.1.4, 13.4.1 |
+| Are usage, reliability and cost of the product measured? | Product metrics | 13.5 |
+| Is lineage emitted automatically? | Lineage events from runs | 14.2.1 |
+| Are classifications propagated through lineage? | Tags on derived columns | 14.4.4 |
+| Are metrics defined once and reconciled? | Semantic layer tests | 15.4.5 |
+| Do data interfaces enforce limits and permissions? | Interface policies | 15.2.3, 15.2.4 |
+
+: Contracts, products, metadata and serving
+
+## D.8 Protection
+
+| Question | Evidence | Section |
+| :--- | :--- | :--- |
+| Is personal data detected when new sources and fields arrive? | Scan results at landing | 16.1.5 |
+| Are masks and tokens applied by policy, not by hand? | Tags and policies | 16.2.5 |
+| Can an erasure request be completed in every copy, with proof? | Deletion workflow and its records | 16.4.6 |
+| Are test environments free of production personal data? | Test data strategy | 16.5 |
+| Are data keys separate from key-encryption keys in a key service? | Key configuration | 17.2.1, 17.2.3 |
+| Do jobs use workload identities instead of stored secrets? | Identity configuration, secret scan | 17.3.3, 17.3.6 |
+| Is rotation tested, including long-running jobs? | Rotation records | 17.5 |
+
+: Protection
+
+## D.9 Recovery and Operation
+
+| Question | Evidence | Section |
+| :--- | :--- | :--- |
+| Do backups meet the recovery point set for each data set? | Settings checked against the register | 18.1, 18.4.4 |
+| Is at least one copy immutable and in another account? | Vault configuration | 18.1.5 |
+| Are restores practised and measured? | Drill records | 18.4 |
+| Is there a runbook for resuming pipelines after a restore? | Runbook with offsets, watermarks and backfills | 18.5 |
+| Are deletions re-applied after a restore? | Step in the runbook | 18.5.4 |
+| Are changes built in isolation and compared before release? | Comparison report in pull requests | 19.1.3, 19.1.4 |
+| Do alerts fire on symptoms and reach an owner? | Alert list with routes | 19.3.5, 9.4.5 |
+| Are incidents reviewed and actions tracked? | Post-incident reviews | 19.4.5 |
+| Are cost guardrails in place? | Budgets, limits and alerts | 19.5.2 |
+
+: Recovery and operation
+
+## D.10 Data for AI
+
+| Question | Evidence | Section |
+| :--- | :--- | :--- |
+| Are training features point-in-time correct? | Join logic and a test | 20.1.5 |
+| Is training data versioned per model? | Snapshot identifiers in the model record | 20.3 |
+| Are drift and outcomes monitored? | Monitors for inputs and predictions | 20.5 |
+| Is extraction tested on real documents, tables included? | Extraction tests | 21.1.3, 21.1.4 |
+| Do passages have stable identities and versions? | Passage keys | 21.2.5 |
+| Are permissions captured and trimmed at query time? | Access fields, trimming test | 21.5.3, 21.5.4 |
+| Do deletions in sources reach the index? | Deletion test | 21.5.5, 22.1.3 |
+| Is there a retrieval test set in continuous integration? | Test set and results | 22.4.1, 22.4.4 |
+| Is re-indexing blue-green? | Two indexes, switch procedure | 22.3.2 |
+
+: Data for AI
+
+## D.11 Sentences That Deserve a Second Question
+
+| Sentence | Second question |
+| :--- | :--- |
+| "It has never failed." | How would you know if it had failed silently? |
+| "We can always reload it." | From what, and how long would that take? |
+| "Nobody uses that table." | What do the access logs and lineage say? |
+| "The vendor handles backups." | When did you last restore one yourself? |
+| "It is only test data." | Where did it come from? |
+| "The numbers match." | Which numbers, and with what tolerance? |
+| "The template takes care of it." | Which test fails if the template changes? |
+| "It is real time." | How many seconds, measured where? |
+| "We delete it after 30 days." | In every copy, backups and indexes included? |
+| "The model will figure it out." | What does the test set say? |
+
+: Sentences that deserve a second question

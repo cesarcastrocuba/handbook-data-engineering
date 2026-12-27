@@ -1,0 +1,285 @@
+# Appendix F — Decision Catalog
+
+This catalog lists the recurring decisions from the Decision & Trade-off callouts of each chapter, with the options that the chapter compares. It is a starting point for a decision record. Find the decision, and read the options and their consequences in the cited section. Then record the choice with its reasons, the origin of its numbers and the event that would reopen it.
+
+**Using the catalog.** Go through one part of the book per meeting. Mark the decisions that your team has already taken without noticing. These are the interesting ones. The default setting of a tool or a template is a decision as well, taken by somebody who did not know your data (Section 7.6).
+
+**Which decisions are hard to reverse.** Most choices in this catalog can be changed within weeks, provided that pipelines are in code and tested. A few cannot. They concern published contracts and schemas, keys and the encryption of stored data, the layout of large tables, and deletions. Spend the time on these.
+
+**Which decisions expire.** Choices of engines and services are valid for a few years at most. Decisions on grain, contracts, ownership and retention last much longer. Write the expiry into the record.
+
+## F.1 Chapter 1: Data Engineering Foundations
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Where raw data is kept unchanged | In a raw zone of object storage, by source and date; In the source only, re-extracted on demand; In the streaming log with long retention | 1.1 |
+| The processing rhythm for a new data set | Batch; Micro-batch; Streaming | 1.2 |
+| How undercurrents are enforced | Guidelines and reviews; Templates for new pipelines; Checks in continuous integration and the platform | 1.3 |
+| Where data engineers sit | Central team; Embedded in domains; Federated with a platform team | 1.4 |
+| How much of the toolbox to standardize | One standard per family; Approved list with two or three options; Free choice per team | 1.5 |
+
+: Decisions from Chapter 1
+
+## F.2 Chapter 2: Data Formats and Serialization
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| The layout for a new analytical data set | Columnar files under an open table format; Tables inside one analytical database; Row-oriented files | 2.1 |
+| How columnar files are laid out | Partition by date, sort by main filter column; Partition only; Clustering managed by the table format | 2.2 |
+| The encoding of internal events | Avro with a registry; Protocol Buffers with published schemas; JSON with JSON Schema | 2.3 |
+| The default codec for analytical files | Zstandard, moderate level; Snappy; gzip or high Zstandard | 2.4 |
+| The default compatibility rule for event schemas | Backward, transitive; Full, transitive; Forward | 2.5 |
+
+: Decisions from Chapter 2
+
+## F.3 Chapter 3: Working with Databases from Code
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Where extraction queries run | Primary database; Read replica; Change data capture from the log | 3.1 |
+| Where heavy transformation logic runs | In the source database; In the analytical platform after extraction; In application code | 3.2 |
+| How pipeline code talks to relational databases | Parameterized SQL in files; Query builder; Mapper with bulk features | 3.3 |
+| How breaking schema changes are released | Expand and contract over several releases; Coordinated release with all readers; Versioned views over a changing table | 3.4 |
+| How a large table is loaded every night | Full reload into staging, then switch; Incremental merge by key; Change data capture applied continuously | 3.5 |
+
+: Decisions from Chapter 3
+
+## F.4 Chapter 4: Data Modeling in Practice
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| How surrogate keys are generated | Hash of natural key, source and, for versioned rows, valid-from; Sequence assigned at load; Natural key from the source | 4.1 |
+| How history is kept for an attribute | Type 1; Type 2; Bitemporal | 4.2 |
+| Whether to add a Data Vault layer | Data Vault between raw and marts; Dimensional models directly on cleaned data; Raw history plus marts, no vault | 4.3 |
+| What users query directly | Star schema with a semantic layer; Wide tables derived from a star; Wide tables built directly from sources | 4.4 |
+| How analytical results reach applications | Bulk refresh into a serving store; Stream into a serving store; Application queries the analytical platform | 4.5 |
+
+: Decisions from Chapter 4
+
+## F.5 Chapter 5: Ingestion
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| How a new software-as-a-service source is connected | Managed connector; Open-source connector run in house; Custom connector | 5.1 |
+| How changes are taken from an important database | Log-based capture of tables; Outbox events from the application; Query-based incremental extraction | 5.2 |
+| How a partner delivers large daily data | Files with manifests to object storage; Bulk export through the partner's interface; Event stream from the partner | 5.3 |
+| How long raw data is kept | Full retention period set by policy; Short retention, rely on cleaned layers; Retention per source class | 5.4 |
+| How ingestion proves completeness | Counts and sums per period, daily; Key-set comparison, weekly; Full re-extract and compare, monthly | 5.5 |
+
+: Decisions from Chapter 5
+
+## F.6 Chapter 6: Transformation and ELT
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Where a transformation runs | SQL model inside the platform; General-purpose language model in the platform; Before loading, outside the platform | 6.1 |
+| How transformation projects are organized | One project for all domains; One project per domain, shared packages; Projects per data product | 6.2 |
+| How an incremental model guards against drift | Scheduled full refresh; Sampled comparison with full results; Time slices with measured lookback and correction path | 6.3 |
+| What blocks a change from merging | Compilation and unit tests only; Plus data tests on changed models; Plus regression comparison with production | 6.4 |
+| Where measure definitions are implemented | In one model per measure family; In a semantic layer; In each report | 6.5 |
+
+: Decisions from Chapter 6
+
+## F.7 Chapter 7: Distributed Processing with Spark and Hadoop
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Which engine runs a new batch workload | General distributed engine; Distributed SQL engine; Single-machine engine | 7.1 |
+| How executors are sized | Few large executors; Many small executors; Medium executors with four to five cores | 7.2 |
+| How to handle a skewed join | Let adaptive execution split skewed partitions; Broadcast the smaller side; Salt heavy keys explicitly | 7.3 |
+| How batch compute is provisioned | Shared long-running clusters; Job clusters per run; Serverless compute of a platform | 7.4 |
+| How Hadoop jobs are moved | Lift and shift to managed Hadoop or Spark; Rewrite from purpose into SQL and Spark; Retire and rebuild only what consumers need | 7.5 |
+
+: Decisions from Chapter 7
+
+## F.8 Chapter 8: Stream Processing
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| How long a topic retains events | Short retention, a few days; Long retention with tiered storage; Compacted topic for current state | 8.1 |
+| Where a new stream pipeline runs | Library inside the owning service; Shared distributed engine; Streaming SQL service | 8.2 |
+| How late events are treated | Update results within allowed lateness; Side output for separate handling; Drop and count | 8.3 |
+| How strong the delivery guarantee must be | At least once with idempotent sinks; Exactly once with transactional sinks; At most once | 8.4 |
+| Where streaming results are served from | Key-value store fed by the stream; Open table updated every few minutes; Streaming database view | 8.5 |
+
+: Decisions from Chapter 8
+
+## F.9 Chapter 9: Orchestration and Workflows
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| How pipelines are modeled in the orchestrator | Task-centric graphs; Asset-centric definitions; Mixed, assets for data and tasks for operations | 9.1 |
+| How the orchestrator is operated | Managed service; Self-hosted on the platform; Platform's built-in scheduling | 9.2 |
+| How cross-team pipelines wait for each other | Wait on published data with completeness checks; Trigger downstream graphs from upstream; Fixed time windows agreed between teams | 9.3 |
+| What happens when a critical step fails at night | Stop downstream and alert on-call; Publish with a flag of incompleteness; Publish previous day's output | 9.4 |
+| How a file-based pipeline starts | Fixed schedule after the agreed delivery time; Storage event trigger with deadline check; Data-aware trigger on upstream asset | 9.5 |
+
+: Decisions from Chapter 9
+
+## F.10 Chapter 10: Building on Open Table Formats
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| The default table format of a platform | Iceberg; Delta Lake; Hudi or Paimon for specific tables | 10.1 |
+| How table maintenance runs | Managed by the platform automatically; Scheduled jobs by table class; Triggered by metrics, such as file counts | 10.2 |
+| How new data reaches readers | Direct writes to the main table; Write-audit-publish with branches or staging; Staging tables and swaps | 10.3 |
+| How curated tables evolve | Reviewed migrations in code; Automatic schema merging; New table version with a view over both | 10.4 |
+| Where table permissions are enforced | In the catalog, for all engines; In storage permissions; In each engine separately | 10.5 |
+
+: Decisions from Chapter 10
+
+## F.11 Chapter 11: Data Testing and Quality Engineering
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Where a check runs | At the source, on arrival; After each transformation; Only at publication | 11.1 |
+| The severity of a new expectation | Blocking; Quarantine rows; Warning, with a date to decide | 11.2 |
+| How anomalies are detected | Rules and seasonal baselines in house; Observability service with learned detectors; Both, with rules for contracts and learning for the rest | 11.3 |
+| What happens when a publication check fails | Open a circuit breaker, keep the last good version; Publish partially with a completeness flag; Publish and alert | 11.4 |
+| How quality is reported | Scores per data set in the catalog; Service levels with error budgets; Incident ratio found by checks | 11.5 |
+
+: Decisions from Chapter 11
+
+## F.12 Chapter 12: Data Contracts in Code
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| How much a first contract must hold | Schema only; Core: schema, grain, owner, freshness, class; Full template | 12.1 |
+| How strictly contracts are enforced at run time | Observe and report; Quarantine violating records; Block publication | 12.2 |
+| How a breaking change is introduced | Expand and contract within one version; New major version in parallel; New data set | 12.3 |
+| Who drafts a new contract | The producer, reviewed by consumers; The main consumer, accepted by the producer; A joint session led by the platform team | 12.4 |
+| The contract format | An open standard with existing tools; Framework-native contracts; Own format | 12.5 |
+
+: Decisions from Chapter 12
+
+## F.13 Chapter 13: Building Data Products
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| Whether a data set becomes a product | Promote to product; Keep as internal asset; Merge into an existing product | 13.1 |
+| Which ports a product offers first | Table port only; Table and stream ports; Table, stream and API ports | 13.2 |
+| How products are structured in repositories | One repository per product; One repository per domain, folder per product; One platform repository for all | 13.3 |
+| How access to a product is granted | Automatic by policy; Owner approval; Governance approval | 13.4 |
+| What to do with a product that has few consumers | Keep and promote; Simplify or reduce frequency; Retire with notice | 13.5 |
+
+: Decisions from Chapter 13
+
+## F.14 Chapter 14: Metadata, Lineage and Catalog Engineering
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| How lineage is collected | Run-time events from emitters in every tool; Design-time parsing of code and manifests; Both, joined by consistent names | 14.1 |
+| Where business metadata is maintained | In the repository, pushed to the catalog; In the catalog interface; Both, with sync rules | 14.2 |
+| What the business catalog is built on | Open-source catalog run in house; Commercial catalog; Catalog of the main data platform | 14.3 |
+| How column lineage is obtained | SQL parsing only; Parsing plus engine listeners; Parsing, listeners and manual declarations for critical paths | 14.4 |
+| How lineage reaches daily work | Comments in pull requests; Alert routing to downstream owners; Periodic clean-up reports | 14.5 |
+
+: Decisions from Chapter 14
+
+## F.15 Chapter 15: Serving Data
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| The serving layer for a new consumer | Analytical layer; Low-latency copy; Real-time analytical store | 15.1 |
+| How an application reads platform data | Interface over a low-latency store; Generated interface over tables; Direct query to the analytical layer | 15.2 |
+| How data reaches an operational tool | Reverse ETL from modeled tables; Events from a product's stream port; Manual exports | 15.3 |
+| Where governed metrics are defined | A standalone semantic layer; The transformation framework's semantic layer; The main reporting tool's model | 15.4 |
+| How frequent aggregate queries are made fast | Materialized aggregates; Result cache keyed by request and permission; Larger engine or more compute | 15.5 |
+
+: Decisions from Chapter 15
+
+## F.16 Chapter 16: Privacy Engineering in Pipelines
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| How personal data is detected | Rules and patterns only; Rules plus models for text; A service of the cloud or catalog | 16.1 |
+| How analysts receive customer data | Protected copy with tokens and generalization; Dynamic masking on one table; Clear data with access control only | 16.2 |
+| How to protect an identifier that must keep its format | Format-preserving encryption; Format-aware tokens from a vault; Change downstream schemas, use ordinary tokens | 16.3 |
+| How deletion reaches derived data | Hooks on every product and index, called by an orchestrator; Rebuild derived data from cleaned sources; Short retention on derived data | 16.4 |
+| How test environments get data | Masked subsets refreshed regularly; Synthetic data; Hand-made fixtures only | 16.5 |
+
+: Decisions from Chapter 16
+
+## F.17 Chapter 17: Encryption and Secrets in Data Code
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| How a sensitive column is protected | Masking by policy at query time; Column-level encryption; Tokenization | 17.1 |
+| How keys are divided | One key per environment; Keys per domain and data class; Keys per table or data product | 17.2 |
+| How a pipeline authenticates to a system | Workload identity; Dynamic secrets from a manager; Static secret in a store | 17.3 |
+| What integrity proof a file exchange requires | Checksums in a manifest; Signed manifest; Signed manifest plus tamper-evident archive | 17.4 |
+| How key-encryption keys are rotated | Automatic rotation by the key service; Scheduled re-wrap job with inventory; Rotation only on event | 17.5 |
+
+: Decisions from Chapter 17
+
+## F.18 Chapter 18: Backup, Restore and Recovery Drills
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| How a database is backed up | Managed service backups with cross-region copies; Native tools with logs and vault copies; Enterprise backup platform | 18.1 |
+| How a lakehouse table is protected | Snapshots and versioning only; Table-level backup copies; Backup copy plus immutable vault | 18.2 |
+| How to recover from a bad write | Rollback to snapshot; Side-by-side restore and selective repair; Full point-in-time restore and replay | 18.3 |
+| The drill programme for critical data sets | Automated restore tests only; Quarterly drills plus automated tests; Add yearly vault and unannounced drills | 18.4 |
+| How pipelines resume after a source restore | Reset positions and backfill the gap; Full re-snapshot of the source; Rebuild downstream from raw zone | 18.5 |
+
+: Decisions from Chapter 18
+
+## F.19 Chapter 19: DataOps: Delivery, Observability and Cost
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| How a changed transformation is released | Direct overwrite after tests; Blue-green with switch-over; Shadow run for several days | 19.1 |
+| How pull requests get test data | Branches or clones of production under production controls; Masked subsets refreshed regularly; Fixtures and synthetic data only | 19.2 |
+| What wakes the on-call engineer | Breach or forecast breach of critical service levels; Any failure of critical pipelines; All failures | 19.3 |
+| Who is on call for data | Each domain for its products, plus a platform rotation; One central rotation; Business hours only | 19.4 |
+| How cost is controlled | Showback with dashboards per domain; Guardrails and budgets in code; Chargeback to domain budgets | 19.5 |
+
+: Decisions from Chapter 19
+
+## F.20 Chapter 20: Data Pipelines for Machine Learning
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| How fresh a feature must be | Batch, daily; Streaming; On-demand | 20.1 |
+| How features are managed | Features as code in the existing platform; Open-source feature store; Platform or commercial feature store | 20.2 |
+| How training data is versioned | Snapshot identifiers and tags in table formats; Data version control for files; Full copies of training sets | 20.3 |
+| How labels are produced for a new model | Natural labels from outcomes; Language model first pass with human review; Human annotation by staff or vendors | 20.4 |
+| When a model is retrained | On a fixed schedule; On drift or performance triggers; On schedule with triggers for early retraining | 20.5 |
+
+: Decisions from Chapter 20
+
+## F.21 Chapter 21: Building Ingestion for Retrieval
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| How documents are extracted | Library run in house; Cloud extraction service; Built-in extraction of a search service | 21.1 |
+| How documents are chunked | Fixed size with overlap; By structure with contextual headers; Structure plus model enrichment | 21.2 |
+| Where embeddings are computed | Provider interface; Managed endpoint in own cloud; Self-hosted open-weight model | 21.3 |
+| How an index is filled | Pull with the service's indexer; Push from an own pipeline; Hybrid | 21.4 |
+| How permissions are applied | Permission fields filtered inside the query; Separate indexes per audience; Only public documents indexed | 21.5 |
+
+: Decisions from Chapter 21
+
+## F.22 Chapter 22: Working with Vector and Search Stores
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| How separation between audiences is achieved | Metadata filters in one collection; Partitions or namespaces per tenant; Separate collections per use case | 22.1 |
+| The retrieval method for a document index | Vector search only; Hybrid search with fusion; Hybrid plus reranking | 22.2 |
+| How an embedding model change is carried out | Blue-green with dual writes; Blue-green from a snapshot, short freeze; Rebuild in place during a maintenance window | 22.3 |
+| How retrieval changes are evaluated | Retrieval metrics on a test set in CI; Plus end-to-end answer grading; Plus production monitoring and sampling | 22.4 |
+| How to reduce vector store cost | Quantization with rescoring; Fewer replicas, autoscaling; Cold tier or object storage | 22.5 |
+
+: Decisions from Chapter 22
+
+## F.23 Chapter 23: Evolving Data Platforms
+
+| Decision | Options compared | Section |
+| :--- | :--- | :--- |
+| How a pipeline is moved to a new platform | Retire; Rehost with translation; Rebuild on the new platform | 23.1 |
+| How legacy jobs are translated | Automated converters; AI agents with review; Manual rebuild by experts | 23.2 |
+| How far agents act on their own | Draft only, humans commit; Open pull requests, humans review and merge; Act directly on low-risk tasks | 23.3 |
+| How the team grows its skills | Hire for fundamentals and train on tools; Hire for current tool expertise; Grow from within, with rotation and mentoring | 23.4 |
+| How a new technology is evaluated | Time-boxed experiment with a clear question; Pilot with one team in production; Wait and watch | 23.5 |
+
+: Decisions from Chapter 23

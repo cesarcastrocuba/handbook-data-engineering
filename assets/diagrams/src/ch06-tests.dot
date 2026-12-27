@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ u [label="Unit tests:\nlogic on fixed\ninput rows"]; m [class="focal", label="Model"]; d [label="Data tests:\nkeys, nulls,\nrelationships"]; r [label="Regression tests:\ncompare with\nprevious output"]; u -> m; m -> d; m -> r;
+}

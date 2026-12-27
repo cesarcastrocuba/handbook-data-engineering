@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ c [label="Model code\nand YAML"]; d [label="Descriptions,\nowners, tests"]; g [class="focal", label="Generated site:\nmodels, columns,\nlineage"]; k [label="Catalog\n(Chapter 14)"]; c -> g; d -> g; g -> k;
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ p [label="Pipelines:\nlineage, runs"]; r [label="Repositories:\ncontracts, docs"]; s [label="Storage and\nengines: schemas"]; c [class="focal", label="Catalog"]; u [label="People:\nsearch, request"]; t [label="Tools: access,\nprivacy, assistants"]; p -> c; r -> c; s -> c; c -> u; c -> t;
+}

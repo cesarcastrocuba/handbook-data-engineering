@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ t [label="Table:\norder, store,\ndate, amount"]; r [label="Row layout:\nwhole records\ntogether"]; c [class="focal", label="Columnar layout:\neach column\ntogether"]; w [label="Fast to write\nand fetch one record"]; a [label="Fast to scan\nfew columns"]; t -> r -> w; t -> c -> a;
+}

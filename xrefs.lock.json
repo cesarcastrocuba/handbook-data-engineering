@@ -1,0 +1,206 @@
+{
+  "books": {
+    "AIS": {
+      "edition": "1.8.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/",
+      "slug": "ai-systems-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-ai-systems-architecture/releases/download/v1.8.0/book-source.zip",
+      "source_sha256": "843a08c9a6b7851c3dcdc8db3698939d83960876723886d74a4ddd52333d53fa",
+      "tag": "v1.8.0"
+    },
+    "EA": {
+      "edition": "1.10.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/",
+      "slug": "enterprise-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/releases/download/v1.10.0/book-source.zip",
+      "source_sha256": "45cd7b347a39babf73cfa925398d966a563b788ed71fa3b02961f259862c9b3f",
+      "tag": "v1.10.0"
+    },
+    "SA": {
+      "edition": "6.13.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/",
+      "slug": "solutions-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/book-source.zip",
+      "source_sha256": "a38e56556c5c70a2d9d41bfaebb1d907d0ea614bc8455a7d232457cd08b5ea54",
+      "tag": "v6.13.0"
+    },
+    "SEC": {
+      "edition": "1.13.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-security-architecture/",
+      "slug": "security-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/download/v1.13.0/book-source.zip",
+      "source_sha256": "ba7288c868c7c90590252790488b184f2a18535efcc005a4d4a8f0d4f0f392de",
+      "tag": "v1.13.0"
+    },
+    "SSD": {
+      "edition": "1.13.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/",
+      "slug": "secure-software-delivery-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/releases/download/v1.13.0/book-source.zip",
+      "source_sha256": "f1168ae73ac232b2b41f7e341a69b1ab58b4e262201e1f23eccb12b3d664260e",
+      "tag": "v1.13.0"
+    },
+    "SW": {
+      "edition": "1.10.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-software-architecture/",
+      "slug": "software-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.0/book-source.zip",
+      "source_sha256": "8da5989800f5f4760ad8b6238005589508abd30f90f767030ff021cbc5aa34ef",
+      "tag": "v1.10.0"
+    }
+  },
+  "companions": [],
+  "schema_version": "1.1",
+  "targets": {
+    "AIS:5": {
+      "number": "5",
+      "title": "5. Data Architecture for AI Systems",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch05-data-architecture-for-ai-systems.html#sec-data-architecture-ai"
+    },
+    "AIS:6": {
+      "number": "6",
+      "title": "6. Retrieval and Knowledge Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch06-retrieval-and-knowledge-architecture.html#sec-retrieval-knowledge"
+    },
+    "AIS:6.1": {
+      "number": "6.1",
+      "title": "6.1 Ingestion and Chunking",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch06-retrieval-and-knowledge-architecture.html#sec-ingestion-chunking"
+    },
+    "AIS:6.2": {
+      "number": "6.2",
+      "title": "6.2 Embeddings and Indexes",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch06-retrieval-and-knowledge-architecture.html#sec-embeddings-indexes"
+    },
+    "AIS:8.2": {
+      "number": "8.2",
+      "title": "8.2 The Model Context Protocol",
+      "url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/manuscript/chapters/ch08-integration-and-tool-architecture.html#sec-mcp"
+    },
+    "EA:10": {
+      "number": "10",
+      "title": "10. Enterprise Information and Data Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-enterprise-information-data"
+    },
+    "EA:10.3": {
+      "number": "10.3",
+      "title": "10.3 Data Strategy and Data Products",
+      "url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-data-strategy-products"
+    },
+    "SA:9": {
+      "number": "9",
+      "title": "9. Data Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html#sec_ch_9"
+    },
+    "SA:9.2.6": {
+      "number": "9.2.6",
+      "title": "9.2.6 Data Platforms and Pipelines",
+      "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html#sec_9_2_6"
+    },
+    "SA:9.3": {
+      "number": "9.3",
+      "title": "9.3 Trusted Data",
+      "url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/manuscript/chapters/ch09-data-architecture.html#sec_9_3"
+    },
+    "SEC:14": {
+      "number": "14",
+      "title": "14. Data Security Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch14-data-security-architecture.html#sec-data-security-architecture"
+    },
+    "SEC:15": {
+      "number": "15",
+      "title": "15. Cryptography and Key Management",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch15-cryptography-and-key-management.html#sec-cryptography-key-management"
+    },
+    "SEC:16": {
+      "number": "16",
+      "title": "16. Privacy Engineering Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch16-privacy-engineering-architecture.html#sec-privacy-engineering-architecture"
+    },
+    "SEC:16.4": {
+      "number": "16.4",
+      "title": "16.4 Retention, Deletion and Sanitization",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch16-privacy-engineering-architecture.html#sec-retention-deletion"
+    },
+    "SEC:17": {
+      "number": "17",
+      "title": "17. Application and API Security Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch17-application-and-api-security.html#sec-application-api-security"
+    },
+    "SEC:21": {
+      "number": "21",
+      "title": "21. Cyber Resilience Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch21-cyber-resilience-architecture.html#sec-cyber-resilience-architecture"
+    },
+    "SSD:15": {
+      "number": "15",
+      "title": "15. Securing the CI/CD System",
+      "url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/manuscript/chapters/ch15-securing-the-ci-cd-system.html#sec-securing-cicd"
+    },
+    "SW:10": {
+      "number": "10",
+      "title": "10. Data Design Inside the System",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-data-design"
+    },
+    "SW:10.1": {
+      "number": "10.1",
+      "title": "10.1 Choosing Data Models and Storage Engines",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-data-models"
+    },
+    "SW:10.2": {
+      "number": "10.2",
+      "title": "10.2 Persistence and Object-Relational Mapping",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-persistence-orm"
+    },
+    "SW:10.3": {
+      "number": "10.3",
+      "title": "10.3 Transactions, Isolation and Consistency",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-transactions"
+    },
+    "SW:10.4": {
+      "number": "10.4",
+      "title": "10.4 CQRS and Read Models",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-cqrs"
+    },
+    "SW:10.7": {
+      "number": "10.7",
+      "title": "10.7 Schema Evolution and Data Migration",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-schema-evolution"
+    },
+    "SW:14": {
+      "number": "14",
+      "title": "14. Messaging and Event-Driven Design",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch14-messaging-events.html#sec-messaging-events"
+    },
+    "SW:14.3": {
+      "number": "14.3",
+      "title": "14.3 Event Notification, State Transfer and Sourcing",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch14-messaging-events.html#sec-event-forms"
+    },
+    "SW:14.4": {
+      "number": "14.4",
+      "title": "14.4 Event Streams and Stream Processing",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch14-messaging-events.html#sec-event-streams"
+    },
+    "SW:15.3": {
+      "number": "15.3",
+      "title": "15.3 Transactional Outbox and Inbox",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch15-distributed-workflows-resilience.html#sec-outbox-inbox"
+    },
+    "SW:15.4": {
+      "number": "15.4",
+      "title": "15.4 Timeouts, Retries and Circuit Breakers",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch15-distributed-workflows-resilience.html#sec-timeouts-retries-breakers"
+    },
+    "SW:16": {
+      "number": "16",
+      "title": "16. Testable Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch16-testable-architecture.html#sec-testable-architecture"
+    },
+    "SW:23": {
+      "number": "23",
+      "title": "23. Evolving Architecture and Technical Debt",
+      "url": "https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch23-evolving-architecture.html#sec-evolving-architecture"
+    }
+  }
+}

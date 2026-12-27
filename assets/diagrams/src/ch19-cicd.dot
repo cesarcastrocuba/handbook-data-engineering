@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ rankdir=TB; p [label="Pull request"]; c [label="Lint, unit tests,\ncontract checks"]; b [class="focal", label="Build in isolated\nenvironment on\nsample data"]; d [label="Compare outputs\nwith production"]; r [label="Release:\nblue-green or\nshadow"]; m [label="Post-release\nchecks"]; p -> c -> b -> d -> r -> m;
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ q [label="Query text"]; p [label="Parser and\nrewriter"]; o [class="focal", label="Optimizer:\nstatistics,\nindexes, joins"]; e [label="Execution plan"]; r [label="Result"]; q -> p -> o -> e -> r;
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ c [label="Code tests\n(before release)"]; s [label="Source checks\n(on arrival)"]; t [class="focal", label="Transformation checks\n(after each model)"]; p [label="Publication gate\n(before serving)"]; r [label="Reconciliation\n(after serving)"]; c -> t [style=dashed]; s -> t -> p -> r;
+}

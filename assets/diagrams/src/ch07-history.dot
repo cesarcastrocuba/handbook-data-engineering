@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ m [label="MapReduce:\nmap, shuffle, reduce\nvia disk"]; h [label="Hadoop:\nHDFS + YARN"]; s [class="focal", label="Spark:\nin-memory plans,\nSQL, streaming"]; l [label="Engines on\nobject storage and\nopen tables"]; m -> h -> s -> l;
+}

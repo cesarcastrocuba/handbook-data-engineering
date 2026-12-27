@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ r1 [label="Run 1"]; r2 [label="Run 2\n(retry)"]; k [class="focal", label="Write by key\nor partition"]; t [label="Target:\nsame state"]; r1 -> k; r2 -> k; k -> t;
+}

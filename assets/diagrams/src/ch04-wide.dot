@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ st [label="Star:\nfacts + dimensions"]; w [class="focal", label="Wide table:\none row per fact,\nall attributes"]; u [label="Users and tools:\nno joins"]; r [label="Rebuild when\nattributes change"]; st -> w -> u; w -> r [style=dashed];
+}

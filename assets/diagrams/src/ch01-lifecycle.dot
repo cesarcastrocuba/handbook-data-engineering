@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ g [label="Generation\n(source systems)"]; i [label="Ingestion"]; t [class="focal", label="Transformation"]; s [label="Serving"]; st [label="Storage\n(under every stage)"]; g -> i -> t -> s; i -> st [style=dashed]; t -> st [style=dashed]; s -> st [style=dashed];
+}

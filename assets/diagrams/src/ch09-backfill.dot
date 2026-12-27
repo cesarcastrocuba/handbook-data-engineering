@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ r [label="Range:\n1 Jan .. 31 Mar"]; q [class="focal", label="Queue of runs,\nconcurrency limit,\npool per source"]; s [label="Source system"]; t [label="Target partitions\nreplaced"]; r -> q; q -> s [label="limited reads"]; q -> t;
+}

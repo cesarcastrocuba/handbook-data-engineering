@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ d [label="Document ACL\n(users, groups)"]; p [class="focal", label="Passage with\npermission fields"]; q [label="Query with\nuser's groups"]; f [label="Filter: only\npermitted passages"]; m [label="Model sees only\nwhat user may see"]; d -> p; q -> f; p -> f -> m;
+}

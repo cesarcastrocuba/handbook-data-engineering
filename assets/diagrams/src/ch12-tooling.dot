@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ f [class="focal", label="Contract file\n(open standard)"]; t [label="CI checks and\nrun-time validation"]; r [label="Schema registry"]; c [label="Catalog and\ndocumentation"]; a [label="Access and\nmasking policies"]; f -> t; f -> r; f -> c; f -> a;
+}

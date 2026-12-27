@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ o [label="Orchestrator:\nruns, schedules"]; e [class="focal", label="Engines:\ninputs, outputs,\ncolumns"]; t [label="Tests:\nresults"]; c [label="Collector"]; g [label="Catalog\nand graph"]; o -> c; e -> c; t -> c; c -> g;
+}

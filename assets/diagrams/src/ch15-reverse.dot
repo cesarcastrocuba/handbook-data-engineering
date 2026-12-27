@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ c [class="focal", label="Modeled core:\naudiences, scores"]; s [label="Sync job:\ndiff, map, send"]; m [label="Marketing tool"]; r [label="Sales and\nservice tools"]; a [label="Ad platforms"]; c -> s; s -> m; s -> r; s -> a;
+}

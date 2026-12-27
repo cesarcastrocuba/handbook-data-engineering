@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ d [label="Definitions\nin code"]; s [class="focal", label="Scheduler"]; e [label="Executors and\nworkers"]; m [label="Metadata store:\nruns, states,\nlogs"]; u [label="Interface and\nalerts"]; d -> s -> e; s -> m; e -> m; m -> u;
+}

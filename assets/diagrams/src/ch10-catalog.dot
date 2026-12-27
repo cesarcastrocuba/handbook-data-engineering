@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ c [class="focal", label="Catalog:\ntables, current\nmetadata, rights"]; e1 [label="SQL engine"]; e2 [label="Spark"]; e3 [label="Stream engine"]; d [label="Discovery and\nlineage (Ch. 14)"]; e1 -> c; e2 -> c; e3 -> c; c -> d;
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ p [label="Partner file\n(push or pull)"]; m [label="Manifest and\nchecksum"]; a [label="Interface:\npages, limits,\ncursors"]; l [class="focal", label="Landing zone:\nas received\n+ metadata"]; c [label="Checks:\ncompleteness,\nduplicates"]; p -> m -> l; a -> l; l -> c;
+}

@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ c [label="Clear value\n(protected zone)"]; m [label="Masking:\npartial or full"]; t [class="focal", label="Tokenization:\nstable token"]; v [label="Vault or key\n(re-identification)"]; a [label="Analysts:\njoin on tokens"]; c -> m; c -> t; t -> v [style=dashed]; t -> a;
+}

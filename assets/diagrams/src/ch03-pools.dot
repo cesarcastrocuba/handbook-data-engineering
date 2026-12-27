@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ w1 [label="Worker 1"]; w2 [label="Worker 2"]; w3 [label="Worker n"]; p [class="focal", label="Connection pool:\nlimit, timeouts,\nvalidation"]; d [label="Database:\nmax connections"]; w1 -> p; w2 -> p; w3 -> p; p -> d;
+}

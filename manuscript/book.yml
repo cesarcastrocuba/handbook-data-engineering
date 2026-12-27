@@ -1,7 +1,42 @@
 # Reading order for the book. Every manuscript/*.qmd file must appear exactly once.
-front: []
+front:
+  - front-matter/document-control.qmd
+  - front-matter/introduction.qmd
+  - front-matter/data-engineer-role.qmd
 chapters:
-  - chapters/01-example.qmd
-back: []
-appendices: []
-references: []
+  - chapters/ch01-data-engineering-foundations.qmd
+  - chapters/ch02-data-formats-serialization.qmd
+  - chapters/ch03-working-with-databases-from-code.qmd
+  - chapters/ch04-data-modeling-in-practice.qmd
+  - chapters/ch05-ingestion.qmd
+  - chapters/ch06-transformation-and-elt.qmd
+  - chapters/ch07-distributed-processing-spark-hadoop.qmd
+  - chapters/ch08-stream-processing.qmd
+  - chapters/ch09-orchestration-and-workflows.qmd
+  - chapters/ch10-building-on-open-table-formats.qmd
+  - chapters/ch11-data-testing-and-quality-engineering.qmd
+  - chapters/ch12-data-contracts-in-code.qmd
+  - chapters/ch13-building-data-products.qmd
+  - chapters/ch14-metadata-lineage-and-catalog-engineering.qmd
+  - chapters/ch15-serving-data.qmd
+  - chapters/ch16-privacy-engineering-in-pipelines.qmd
+  - chapters/ch17-encryption-and-secrets-in-data-code.qmd
+  - chapters/ch18-backup-restore-and-recovery-drills.qmd
+  - chapters/ch19-dataops-delivery-observability-and-cost.qmd
+  - chapters/ch20-data-pipelines-for-machine-learning.qmd
+  - chapters/ch21-building-ingestion-for-retrieval.qmd
+  - chapters/ch22-working-with-vector-and-search-stores.qmd
+  - chapters/ch23-evolving-data-platforms.qmd
+back:
+  - back-matter/conclusions.qmd
+appendices:
+  - appendices/appendix-a-worked-engineering-cases.qmd
+  - appendices/appendix-b-artifact-templates.qmd
+  - appendices/appendix-c-reference-models-and-viewpoints.qmd
+  - appendices/appendix-d-review-checklist.qmd
+  - appendices/appendix-e-pattern-and-anti-pattern-catalog.qmd
+  - appendices/appendix-f-decision-catalog.qmd
+  - appendices/appendix-g-standards-and-specifications.qmd
+  - appendices/appendix-h-glossary.qmd
+references:
+  - back-matter/references.qmd

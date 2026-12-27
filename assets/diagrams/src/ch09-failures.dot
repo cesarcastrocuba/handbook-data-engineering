@@ -1,0 +1,3 @@
+digraph G { rankdir=LR;
+ f [label="Task fails"]; c [class="focal", label="Classify:\ntransient or\npermanent?"]; r [label="Retry with\nbackoff and jitter"]; a [label="Alert owner,\nstop downstream"]; q [label="Quarantine part,\ncontinue rest"]; f -> c; c -> r [label="transient"]; c -> a [label="permanent"]; c -> q [label="partial"];
+}
