@@ -9,12 +9,13 @@ A data platform gathers personal data from many systems into one place. That is 
 danger. A pipeline credential may reach more customer data than any single application. A copy made
 for a test may outlive the customer's account by years. A deletion request answered in the order
 system may leave the same customer in forty tables of the lakehouse. Privacy law sets the duties.
-Governance turns them into rules, and the *Data Governance Handbook* describes those rules: which
-classes of data exist, how long they are kept, when they must be masked. The *Security Architecture
-Handbook* ({SEC:16}) describes privacy engineering as an architectural discipline. This chapter
-shows the code. It covers detecting personal data, masking and tokenization, format-preserving
-encryption, deletion requests that reach every copy, and test data without personal data. It closes
-with the retailer's effort to erase a customer everywhere.
+Governance turns them into rules, and the *Data Governance Handbook*, Chapters 10 (Privacy
+Governance) and 11 (De-identification and Obfuscation), describes those rules: which classes of data
+exist, how long they are kept, when they must be masked. The *Security Architecture Handbook*
+({SEC:16}) describes privacy engineering as an architectural discipline. This chapter shows the
+code. It covers detecting personal data, masking and tokenization, format-preserving encryption,
+deletion requests that reach every copy, and test data without personal data. It closes with the
+retailer's effort to erase a customer everywhere.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - You do not know which tables in the platform hold personal data.
@@ -34,7 +35,7 @@ Each of the three steps needs code that runs in every pipeline, not a project th
 Personal data cannot be protected if nobody knows where it is. Detection finds it in columns, files
 and free text, and keeps finding it as new data arrives.
 
-![Figure 16.1 — Detection feeds classification, which drives protection](../../assets/diagrams/rendered/ch16-detect.png){#fig-16-1 width="100%"}
+![Figure 16.1 — Detection feeds classification, which drives protection](../../assets/diagrams/rendered/ch16-detect.png){#fig-16-1 width="23%"}
 
 ### 16.1.1 What Counts as Personal Data
 
@@ -100,7 +101,7 @@ storage, file shares and collaboration drives.
 Detection on the extracted text. Results stored per file with locations and types found.
 Prioritization by sensitivity and exposure, such as files shared widely. Incremental scans of new
 and changed files. The retailer's 12 million files in shares and drives were scanned this way, as
-the *Data Governance Handbook* describes.
+the *Data Governance Handbook*, Chapter 6 (Classification and Sensitivity), describes.
 
 **Why it is needed.** Spreadsheets exported from reports and attached to e-mails carry customer
 lists far from any protected table. Without scanning, they are invisible. Chapter 21 shows that the
@@ -186,7 +187,7 @@ Decide how personal data is detected.
 Once personal data is found, most consumers should not see it in clear. Masking hides it;
 tokenization replaces it with a stand-in that can, under control, be reversed.
 
-![Figure 16.2 — Masking for display, tokenization for joins, both applied by policy](../../assets/diagrams/rendered/ch16-protect.png){#fig-16-2 width="100%"}
+![Figure 16.2 — Masking for display, tokenization for joins, both applied by policy](../../assets/diagrams/rendered/ch16-protect.png){#fig-16-2 width="75%"}
 
 ### 16.2.1 Static and Dynamic Masking
 
@@ -197,9 +198,9 @@ values at query time according to the reader's permissions.
 
 **What it includes.** Static masking writes a new table or file with values replaced, used for test
 environments and for exports. Dynamic masking keeps clear values in storage and applies masking
-functions in views or policies, as the *Data Architecture Handbook* designs. Dynamic masking depends
-on the engine's policy features and on correct classification. Static masking produces data that can
-leave the protected zone.
+functions in views or policies. The *Data Architecture Handbook*, Chapter 16 (Data Security
+Architecture), designs it. Dynamic masking depends on the engine's policy features and on correct
+classification. Static masking produces data that can leave the protected zone.
 
 **Why it is needed.** Using dynamic masking for a test copy leaves clear data in an environment with
 weaker controls. Using static masking for analysts multiplies copies. Each method fits its own case,
@@ -268,17 +269,38 @@ classification of a field, not coded separately in each pipeline.
 and phone to masked except the last two digits. Shared functions in the platform library or the
 engine's policy features. Pipelines that read the classification from the contract or catalog and
 apply the mapped protection. Tests that check protected outputs contain no clear values. Changes to
-the mapping deployed once for all pipelines. A short example:
+the mapping deployed once for all pipelines. A short example in plain Python, with the key fetched
+from the key service at start-up:
 
 ```python
-from platform_privacy import protect
+import hashlib, hmac
 
-customers = read_table("lakehouse.customer.profile")
-# protect() reads each column's class from the contract and applies
-# the governance mapping: tokenize, mask, generalize or drop.
-safe = protect(customers, purpose="analytics")
-write_table("lakehouse.customer.profile_analytics", safe)
+# Governance mapping from class to protection (Data Governance Handbook).
+POLICY = {"email": "pseudonymize", "phone": "mask", "birth_date": "generalize",
+          "name": "drop", "store_id": "keep"}
+
+def pseudonym(value: str, key: bytes, key_id: str) -> str:
+    # Keyed hash: stable for joins, not reversible without the key.
+    mac = hmac.new(key, value.strip().lower().encode(), hashlib.sha256)
+    return f"{key_id}:{mac.hexdigest()[:32]}"
+
+def protect(row: dict, classes: dict, key: bytes, key_id: str) -> dict:
+    out = {}
+    for col, value in row.items():
+        rule = POLICY[classes[col]]          # unknown class -> KeyError, fail closed
+        if rule == "keep":
+            out[col] = value
+        elif rule == "pseudonymize":
+            out[col] = pseudonym(value, key, key_id)
+        elif rule == "mask":
+            out[col] = "*" * (len(value) - 2) + value[-2:]
+        elif rule == "generalize":
+            out[col] = value[:4]             # year only
+    return out                               # "drop": column left out
 ```
+
+The key id in each pseudonym tells readers which key made it, so a rotated key does not silently
+break joins. In a data frame engine, the same mapping runs as column expressions over whole batches.
 
 **Why it is needed.** Protection written by hand in each pipeline differs between pipelines and
 changes slowly when rules change. A policy applied by a shared function changes everywhere at once.
@@ -308,6 +330,28 @@ from a claim into a measurement.
 | Deterministic token, vault | Yes, via vault | Yes | Analytics by person |
 | Keyed hash | No (lookup needed) | Yes | Joins without re-identification |
 | Dynamic masking | Clear for allowed readers | Yes, for allowed readers | One copy, many readers |
+
+### 16.2.7 Card Data and PCI DSS
+
+**Definition.** Card data is the card number and the authentication data of payment cards, protected
+under the PCI Data Security Standard.
+
+**Purpose.** It keeps card numbers out of the data platform, or makes them unreadable where they
+must be stored.
+
+**What it includes.** PCI DSS version 4.0.1 (2024) requires the primary account number to be
+unreadable wherever it is stored: by a token, truncation, a keyed hash of the whole number or strong
+encryption (requirement 3.5). Sensitive authentication data, such as the security code, is never
+stored after authorization. Displays show at most the first six and last four digits. A truncated
+and a hashed form of the same number must never sit side by side, because together they can be
+reversed. Every system that stores, processes or carries card numbers is in scope for assessment.
+Scanners with a check-digit test find card numbers in files, logs and free text before they spread.
+
+**Why it is needed.** Card numbers that reach the lake bring the whole lake into the assessment. The
+usual engineering answer is to keep them out: the payment provider returns a token, and pipelines
+carry only the token and the last four digits. The policy is set in the *Data Governance Handbook*,
+Chapter 11 (De-identification and Obfuscation), and the security design in the *Security
+Architecture Handbook* ({SEC:14}).
 
 **Example.** The retailer's analysts used the customer profile with clear e-mails, phones and
 addresses. About 410 people could read the full table. The privacy team and data engineers
@@ -339,7 +383,7 @@ Some systems require that a protected value keep the format of the original: a c
 still look like a card number, a phone number like a phone number. Format-preserving encryption
 meets that need.
 
-![Figure 16.3 — Format-preserving encryption keeps length and alphabet of a value](../../assets/diagrams/rendered/ch16-fpe.png){#fig-16-3 width="100%"}
+![Figure 16.3 — Format-preserving encryption keeps length and alphabet of a value](../../assets/diagrams/rendered/ch16-fpe.png){#fig-16-3 width="95%"}
 
 ### 16.3.1 What Format-Preserving Encryption Is
 
@@ -474,7 +518,7 @@ when conditions apply. Article 17 of the General Data Protection Regulation is o
 Exceptions where data must be kept, such as invoices for tax law. A response within one month,
 extendable in some cases. Deletion in every place the data was copied, not only in the source. The
 retailer receives about 1,100 erasure requests and 4,000 access requests a year. The *Data
-Governance Handbook* sets the process and its exceptions.
+Governance Handbook*, Chapter 10 (Privacy Governance), sets the process and its exceptions.
 
 **Why it is needed.** A source system that deletes a customer while forty tables keep them has not
 met the request. Data platforms are where copies multiply. They must be part of the answer from the
@@ -595,6 +639,45 @@ can be told when and where deletion happened.
 | Search and vector index | Delete by document or record id | Index refreshed |
 | Operational tools | Delete through tool interface | Tool confirms |
 | Backups | Expire by retention; re-apply after restore | Retention passes |
+
+### 16.4.7 Retention and Legal Holds in Code
+
+**Definition.** Retention in code is the scheduled expiry of data by its retention class, suspended
+for data under legal hold.
+
+**Purpose.** It makes the retention schedule happen on time, with evidence, without destroying data
+that litigation needs.
+
+**What it includes.** The retention class as table metadata in the catalog or contract. A scheduled
+expiry job per class that counts first, deletes, then records evidence. Partition drops where tables
+are partitioned by date. Lifecycle rules for files, kept as code. A hold table, written by the legal
+process, that every expiry job and deletion hook reads. Object lock in legal hold mode for files
+under hold. A test that inserts a held record and checks that it survives expiry. A short example in
+SQL:
+
+```sql
+-- Expiry job for class "service-2y": dry run first, then delete and record.
+CREATE TEMP TABLE expiring AS
+SELECT c.case_id, c.customer_id
+FROM customer.service_case AS c
+WHERE c.closed_at < current_date - INTERVAL '2' YEAR
+  AND NOT EXISTS (SELECT 1 FROM governance.legal_hold AS h
+                  WHERE h.subject_id = c.customer_id
+                    AND h.released_at IS NULL);
+
+DELETE FROM customer.service_case
+WHERE case_id IN (SELECT case_id FROM expiring);
+
+INSERT INTO governance.expiry_evidence
+SELECT 'customer.service_case', 'service-2y', current_timestamp, count(*)
+FROM expiring;
+```
+
+**Why it is needed.** Retention written in a policy but not in code does not happen, and data kept
+too long is a liability. Expiry that ignores holds is worse: it destroys evidence. An erasure
+request for held data is recorded and completed when the hold is released, as legal advises. The
+schedule and the holds are set in the *Data Governance Handbook*, Chapter 16 (Retention Schedules
+and Legal Hold).
 
 **Example.** The retailer's deletion orchestrator sends each request to 23 deletion hooks. Each hook
 returns a receipt with the data set, the rows removed and the time. A request closes when every hook
@@ -776,7 +859,7 @@ Evidence was stored per request, with a hashed identifier.
 | Requests near the deadline | ~6 a year | 0 |
 | Manual tickets per request | ~12 | 1, for a legacy system |
 
-![Figure 16.6 — The erasure orchestrator: from a verified request to evidence, the places it reaches, and the restore that brought 43 customers back](../../assets/diagrams/rendered/ch16-retailer-erase.png){#fig-16-6 width="100%"}
+![Figure 16.6 — The erasure orchestrator: from a verified request to evidence, the places it reaches, and the restore that brought 43 customers back. Dashed: the fix added after the failure.](../../assets/diagrams/rendered/ch16-retailer-erase.png){#fig-16-6 width="95%"}
 
 **Costs and measures.** Building the orchestrator and the first hooks took four months for three
 engineers. Each new data product got its hook from the product template of Chapter 13. One legacy
@@ -845,6 +928,8 @@ rejoins the present.
 - Krawczyk, H., Bellare, M. and Canetti, R. *HMAC: Keyed-Hashing for Message Authentication*. RFC
   2104, 1997.
 - European Data Protection Board. *Guidelines 01/2025 on Pseudonymisation*, 2025.
+- PCI Security Standards Council. *Payment Card Industry Data Security Standard*, version 4.0.1,
+  2024.
 - Cronk, R. J. *Strategic Privacy by Design*, 2nd ed. IAPP, 2022.
 - Microsoft Presidio documentation. microsoft.github.io/presidio.
 - Explosion. *spaCy Documentation*. spacy.io.

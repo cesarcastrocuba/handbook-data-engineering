@@ -8,13 +8,14 @@ profile: standard
 Every team says it has backups. Fewer can say how long a restore takes, which point in time it
 reaches and what the pipelines do when the restored system rejoins them. Backups are not the goal.
 Restores are. A backup that has never been restored is a hope with a storage bill. The *Data
-Governance Handbook* sets recovery objectives per data set: how much data may be lost and how long
-recovery may take. The *Data Architecture Handbook* designs the stores, replicas and vaults that
-make those objectives possible. The *Security Architecture Handbook* ({SEC:21}) describes cyber
-resilience and the retailer's recovery vault. This chapter treats the work of data engineers:
-backing up databases and lakes in code, recovering to a point in time, running restore drills and
-bringing pipelines back after an incident. It closes with the retailer's quarterly restore drill and
-the two tables that could not go back far enough.
+Governance Handbook*, Chapter 17 (Backup, Recovery and Continuity Policy), sets recovery objectives
+per data set: how much data may be lost and how long recovery may take. The *Data Architecture
+Handbook*, Chapter 18 (Backup, Restore and Disaster Recovery), designs the stores, replicas and
+vaults that make those objectives possible. The *Security Architecture Handbook* ({SEC:21})
+describes cyber resilience and the retailer's recovery vault. This chapter treats the work of data
+engineers: backing up databases and lakes in code, recovering to a point in time, running restore
+drills and bringing pipelines back after an incident. It closes with the retailer's quarterly
+restore drill and the two tables that could not go back far enough.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - Nobody has restored a production database in the last year.
@@ -34,7 +35,7 @@ rehearse what pipelines do when a restored system comes back.
 Databases change constantly and hold the records that matter most. Their backups need to be
 consistent, frequent and restorable to a chosen moment.
 
-![Figure 18.1 — Full, incremental and log backups combine to restore a database to a point in time](../../assets/diagrams/rendered/ch18-db-backup.png){#fig-18-1 width="100%"}
+![Figure 18.1 — Full, incremental and log backups combine to restore a database to a point in time](../../assets/diagrams/rendered/ch18-db-backup.png){#fig-18-1 width="98%"}
 
 ### 18.1.1 Logical and Physical Backups
 
@@ -184,7 +185,7 @@ Decide how a database is backed up.
 Lakehouses hold huge volumes in object storage and keep history in table snapshots. Neither is a
 backup on its own.
 
-![Figure 18.2 — Protection layers for lakehouse tables in object storage](../../assets/diagrams/rendered/ch18-lake-backup.png){#fig-18-2 width="100%"}
+![Figure 18.2 — Protection layers for lakehouse tables in object storage](../../assets/diagrams/rendered/ch18-lake-backup.png){#fig-18-2 width="23%"}
 
 ### 18.2.1 Why Snapshots Are Not Backups
 
@@ -245,7 +246,10 @@ lost.
 **What it includes.** Copy of the metadata files and the data files referenced by a snapshot. Tools
 or jobs that perform the copy incrementally, copying only new files. Registration of the copy in a
 recovery catalog. Retention matched to the data set's recovery objective, such as 35 days for
-critical tables. Periodic restore tests that query the restored table.
+critical tables. Periodic restore tests that query the restored table. Table metadata records
+absolute file paths. A copy in another bucket or region is readable only after the paths are
+rewritten, or when the restore keeps the original paths. A drill queries the restored table at its
+new location.
 
 **Why it is needed.** A lakehouse table is a set of files plus metadata that points to them. Copying
 files without metadata, or metadata without all files, produces a broken table. Table-level backups
@@ -319,7 +323,7 @@ Many incidents are not disasters. They are bad writes: a job that deleted the wr
 migration that corrupted a column. Point-in-time recovery brings data back to just before the
 mistake.
 
-![Figure 18.3 — Point-in-time recovery restores to just before a bad change, then reconciles](../../assets/diagrams/rendered/ch18-pitr.png){#fig-18-3 width="100%"}
+![Figure 18.3 — Point-in-time recovery restores to just before a bad change, then reconciles](../../assets/diagrams/rendered/ch18-pitr.png){#fig-18-3 width="24%"}
 
 ### 18.3.1 Finding the Moment
 
@@ -448,7 +452,7 @@ Decide how to recover from a bad write.
 A drill is a planned restore under realistic conditions, measured against its objectives. It is the
 only proof that recovery works.
 
-![Figure 18.4 — A restore drill: objectives from governance, a timed restore in isolation, verification beyond counts, and findings that the next drill re-tests](../../assets/diagrams/rendered/ch18-drill.png){#fig-18-4 width="100%"}
+![Figure 18.4 — A restore drill: objectives from governance, a timed restore in isolation, verification beyond counts, and findings that the next drill re-tests. Dashed: findings re-tested; dotted: automated tests, run apart.](../../assets/diagrams/rendered/ch18-drill.png){#fig-18-4 width="100%"}
 
 ### 18.4.1 Why Drills
 
@@ -493,7 +497,23 @@ consistent and usable.
 **What it includes.** Row counts and totals compared with known values at the restore point.
 Integrity checks of the database or table format. Data tests of Chapter 11 run on the restored data.
 Reconciliation across restored systems, such as orders against payments. An application test: the
-restored system answers real queries. Personal data handled under the same controls as production.
+restored system answers real queries. Personal data handled under the same controls as production. A
+short example in SQL:
+
+```sql
+-- Compare the restored table with the totals recorded at the restore point.
+SELECT r.business_date,
+       count(*)          AS rows_restored,
+       e.row_count       AS rows_expected,
+       sum(r.net_amount) AS amount_restored,
+       e.net_amount      AS amount_expected
+FROM restore_drill.fct_sales_line AS r
+JOIN ops.daily_totals AS e USING (business_date)
+GROUP BY r.business_date, e.row_count, e.net_amount
+HAVING count(*) <> e.row_count OR sum(r.net_amount) <> e.net_amount;
+-- An empty result passes. Dates with no restored rows need a second
+-- check from ops.daily_totals, which this join alone would hide.
+```
 
 **Why it is needed.** A restore can finish with missing tables, corrupt pages or an empty schema.
 Without verification, the drill measures the time to copy files, not the time to recover.
@@ -583,7 +603,7 @@ Decide the drill programme for critical data sets.
 Restoring a system is half the work. Pipelines that read from it, write to it or depend on it must
 be paused, checked and resumed without creating new damage.
 
-![Figure 18.5 — Bringing pipelines back after a restore without duplicating or losing data](../../assets/diagrams/rendered/ch18-pipelines.png){#fig-18-5 width="100%"}
+![Figure 18.5 — Bringing pipelines back after a restore without duplicating or losing data](../../assets/diagrams/rendered/ch18-pipelines.png){#fig-18-5 width="25%"}
 
 ### 18.5.1 Pausing Dependent Pipelines
 
@@ -750,7 +770,7 @@ drill.
 | Recomputation time for the two missing tables | n/a | ~9 h (estimated) |
 | Reconciliation orders vs payments | exact | exact after 40 min of matching |
 
-![Figure 18.6 — The quarterly drill: two restore paths measured against their objectives, the gap found, and the check that now blocks it](../../assets/diagrams/rendered/ch18-retailer-drill.png){#fig-18-6 width="100%"}
+![Figure 18.6 — The quarterly drill: two restore paths measured against their objectives, the gap found, and the check that now blocks it. Dashed: the failure and the check added.](../../assets/diagrams/rendered/ch18-retailer-drill.png){#fig-18-6 width="100%"}
 
 **Costs and measures.** The drill took a day for six people from the data team, the order system
 team and security. Restore compute and storage in the isolated environment cost about 2,000 euros.

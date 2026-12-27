@@ -35,6 +35,7 @@ Sources are grouped by the parts of the handbook. They are the works recommended
 - Fowler, M. *Patterns of Enterprise Application Architecture*. Addison-Wesley, 2002.
 - Google. *Protocol Buffers Documentation: Language Guide (editions)*. protobuf.dev.
 - Inmon, W. H. *Building the Data Warehouse*, 4th ed. Wiley, 2005.
+- ISO/IEC 39075:2024. *Information technology — Database languages — GQL*.
 - Johnston, T. *Bitemporal Data: Theory and Practice*. Morgan Kaufmann, 2014.
 - JSON Schema. *JSON Schema Draft 2020-12*. json-schema.org.
 - Karwin, B. *SQL Antipatterns, Volume 1*. Pragmatic Bookshelf, 2022.
@@ -359,6 +360,8 @@ Sources are grouped by the parts of the handbook. They are the works recommended
 - OpenTelemetry specification. opentelemetry.io.
 - Oracle. *Database Backup and Recovery User's Guide (RMAN)*. docs.oracle.com.
 - OWASP. *Secrets Management Cheat Sheet*. cheatsheetseries.owasp.org.
+- PCI Security Standards Council. *Payment Card Industry Data Security Standard*, version 4.0.1,
+  2024.
 - Percona. *Percona XtraBackup Documentation*. docs.percona.com.
 - Perforce. *Delphix Documentation*. help.delphix.com.
 - pgBackRest. *User Guide*. pgbackrest.org.

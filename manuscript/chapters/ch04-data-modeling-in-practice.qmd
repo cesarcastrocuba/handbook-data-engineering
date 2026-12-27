@@ -34,7 +34,7 @@ and make history explicit. Such a model can be built in any engine and trusted b
 Dimensional models organize data into facts and dimensions. They are the most widely used analytical
 models because people understand them.
 
-![Figure 4.1 — A star schema: one fact table and the dimensions around it](../../assets/diagrams/rendered/ch04-star.png){#fig-4-1 width="100%"}
+![Figure 4.1 — A star schema: one fact table and the dimensions around it](../../assets/diagrams/rendered/ch04-star.png){#fig-4-1 width="45%"}
 
 ### 4.1.1 Facts and Grain
 
@@ -180,7 +180,7 @@ Decide how surrogate keys are generated.
 Dimension attributes change. Slowly changing dimensions decide whether facts see the old value, the
 new one or both.
 
-![Figure 4.2 — Three common ways to handle a changed attribute in a dimension](../../assets/diagrams/rendered/ch04-scd.png){#fig-4-2 width="100%"}
+![Figure 4.2 — Three common ways to handle a changed attribute in a dimension](../../assets/diagrams/rendered/ch04-scd.png){#fig-4-2 width="46%"}
 
 ### 4.2.1 Type 1: Overwrite
 
@@ -340,7 +340,7 @@ Decide how history is kept for an attribute.
 Data Vault is a modeling method for integrating many sources with full history before their meaning
 is settled. It sits between raw data and the models people query.
 
-![Figure 4.3 — Hubs, links and satellites in a Data Vault](../../assets/diagrams/rendered/ch04-vault.png){#fig-4-3 width="100%"}
+![Figure 4.3 — Hubs, links and satellites in a Data Vault](../../assets/diagrams/rendered/ch04-vault.png){#fig-4-3 width="82%"}
 
 ### 4.3.1 Hubs, Links and Satellites
 
@@ -481,7 +481,7 @@ Decide whether to add a Data Vault layer.
 Fast columnar engines make joins cheaper and repetition affordable. Wide tables exploit both, with
 their own costs.
 
-![Figure 4.4 — From a star to a wide table that repeats dimension attributes](../../assets/diagrams/rendered/ch04-wide.png){#fig-4-4 width="100%"}
+![Figure 4.4 — From a star to a wide table that repeats dimension attributes](../../assets/diagrams/rendered/ch04-wide.png){#fig-4-4 width="82%"}
 
 ### 4.4.1 Denormalized Wide Tables
 
@@ -543,9 +543,10 @@ region. Aggregates are built from the detailed facts and must agree with them. S
 materialized views or automatic aggregates. Semantic layers, described in Chapter 15, can route
 queries to aggregates without users knowing.
 
-**Why it is needed.** A dashboard that sums two billion rows on each refresh is slow and costly. The
-*Data Architecture Handbook* reports that one such dashboard at the retailer consumed about 14 % of
-the analytics bill. An aggregate refreshed hourly would have served it for a fraction.
+**Why it is needed.** A dashboard that sums two billion rows on each refresh is slow and costly. One
+such dashboard at the retailer consumed about 14 % of the analytics bill. The *Data Architecture
+Handbook*, Chapter 19 (Performance, Scale and Cost), reports it. An aggregate refreshed hourly would
+have served it for a fraction.
 
 ### 4.4.5 Arrays, Structs and Nested Facts
 
@@ -614,7 +615,7 @@ Decide what users query directly.
 Not every model ends in an analytical table. Data engineers also design data for document and
 key-value stores that serve applications.
 
-![Figure 4.5 — Modeling for access patterns in a document or key-value store](../../assets/diagrams/rendered/ch04-access.png){#fig-4-5 width="100%"}
+![Figure 4.5 — Modeling for access patterns in a document or key-value store](../../assets/diagrams/rendered/ch04-access.png){#fig-4-5 width="81%"}
 
 ### 4.5.1 Modeling by Access Pattern
 
@@ -767,7 +768,7 @@ derived from it.
 | Customer | Loyalty members only, pseudonymized key | ~4.6 million |
 | Promotion | Type 1 | ~38,000 |
 
-![Figure 4.6 — The sales star and its key choice, and the planning tool that stored keys a rebuild changed](../../assets/diagrams/rendered/ch04-retailer-star.png){#fig-4-6 width="100%"}
+![Figure 4.6 — The sales star and its key choice, and the planning tool that stored keys a rebuild changed (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch04-retailer-star.png){#fig-4-6 width="100%"}
 
 **Costs and measures.** The model took 11 weeks with four engineers. Finance reconciled annual sales
 per country to within 0.01 % of the general ledger. The three old sales tables were retired over the
@@ -789,10 +790,11 @@ from the previous extract and translated every plan through the natural keys. It
 three planners re-entered changes they had made on Monday morning.
 
 The product dimension moved to hash keys computed from source, natural key and valid-from time. A
-rebuild now produces identical keys. The extract to the planning tool was changed to carry natural
-keys as well, and the tool's integration matches on them. The team also wrote down a rule that had
-been implicit: surrogate keys are internal to the platform. Anything outside receives natural keys
-or a published identifier with a contract.
+rebuild now produces identical keys. A corrected valid-from time still changes a key, so such
+corrections go through the same review as a key change. The extract to the planning tool was changed
+to carry natural keys as well, and the tool's integration matches on them. The team also wrote down
+a rule that had been implicit: surrogate keys are internal to the platform. Anything outside
+receives natural keys or a published identifier with a contract.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Data Modeling in Practice"}
 - [ ] Every fact table has a grain written in one sentence and tested for uniqueness.

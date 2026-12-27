@@ -35,7 +35,7 @@ Continuous integration tests every change before it merges. Continuous delivery 
 merged change through automated steps. For data, both need tests on data and a safe way to deploy
 logic that rewrites tables.
 
-![Figure 19.1 — A delivery pipeline for data code, from pull request to production](../../assets/diagrams/rendered/ch19-cicd.png){#fig-19-1 width="100%"}
+![Figure 19.1 — A delivery pipeline for data code, from pull request to production](../../assets/diagrams/rendered/ch19-cicd.png){#fig-19-1 width="23%"}
 
 ### 19.1.1 Version Control for Everything
 
@@ -306,7 +306,7 @@ Decide how pull requests get test data.
 Observability means being able to tell, from outside, what a pipeline is doing and why. For data,
 that includes the data itself.
 
-![Figure 19.3 — Signals of pipeline observability and where they are used](../../assets/diagrams/rendered/ch19-observe.png){#fig-19-3 width="100%"}
+![Figure 19.3 — Signals of pipeline observability and where they are used](../../assets/diagrams/rendered/ch19-observe.png){#fig-19-3 width="51%"}
 
 ### 19.3.1 Signals of Pipelines
 
@@ -446,7 +446,7 @@ Decide what wakes the on-call engineer.
 Pipelines will fail. What matters is how quickly the right people know, how calmly they act and what
 the team learns.
 
-![Figure 19.4 — The data incident lifecycle: severity decides who acts and when, mitigation comes before the fix, and every review feeds a new check](../../assets/diagrams/rendered/ch19-incident.png){#fig-19-4 width="100%"}
+![Figure 19.4 — The data incident lifecycle: severity decides who acts and when, mitigation comes before the fix, and every review feeds a new check. Dotted: optional or parallel steps; dashed: the learning loop.](../../assets/diagrams/rendered/ch19-incident.png){#fig-19-4 width="85%"}
 
 ### 19.4.1 What Makes a Data Incident
 
@@ -617,7 +617,7 @@ little as possible.
 **What it includes.** Columnar formats and compression, as Chapter 2 describes. Partitioning and
 clustering on common filters. Right-sized files, maintained by compaction, as Chapter 10 describes.
 Pruning of unused columns from wide tables. Lifecycle rules that move old data to cheaper tiers,
-designed in the *Data Architecture Handbook*.
+designed in the *Data Architecture Handbook*, Chapter 4 (Storage Architecture).
 
 **Why it is needed.** The same query on a well-laid-out table can cost a hundredth of its cost on a
 badly laid-out one. Layout is the largest lever on query cost.
@@ -680,8 +680,9 @@ questioned.
 by 10 %. Cost tags showed that 20 models caused 45 % of transformation cost. Eleven of them rebuilt
 full history every night. Converting them to incremental processing and adding auto-stop to
 interactive clusters cut platform compute cost by about 22 %. This saving was part of the reduction
-in analytics compute described in the *Data Architecture Handbook*. A cost estimate in pull requests
-then flagged two new models that would have added 8 % back.
+in analytics compute described in the *Data Architecture Handbook*, Chapter 19 (Performance, Scale
+and Cost). A cost estimate in pull requests then flagged two new models that would have added 8 %
+back.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Optimizing without measuring. Teams tune the jobs they know instead of the jobs that cost most. Tag
@@ -729,7 +730,7 @@ to symptom-based alerts. Cost estimates were added to pull requests in the secon
 | Failures found by consumers | most | ~1 in 5 |
 | Platform compute cost | baseline | ~22 % lower |
 
-![Figure 19.6 — The delivery pipeline after the change: automated gates, where a person still approves, and the macro change the branch build missed](../../assets/diagrams/rendered/ch19-retailer-dataops.png){#fig-19-6 width="100%"}
+![Figure 19.6 — The delivery pipeline after the change: automated gates, where a person still approves, and the macro change the branch build missed](../../assets/diagrams/rendered/ch19-retailer-dataops.png){#fig-19-6 width="62%"}
 
 **Costs and measures.** The change took about five months for three platform engineers. Branch
 builds added compute cost of roughly 4,000 euros a month. Cost reductions from tags and guardrails,

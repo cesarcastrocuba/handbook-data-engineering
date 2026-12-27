@@ -111,8 +111,9 @@ lifecycle.
 
 **What it includes.** Object storage holds raw and modeled files. Databases serve operational and
 serving needs. Streaming logs hold events in motion, and caches give fast reads. The choice of store
-and its resilience belongs to the *Data Architecture Handbook*. The data engineer decides how data
-is laid out within it: formats, partitions, file sizes and retention of intermediate results.
+and its resilience belongs to the *Data Architecture Handbook*, Chapters 3 (Choosing Data Stores)
+and 18 (Backup, Restore and Disaster Recovery). The data engineer decides how data is laid out
+within it: formats, partitions, file sizes and retention of intermediate results.
 
 **Why it is needed.** Storage is cheap per gigabyte and expensive in total. The retailer stores
 about 2.1 petabytes, and the bill was 1.9 million euros a year before a review, including replicas,
@@ -175,7 +176,7 @@ Decide where raw data is kept unchanged.
 Data moves in three rhythms. The choice is about how fresh the result must be and what that
 freshness costs.
 
-![Figure 1.2 — Three processing rhythms and the freshness each delivers](../../assets/diagrams/rendered/ch01-rhythms.png){#fig-1-2 width="100%"}
+![Figure 1.2 — Three processing rhythms and the freshness each delivers](../../assets/diagrams/rendered/ch01-rhythms.png){#fig-1-2 width="92%"}
 
 ### 1.2.1 Batch Processing
 
@@ -310,7 +311,7 @@ Decide the processing rhythm for a new data set.
 Some concerns do not belong to one stage. They run under all of them, and a pipeline is only as good
 as the weakest of them.
 
-![Figure 1.3 — Concerns that run under every stage of the lifecycle](../../assets/diagrams/rendered/ch01-undercurrents.png){#fig-1-3 width="100%"}
+![Figure 1.3 — Concerns that run under every stage of the lifecycle](../../assets/diagrams/rendered/ch01-undercurrents.png){#fig-1-3 width="54%"}
 
 ### 1.3.1 Security and Privacy
 
@@ -322,9 +323,9 @@ data.
 
 **What it includes.** Least privilege for pipeline identities and secrets outside code. Encryption
 at rest and in transit. Masking and tokenization of personal data, deletion on request and audit of
-access. Chapters 16 and 17 show the code. The policy behind it, such as which classes of data may
-leave a region, comes from the *Data Governance Handbook*. The architecture of controls is described
-in the *Security Architecture Handbook* ({SEC:14}).
+access. Chapters 16 and 17 show the code. The policy behind it is set in the *Data Governance
+Handbook*, Chapter 13 (Sovereignty, Transfers and Sharing). The architecture of controls is
+described in the *Security Architecture Handbook* ({SEC:14}).
 
 **Why it is needed.** A data platform concentrates data that was spread across many systems. A
 single pipeline credential may read more customer data than any application. Treated as an
@@ -506,8 +507,9 @@ breaking changes before they happen.
 
 **What it includes.** An owner for each critical data set, named in the catalog. Duties: keep the
 contract, fix incidents, approve changes and retire the data set when its time comes. The retailer
-has named owners for 60 critical data sets, following the *Data Governance Handbook*. Ownership of
-the pipeline and ownership of the data may differ, and both must be written down.
+has named owners for 60 critical data sets, following the *Data Governance Handbook*, Chapter 3
+(Operating Model, Roles and Stewardship). Ownership of the pipeline and ownership of the data may
+differ, and both must be written down.
 
 **Why it is needed.** Data sets without owners do not disappear. They keep running, cost money and
 occasionally break something important. Ownership is the cheapest control a data team has.
@@ -515,9 +517,9 @@ occasionally break something important. Ownership is the cheapest control a data
 **Example.** The retailer's platform team, then nine engineers, worked beside about 30 data
 engineers in domains. A survey of the old shared scheduler found 410 jobs. Of them, 96 had no owner
 in any record. The team gave each a sixty-day notice in the job's alert channel. Forty-one jobs
-found owners. Fifty-five were switched off, and only two were missed. One fed a quarterly tax report
-and was restored within a day. The other copied files for a supplier who had left four years
-earlier. The switch-off saved about 7 % of the platform's compute bill.
+found owners. Fifty-five were switched off, and only one was missed: it fed a quarterly tax report
+and was restored within a day. Another copied files for a supplier who had left four years earlier,
+which confirmed the switch-off. The switch-off saved about 7 % of the platform's compute bill.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Ownership by job title. "The data team owns it" names nobody. When an incident happens at night, a
@@ -540,7 +542,7 @@ Decide where data engineers sit.
 A data engineer uses a small set of tool families every day. Knowing the families matters more than
 knowing any single product.
 
-![Figure 1.5 — Families of tools that a data engineer uses](../../assets/diagrams/rendered/ch01-toolbox.png){#fig-1-5 width="100%"}
+![Figure 1.5 — Families of tools that a data engineer uses](../../assets/diagrams/rendered/ch01-toolbox.png){#fig-1-5 width="70%"}
 
 ### 1.5.1 Languages
 
@@ -567,7 +569,8 @@ thousands.
 **What it includes.** Database and warehouse engines that run SQL. Distributed engines such as Spark
 for large batch and streaming work, described in Chapter 7. Stream processors, described in Chapter
 8. Single-machine engines for data that fits in memory, which have become surprisingly capable. The
-choice of platform belongs to the *Data Architecture Handbook*. The engineer chooses how to use it.
+choice of platform belongs to the *Data Architecture Handbook*, Chapter 1 (Data Architecture
+Foundations). The engineer chooses how to use it.
 
 **Why it is needed.** Many data sets are smaller than teams assume. Running a cluster for a gigabyte
 costs more and fails more often than one machine. Running one machine for ten terabytes simply
@@ -628,8 +631,9 @@ for years.
 
 **What it includes.** Criteria come in five groups. Open formats and standard interfaces. Support
 for version control and testing. Operational maturity. Community and skills in the market. License,
-total cost and an exit path. The *Data Architecture Handbook* decides platforms. Teams still choose
-libraries, frameworks and development tools, and the same criteria apply.
+total cost and an exit path. The *Data Architecture Handbook*, Chapter 1 (Data Architecture
+Foundations), decides platforms. Teams still choose libraries, frameworks and development tools, and
+the same criteria apply.
 
 | Criterion | Question to ask | Warning sign |
 | :--- | :--- | :--- |
@@ -696,7 +700,7 @@ catalog. Domain engineers built pipelines on them. Each critical data set got an
 | Pipelines with tests in continuous integration | 18 % | 71 % |
 | Incidents per month affecting reports | 9 | 4 |
 
-![Figure 1.6 — Platform products for domains, and the shared library that nobody owned](../../assets/diagrams/rendered/ch01-retailer-team.png){#fig-1-6 width="100%"}
+![Figure 1.6 — Platform products for domains, and the shared library that nobody owned (dashed arrows: the failure path; blue: where it entered)](../../assets/diagrams/rendered/ch01-retailer-team.png){#fig-1-6 width="82%"}
 
 **Costs and measures.** The change took nine months. Two engineers moved from domains into the
 platform team, and three new ones were hired, which brought it to its present 14. The old ingestion

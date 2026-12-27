@@ -111,10 +111,10 @@ controls in stores and platforms. This book implements them in pipelines.
 | :--- | :--- | :--- | :--- |
 | Who may see data | Classification and access policy | Identities per pipeline, catalog grants, masks | 3, 10, 16 |
 | Personal data | Privacy rules | Detection, masking, tokenization, test data without personal data | 16 |
-| Encryption | Encryption standard | Envelope encryption, key services, rotation | 17 |
+| Encryption | Encryption standard and key ownership (12) | Key hierarchy and key services (17) | Envelope encryption and rotation in code (17) |
 | Secrets | Security standards | Secrets services, short-lived credentials | 17 |
 | Deletion | Retention and erasure rules | Deletion in pipelines, expiry, crypto-shredding where designed | 10, 16 |
-| Recovery | Recovery objectives per data set | Backups, point-in-time recovery, drills | 18 |
+| Recovery | Recovery objectives and tiers per data set (17) | Backup, replication and recovery designs (18) | Backups as code and restore drills (18) |
 
 : Protection in pipelines
 
@@ -139,21 +139,21 @@ inside several of them.
 
 | Subject | *Data Governance Handbook* decides | *Data Architecture Handbook* designs | This book builds |
 | :--- | :--- | :--- | :--- |
-| Retention | Retention classes and legal holds | Storage tiers and lifecycle rules | Expiry jobs, snapshot retention, deletion proofs |
-| Classification | Classes and their rules | Controls in stores and platforms | Detection, masking and tokenization in pipelines |
-| Encryption | Encryption standard and key ownership | Key hierarchy and key services | Envelope encryption and rotation in code |
-| Recovery | Recovery objectives and tiers per data set | Backup, replication and recovery designs | Backups as code and restore drills |
-| Quality | Critical data sets, owners, thresholds | Platforms for quality and observability | Tests, contracts and circuit breakers |
-| Metadata | Glossary, catalog policy | Catalog platform and lineage design | Emission of metadata and lineage from pipelines |
-| Data products | Ownership and approval | Platform and ports | Building, packaging and operating products |
-| Data for AI | Rules for use of data in AI | Retrieval and feature architectures | Ingestion, chunking, embedding, indexing, features |
+| Retention | Retention classes and legal holds (16) | Storage tiers and lifecycle rules (4) | Expiry jobs, legal holds in code, snapshot retention, deletion proofs (10, 16) |
+| Classification | Classes and their rules (6, 11) | Controls in stores and platforms (16) | Detection, masking and tokenization in pipelines (16) |
+| Encryption | Encryption standard and key ownership (12) | Key hierarchy and key services (17) | Envelope encryption and rotation in code (17) |
+| Recovery | Recovery objectives and tiers per data set (17) | Backup, replication and recovery designs (18) | Backups as code and restore drills (18) |
+| Quality | Critical data sets, owners, thresholds (3, 7) | Platforms for quality and observability (22) | Tests, contracts and circuit breakers (11, 12) |
+| Metadata | Glossary, catalog policy (5) | Catalog platform and lineage design (22) | Emission of metadata and lineage from pipelines (14) |
+| Data products | Ownership and approval (3) | Platform and ports (15) | Building, packaging and operating products (13) |
+| Data for AI | Rules for use of data in AI (19) | Retrieval and feature architectures (20, 21) | Ingestion, chunking, embedding, indexing, features (20 to 22) |
 
-: Seams between the books of the data trilogy
+: Seams between the books of the data trilogy (chapter numbers of each book in brackets)
 
 The other trilogies meet this book at further seams. The *Software Architecture Handbook* ({SW:10})
 treats data inside one system. The *Security Architecture Handbook* ({SEC:14}) treats data security
 architecture. The *AI Systems Architecture Handbook* ({AIS:6}) treats retrieval architecture. Each
-chapter names the book and section it continues.
+chapter names the book and the chapter or section it continues.
 
 ## C.10 Viewpoints
 
@@ -165,7 +165,7 @@ chapter names the book and section it continues.
 | Contract | What is promised to consumers | Contracts (B.5) | Producers, consumers |
 | Operation | When pipelines run and how they recover | Pipeline sheets (B.4), service levels | On-call, consumers |
 | Protection | How data is protected and deleted | Protection table (C.7) | Security, privacy, audit |
-| Recovery | What can be restored, to when, how fast | Drill records (B.10) | Owners, recovery leads |
+| Recovery | Recovery objectives and tiers per data set (17) | Backup, replication and recovery designs (18) | Backups as code and restore drills (18) |
 | Cost | What pipelines and tables cost | Cost reports by owner | Leads, finance |
 
 : Viewpoints for data engineering

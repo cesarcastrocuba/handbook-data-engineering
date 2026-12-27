@@ -18,8 +18,9 @@ members.
 
 **The data estate.** The retailer stores about 2.1 petabytes. The lakehouse holds 0.9 petabytes in
 about 2,400 tables. About 310 database instances run on nine engines. About 200 sources feed the
-platform, and about 900 pipelines are scheduled. Four data domains match the business domains: commerce, supply chain, customer and finance. The
-first three appear most in the cases. A data governance office under a chief data officer sets policy.
+platform, and about 900 pipelines are scheduled. Four data domains match the business domains:
+commerce, supply chain, customer and finance. The first three appear most in the cases. A data
+governance office under a chief data officer sets policy.
 
 **The data team.** A platform team of 14 people offers ingestion, orchestration, storage and the
 catalog as products. Engineers embedded in the domains build pipelines and data products on them.
@@ -45,8 +46,7 @@ shared library without an owner later shifted exchange rates for Swiss stores by
 
 **Smaller sales files (Chapter 2).** Store sales run at about 2.4 million lines a day. Seven years
 of them shrank from 4.6 terabytes of text to 0.35 terabytes of sorted columnar files. A parser that
-read
-amounts as floating point left a difference of 1,184 euros against the ledger.
+read amounts as floating point left a difference of 1,184 euros against the ledger.
 
 **A column split without downtime (Chapter 3).** The order database of 2.3 terabytes was changed by
 expand and contract in five releases over six weeks. An unknown consumer, the fraud team's nightly
@@ -60,31 +60,28 @@ planning tool that stored them.
 
 **Two hundred sources (Chapter 5).** Sixty-four databases by change data capture, 71 file feeds, 48
 interfaces and 17 streams were moved. All landed in one structure with the same metadata and
-monitoring. A watermark
-computed from the results instead of the source missed consent withdrawals.
+monitoring. A watermark computed from the results instead of the source missed consent withdrawals.
 
 **The margin model (Chapter 6).** About 140 scripts became 46 models with 210 tests, and the run
-fell
-from five hours to 40 minutes. A three-day lookback missed supplier cost corrections, and the first
-quarterly close showed 0.6 % too much margin.
+fell from five hours to 40 minutes. A three-day lookback missed supplier cost corrections, and the
+first quarterly close showed 0.6 % too much margin.
 
 **Spark and Hadoop (Chapter 7).** A basket job fell from nine hours to about 50 minutes after
-salting
-and a broadcast join. The Hadoop cluster's 312 jobs were retired, rewritten as SQL models or moved
-to
-Spark. A template upgrade later reset the salt count.
+salting and a broadcast join. The Hadoop cluster's 312 jobs were retired, rewritten as SQL models or
+moved to Spark. A template upgrade later reset the salt count.
 
 **Live stock (Chapter 8).** A stream job fed available stock for click and collect, and picking
 failures fell from about 4 % to 0.7 %. The first version dropped 1,900 late sales from a store that
 had been offline.
 
-**The night batch (Chapter 9).** Query logs turned 410 time-chained jobs into 64 graphs with 1,180
-data dependencies. Reports ready by 06:00 rose from 85 % to 98 % of days. A backfill without a
-concurrency limit delayed picking in the distribution center by 40 minutes.
+**The night batch (Chapter 9).** Query logs mapped 410 time-chained jobs and 1,180 data
+dependencies; after retirements, the rest became 64 graphs. Reports ready by 06:00 rose from 85 % to
+98 % of days. A backfill without a concurrency limit delayed picking in the distribution center by
+40 minutes.
 
-**Sales history in open tables (Chapter 10).** About six billion store sales lines moved into an open table in
-84
-monthly rewrites. A shortened orphan threshold deleted the files of a running backfill.
+**Sales history in open tables (Chapter 10).** About six billion store sales lines moved into an
+open table in 84 monthly rewrites. A shortened orphan threshold deleted the files of a running
+backfill.
 
 ## A.4 Quality, Contracts and Products
 
@@ -94,7 +91,7 @@ blocked a country launch, because new products looked like infinite price change
 
 **A contract for store sales (Chapter 12).** Fourteen consumers of store sales events had suffered
 about three breaking changes a year. A contract with a registry and declared consumer fields reduced
-them to none in a year. A change of rounding passed every schema check.
+them to one in the first year: a change of rounding that passed every schema check.
 
 **The available-stock product (Chapter 13).** About 19 million product-location pairs were served
 through stream, table and interface ports. Freshness reached 41 seconds at the 95th percentile. A
@@ -119,11 +116,12 @@ wrapped by the retired key version.
 
 **The quarterly restore drill (Chapter 18).** The order database came back in 3 hours 10 minutes,
 within its four-hour objective. Two lakehouse tables could not, because their snapshot expiry was
-shorter than the recovery window.
+shorter than the recovery window. The nightly check then found 14 tables whose backup copy retention
+a cost change had cut to seven days.
 
-**Daily releases (Chapter 19).** Weekly batches of 30 to 60 changes became daily releases. The
-change failure rate fell from about 18 % to 6 %. A shared macro change broke 37 models that the
-branch build did not select.
+**Daily releases (Chapter 19).** Weekly batches of 30 to 60 changes became small releases on demand,
+about 25 a day. The change failure rate fell from about 18 % to 6 %. A shared macro change broke 37
+models that the branch build did not select.
 
 ## A.6 Data for AI and Evolution
 
@@ -136,13 +134,13 @@ permissions, refreshed every ten minutes. A document moved to an archive folder 
 questions.
 
 **A new embedding model (Chapter 22).** A new model raised recall at 10 from 0.78 to 0.86 on 300
-questions. Blue-green re-indexing made the switch safe.
-One service instance on an old image embedded queries with the old model.
+questions. Blue-green re-indexing made the switch safe. One service instance on an old image
+embedded queries with the old model.
 
 **Retiring the old ETL tool (Chapter 23).** The tool ran about 1,150 jobs. About 380 were retired as
-unused, about 600 translated with agents and about 170 rebuilt by hand. A yearly job was retired as
-unused
-and a partner file failed to arrive.
+unused, about 600 translated with agents and about 170 rebuilt by hand. A yearly job whose partner
+downloads left no trace in the access logs was retired as unused, and a partner file failed to
+arrive.
 
 ## A.7 What the Failures Have in Common
 
@@ -151,7 +149,7 @@ The failure scenarios fall into six groups, the classes of Appendix C.8.
 | Group | Failures | Common cause | First defense |
 | :--- | :--- | :--- | :--- |
 | Unknown consumer | 3 (fraud query), 4 (planning tool), 14 (spreadsheet), 23 (yearly job) | Use that no lineage or log showed | Lineage, notice periods, asking the business |
-| Protection lost | 7 (salt count), 10 (orphan threshold), 18 (snapshot expiry) | A default, template or optimization removed a safeguard | A test that fails when the protection disappears |
+| Protection lost | 7 (salt count), 10 (orphan threshold), 18 (backup retention cut by a cost change) | A default, template or optimization removed a safeguard | A test that fails when the protection disappears |
 | Wrong time | 5 (watermark), 6 (lookback), 8 (late sales), 20 (week definition, ordering day) | Lateness or time semantics assumed | Measured lateness, explicit time semantics |
 | Meaning changed under a stable schema | 12 (rounding), 13 (transfer events), 15 (tax in a formula) | Semantics not in the contract or not enforced | Semantics in contracts, metrics in one place |
 | Copy or path not covered | 16 (restored database), 17 (key in checkpoint), 21 (moved document), 22 (old image) | One path outside the designed process | Reconciliation across every copy and instance |
@@ -159,8 +157,8 @@ The failure scenarios fall into six groups, the classes of Appendix C.8.
 
 : Failures by group
 
-Three lessons stand out. First, most failures passed every existing check, because the checks
-tested what someone had thought of. Second, about a third came from changes that looked harmless: an
+Three lessons stand out. First, most failures passed every existing check, because the checks tested
+what someone had thought of. Second, about a third came from changes that looked harmless: an
 upgrade, a cost saving, a move of a file. Third, every fix added a test or a reconciliation, not a
 document.
 
@@ -186,11 +184,11 @@ document.
 | Margin model | 140 scripts to 46 models and 210 tests | 6 |
 | Hadoop retirement | 312 jobs: 121 without consumer, 140 to SQL, 51 to Spark | 7 |
 | Stream state | About 60 gigabytes; picking failures from 4 % to 0.7 % | 8 |
-| Orchestration | 64 graphs, 1,180 dependencies; reports by 06:00 from 85 % to 98 % | 9 |
+| Orchestration | 410 jobs and 1,180 dependencies mapped, 64 graphs; reports by 06:00 from 85 % to 98 % | 9 |
 | Available stock | About 19 million pairs; target freshness 60 seconds, measured 41 seconds at the 95th percentile | 13 |
 | Erasure requests | About 1,100 a year; 23 data sets; 19 days to four | 16 |
 | Restore drill | Order database restored in 3 hours 10 minutes | 18 |
-| Releases | Weekly to daily; change failures from 18 % to 6 % | 19 |
+| Releases | Weekly to on demand, ~25 a day; change failures from 18 % to 6 % | 19 |
 | Fresh-food forecast | About 6,000 variants in about 220 stores | 20 |
 | Procedures index | About 38,000 documents on 14 shared drives, 410,000 passages; 15-minute freshness target, runs every 10 minutes; five languages | 21, 22 |
 | Old ETL tool | About 1,150 jobs; license about 380,000 euros a year | 23 |
@@ -218,7 +216,7 @@ document.
 | 15 | Metrics that Agree | Dashboard formula reintroduced tax |
 | 16 | Erasing a Customer Everywhere | Restored database brought back erased customers |
 | 17 | Rotating the Lake's Keys | Job checkpoint held a key wrapped by the retired version |
-| 18 | The Quarterly Restore Drill | Snapshot expiry shorter than the recovery window |
+| 18 | The Quarterly Restore Drill | Backup retention cut below the recovery window by a cost change |
 | 19 | From Weekly Releases to Daily | Macro change broke models not selected for build |
 | 20 | Features for the Fresh-Food Forecast | Changed ordering days, skew checks green |
 | 21 | Feeding the Store Procedures Index | Moved document kept answering questions |

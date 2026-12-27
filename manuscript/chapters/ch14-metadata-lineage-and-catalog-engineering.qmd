@@ -10,11 +10,12 @@ few hundred pipelines and a few dozen teams are enough. From then on, simple que
 Where does this number come from? Who reads this column? What breaks if this job fails? Which tables
 hold personal data? Metadata answers them, if it is collected as a by-product of the work rather
 than typed in afterwards. Lineage is the part of metadata that records how data flows. The catalog
-is where people and tools look it up. The *Data Governance Handbook* sets the policy for metadata
-and decides what must be known about each data set. The *Data Architecture Handbook* designs the
-catalog as a platform. This chapter shows how engineers make pipelines emit metadata and lineage,
-connect them to a catalog and use them in daily operation. It closes with a search for every reader
-of a customer's date of birth.
+is where people and tools look it up. The *Data Governance Handbook*, Chapter 5 (Inventory, Catalog
+and Metadata), sets the policy for metadata and decides what must be known about each data set. The
+*Data Architecture Handbook*, Chapter 22 (Data Operations and Observability), designs the catalog as
+a platform. This chapter shows how engineers make pipelines emit metadata and lineage, connect them
+to a catalog and use them in daily operation. It closes with a search for every reader of a
+customer's date of birth.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - Nobody can say with confidence which reports depend on a table.
@@ -34,7 +35,7 @@ decays. Build lineage into the pipeline, not into a spreadsheet.
 Lineage was long locked inside each tool. Open standards let every engine, orchestrator and catalog
 speak the same language about runs, jobs and data sets.
 
-![Figure 14.1 — The core model of open lineage: runs of jobs that read and write data sets, with facets](../../assets/diagrams/rendered/ch14-lineage-model.png){#fig-14-1 width="100%"}
+![Figure 14.1 — The core model of open lineage: runs of jobs that read and write data sets, with facets](../../assets/diagrams/rendered/ch14-lineage-model.png){#fig-14-1 width="76%"}
 
 ### 14.1.1 Why Lineage Needs a Standard
 
@@ -194,7 +195,7 @@ Decide how lineage is collected.
 The best metadata is produced by the work itself. Pipelines know what they read, what they wrote and
 how it went. They should say so.
 
-![Figure 14.2 — Where metadata is emitted along a pipeline](../../assets/diagrams/rendered/ch14-emit.png){#fig-14-2 width="100%"}
+![Figure 14.2 — Where metadata is emitted along a pipeline](../../assets/diagrams/rendered/ch14-emit.png){#fig-14-2 width="63%"}
 
 ### 14.2.1 Integrations in Engines and Orchestrators
 
@@ -223,17 +224,33 @@ covers, such as scripts and custom services.
 **What it includes.** Client libraries that build and send events. A wrapper in the platform's
 shared library that emits start and end events around a function. Explicit declaration of inputs and
 outputs in the code. A test in continuous integration that fails if a job declares no outputs. A
-short example in Python:
+short example with the OpenLineage Python client (version 1.56), sending to the console here and to
+the lineage service in production:
 
 ```python
-from platform_lineage import run
+from datetime import datetime, timezone
+from uuid import uuid4
+from openlineage.client import OpenLineageClient
+from openlineage.client.event_v2 import (InputDataset, Job, OutputDataset,
+                                         Run, RunEvent, RunState)
+from openlineage.client.facet_v2 import output_statistics_output_dataset as stats
 
-with run(job="supply.stock_snapshot",
-         inputs=["lakehouse.supply.stock_events"],
-         outputs=["lakehouse.supply.stock_snapshot"]) as r:
-    rows = build_snapshot(read_events(r.inputs[0]))
-    write_table(r.outputs[0], rows)
-    r.add_output_facet("outputStatistics", {"rowCount": len(rows)})
+client = OpenLineageClient(config={"transport": {"type": "console"}})
+job = Job(namespace="supply", name="supply.stock_snapshot")
+run = Run(runId=str(uuid4()))
+src = [InputDataset(namespace="lakehouse", name="supply.stock_events")]
+
+def emit(state, outputs=None):
+    client.emit(RunEvent(eventType=state, run=run, job=job, inputs=src,
+                         outputs=outputs or [], producer="stock-jobs/2.3",
+                         eventTime=datetime.now(timezone.utc).isoformat()))
+
+emit(RunState.START)
+rows = [("store-104", "sku-1", 12)]          # build_snapshot(...) in the real job
+out = OutputDataset(namespace="lakehouse", name="supply.stock_snapshot",
+    outputFacets={"outputStatistics":
+                  stats.OutputStatisticsOutputDatasetFacet(rowCount=len(rows))})
+emit(RunState.COMPLETE, [out])
 ```
 
 **Why it is needed.** Custom code is often the most critical and least visible. A file transfer
@@ -337,7 +354,7 @@ Decide where business metadata is maintained.
 The catalog is where people and tools look up metadata. Integrating with it is an engineering task,
 not a data entry task.
 
-![Figure 14.3 — A catalog fed by pipelines, repositories and platforms, read by people and tools](../../assets/diagrams/rendered/ch14-catalog.png){#fig-14-3 width="100%"}
+![Figure 14.3 — A catalog fed by pipelines, repositories and platforms, read by people and tools](../../assets/diagrams/rendered/ch14-catalog.png){#fig-14-3 width="72%"}
 
 ### 14.3.1 Technical and Business Catalogs
 
@@ -414,8 +431,8 @@ classifications and owners, to drive access control and data protection.
 **What it includes.** Classifications in the catalog read by policy engines to apply masking or row
 filters. Access requests routed to owners named in the catalog. Tags propagated through lineage, so
 that a column derived from personal data inherits its class. Deletion requests that use lineage to
-find every copy, as Chapter 16 describes. The *Data Architecture Handbook* designs the policy
-enforcement points.
+find every copy, as Chapter 16 describes. The *Data Architecture Handbook*, Chapter 16 (Data
+Security Architecture), designs the policy enforcement points.
 
 **Why it is needed.** A classification that nothing reads protects nothing. When access and masking
 follow catalog tags, a correct classification protects data everywhere it flows. Propagation through
@@ -485,7 +502,7 @@ Decide what the business catalog is built on.
 Table lineage tells which tables feed which. Column lineage tells which fields feed which. Many
 important questions need the finer grain.
 
-![Figure 14.4 — Table lineage shows a link; column lineage shows which fields carry the data](../../assets/diagrams/rendered/ch14-column.png){#fig-14-4 width="100%"}
+![Figure 14.4 — Table lineage shows a link; column lineage shows which fields carry the data](../../assets/diagrams/rendered/ch14-column.png){#fig-14-4 width="90%"}
 
 ### 14.4.1 Why Column Lineage Matters
 
@@ -693,7 +710,8 @@ assets that nobody uses.
 **What it includes.** Lists of tables with no readers for a defined period, such as 90 days. Lists
 of jobs that write only to unused tables. Lists of copies of personal data with no current purpose.
 A retirement process with notice to owners. Savings tracked per retirement. The retailer's storage
-review in the *Data Governance Handbook* used such lists.
+review in the *Data Governance Handbook*, Chapter 18 (Storage Strategy and Cost Governance), used
+such lists.
 
 **Why it is needed.** Platforms grow by addition. Nobody deletes a table that someone might need.
 Lineage shows who needs it. When the answer is nobody, the table can go, and its storage and risk go
@@ -763,7 +781,7 @@ the full date, with access limited to their service identities.
 | Time to produce the list | 1 hour | 3 days (first time), 5 minutes after |
 | Assets changed | n/a | 54 |
 
-![Figure 14.6 — Where the date of birth flowed: what table and column lineage found, what each group became, and the gap outside the graph](../../assets/diagrams/rendered/ch14-retailer-birthdate.png){#fig-14-6 width="100%"}
+![Figure 14.6 — Where the date of birth flowed: what table and column lineage found, what each group became, and the gap outside the graph. Dotted: table lineage, incomplete; dashed: the path lineage missed.](../../assets/diagrams/rendered/ch14-retailer-birthdate.png){#fig-14-6 width="100%"}
 
 **Costs and measures.** Enabling column lineage took three weeks for two engineers, mostly to
 install listeners and fix naming mismatches. The changes to the 54 assets took two months across six

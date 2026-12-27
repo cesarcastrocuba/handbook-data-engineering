@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- a [label="Application:\ndriver"]; j [label="Job:\none per action"]; s [class="focal", label="Stages:\nsplit at shuffles"]; t [label="Tasks:\none per partition"]; e [label="Executors:\ncores and memory"]; a -> j -> s -> t -> e;
+ rankdir=TB; a [label="Application:\ndriver"]; j [label="Job:\none per action"]; s [class="focal", label="Stages:\nsplit at shuffles"]; t [label="Tasks:\none per partition"]; e [label="Executors:\ncores and memory"]; a -> j -> s -> t -> e;
 }

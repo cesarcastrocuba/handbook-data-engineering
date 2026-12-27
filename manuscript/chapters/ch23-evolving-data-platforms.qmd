@@ -9,11 +9,11 @@ No data platform is finished. Sources change, tools age, teams grow and new ways
 The pipelines written in the first year will be migrated, rewritten or retired in the fifth. A
 platform that cannot change becomes the legacy that the next team must escape. The *Software
 Architecture Handbook* ({SW:23}) treats the evolution of software systems. The *Data Architecture
-Handbook* plans the evolution of stores and platforms. This chapter treats the engineering of
-change: migrating pipelines, retiring legacy ETL, working with AI agents in data engineering,
-growing the team and watching the directions that will shape the next years. It closes with the
-retailer's retirement of its old ETL tool, a sixteen-month effort that ended with a switch nobody
-noticed.
+Handbook*, Chapter 23 (Evolving Data Architectures), plans the evolution of stores and platforms.
+This chapter treats the engineering of change: migrating pipelines, retiring legacy ETL, working
+with AI agents in data engineering, growing the team and watching the directions that will shape the
+next years. It closes with the retailer's retirement of its old ETL tool, a sixteen-month effort
+that ended with a switch nobody noticed.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - A large share of your pipelines run on a tool or platform you plan to leave.
@@ -33,7 +33,7 @@ Retire the old as deliberately as you build the new, or you will run both foreve
 Migrations move pipelines from one tool, engine or platform to another. Most fail not on technology
 but on the long tail of pipelines that nobody owns.
 
-![Figure 23.1 — A migration in waves with parallel running and equivalence checks](../../assets/diagrams/rendered/ch23-migrate.png){#fig-23-1 width="100%"}
+![Figure 23.1 — A migration in waves with parallel running and equivalence checks](../../assets/diagrams/rendered/ch23-migrate.png){#fig-23-1 width="23%"}
 
 ### 23.1.1 Inventory and Usage
 
@@ -273,11 +273,11 @@ servers and its security exposure. Switching off is a deliberate act with a date
 | Switch off | Shutdown, archive, license end | Tool gone from inventory |
 
 **Example.** The retailer's on-premises warehouse had been retired over fourteen months, as the
-*Data Architecture Handbook* describes. Its ETL tool remained, because it also fed finance and
-partner exports. The tool's metadata export showed about 1,150 jobs. The team parsed the export into
-a table of sources, targets and expressions and joined it with lineage. About 380 jobs had not
-produced any read output for a year. That single query reduced the migration by a third before any
-code was written.
+*Data Architecture Handbook*, Chapter 23 (Evolving Data Architectures), describes. Its ETL tool
+remained, because it also fed finance and partner exports. The tool's metadata export showed about
+1,150 jobs. The team parsed the export into a table of sources, targets and expressions and joined
+it with lineage. About 380 jobs had not produced any read output for a year. That single query
+reduced the migration by a third before any code was written.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Retirement without a freeze. Teams keep adding jobs to the old tool because it is familiar. Freeze
@@ -564,7 +564,7 @@ Decide how the team grows its skills.
 Some changes now visible will shape data engineering over the next years. Watching them, testing a
 few and ignoring the rest is part of the job.
 
-![Figure 23.5 — Directions to watch and how to treat them](../../assets/diagrams/rendered/ch23-trends.png){#fig-23-5 width="100%"}
+![Figure 23.5 — Directions to watch and how to treat them](../../assets/diagrams/rendered/ch23-trends.png){#fig-23-5 width="56%"}
 
 ### 23.5.1 Convergence of Open Table Formats
 
@@ -645,7 +645,8 @@ rules for data intermediaries and data altruism. Common European data spaces cre
 infrastructure for sectors. The AI Act sets data quality and documentation duties for high-risk AI
 systems, with obligations applying in phases. The 2026 amendment moved high-risk duties to 2
 December 2027 for Annex III systems and 2 August 2028 for Annex I systems. The *Data Governance
-Handbook* treats these laws; engineers build the interfaces and exports they require.
+Handbook*, Chapter 20 (The Regulatory Landscape for Data), treats these laws; engineers build the
+interfaces and exports they require.
 
 **Why it is needed.** Portability and switching rules affect how platforms are built: data must
 leave in usable formats, and services must be replaceable. Teams that build on open formats and
@@ -733,20 +734,22 @@ month-end closings.
 | Duration | 16 months |
 | License and server savings | ~380 k EUR/yr license, plus servers |
 
-![Figure 23.6 — Retiring the old ETL tool: three routes for 1,150 jobs, the gates before switch-off, and the yearly job the usage window missed](../../assets/diagrams/rendered/ch23-retailer-etl.png){#fig-23-6 width="100%"}
+![Figure 23.6 — Retiring the old ETL tool: three routes for 1,150 jobs, the gates before switch-off, and the yearly job the usage window missed](../../assets/diagrams/rendered/ch23-retailer-etl.png){#fig-23-6 width="80%"}
 
 **Costs and measures.** The project used four engineers full time and the two specialists part time.
 Agent usage cost about 9,000 euros over the project. Parallel running added about 25,000 euros of
-compute. Review of agent translations found errors in about one in seven jobs, mostly in date
-handling and null semantics. All were caught by equivalence checks before cut-over. The tool was
-switched off on a Sunday in the sixteenth month. On Monday, no consumer noticed anything.
+compute. Equivalence checks found translation errors in about one agent-translated job in seven,
+about 83 jobs, mostly in date handling and null semantics. Engineers fixed each one, and none
+reached cut-over. The tool was switched off on a Sunday in the sixteenth month. On Monday, no
+consumer noticed anything.
 
 **Failure scenario.** In the project's second May, a partner reported that an annual file had not
 arrived. The file was produced by a job that ran only once a year, at the end of May, for an annual
-rebate statement. It had been in the inventory. At the usage check of its wave, in mid-May, the last
-recorded read of its output was just over twelve months old. The 365-day usage window had just
-missed it, and it was retired as unused. Nobody in the business had been asked, because no read had
-been recorded.
+rebate statement. It had been in the inventory. The partner collected the file through a file
+transfer service whose downloads did not appear in the platform's access logs. The wave's usage
+check ran in March. The last recorded read was then an internal test, made about fourteen months
+earlier when the job was changed. The 365-day usage window marked it unused, and it was retired.
+Nobody in the business had been asked, because no read had been recorded.
 
 The team rebuilt the job from the archived metadata export in two days, and the partner received the
 file a week late. The retirement checklist gained a rule: jobs with yearly, quarterly or irregular

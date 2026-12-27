@@ -11,10 +11,11 @@ PDF is read as a jumble of numbers. A procedure updated on Monday still answers 
 version on Friday. A document from the finance drive appears in answers to store staff who should
 never see it. Retrieval-augmented generation, usually called RAG, looks up passages and gives them
 to a model as context. The *AI Systems Architecture Handbook* ({AIS:6.1}) designs the retrieval
-architecture. The *Data Architecture Handbook* places indexes and stores over storage. This chapter
-builds the pipeline that turns files in storage into a fresh, permissioned index: extraction,
-chunking and enrichment, embedding at scale, indexers and push interfaces, and freshness with
-permissions. It closes with the ingestion of the retailer's store procedures.
+architecture. The *Data Architecture Handbook*, Chapter 21 (Retrieval over Enterprise Storage),
+places indexes and stores over storage. This chapter builds the pipeline that turns files in storage
+into a fresh, permissioned index: extraction, chunking and enrichment, embedding at scale, indexers
+and push interfaces, and freshness with permissions. It closes with the ingestion of the retailer's
+store procedures.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - You are asked to make documents in storage searchable by an assistant.
@@ -206,7 +207,7 @@ Decide how documents are extracted.
 Models receive passages, not whole documents. Chunking cuts documents into passages; enrichment adds
 what each passage needs to be found and understood alone.
 
-![Figure 21.2 — Chunking by structure with context added to each passage](../../assets/diagrams/rendered/ch21-chunk.png){#fig-21-2 width="100%"}
+![Figure 21.2 — Chunking by structure with context added to each passage](../../assets/diagrams/rendered/ch21-chunk.png){#fig-21-2 width="26%"}
 
 ### 21.2.1 Why Chunk
 
@@ -339,7 +340,7 @@ Decide how documents are chunked.
 Embeddings turn passages into vectors that capture meaning. Computing them for hundreds of thousands
 of passages, and again when documents change, is a pipeline problem.
 
-![Figure 21.3 — Embedding passages in batches with caching and version tracking](../../assets/diagrams/rendered/ch21-embed.png){#fig-21-3 width="100%"}
+![Figure 21.3 — Embedding passages in batches with caching and version tracking](../../assets/diagrams/rendered/ch21-embed.png){#fig-21-3 width="35%"}
 
 ### 21.3.1 Choosing How to Run Embeddings
 
@@ -382,7 +383,24 @@ the model version. Unchanged passages are then not embedded again.
 **What it includes.** Hash of the exact text that is embedded, including contextual headers. Model
 name and version in the cache key. Cache stored in a table or key-value store. Lookups before
 embedding; only misses are sent to the model. Invalidation when the model version changes, which
-happens deliberately, as Chapter 22 describes.
+happens deliberately, as Chapter 22 describes. A short example in Python; `embed_batch` is the call
+to the embedding model:
+
+```python
+import hashlib
+
+MODEL = "embedding-model@2026-09"            # part of every cache key
+
+def cache_key(text: str) -> str:
+    return hashlib.sha256(f"{MODEL}\n{text}".encode()).hexdigest()
+
+def embed_all(passages: list[str], cache: dict, embed_batch) -> list:
+    keys = [cache_key(p) for p in passages]
+    todo = list(dict.fromkeys(p for p, k in zip(passages, keys) if k not in cache))
+    for text, vector in zip(todo, embed_batch(todo)):   # one model call per batch
+        cache[cache_key(text)] = vector
+    return [cache[k] for k in keys]
+```
 
 **Why it is needed.** A document edited in one paragraph changes one passage, not fifty. Without a
 cache, re-ingesting it embeds all fifty. With one, only the changed passage costs money.
@@ -455,7 +473,7 @@ Decide where embeddings are computed.
 Passages and vectors must reach a search or vector index. Two patterns exist: the index service
 pulls from storage with its own indexer, or the pipeline pushes to the index.
 
-![Figure 21.4 — Pull with a service's indexer, or push from the team's pipeline](../../assets/diagrams/rendered/ch21-pullpush.png){#fig-21-4 width="100%"}
+![Figure 21.4 — Pull with a service's indexer, or push from the team's pipeline](../../assets/diagrams/rendered/ch21-pullpush.png){#fig-21-4 width="67%"}
 
 ### 21.4.1 Pull with Built-In Indexers
 
@@ -762,7 +780,7 @@ index with the sources. Lineage events recorded every run.
 | Unauthorized passages in role tests | 0 (after fix) |
 | Recall at 10 on 120 pre-launch questions | 0.84 at launch |
 
-![Figure 21.6 — The procedures ingestion: from change feeds to a permission-aware index within 15 minutes, and the archive move that kept a withdrawn procedure live](../../assets/diagrams/rendered/ch21-retailer-procedures.png){#fig-21-6 width="100%"}
+![Figure 21.6 — The procedures ingestion: from change feeds to a permission-aware index within 15 minutes, and the archive move that kept a withdrawn procedure live. Dotted: the weekly reconciliation.](../../assets/diagrams/rendered/ch21-retailer-procedures.png){#fig-21-6 width="90%"}
 
 **Costs and measures.** Building the pipeline took ten weeks for two data engineers and a search
 specialist. Running costs were about 3,500 euros a month: extraction compute, embeddings for changed

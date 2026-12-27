@@ -34,7 +34,7 @@ code. Two definitions of one metric will eventually produce two numbers.
 A serving layer is the store and interface from which consumers read. Different access patterns need
 different layers.
 
-![Figure 15.1 — Serving layers by access pattern, all fed from the modeled core](../../assets/diagrams/rendered/ch15-serving.png){#fig-15-1 width="100%"}
+![Figure 15.1 — Serving layers by access pattern, all fed from the modeled core](../../assets/diagrams/rendered/ch15-serving.png){#fig-15-1 width="54%"}
 
 ### 15.1.1 Access Patterns
 
@@ -80,7 +80,7 @@ to applications.
 core. Keys chosen for the application's lookups, such as product and store. Loading by stream for
 freshness or by batch for daily data. Replication across zones for availability. Clear separation
 from the analytical layer, so that application load never competes with analysis. The *Data
-Architecture Handbook* compares the store families.
+Architecture Handbook*, Chapter 3 (Choosing Data Stores), compares the store families.
 
 **Why it is needed.** An application calling an analytical engine for each page view will be slow
 and costly at peak. A low-latency copy built for its keys answers in milliseconds. The
@@ -177,7 +177,7 @@ Decide the serving layer for a new consumer.
 Applications and partners often need data through an interface rather than a table. An interface
 over data adds contracts, security and limits to the read path.
 
-![Figure 15.2 — An interface over data with its controls](../../assets/diagrams/rendered/ch15-api.png){#fig-15-2 width="100%"}
+![Figure 15.2 — An interface over data with its controls](../../assets/diagrams/rendered/ch15-api.png){#fig-15-2 width="87%"}
 
 ### 15.2.1 Why an Interface over Data
 
@@ -313,7 +313,7 @@ Decide how an application reads platform data.
 Reverse ETL sends modeled data from the platform back into operational tools, so that the people who
 act on data see it where they work.
 
-![Figure 15.3 — Reverse ETL from the modeled core to operational tools](../../assets/diagrams/rendered/ch15-reverse.png){#fig-15-3 width="100%"}
+![Figure 15.3 — Reverse ETL from the modeled core to operational tools](../../assets/diagrams/rendered/ch15-reverse.png){#fig-15-3 width="75%"}
 
 ### 15.3.1 What Reverse ETL Does
 
@@ -373,7 +373,8 @@ purpose, and only for people who agreed where needed, is synchronized.
 **What it includes.** Filters on consent flags for marketing destinations. Purpose rules from
 governance that state which fields may go to which tool. Removal of records when consent is
 withdrawn, sent as deletes. Records of what was sent, to whom and when. Chapter 16 treats deletion
-across systems. The *Data Governance Handbook* sets the purpose rules.
+across systems. The *Data Governance Handbook*, Chapter 10 (Privacy Governance), sets the purpose
+rules.
 
 **Why it is needed.** Reverse ETL makes it easy to send data to many tools. It also makes it easy to
 send data that should not go there. Consent filters in the sync are the last chance to stop a breach
@@ -440,7 +441,7 @@ Decide how data reaches an operational tool.
 A metric defined in five reports will have five values. A semantic layer defines metrics once, in
 code, and lets every tool use the same definition.
 
-![Figure 15.4 — A semantic layer between modeled tables and every consumer](../../assets/diagrams/rendered/ch15-semantic.png){#fig-15-4 width="100%"}
+![Figure 15.4 — A semantic layer between modeled tables and every consumer](../../assets/diagrams/rendered/ch15-semantic.png){#fig-15-4 width="76%"}
 
 ### 15.4.1 What a Semantic Layer Holds
 
@@ -732,9 +733,11 @@ minutes of reconciling numbers.
 
 **Outcome.** Finance owned the definition of net sales: after discounts, before returns, excluding
 tax, gift card sales and deposit lines, by business date. Returns became a separate metric, and "net
-sales after returns" a third. All three were defined in the semantic layer, with tests and a monthly
-reconciliation with the ledger. The three reports were rebuilt on the layer. An assistant for
-managers used the same metrics through a metric tool.
+sales after returns" a third. This is the retailer's own convention, because returns arrive weeks
+after the sale; accounting usually deducts returns from net sales, so the layer's description says
+so. All three were defined in the semantic layer, with tests and a monthly reconciliation with the
+ledger. The three reports were rebuilt on the layer. An assistant for managers used the same metrics
+through a metric tool.
 
 | Measure | Before | After one year |
 | :--- | :--- | :--- |
@@ -744,7 +747,7 @@ managers used the same metrics through a metric tool.
 | Share of report views on governed metrics | 0 | 72 % |
 | Monthly reconciliation with ledger | none | within 0.05 % |
 
-![Figure 15.6 — Net sales defined once by finance, checked against the ledger, served to every tool, and the dashboard formula that went around the layer](../../assets/diagrams/rendered/ch15-retailer-metrics.png){#fig-15-6 width="100%"}
+![Figure 15.6 — Net sales defined once by finance, checked against the ledger, served to every tool, and the formula that went around the layer. Dashed: failure and fix.](../../assets/diagrams/rendered/ch15-retailer-metrics.png){#fig-15-6 width="78%"}
 
 **Costs and measures.** The project took four months with two analytics engineers and a finance
 analyst. The hardest part was agreement, not code: three workshops settled the definitions.

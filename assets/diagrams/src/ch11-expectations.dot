@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- r [label="Requirement\n(contract or owner)"]; e [class="focal", label="Expectation\n(rule + threshold)"]; c [label="Check\n(on each run)"]; a [label="Action:\nblock, warn, quarantine"]; o [label="Owner\nnotified"]; r -> e -> c -> a -> o;
+ rankdir=TB; r [label="Requirement\n(contract or owner)"]; e [class="focal", label="Expectation\n(rule + threshold)"]; c [label="Check\n(on each run)"]; a [label="Action:\nblock, warn, quarantine"]; o [label="Owner\nnotified"]; r -> e -> c -> a -> o;
 }

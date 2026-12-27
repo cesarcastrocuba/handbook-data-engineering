@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- d [label="Structured document"]; s [class="focal", label="Split by headings,\nparagraphs, tables"]; c [label="Add context:\ntitle, section path"]; e [label="Enrich: summary,\nkeywords, entities"]; p [label="Passages with\nmetadata"]; d -> s -> c -> e -> p;
+ rankdir=TB; d [label="Structured document"]; s [class="focal", label="Split by headings,\nparagraphs, tables"]; c [label="Add context:\ntitle, section path"]; e [label="Enrich: summary,\nkeywords, entities"]; p [label="Passages with\nmetadata"]; d -> s -> c -> e -> p;
 }

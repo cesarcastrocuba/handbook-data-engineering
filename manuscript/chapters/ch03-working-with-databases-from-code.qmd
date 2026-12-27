@@ -34,7 +34,7 @@ small, reversible steps.
 A connection is an expensive resource on both sides. Managing it well prevents many incidents that
 look like database failures.
 
-![Figure 3.1 — Clients share a pool of connections instead of opening their own](../../assets/diagrams/rendered/ch03-pools.png){#fig-3-1 width="100%"}
+![Figure 3.1 — Clients share a pool of connections instead of opening their own](../../assets/diagrams/rendered/ch03-pools.png){#fig-3-1 width="71%"}
 
 ### 3.1.1 Database Connections
 
@@ -240,8 +240,9 @@ before migration, and as a tempting place for new transformations.
 
 **Why it is needed.** Logic in procedures is often the only description of a business rule. When the
 database is replaced, the rule must be found, understood and rewritten. The *Data Architecture
-Handbook* describes the retirement of the retailer's merchandising database, with about 1,400
-procedures. New logic belongs in versioned, tested code, even when it runs inside the database.
+Handbook*, Chapter 23 (Evolving Data Architectures), describes the retirement of the retailer's
+merchandising database, with about 1,400 procedures. New logic belongs in versioned, tested code,
+even when it runs inside the database.
 
 ### 3.2.6 Transactions and Isolation
 
@@ -294,7 +295,7 @@ Decide where heavy transformation logic runs.
 Between raw SQL strings and full object mapping lies a range of tools. Each suits a different kind
 of data work.
 
-![Figure 3.3 — A range from raw SQL to full object mapping](../../assets/diagrams/rendered/ch03-mapping.png){#fig-3-3 width="100%"}
+![Figure 3.3 — A range from raw SQL to full object mapping](../../assets/diagrams/rendered/ch03-mapping.png){#fig-3-3 width="75%"}
 
 ### 3.3.1 Parameterized SQL
 
@@ -388,7 +389,8 @@ Key-value stores read and write by key, and scans across keys are expensive or i
 Wide-column stores are designed around their query patterns, so extraction often needs a full scan
 or a change stream. Graph stores use their own query languages. Search engines accept documents
 through bulk indexing interfaces. Most offer change streams, which suit extraction better than
-repeated scans. The choice among these families is treated in the *Data Architecture Handbook*.
+repeated scans. The choice among these families is treated in the *Data Architecture Handbook*,
+Chapter 3 (Choosing Data Stores).
 
 **Why it is needed.** Some pipelines treat every store like a relational database. They scan a
 key-value store, or pull a document store into flat rows and lose its structure. Each family has a
@@ -401,7 +403,67 @@ source.
 | Document | Export, cursor over a collection | Change stream | Nested arrays flattened too early |
 | Key-value | Scan by key range or export | Stream of key changes, where offered | Scans that hurt latency |
 | Wide-column | Token-range scan | Change data capture tables | Full scans across a cluster |
+| Graph | Export of node and edge lists, query | Change feed, where offered | Single reads in a loop |
 | Search | Scroll or point-in-time read | Usually none, re-read source | Index treated as the source of truth |
+
+### 3.3.6 Distributed Stores from Code
+
+**Definition.** Working with distributed stores from code means writing and reading across
+partitions and replicas that can fail or lag.
+
+**Purpose.** It keeps loads correct when writes time out, replicas lag and keys are unevenly used.
+
+**What it includes.** Consistency levels chosen per read, such as reading from the leader after a
+write the same job needs to see. Writes made idempotent with a key derived from the input, so that a
+retried write overwrites instead of duplicating. Conditional writes where the store offers them.
+Retries with backoff and jitter, and limits that respect the store's capacity. Bulk loads spread
+across partition keys, not sorted by them, so that one partition is not hot. Extraction by token or
+key range in parallel, or from a change feed. A short example in Python; `put` is the store client's
+write call:
+
+```python
+import hashlib, random, time
+
+def record_key(source: str, offset: int) -> str:
+    # Same input, same key: a retried write overwrites instead of adding.
+    return hashlib.sha256(f"{source}:{offset}".encode()).hexdigest()
+
+def write_with_retry(put, item: dict, attempts: int = 5) -> None:
+    for n in range(attempts):
+        try:
+            put(key=record_key(item["source"], item["offset"]), value=item)
+            return
+        except TimeoutError:
+            # The write may have landed; the key makes the retry safe.
+            time.sleep(min(2 ** n, 30) * random.uniform(0.5, 1.0))
+    raise RuntimeError(f"write failed after {attempts} attempts")
+```
+
+**Why it is needed.** A timeout does not mean the write failed. Without an idempotent key, the retry
+adds a second copy. Distributed stores also scale only when keys spread: a bulk load sorted by date
+writes to one partition at a time. The *Data Architecture Handbook*, Chapters 6 (Key-Value, Document
+and Wide-Column Stores) and 10 (Distributed Data Systems), treats consistency models and
+partitioning.
+
+### 3.3.7 Object and Graph Databases from Code
+
+**Definition.** Object and graph databases store objects or nodes linked by references and are read
+by navigation, not by joins.
+
+**Purpose.** It lets pipelines extract them into tables without losing identity and relationships.
+
+**What it includes.** Object databases persist an application's classes, and reading them usually
+needs the application's model or an export to documents. Graph databases are read with query
+languages such as the ISO standard GQL (2024) or Cypher-like dialects, or by bulk export. Extraction
+keeps stable identifiers for each object or node. It writes one table per type of node and one per
+type of edge, with source and target identifiers. Traversals run in the store, not in a loop of
+single reads from the pipeline. Change feeds, where offered, capture new and changed nodes and
+edges.
+
+**Why it is needed.** A pipeline that walks an object graph one reference at a time sends millions
+of small reads. Flattening without stable identifiers breaks every later join. Node and edge tables
+keep the graph usable for analysis and let a graph be rebuilt elsewhere. The *Data Architecture
+Handbook*, Chapter 7 (Graph, Object and Multi-Model Databases), treats when these stores fit.
 
 **Example.** The retailer's product catalog lived in a document store. The first export flattened
 each product into one row and stored variants as a text column. Analysts parsed the text in every
@@ -551,7 +613,7 @@ Decide how breaking schema changes are released.
 Moving millions of rows through statements built for single records is slow. Databases offer bulk
 paths for bulk work.
 
-![Figure 3.5 — Bulk paths move data in large batches between files and databases](../../assets/diagrams/rendered/ch03-bulk.png){#fig-3-5 width="100%"}
+![Figure 3.5 — Bulk paths move data in large batches between files and databases](../../assets/diagrams/rendered/ch03-bulk.png){#fig-3-5 width="95%"}
 
 ### 3.5.1 Choosing the Unit of Movement
 
@@ -700,7 +762,7 @@ peak season, eight weeks away.
 | 4 Switch readers | Each reader moves to new columns | 3 weeks |
 | 5 Contract | Stop writing and drop the old column in one release, once the four listed readers had moved | 1 day |
 
-![Figure 3.6 — Five releases of the address change, the reader no list contained and the check added before writes stop](../../assets/diagrams/rendered/ch03-retailer-migration.png){#fig-3-6 width="100%"}
+![Figure 3.6 — Five releases of the address change, the reader no list contained and the check added before writes stop (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch03-retailer-migration.png){#fig-3-6 width="25%"}
 
 **Costs and measures.** The change took about 34 engineer-days across three teams. The backfill
 parsed 61 million addresses. About 1.4 % could not be parsed automatically and were left in a review
@@ -766,6 +828,7 @@ more unknown readers surfaced in the process.
 - Ambler, S. W. and Sadalage, P. J. *Refactoring Databases: Evolutionary Database Design*.
   Addison-Wesley, 2006.
 - Petrov, A. *Database Internals*. O'Reilly Media, 2019.
+- ISO/IEC 39075:2024. *Information technology — Database languages — GQL*.
 - Berenson, H. et al. "A Critique of ANSI SQL Isolation Levels". *Proceedings of ACM SIGMOD*, 1995.
 - PostgreSQL Global Development Group. *PostgreSQL Documentation: COPY, Explicit Locking, Routine
   Vacuuming*. postgresql.org.

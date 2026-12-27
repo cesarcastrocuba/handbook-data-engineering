@@ -35,7 +35,7 @@ to wrong numbers.
 
 Every source has its own way of exposing data. Connectors translate those ways into a common one.
 
-![Figure 5.1 — Kinds of sources and the connectors that read them](../../assets/diagrams/rendered/ch05-sources.png){#fig-5-1 width="100%"}
+![Figure 5.1 — Kinds of sources and the connectors that read them](../../assets/diagrams/rendered/ch05-sources.png){#fig-5-1 width="74%"}
 
 ### 5.1.1 Kinds of Sources
 
@@ -259,10 +259,10 @@ until the reader confirms them, and the disk can fill. Procedures for restarting
 position, for re-snapshotting a table and for handling schema changes. Coordination with database
 owners for failovers, upgrades and log settings.
 
-**Why it is needed.** A stopped capture reader is not harmless. The *Data Architecture Handbook*
-tells how one at the retailer let the order database's replication log grow until its disk reached
-92 %. Capture is a production system attached to another production system, and it needs the same
-care.
+**Why it is needed.** A stopped capture reader is not harmless. One at the retailer let the order
+database's replication log grow until its disk reached 92 %. The *Data Architecture Handbook*,
+Chapter 14 (Data Integration and Streaming), tells the story. Capture is a production system
+attached to another production system, and it needs the same care.
 
 **Market examples (as of December 2026).**
 
@@ -317,7 +317,7 @@ Decide how changes are taken from an important database.
 
 Files and interfaces remain the most common sources. Each needs discipline to be reliable.
 
-![Figure 5.3 — Files and interfaces arrive differently and need different checks](../../assets/diagrams/rendered/ch05-filesapis.png){#fig-5-3 width="100%"}
+![Figure 5.3 — Files and interfaces arrive differently and need different checks](../../assets/diagrams/rendered/ch05-filesapis.png){#fig-5-3 width="95%"}
 
 ### 5.3.1 File Delivery Patterns
 
@@ -452,7 +452,7 @@ Decide how a partner delivers large daily data.
 The landing zone receives data exactly as it arrived. It is the platform's memory of what sources
 said.
 
-![Figure 5.4 — Raw data lands unchanged, then moves into cleaned layers](../../assets/diagrams/rendered/ch05-landing.png){#fig-5-4 width="100%"}
+![Figure 5.4 — Raw data lands unchanged, then moves into cleaned layers](../../assets/diagrams/rendered/ch05-landing.png){#fig-5-4 width="95%"}
 
 ### 5.4.1 Landing Zones
 
@@ -465,7 +465,8 @@ any transformation.
 original file names or event batches. Write-once permissions for connectors. No changes after
 landing: corrections arrive as new data. Encryption and access restricted to ingestion and a few
 operators, because raw data is often the most sensitive. Retention set by policy, for example 13
-months at the retailer, as the *Data Governance Handbook* decided.
+months at the retailer, as the *Data Governance Handbook*, Chapter 16 (Retention Schedules and Legal
+Hold), decided.
 
 **Why it is needed.** When a parser has a bug, the landing zone allows the data to be parsed again.
 When a source disputes what it sent, the landing zone is the evidence. When a regulator asks what
@@ -506,7 +507,8 @@ landed and raw data.
 change, such as team names. Partitions by arrival date for landed data, so that one day can be
 reprocessed. Raw tables in columnar formats under an open table format, with event or business dates
 added for queries. Lifecycle rules move old raw data to colder tiers and delete it at the end of
-retention. The *Data Architecture Handbook* describes these storage tiers.
+retention. The *Data Architecture Handbook*, Chapter 4 (Storage Architecture), describes these
+storage tiers.
 
 **Why it is needed.** Raw storage grows fastest of all layers. Disorganized, it becomes a swamp:
 nobody knows what is there, and nobody dares delete anything. Organized from day one, it stays a
@@ -587,7 +589,7 @@ Decide how long raw data is kept.
 
 Every load will run twice one day. Idempotent loads make that harmless.
 
-![Figure 5.5 — An idempotent load produces the same result however often it runs](../../assets/diagrams/rendered/ch05-idem.png){#fig-5-5 width="100%"}
+![Figure 5.5 — An idempotent load produces the same result however often it runs](../../assets/diagrams/rendered/ch05-idem.png){#fig-5-5 width="58%"}
 
 ### 5.5.1 Idempotent Loads
 
@@ -695,10 +697,10 @@ usual range for the day of the week. Error rates and quarantined records. Captur
 retained logs. Cost per source. Dashboards per source owner, and alerts routed to the team that can
 act. Chapter 19 extends this to all pipelines.
 
-**Why it is needed.** The *Data Architecture Handbook* describes a store feed that arrived 26 hours
-late without any error. Dashboards showed a 9 % drop in sales, and replenishment over-ordered for
-two days. A freshness monitor on that feed would have raised an alarm within an hour of the
-deadline.
+**Why it is needed.** A store feed at the retailer once arrived 26 hours late without any error. The
+*Data Architecture Handbook*, Chapter 22 (Data Operations and Observability), describes it.
+Dashboards showed a 9 % drop in sales, and replenishment over-ordered for two days. A freshness
+monitor on that feed would have raised an alarm within an hour of the deadline.
 
 **Example.** A night of network problems made the retailer's file collector retry 31 feeds. Twelve
 of them appended rows instead of replacing partitions, and store sales for that night appeared twice
@@ -748,7 +750,7 @@ metadata and monitoring.
 | Interfaces and software-as-a-service | 48 | Connectors with overlap windows | 1 hour |
 | Event streams | 17 | Stream sinks with deduplication | 5 minutes |
 
-![Figure 5.6 — About 200 sources in one landing structure, and the watermark that skipped late-indexed consent changes](../../assets/diagrams/rendered/ch05-retailer-ingestion.png){#fig-5-6 width="100%"}
+![Figure 5.6 — About 200 sources in one landing structure, and the watermark that skipped late-indexed consent changes (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch05-retailer-ingestion.png){#fig-5-6 width="100%"}
 
 **Costs and measures.** The move took about 520 engineer-days. Managed connector costs rose by about
 90,000 euros a year. Retiring the four frameworks and their servers saved about 160,000 euros a

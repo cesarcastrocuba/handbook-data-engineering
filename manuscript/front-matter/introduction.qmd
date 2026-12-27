@@ -180,8 +180,18 @@ consumers with a contract, an owner and service levels, as Chapter 13 describes.
 must be measured again in each organization. Technical defaults, such as file sizes or partition
 counts, are starting points that depend on engines and versions.
 
-**Code.** Examples are shortened. They show a structure and are not meant for copying into
-production. SQL uses a neutral dialect; engines differ in details.
+**Code.** Examples are short and use open libraries, such as Arrow, PySpark, OpenLineage and the
+Python `cryptography` package, or plain Python. The Python and SQL examples were parsed, and most
+were run on test data. They show a structure and leave out logging, configuration and error
+handling that production needs. SQL uses a neutral dialect; engines differ in details. Calls to a
+store or key service are passed in as functions, so that no product is assumed.
+
+**Figures.** Boxes are components, data sets or steps; diamonds are decisions; notes carry the
+facts of a worked example. Solid arrows show the main flow of data or control. Dashed arrows show a
+secondary path: in worked examples, the failure and its fix; elsewhere, an occasional flow named by
+its label. Dotted lines show optional or asynchronous links. The blue box marks the element under
+discussion: in worked examples, the point where the failure entered or the fix the example turns
+on. Figures are sized so that their text prints at 8 points or more.
 
 **Products.** The teaching text names categories, criteria and standards. Products appear only in
 tables headed *Market examples (as of December 2026)* at the end of a unit. They are listed
@@ -189,7 +199,7 @@ alphabetically, with no scores, prices or rankings, and each name is cited in th
 
 **Cross-references.** References such as "Section 6.2" point within this handbook. References to the
 books of the other trilogies name the book and link to the exact section in its published edition.
-References to the sibling data books name the book and its subject; section links will follow in a later edition, once all three are published.
+References to the sibling data books name the book, the chapter and its title; they become keyed links once all three books are listed in the library.
 
 **Sources.** Each chapter lists its further reading. The References bring all sources together.
 

@@ -34,7 +34,7 @@ A contract is more than a schema. It records structure, meaning, quality, servic
 people behind them. The *Solutions Architecture Handbook* ({SA:9.3}) explains why contracts matter
 between systems. This section lists what goes into one.
 
-![Figure 12.1 — The parts of a data contract around the data set it describes](../../assets/diagrams/rendered/ch12-contract-parts.png){#fig-12-1 width="100%"}
+![Figure 12.1 — The parts of a data contract around the data set it describes](../../assets/diagrams/rendered/ch12-contract-parts.png){#fig-12-1 width="51%"}
 
 ### 12.1.1 Schema
 
@@ -62,7 +62,8 @@ business terms.
 **What it includes.** A definition for the record, such as "one line per item sold, net of
 discounts, before returns". A definition per field, with units, currency, time zone and rounding.
 The grain of the data set. Rules for nulls and special values. Links to business glossary terms
-owned under the *Data Governance Handbook*. Examples of typical records.
+owned under the *Data Governance Handbook*, Chapter 5 (Inventory, Catalog and Metadata). Examples of
+typical records.
 
 **Why it is needed.** A field named amount says nothing about tax, currency or returns. Teams fill
 the gap with assumptions, and their reports disagree. A definition in the contract ends the guessing
@@ -127,8 +128,8 @@ data.
 **What it includes.** Classification of the data set and of sensitive fields, such as personal or
 confidential. Retention period and deletion rule. Allowed regions of storage and processing. Masking
 rules for fields with personal data, which Chapter 16 implements. Legal basis or purpose where
-governance requires it. The values come from policies set in the *Data Governance Handbook*; the
-contract records which apply.
+governance requires it. The values come from policies set in the *Data Governance Handbook*, Chapter
+4 (Policies, Standards and Controls); the contract records which apply.
 
 **Why it is needed.** Policy written only in documents is enforced by memory. Policy carried in the
 contract can be read by the pipeline, the catalog and the access system. A field marked personal can
@@ -525,8 +526,8 @@ partners, such as suppliers, franchisees or service providers.
 **What it includes.** The technical contract attached to a commercial or data-sharing agreement.
 Formats and schemas agreed with the partner. Validation on receipt, with rejection reports sent
 back. Notice periods written into the commercial agreement. Personal data and transfer rules set by
-governance and law. The *Data Governance Handbook* treats data sharing agreements; this section
-treats their technical side.
+governance and law. The *Data Governance Handbook*, Chapter 13 (Sovereignty, Transfers and Sharing),
+treats data sharing agreements; this section treats their technical side.
 
 **Why it is needed.** External partners change formats without warning more often than internal
 teams. A contract with validation on receipt turns a silent failure into a rejection report that the
@@ -569,7 +570,7 @@ Decide who drafts a new contract.
 Contracts need a format, a place and tools that read them. Open standards help, because contracts
 outlive any one tool.
 
-![Figure 12.5 — A contract file feeds checks, the catalog and access controls](../../assets/diagrams/rendered/ch12-tooling.png){#fig-12-5 width="100%"}
+![Figure 12.5 — A contract file feeds checks, the catalog and access controls](../../assets/diagrams/rendered/ch12-tooling.png){#fig-12-5 width="51%"}
 
 ### 12.5.1 Contract Formats
 
@@ -719,13 +720,14 @@ rejected incompatible schemas on the producer side.
 | Mean time to answer "who uses this field" | days | minutes |
 | Incidents in sales-based reports | 7 | 2 |
 
-![Figure 12.6 — The store sales contract: the checks in the producer build, the versioned path for breaking changes, and the semantic change that passed them](../../assets/diagrams/rendered/ch12-retailer-contract.png){#fig-12-6 width="100%"}
+![Figure 12.6 — The store sales contract: the checks in the producer build, the versioned path for breaking changes, and the semantic change that passed them. Dashed: the fix after the failure.](../../assets/diagrams/rendered/ch12-retailer-contract.png){#fig-12-6 width="84%"}
 
 **Costs and measures.** Writing the contract took four weeks of the point-of-sale lead and a data
 engineer. Consumer declarations took about a day per consumer. Each versioned change cost the
 overlap: double storage and processing for the sales topic during 90 days, about 2,000 euros each
-time. The three versioned changes restructured the tender field for self-checkout, introduced a new
-tax structure for one country and corrected the rounding of discounts.
+time. The three versioned changes restructured the tender field for self-checkout and introduced a
+new tax structure for one country. The third republished the rounding change of the failure scenario
+as version 4.0.0.
 
 **Failure scenario.** In the eleventh month, a point-of-sale release changed the rounding of
 discounts from line level to basket level. Every field kept its name and type. The registry accepted

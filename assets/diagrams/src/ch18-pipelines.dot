@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- p [label="Pause dependent\npipelines"]; r [label="Restore system"]; d [label="Re-apply deletions,\nreconcile"]; o [class="focal", label="Reset offsets\nand watermarks"]; b [label="Backfill gap\n(idempotent)"]; c [label="Resume and\nmonitor"]; p -> r -> d -> o -> b -> c;
+ rankdir=TB; p [label="Pause dependent\npipelines"]; r [label="Restore system"]; d [label="Re-apply deletions,\nreconcile"]; o [class="focal", label="Reset offsets\nand watermarks"]; b [label="Backfill gap\n(idempotent)"]; c [label="Resume and\nmonitor"]; p -> r -> d -> o -> b -> c;
 }

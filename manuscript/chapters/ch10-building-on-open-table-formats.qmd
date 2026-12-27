@@ -9,12 +9,12 @@ A folder of files is not a table. Two jobs writing to it at once can leave it ha
 can see some of today's files and none of yesterday's corrections. Deleting one customer means
 rewriting files by hand, and nobody can say what the folder contained last Tuesday. Open table
 formats turned folders of columnar files into tables with transactions, history and evolving
-schemas, readable by many engines. They are the foundation of the lakehouse that the *Enterprise
-Architecture Handbook* chose for the retailer, and that the *Data Architecture Handbook* designs.
-This chapter is about building on them in code. It compares Iceberg, Delta Lake and Hudi from the
-inside, then covers compaction and maintenance, time travel and rollback, schema and partition
-evolution, and catalogs. The closing example moves six billion sales lines into open tables and
-shows how a cleanup job can delete a table's own future.
+schemas, readable by many engines. They are the foundation of the retailer's lakehouse. The
+*Enterprise Architecture Handbook* chose it, and the *Data Architecture Handbook*, Chapter 13
+(Lakehouse and Open Table Formats), designs. This chapter is about building on them in code. It
+compares Iceberg, Delta Lake and Hudi from the inside, then covers compaction and maintenance, time
+travel and rollback, schema and partition evolution, and catalogs. The closing example moves six
+billion sales lines into open tables and shows how a cleanup job can delete a table's own future.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - Tables in object storage are written by more than one job or engine.
@@ -157,10 +157,10 @@ than any comparison table.
 
 **Example.** The retailer's three divisions used three approaches: plain Parquet folders, one format
 in the online division and another in a platform bought by the acquired chain. The *Data
-Architecture Handbook* describes the decision for one format and one catalog. On the engineering
-side, the team wrote a test suite of 40 scenarios, covering concurrent appends, merges, deletes,
-schema changes and reads from four engines. Two scenarios failed for one candidate format in one
-engine, which settled the choice.
+Architecture Handbook*, Chapter 13 (Lakehouse and Open Table Formats), describes the decision for
+one format and one catalog. On the engineering side, the team wrote a test suite of 40 scenarios,
+covering concurrent appends, merges, deletes, schema changes and reads from four engines. Two
+scenarios failed for one candidate format in one engine, which settled the choice.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Writing around the format. A job that drops files into a table's folder with a plain file writer
@@ -183,7 +183,7 @@ Decide the default table format of a platform.
 Every commit adds files. Without maintenance, tables slow down and storage grows, even when data
 volume does not.
 
-![Figure 10.2 — Maintenance jobs that keep a table fast and small](../../assets/diagrams/rendered/ch10-maintenance.png){#fig-10-2 width="100%"}
+![Figure 10.2 — Maintenance jobs that keep a table fast and small](../../assets/diagrams/rendered/ch10-maintenance.png){#fig-10-2 width="53%"}
 
 ### 10.2.1 Why Tables Degrade
 
@@ -195,9 +195,9 @@ caused by many small commits and accumulated history.
 **What it includes.** Streaming and frequent batch writes create many small data files. Row-level
 deletes add delete files or vectors that readers must apply. Each commit adds metadata files. Old
 snapshots keep files alive that are no longer part of the current table. Readers then open more
-files, apply more deletes and read more metadata for the same data. The *Data Architecture Handbook*
-describes a streaming table at the retailer that reached about 1.8 million small files, with queries
-about 20 times slower.
+files, apply more deletes and read more metadata for the same data. A streaming table at the
+retailer once reached about 1.8 million small files, with queries about 20 times slower. The *Data
+Architecture Handbook*, Chapter 13 (Lakehouse and Open Table Formats), describes it.
 
 **Why it is needed.** A table that was fast at launch and slow three months later, with no growth in
 data, is degraded. The cure is maintenance, and the prevention is maintenance scheduled from the
@@ -255,7 +255,7 @@ compaction:
   trigger: after_load
   target_file_size_mb: 512
 snapshot_expiry:
-  keep_days: 35
+  keep_days: 35          # 7 for tables with personal identifiers (Chapter 16)
 orphan_removal:
   schedule: weekly
   older_than_hours: 72   # must exceed the longest write, backfills included
@@ -464,7 +464,7 @@ Decide how new data reaches readers.
 Tables change over their lives. Table formats let schemas and partitioning evolve without rewriting
 data.
 
-![Figure 10.4 — Schema and partition changes recorded in metadata, without rewriting files](../../assets/diagrams/rendered/ch10-evolution.png){#fig-10-4 width="100%"}
+![Figure 10.4 — Schema and partition changes recorded in metadata, without rewriting files](../../assets/diagrams/rendered/ch10-evolution.png){#fig-10-4 width="73%"}
 
 ### 10.4.1 Column Identifiers
 
@@ -593,7 +593,7 @@ Decide how curated tables evolve.
 A catalog says which tables exist and where their current state is. Engines and people find tables
 through it.
 
-![Figure 10.5 — One catalog shared by engines, with access control and discovery](../../assets/diagrams/rendered/ch10-catalog.png){#fig-10-5 width="100%"}
+![Figure 10.5 — One catalog shared by engines, with access control and discovery](../../assets/diagrams/rendered/ch10-catalog.png){#fig-10-5 width="75%"}
 
 ### 10.5.1 What a Table Catalog Does
 
@@ -634,9 +634,9 @@ one place for all engines.
 
 **What it includes.** Grants on catalogs, namespaces, tables and views. Column masks and row
 filters, where the catalog and engines support them. Credential vending, so that engines receive
-only the storage access needed for an authorized query. Audit of access per table. The *Data
-Architecture Handbook* describes how the retailer reduced readers of clear customer data from about
-410 to 38 this way.
+only the storage access needed for an authorized query. Audit of access per table. The retailer
+reduced readers of clear customer data from about 410 to 38 this way. The *Data Architecture
+Handbook*, Chapter 16 (Data Security Architecture), describes it.
 
 **Why it is needed.** Permissions on storage folders are coarse and engine-agnostic: whoever can
 read the folder can read every column. Catalog-level control is finer and consistent across engines,
@@ -699,10 +699,11 @@ limits engines and security for years. A strong one makes engines interchangeabl
 Examples, not recommendations; check the provider's current documentation.
 
 **Example.** The retailer's three divisions had three catalogs: an old Hadoop metastore, a cloud
-catalog and a platform catalog. The *Data Architecture Handbook* records the choice of one. The
-engineering work took four months: tables were registered in the chosen catalog, engines pointed at
-it one by one and the old catalogs made read-only. Two engines could only use the old metastore
-interface, and a compatibility layer was kept for them for six months.
+catalog and a platform catalog. The *Data Architecture Handbook*, Chapter 13 (Lakehouse and Open
+Table Formats), records the choice of one. The engineering work took four months: tables were
+registered in the chosen catalog, engines pointed at it one by one and the old catalogs made
+read-only. Two engines could only use the old metastore interface, and a compatibility layer was
+kept for them for six months.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Catalog without backup. Teams back up data files and forget the catalog. If its database is lost,
@@ -744,16 +745,17 @@ table.
 | Measure | Folders of files | Open table |
 | :--- | :--- | :--- |
 | Half-written days seen by readers per year | 2 | 0 |
-| Time to apply erasure of one loyalty identifier | ~2 days by hand | ~10 minutes logically; physically purged after compaction and snapshot expiry |
+| Time to apply erasure of one loyalty identifier | ~2 days by hand | ~10 minutes logically; files purged within ~7 days |
 | Rollback of a bad load | Restore from backup | Minutes, by snapshot |
 | Typical store-month query | 40 s | 22 s, with clustering |
 | Engines reading the table | 4 | 4, through one catalog |
 
-![Figure 10.6 — Sales history moved into an open table, and orphan removal that deleted a running backfill's files](../../assets/diagrams/rendered/ch10-retailer-open-tables.png){#fig-10-6 width="100%"}
+![Figure 10.6 — Sales history moved into an open table, and orphan removal that deleted a running backfill's files](../../assets/diagrams/rendered/ch10-retailer-open-tables.png){#fig-10-6 width="58%"}
 
 **Costs and measures.** The migration took about 30 engineer-days and about 9 hours of cluster time
 in total. Maintenance policies were set for the table: compaction after each nightly load, snapshot
-expiry at 35 days and orphan removal weekly with a three-day threshold.
+expiry at seven days and orphan removal weekly with a three-day threshold. Seven days apply because
+the table holds loyalty identifiers (Chapter 16); table backups cover 35 days (Chapter 18).
 
 **Failure scenario.** Four months later, a cost report showed that orphan files in the lakehouse
 occupied about 18 terabytes. An engineer reviewing the report noticed that orphan removal ran weekly

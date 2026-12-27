@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- p [label="Producer"]; r [class="focal", label="Schema registry:\nversions and\ncompatibility rules"]; b [label="Broker or\nstorage"]; c [label="Consumer"]; p -> r [label="register"]; p -> b [label="data + schema id"]; b -> c; c -> r [label="fetch schema"];
+ rankdir=TB; p [label="Producer"]; r [class="focal", label="Schema registry:\nversions and\ncompatibility rules"]; b [label="Broker or\nstorage"]; c [label="Consumer"]; p -> r [label="register"]; p -> b [label="data + schema id"]; b -> c; c -> r [label="fetch schema"];
 }

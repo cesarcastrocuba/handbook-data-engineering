@@ -33,7 +33,7 @@ analysis, row formats serve records in motion, and every format needs a schema t
 Data can be laid out record by record or column by column. The choice decides which questions are
 cheap.
 
-![Figure 2.1 — The same table stored by rows and by columns](../../assets/diagrams/rendered/ch02-layouts.png){#fig-2-1 width="100%"}
+![Figure 2.1 — The same table stored by rows and by columns](../../assets/diagrams/rendered/ch02-layouts.png){#fig-2-1 width="80%"}
 
 ### 2.1.1 Row-Oriented Layout
 
@@ -152,7 +152,7 @@ Decide the layout for a new analytical data set.
 Parquet and ORC are the two common columnar file formats. Understanding their inside explains most
 tuning advice.
 
-![Figure 2.2 — Inside a Parquet file: row groups, column chunks, pages and the footer](../../assets/diagrams/rendered/ch02-parquet.png){#fig-2-2 width="100%"}
+![Figure 2.2 — Inside a Parquet file: row groups, column chunks, pages and the footer](../../assets/diagrams/rendered/ch02-parquet.png){#fig-2-2 width="36%"}
 
 ### 2.2.1 Parquet's Structure
 
@@ -286,7 +286,7 @@ Decide how columnar files are laid out.
 
 Records in motion need row formats. The three common ones differ in how they carry their schema.
 
-![Figure 2.3 — Three row formats and where each carries its schema](../../assets/diagrams/rendered/ch02-rowformats.png){#fig-2-3 width="100%"}
+![Figure 2.3 — Three row formats and where each carries its schema](../../assets/diagrams/rendered/ch02-rowformats.png){#fig-2-3 width="52%"}
 
 ### 2.3.1 Avro
 
@@ -439,7 +439,7 @@ Decide the encoding of internal events.
 Encoding exploits the structure of values, and compression removes remaining redundancy. Columnar
 formats use both.
 
-![Figure 2.4 — Values pass through encoding, then compression, before they reach storage](../../assets/diagrams/rendered/ch02-encoding.png){#fig-2-4 width="100%"}
+![Figure 2.4 — Values pass through encoding, then compression, before they reach storage](../../assets/diagrams/rendered/ch02-encoding.png){#fig-2-4 width="99%"}
 
 ### 2.4.1 Encodings
 
@@ -571,7 +571,7 @@ Decide the default codec for analytical files.
 A schema says what data means and how it is encoded. A registry keeps schemas and enforces rules for
 changing them.
 
-![Figure 2.5 — A schema registry between producers and consumers](../../assets/diagrams/rendered/ch02-registry.png){#fig-2-5 width="100%"}
+![Figure 2.5 — A schema registry between producers and consumers](../../assets/diagrams/rendered/ch02-registry.png){#fig-2-5 width="37%"}
 
 ### 2.5.1 Schema on Write and Schema on Read
 
@@ -698,8 +698,9 @@ Decide the default compatibility rule for event schemas.
 Each store's till system sent a daily semicolon-separated file at night. The platform stored them as
 received and converted them into a table of comma-separated files that analysts queried. Seven years
 of history occupied about 4.6 terabytes. A typical query on one month and a few stores ran for 12
-minutes. The storage review of the *Data Governance Handbook* targeted a third less storage. The
-data team had three weeks and could not change the till systems.
+minutes. The storage review of the *Data Governance Handbook*, Chapter 18 (Storage Strategy and Cost
+Governance), targeted a third less storage. The data team had three weeks and could not change the
+till systems.
 
 **Alternatives considered.** The team compared three designs on one month of data.
 
@@ -719,9 +720,9 @@ followed later, as Chapter 10 describes.
 | Typical month query | 12 min | 40 s |
 | Bytes read by typical query | 54 GB | 1.3 GB |
 | Daily files in the table | 220 | 4 |
-| Storage cost of the table per year | ~4,100 EUR | ~400 EUR |
+| Storage cost of the table per year | ~4,100 EUR | ~310 EUR |
 
-![Figure 2.6 — Till files to sorted columnar history, the rounding path that lost 1,184 euros and the test that caught it](../../assets/diagrams/rendered/ch02-retailer-sales.png){#fig-2-6 width="100%"}
+![Figure 2.6 — Till files to sorted columnar history, the rounding path that lost 1,184 euros and the test that caught it](../../assets/diagrams/rendered/ch02-retailer-sales.png){#fig-2-6 width="73%"}
 
 **Costs and measures.** The work took 13 engineer-days. Rewriting seven years of history took 31
 hours of cluster time. The parser for the till files received 42 tests for dialect cases, including

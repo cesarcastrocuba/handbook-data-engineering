@@ -171,7 +171,7 @@ Decide where a check runs.
 An expectation is a statement about data written so that a machine can check it. Good expectations
 are few, precise and owned.
 
-![Figure 11.2 — From a requirement to a checked expectation with a severity and an action](../../assets/diagrams/rendered/ch11-expectations.png){#fig-11-2 width="100%"}
+![Figure 11.2 — From a requirement to a checked expectation with a severity and an action](../../assets/diagrams/rendered/ch11-expectations.png){#fig-11-2 width="29%"}
 
 ### 11.2.1 Dimensions of Quality
 
@@ -183,9 +183,9 @@ judged.
 **What it includes.** Completeness: all expected records and values are present. Validity: values
 follow types, formats and allowed ranges. Uniqueness: no unwanted duplicates. Consistency: related
 values agree across tables and systems. Timeliness: data is as fresh as promised. Accuracy: values
-match the real world, which usually needs an external reference. The *Data Governance Handbook*
-defines the dimensions as policy and sets targets for critical data sets. This book implements them
-as checks.
+match the real world, which usually needs an external reference. The *Data Governance Handbook*,
+Chapter 7 (Data Quality Management), defines the dimensions as policy and sets targets for critical
+data sets. This book implements them as checks.
 
 **Why it is needed.** Without shared dimensions, every team writes checks in its own words, and
 nobody can compare quality across data sets. With them, a report can say that completeness holds
@@ -561,7 +561,7 @@ Decide what happens when a publication check fails.
 Checks produce results. Reporting turns those results into a view of quality that owners, consumers
 and managers can act on.
 
-![Figure 11.5 — Check results flow into scores, reports and decisions](../../assets/diagrams/rendered/ch11-reporting.png){#fig-11-5 width="100%"}
+![Figure 11.5 — Check results flow into scores, reports and decisions](../../assets/diagrams/rendered/ch11-reporting.png){#fig-11-5 width="69%"}
 
 ### 11.5.1 Storing Check Results
 
@@ -679,8 +679,8 @@ not null, positive, below 50,000 euros. It had no volume or distribution check. 
 morning, a supplier change in one country left two promotion rows for each affected product. The
 join doubled the rows, and a later aggregation summed them. About 11,800 sellable variants showed
 double prices for 2 hours 40 minutes. Every value check passed. A customer service agent noticed
-after three complaints. By then, 214 orders had been placed. Customers kept their orders at the
-correct price, with a refund of the difference and a voucher. Others cancelled with a larger
+after three complaints. By then, 214 orders had been placed. Most customers kept their orders at the
+correct price, with a refund of the difference and a voucher. The others cancelled with a larger
 voucher. The cost was about 31,000 euros.
 
 **Alternatives considered.** The review discussed three responses.
@@ -705,7 +705,7 @@ calendar and raise the limit for their run.
 | Mean time to detect a price fault | ~2 h | under 15 min |
 | Planned campaigns blocked by mistake | n/a | 2, both missing from the calendar |
 
-![Figure 11.6 — The price pipeline after the change: the checks, the breaker rule, who acts, and the launch fault it had to learn](../../assets/diagrams/rendered/ch11-retailer-prices.png){#fig-11-6 width="100%"}
+![Figure 11.6 — The price pipeline after the change: its checks, the breaker rule, the owner, and the launch fault. Dashed: fix path; dotted: optional input.](../../assets/diagrams/rendered/ch11-retailer-prices.png){#fig-11-6 width="100%"}
 
 **Costs and measures.** The work took three weeks of one engineer and a pricing analyst. The
 distribution check adds about 40 seconds to each run. The breaker opened eight times in the first

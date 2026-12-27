@@ -14,8 +14,9 @@ those that do not. It also reruns the past when the past was wrong. This chapter
 graphs and schedulers and the tools that run them. It then treats dependencies and backfills,
 failure handling and retries, and pipelines driven by events instead of clocks. The *Software
 Architecture Handbook* ({SW:15.4}) treats timeouts and retries between services. Here they apply to
-pipelines that run for hours. The closing example untangles the retailer's night batch and shows
-what an unlimited backfill does to a warehouse.
+pipelines that run for hours. The *Data Architecture Handbook*, Chapter 22 (Data Operations and
+Observability), places orchestration among the platform's operations. The closing example untangles
+the retailer's night batch and shows what an unlimited backfill does to a warehouse.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - Jobs start at fixed times and hope that their inputs are ready.
@@ -35,7 +36,7 @@ take from shared systems.
 
 A pipeline is a graph of steps with dependencies. A scheduler decides when the graph runs.
 
-![Figure 9.1 — A directed acyclic graph of pipeline steps with a schedule and a sensor](../../assets/diagrams/rendered/ch09-dag.png){#fig-9-1 width="100%"}
+![Figure 9.1 — A directed acyclic graph of pipeline steps with a schedule and a sensor](../../assets/diagrams/rendered/ch09-dag.png){#fig-9-1 width="89%"}
 
 ### 9.1.1 Directed Acyclic Graphs
 
@@ -318,7 +319,7 @@ Decide how the orchestrator is operated.
 Dependencies decide when a step can run. Backfills rerun the past. Both need care with shared
 systems.
 
-![Figure 9.3 — A backfill reruns past intervals with limited concurrency](../../assets/diagrams/rendered/ch09-backfill.png){#fig-9-3 width="100%"}
+![Figure 9.3 — A backfill reruns past intervals with limited concurrency](../../assets/diagrams/rendered/ch09-backfill.png){#fig-9-3 width="92%"}
 
 ### 9.3.1 Data Dependencies
 
@@ -452,7 +453,7 @@ Decide how cross-team pipelines wait for each other.
 Pipelines fail. Good orchestration distinguishes failures that pass from failures that need people,
 and handles each accordingly.
 
-![Figure 9.4 — From a failure to retry, alert or skip](../../assets/diagrams/rendered/ch09-failures.png){#fig-9-4 width="100%"}
+![Figure 9.4 — From a failure to retry, alert or skip](../../assets/diagrams/rendered/ch09-failures.png){#fig-9-4 width="79%"}
 
 ### 9.4.1 Transient and Permanent Failures
 
@@ -576,7 +577,7 @@ Decide what happens when a critical step fails at night.
 
 Not every pipeline should wait for a clock. Events can start runs as soon as data arrives.
 
-![Figure 9.5 — Events from storage, streams and other pipelines start runs](../../assets/diagrams/rendered/ch09-events.png){#fig-9-5 width="100%"}
+![Figure 9.5 — Events from storage, streams and other pipelines start runs](../../assets/diagrams/rendered/ch09-events.png){#fig-9-5 width="67%"}
 
 ### 9.5.1 Triggers from Storage Events
 
@@ -713,7 +714,7 @@ consumers were retired, as Chapter 1 described. The rest became 64 graphs with d
 | Manual reruns per month | ~40 | ~5 |
 | Time to rerun a past day | Hours, by hand | One command |
 
-![Figure 9.6 — 410 clock-chained jobs became 64 data-dependency graphs, and a backfill without a pool reached the warehouse](../../assets/diagrams/rendered/ch09-retailer-night.png){#fig-9-6 width="100%"}
+![Figure 9.6 — 410 clock-chained jobs became 64 data-dependency graphs, and a backfill without a pool reached the warehouse](../../assets/diagrams/rendered/ch09-retailer-night.png){#fig-9-6 width="98%"}
 
 The remaining gap to the 99 % target came mostly from late source files, which the team then took up
 with their owners.

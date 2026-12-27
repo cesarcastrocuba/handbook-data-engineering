@@ -10,11 +10,11 @@ back. In production, the details decide everything. How are records updated with
 Which filters run before the similarity search and which after? What happens when the embedding
 model changes and every vector becomes obsolete? How does anyone know whether retrieval got better
 or worse after a change? The *AI Systems Architecture Handbook* ({AIS:6.2}) chooses retrieval
-designs and stores. The *Data Architecture Handbook* places vector and search stores among the other
-store families. This chapter covers the engineering work: writing to vector stores, queries with
-filters and hybrid search, re-indexing when embedding models change, testing retrieval and managing
-performance and cost. It closes with the retailer's change of embedding model for the store
-assistant.
+designs and stores. The *Data Architecture Handbook*, Chapter 9 (Vector Databases and Indexes),
+places vector and search stores among the other store families. This chapter covers the engineering
+work: writing to vector stores, queries with filters and hybrid search, re-indexing when embedding
+models change, testing retrieval and managing performance and cost. It closes with the retailer's
+change of embedding model for the store assistant.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - You load embeddings into a vector or search store and must keep them current.
@@ -34,7 +34,7 @@ question set, and replaced by switching aliases rather than edited in place.
 Writing vectors is easy. Writing them so that the index stays correct through updates, deletions and
 failures takes the same discipline as writing any table.
 
-![Figure 22.1 — Records in a vector store: identity, vector, text and metadata](../../assets/diagrams/rendered/ch22-write.png){#fig-22-1 width="100%"}
+![Figure 22.1 — Records in a vector store: identity, vector, text and metadata](../../assets/diagrams/rendered/ch22-write.png){#fig-22-1 width="50%"}
 
 ### 22.1.1 The Record
 
@@ -169,7 +169,7 @@ Decide how separation between audiences is achieved.
 A retrieval query combines meaning, words and constraints. Getting the combination right matters
 more than the choice of store.
 
-![Figure 22.2 — Hybrid retrieval with filters, fusion and reranking](../../assets/diagrams/rendered/ch22-hybrid.png){#fig-22-2 width="100%"}
+![Figure 22.2 — Hybrid retrieval with filters, fusion and reranking](../../assets/diagrams/rendered/ch22-hybrid.png){#fig-22-2 width="46%"}
 
 ### 22.2.1 Similarity Search
 
@@ -444,7 +444,7 @@ Decide how an embedding model change is carried out.
 Retrieval quality must be measured, or every change is a guess. A fixed question set with known
 answers turns retrieval into something that can be tested like code.
 
-![Figure 22.4 — A retrieval test set and the metrics it produces](../../assets/diagrams/rendered/ch22-evalset.png){#fig-22-4 width="100%"}
+![Figure 22.4 — A retrieval test set and the metrics it produces](../../assets/diagrams/rendered/ch22-evalset.png){#fig-22-4 width="99%"}
 
 ### 22.4.1 Building a Test Set
 
@@ -575,7 +575,7 @@ Decide how retrieval changes are evaluated.
 Vector and search stores can become expensive. Memory, replicas, embedding calls and reranking add
 up. Performance and cost are managed together.
 
-![Figure 22.5 — Levers on latency and cost of retrieval](../../assets/diagrams/rendered/ch22-perfcost.png){#fig-22-5 width="100%"}
+![Figure 22.5 — Levers on latency and cost of retrieval](../../assets/diagrams/rendered/ch22-perfcost.png){#fig-22-5 width="52%"}
 
 ### 22.5.1 Latency Budgets
 
@@ -719,7 +719,7 @@ index. The alias switched on a Tuesday morning, and the old index was kept for t
 | Downtime | n/a | 0 |
 | Rollback used | n/a | No |
 
-![Figure 22.6 — Changing the embedding model: test, build beside the live index, switch the alias, and the query instance that kept the old model](../../assets/diagrams/rendered/ch22-retailer-reindex.png){#fig-22-6 width="100%"}
+![Figure 22.6 — Changing the embedding model: test, build beside the live index, switch the alias, and the query instance that kept the old model. Dotted: evaluation input.](../../assets/diagrams/rendered/ch22-retailer-reindex.png){#fig-22-6 width="95%"}
 
 **Costs and measures.** The evaluation of candidates took a week of one engineer and two days of
 expert review. Re-embedding cost about 1,200 euros. Running both indexes for two weeks and two days

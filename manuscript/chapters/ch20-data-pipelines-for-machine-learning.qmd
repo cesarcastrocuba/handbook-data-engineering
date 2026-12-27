@@ -10,7 +10,9 @@ work behind a dependable model is data engineering: building features, keeping t
 consistent, versioning data so that results can be reproduced, collecting labels and watching the
 data a model receives. Data scientists design the model. Data engineers build the pipelines that
 make it work day after day. The *AI Systems Architecture Handbook* ({AIS:5}) designs data for AI
-systems at the solution level. The *AI Software Engineering Handbook* treats the code of AI
+systems at the solution level. The *Data Architecture Handbook*, Chapter 20 (Data Architecture for
+AI), designs the platform for AI. The *Data Governance Handbook*, Chapter 19 (Governing Data for
+AI), sets the rules for training data. The *AI Software Engineering Handbook* treats the code of AI
 applications. This chapter covers the pipelines underneath: feature pipelines, feature stores in
 code, versioning of training data, labeling and annotation, and monitoring of model data. It closes
 with the features for the retailer's fresh-food forecast, which worked in training and failed in the
@@ -323,7 +325,7 @@ Decide how features are managed.
 A model is the product of code, configuration and data. Code and configuration are versioned by
 habit. Data must be versioned too, or results cannot be reproduced.
 
-![Figure 20.3 — A model version linked to the versions of its code, data and features](../../assets/diagrams/rendered/ch20-version.png){#fig-20-3 width="100%"}
+![Figure 20.3 — A model version linked to the versions of its code, data and features](../../assets/diagrams/rendered/ch20-version.png){#fig-20-3 width="49%"}
 
 ### 20.3.1 Why Version Training Data
 
@@ -340,9 +342,9 @@ behavior after retraining.
 
 **Why it is needed.** "Which data was this model trained on?" is a question asked months later.
 Without versions, the answer is a guess. With versions, it is a lookup. For high-risk systems, the
-EU AI Act (Article 10) requires governed training, validation and testing data. As amended in 2026,
-this applies from December 2027 or August 2028, by type of system. Versioned snapshots are how
-engineers show it.
+EU AI Act (Article 10) requires governed training, validation and testing data. As amended by
+Regulation (EU) 2026/1744, this applies from 2 December 2027 or 2 August 2028, by type of system.
+Versioned snapshots are how engineers show it.
 
 ### 20.3.2 Snapshots in Table Formats
 
@@ -444,7 +446,7 @@ Decide how training data is versioned.
 Supervised models learn from labeled examples. Labels are data, and their pipelines need the same
 care as any other.
 
-![Figure 20.4 — A labeling pipeline with quality checks and feedback](../../assets/diagrams/rendered/ch20-labels.png){#fig-20-4 width="100%"}
+![Figure 20.4 — A labeling pipeline with quality checks and feedback](../../assets/diagrams/rendered/ch20-labels.png){#fig-20-4 width="24%"}
 
 ### 20.4.1 Sources of Labels
 
@@ -756,7 +758,7 @@ definition.
 | Features defined in two places | unknown | 6 | 0 |
 | Waste in fresh produce (index) | n/a | 100 | 91 |
 
-![Figure 20.6 — The skewed feature: two definitions of last week's sales, the fix in the feature store, and the change in the world that no skew check sees](../../assets/diagrams/rendered/ch20-retailer-forecast.png){#fig-20-6 width="100%"}
+![Figure 20.6 — The skewed feature: two definitions of last week's sales, the fix in the feature store, and the change in the world that no skew check sees. Dashed: the investigation that found the skew.](../../assets/diagrams/rendered/ch20-retailer-forecast.png){#fig-20-6 width="87%"}
 
 **Costs and measures.** Logging and comparison took two weeks for one data engineer. Moving all six
 double-defined features into the feature store took another six weeks. Skew monitoring became a

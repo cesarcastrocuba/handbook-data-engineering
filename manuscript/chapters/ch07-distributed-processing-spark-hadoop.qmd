@@ -135,7 +135,8 @@ trade-offs.
 Stream processors built for continuous work, described in Chapter 8. Python-native frameworks that
 scale data frames and machine learning across machines. Single-machine engines that handle
 surprisingly large data through columnar processing. Engines that run Spark's interface on faster
-native code. The choice of platform belongs to the *Data Architecture Handbook*.
+native code. The choice of platform belongs to the *Data Architecture Handbook*, Chapter 12 (Data
+Lakes and the Hadoop Ecosystem).
 
 **Why it is needed.** Spark is often used for work that a SQL engine or a single machine would do
 faster and cheaper. Knowing the alternatives prevents a cluster from becoming the default answer to
@@ -175,7 +176,7 @@ Decide which engine runs a new batch workload.
 A Spark program becomes jobs, stages and tasks running on executors. Each level explains a different
 kind of problem.
 
-![Figure 7.2 — From application to job, stages and tasks on executors](../../assets/diagrams/rendered/ch07-execution.png){#fig-7-2 width="100%"}
+![Figure 7.2 — From application to job, stages and tasks on executors](../../assets/diagrams/rendered/ch07-execution.png){#fig-7-2 width="24%"}
 
 ### 7.2.1 Driver and Executors
 
@@ -305,7 +306,7 @@ Decide how executors are sized.
 Data is processed in partitions and moved in shuffles. Uneven partitions, called skew, are the most
 common cause of slow jobs.
 
-![Figure 7.3 — A shuffle spreads keys over partitions, and one heavy key makes one task slow](../../assets/diagrams/rendered/ch07-skew.png){#fig-7-3 width="100%"}
+![Figure 7.3 — A shuffle spreads keys over partitions, and one heavy key makes one task slow](../../assets/diagrams/rendered/ch07-skew.png){#fig-7-3 width="68%"}
 
 ### 7.3.1 Partitions
 
@@ -459,7 +460,7 @@ Decide how to handle a skewed join.
 
 Tuning makes jobs faster, and cost control makes them cheaper. They overlap but are not the same.
 
-![Figure 7.4 — A tuning loop: measure, find the bottleneck, change one thing, measure again](../../assets/diagrams/rendered/ch07-tuning.png){#fig-7-4 width="100%"}
+![Figure 7.4 — A tuning loop: measure, find the bottleneck, change one thing, measure again](../../assets/diagrams/rendered/ch07-tuning.png){#fig-7-4 width="97%"}
 
 ### 7.4.1 A Method for Tuning
 
@@ -537,8 +538,9 @@ Preemptible or spot machines for fault-tolerant batch work, with on-demand machi
 Limits on maximum size to cap costs.
 
 **Why it is needed.** Long-running clusters sized for the peak are idle most of the day. Job
-clusters with autoscaling pay for what each job uses. The *Data Architecture Handbook* reports that
-idle clusters were among the largest items in the retailer's analytics bill.
+clusters with autoscaling pay for what each job uses. The *Data Architecture Handbook*, Chapter 19
+(Performance, Scale and Cost), reports that idle clusters were among the largest items in the
+retailer's analytics bill.
 
 ### 7.4.6 Cost per Job
 
@@ -588,7 +590,7 @@ Decide how batch compute is provisioned.
 Many organizations still run Hadoop clusters. Most are moving their workloads to object storage,
 open tables and managed engines.
 
-![Figure 7.5 — Hadoop components and where their workloads move](../../assets/diagrams/rendered/ch07-hadoop.png){#fig-7-5 width="100%"}
+![Figure 7.5 — Hadoop components and where their workloads move](../../assets/diagrams/rendered/ch07-hadoop.png){#fig-7-5 width="48%"}
 
 ### 7.5.1 What Remains of Hadoop
 
@@ -618,7 +620,8 @@ take over its role.
 catalog, as Chapter 10 describes. Hive queries map to a distributed SQL engine or Spark SQL.
 MapReduce and Pig jobs are rewritten in Spark or SQL. Workflow schedulers map to an orchestrator, as
 Chapter 9 explains. HBase maps to a managed wide-column or key-value store chosen in the *Data
-Architecture Handbook*. Kerberos and policies map to the platform's identity and access controls.
+Architecture Handbook*, Chapter 6 (Key-Value, Document and Wide-Column Stores). Kerberos and
+policies map to the platform's identity and access controls.
 
 | Hadoop component | Role | Common target | Migration note |
 | :--- | :--- | :--- | :--- |
@@ -705,11 +708,12 @@ describes ({SEC:16.4}). Update the inventory and catalog.
 Some are turned back on years later by someone who needed one old table. Retirement with evidence
 closes the chapter.
 
-**Example.** The *Data Architecture Handbook* describes the retirement of the retailer's Hadoop
-cluster from the architecture side: of 370 terabytes, about 150 moved to the lakehouse, 70 were
-archived and the rest deleted. On the engineering side, 312 jobs were found. Usage logs showed that
-121 had no consumer. Of the remaining 191, 140 became SQL models and 51 became Spark jobs. The job
-count fell by 39 %, and total runtime by about 70 %.
+**Example.** The *Data Architecture Handbook*, Chapter 12 (Data Lakes and the Hadoop Ecosystem),
+describes the retirement of the retailer's Hadoop cluster from the architecture side: of 370
+terabytes, about 150 moved to the lakehouse, 70 were archived and the rest deleted. On the
+engineering side, 312 jobs were found. Usage logs showed that 121 had no consumer. Of the remaining
+191, 140 became SQL models and 51 became Spark jobs. The job count fell by 39 %, and total runtime
+by about 70 %.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Migrating jobs before asking who uses them. Teams translate every job and only then discover that a
@@ -758,7 +762,7 @@ so each receipt stayed whole in one partition.
 | Broadcast the small product filter table | 1 h 30 min to 1 h 10 min |
 | Enable adaptive execution, remove copied settings | 1 h 10 min to 50 min |
 
-![Figure 7.6 — The basket job's one huge task, the four changes that took it to 50 minutes and the reset that brought it back](../../assets/diagrams/rendered/ch07-retailer-nine-hours.png){#fig-7-6 width="100%"}
+![Figure 7.6 — The basket job's one huge task, the four changes that took it to 50 minutes and the reset that brought it back (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch07-retailer-nine-hours.png){#fig-7-6 width="32%"}
 
 **Costs and measures.** The diagnosis and changes took about eight engineer-days. Runtime fell from
 about nine hours to 50 minutes on a cluster of 20 machines. Annual compute cost for the job fell to

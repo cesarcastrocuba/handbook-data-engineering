@@ -33,7 +33,7 @@ recoverable, decide what happens to late events and reconcile with a batch view 
 A stream is an unbounded sequence of events. Topics on a broker store streams durably, so that many
 consumers can read them at their own pace.
 
-![Figure 8.1 — A topic split into partitions, read by consumer groups at their own offsets](../../assets/diagrams/rendered/ch08-topics.png){#fig-8-1 width="100%"}
+![Figure 8.1 — A topic split into partitions, read by consumer groups at their own offsets](../../assets/diagrams/rendered/ch08-topics.png){#fig-8-1 width="75%"}
 
 ### 8.1.1 Events and Streams
 
@@ -81,7 +81,8 @@ latest event for each key.
 Size-based retention deletes when a topic exceeds a size. Compacted topics keep the latest value per
 key indefinitely, which makes them act as a changelog of current state. Tiered storage moves older
 segments to object storage and makes long retention affordable. Retention is set per topic, from the
-needs of consumers and the policy of the *Data Governance Handbook*.
+needs of consumers and the policy of the *Data Governance Handbook*, Chapter 16 (Retention Schedules
+and Legal Hold).
 
 **Why it is needed.** A consumer that falls behind by more than the retention loses events for good.
 A stream used to rebuild state must keep enough history or a compacted copy. Retention is a contract
@@ -172,7 +173,7 @@ Decide how long a topic retains events.
 Engines read streams, transform them, keep state and write results. They differ in model, latency
 and operation.
 
-![Figure 8.2 — Three kinds of stream processing engines](../../assets/diagrams/rendered/ch08-engines.png){#fig-8-2 width="100%"}
+![Figure 8.2 — Three kinds of stream processing engines](../../assets/diagrams/rendered/ch08-engines.png){#fig-8-2 width="55%"}
 
 ### 8.2.1 Operators and Dataflow Graphs
 
@@ -285,8 +286,9 @@ checkpoint. Backpressure that propagates from a slow sink to the sources, raisin
 crashing. Autoscaling in some managed services, based on lag and processing time.
 
 **Why it is needed.** Peaks are where streaming pipelines fail. Black Friday raises the retailer's
-online orders about fivefold, as the *Data Architecture Handbook* notes. A job that cannot scale or
-that crashes under backpressure fails exactly when its results matter most.
+online orders about fivefold, as the *Data Architecture Handbook*, Chapter 10 (Distributed Data
+Systems), notes. A job that cannot scale or that crashes under backpressure fails exactly when its
+results matter most.
 
 **Example.** The retailer ran its first streaming pipelines on a library inside the services that
 owned them. As the number of pipelines grew to 30, several needed joins across domains and large
@@ -461,7 +463,7 @@ Decide how late events are treated.
 Stream processors keep state across events. Recovering that state without losing or duplicating
 effects is the core difficulty.
 
-![Figure 8.4 — Checkpoints capture state and source positions together](../../assets/diagrams/rendered/ch08-state.png){#fig-8-4 width="100%"}
+![Figure 8.4 — Checkpoints capture state and source positions together](../../assets/diagrams/rendered/ch08-state.png){#fig-8-4 width="84%"}
 
 ### 8.4.1 Keyed State
 
@@ -592,7 +594,7 @@ Decide how strong the delivery guarantee must be.
 Most streams end in tables. Writing them well decides whether analysts and applications can use the
 results.
 
-![Figure 8.5 — Streams written into tables with commits, compaction and a batch view](../../assets/diagrams/rendered/ch08-sink.png){#fig-8-5 width="100%"}
+![Figure 8.5 — Streams written into tables with commits, compaction and a batch view](../../assets/diagrams/rendered/ch08-sink.png){#fig-8-5 width="93%"}
 
 ### 8.5.1 Appending Events to Tables
 
@@ -726,7 +728,8 @@ out in the morning. Only the web shop's own warehouse feed was fresher, at about
 % of click-and-collect orders failed at picking. The *Enterprise Architecture Handbook* ({EA:10.3})
 had named available stock the first enterprise data product, with a freshness of 60 seconds from a
 store sale. This chapter shows the stream processing. The data product itself is built in Chapter
-13, and the *Data Architecture Handbook* describes its architecture.
+13, and the *Data Architecture Handbook*, Chapter 14 (Data Integration and Streaming), describes its
+architecture.
 
 **Alternatives considered.** Three designs were compared.
 
@@ -746,7 +749,7 @@ version, with keyed state, followed six weeks later.
 | Peak stock movements per second (sales, receipts, transfers, counts) | n/a | ~3,000 |
 | Product-location pairs kept in state | n/a | ~19 million |
 
-![Figure 8.6 — Live store stock as keyed state, and the late sales that version one dropped](../../assets/diagrams/rendered/ch08-retailer-stock.png){#fig-8-6 width="100%"}
+![Figure 8.6 — Live store stock as keyed state, and the late sales that version one dropped (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch08-retailer-stock.png){#fig-8-6 width="72%"}
 
 **Costs and measures.** The stream pipeline took about 140 engineer-days in total, including the
 redesign. It runs on the shared stream engine with about 60 gigabytes of state. A nightly
