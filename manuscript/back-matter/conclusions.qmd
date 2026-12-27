@@ -57,8 +57,8 @@ in the daily work.
 The retailer's data team began with a shared scheduler of 410 jobs, 96 of them without owners, that
 nobody could fully explain. Over the chapters, it moved sales history into open tables and
 retired a Hadoop cluster. It ingested two hundred sources in one structure and turned a night batch
-into graphs with data dependencies. It wrote contracts for store sales, shipped available stock as
-the first enterprise data product and made three reports agree on net sales.
+into graphs with data dependencies. It wrote contracts for store sales and shipped available stock as
+the first enterprise data product. It replaced four definitions of net sales in three reports with one.
 
 The failures tell the same story from the other side. A shared library shifted exchange rates by
 a day. A watermark computed from results missed consent withdrawals. A template upgrade removed a

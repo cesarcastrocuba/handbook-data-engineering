@@ -248,8 +248,7 @@ also reduce the work of sending files every night.
 | Open sharing protocols and catalog interfaces | Delta Sharing, Iceberg REST catalogs with credential vending | Readers on many engines; the owner keeps one copy |
 | Sharing within a platform | BigQuery sharing (Google Cloud), Databricks Delta Sharing, Microsoft Fabric external data sharing, Snowflake Secure Data Sharing | Simple inside that platform; readers outside need connectors or copies |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 | Port | Consumer | Typical service level | Main risk |
 | :--- | :--- | :--- | :--- |
@@ -665,8 +664,8 @@ buffer set per category.
 **Costs and measures.** The product took five months with four engineers from Supply Chain and help
 from the platform team. Running costs were about 26,000 euros a month, mostly for stream processing
 and the key-value store. The six retired feeds had cost about 14,000 euros a month together. The
-difference was justified by cancelled orders. The fall from 2 % to 1.3 % kept several hundred orders
-a day that would otherwise have been cancelled.
+difference was justified by cancelled orders. The fall from 2 % to 1.3 % kept about 0.7 % of web
+orders that would otherwise have been cancelled.
 
 **Failure scenario.** In the fourth month, a warehouse management release changed how transfers
 between warehouses were reported. Transfers arrived as a single event at the destination instead of

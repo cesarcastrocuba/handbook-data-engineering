@@ -265,8 +265,7 @@ its own.
 | Clones in warehouses and lakehouses | BigQuery table clones, Databricks Delta clones, Snowflake zero-copy cloning | Fast clones inside one platform; billed for changed data |
 | Branching for operational databases | Neon (Databricks), PlanetScale branching, Xata | Copies of databases for tests and previews; engine-specific |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 | Environment | Data | Personal data allowed | Lifetime |
 | :--- | :--- | :--- | :--- |
@@ -406,8 +405,7 @@ jobs. A trace shows which step took longer than usual. Without it, engineers che
 | Commercial observability platforms | Datadog, Dynatrace, New Relic, Splunk Observability | Broad integrations, managed; cost grows with data volume |
 | Data observability services | Bigeye, Monte Carlo, Sifflet | Data signals, lineage-aware alerts; complement infrastructure monitoring |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 | Signal | Example | Alert on | Used for |
 | :--- | :--- | :--- | :--- |

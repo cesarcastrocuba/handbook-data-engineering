@@ -297,8 +297,7 @@ pipeline and leave a history.
 | Checks in transformation frameworks | dbt tests, SQLMesh audits | Live next to the models; limited to what SQL expresses |
 | Data observability services | Anomalo, Bigeye, Monte Carlo, Soda Cloud | Learned thresholds, lineage-aware alerts, dashboards; data or metadata leaves to the service |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 **Example.** The retailer wrote its first expectations as a long list per table. Within three
 months, the 2,400 tables had about 19,000 checks, and a third of them were warnings that nobody

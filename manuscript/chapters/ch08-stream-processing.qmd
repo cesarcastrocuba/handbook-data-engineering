@@ -129,8 +129,7 @@ code.
 | Managed Kafka services | Amazon MSK, Confluent Cloud | Kafka operated by a provider; tiered storage and connectors |
 | Cloud streaming services | Amazon Kinesis Data Streams, Azure Event Hubs, Google Cloud Pub/Sub | Native to one cloud; Event Hubs also accepts Kafka clients |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 ### 8.1.6 Choosing Keys and Partition Counts
 
@@ -271,8 +270,7 @@ benchmarks often find that operations, not speed, decides their success.
 | Managed stream processing services | Amazon Managed Service for Apache Flink, Azure Stream Analytics, Confluent Cloud for Apache Flink, Google Cloud Dataflow | Operated by a provider; Dataflow runs Beam pipelines; Stream Analytics uses SQL |
 | Streaming databases | Materialize, RisingWave | Incrementally maintained views queried with SQL |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 ### 8.2.6 Scaling and Backpressure
 
@@ -527,7 +525,7 @@ migrations or compatible serializers. Rescaling redistributes key groups to the 
 instances. Some changes, such as a new key, require rebuilding state from the source or from the
 lake.
 
-**Why it is needed.** Teams that never practise upgrades discover on their first real one that
+**Why it is needed.** Teams that never practice upgrades discover on their first real one that
 operator identifiers were generated and have changed. The job then cannot restore its state. Stable
 identifiers and a rehearsal in a test environment avoid a weekend of rebuilding.
 
@@ -754,11 +752,12 @@ counter existed in the job's metrics, but nobody had set an alert on it.
 
 The team recognized that stock is not an aggregate over time windows. It is a state that every
 movement changes, however late the movement arrives. The second version keeps a stock value per
-product and store and applies every event, with no dropping. Events are sorted per key by event time
-when needed. Late events are counted and logged, but always applied. An alert fires when any store's
-heartbeat is more than five minutes old during opening hours. The shop uses the same threshold, and
-the alert would have caught the outage. The nightly reconciliation against store counts now runs per
-store, and differences above 2 % open a ticket.
+product and store and applies every event, with no dropping. Movements are deltas, applied in any
+order. Stock counts are absolute and carry their event time. A late delta older than the last
+applied count is already in that count, so it is logged and skipped; all others are applied. An
+alert fires when any store's heartbeat is more than five minutes old during opening hours. The shop
+uses the same threshold, and the alert would have caught the outage. The nightly reconciliation
+against store counts now runs per store, and differences above 2 % open a ticket.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Stream Processing"}
 - [ ] Streams carry event time, a unique identifier and a schema from a registry.

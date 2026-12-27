@@ -80,8 +80,7 @@ parallelism tends to grow.
 | Open-source poolers run in house | PgBouncer, Pgpool-II, ProxySQL | Self-operated; PgBouncer and Pgpool-II for PostgreSQL, ProxySQL for MySQL-compatible servers and, in recent versions, PostgreSQL |
 | Poolers in managed database services | Amazon RDS Proxy, PgBouncer built into Azure Database for PostgreSQL | Nothing to operate; tied to the provider's database service |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 ### 3.1.3 Sizing Pools for Parallel Jobs
 
@@ -444,8 +443,7 @@ hand two years ago. Versioning makes drift visible and repairable.
 | Standalone migration tools | Atlas, Flyway, Liquibase, Sqitch | Work with many databases and languages; Atlas also compares a desired schema with the current one |
 | Migrations inside frameworks | Alembic (SQLAlchemy), Django migrations, Entity Framework Core migrations | Generated from the application's models; tied to its language and mapper |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 ### 3.4.2 Expand and Contract
 

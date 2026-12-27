@@ -70,7 +70,7 @@ written, and when.
   "eventType": "COMPLETE",
   "eventTime": "2026-11-03T04:12:09Z",
   "run": {"runId": "0193f0c2-6b1e-7a55-9d1e-2f6c1a8e4b10"},
-  "job": {"namespace": "orchestrator.prod", "name": "sales.daily_store_sales"},
+  "job": {"namespace": "orchestrator.prod", "name": "sales.fct_sales_line"},
   "inputs": [{"namespace": "lakehouse", "name": "raw.pos_sales"}],
   "outputs": [{
     "namespace": "lakehouse",
@@ -447,8 +447,7 @@ sharply. The catalog becomes the memory that keeps assistants honest about data.
 | Commercial business catalogs | Alation, Atlan, Collibra | Search, governance workflows, many connectors; license per user or asset |
 | Catalogs of cloud and data platforms | AWS Glue Data Catalog, Databricks Unity Catalog, Google Cloud Knowledge Catalog, Microsoft Purview, Snowflake Horizon Catalog | Close to the platform's engines and policies; weaker beyond it |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 | Integration | Direction | Freshness | Typical source |
 | :--- | :--- | :--- | :--- |

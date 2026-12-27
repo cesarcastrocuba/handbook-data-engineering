@@ -116,8 +116,7 @@ and that costs grow with volume. A written rule avoids deciding from scratch eac
 | Managed connector services | Airbyte Cloud, Fivetran | Nothing to operate; hundreds of ready connectors; billed by volume or rows |
 | Data movement in cloud platforms | AWS Glue, Azure Data Factory, Google Cloud Data Fusion | Integrated with the provider's storage, identities and orchestration |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 ### 5.1.5 Access Agreements with Source Owners
 
@@ -273,8 +272,7 @@ care.
 | Commercial replication products | Oracle GoldenGate, Qlik Replicate | Broad database support, management consoles; licenses |
 | Cloud capture services | AWS Database Migration Service, Google Cloud Datastream | Managed; tied to the provider's targets and networks |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 ### 5.2.6 The Outbox Alternative
 

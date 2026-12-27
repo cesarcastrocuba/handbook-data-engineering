@@ -253,8 +253,7 @@ workflows. Durable execution handles them without a tangle of state tables.
 | Cloud workflow and integration services | AWS Step Functions, Azure Data Factory, Google Cloud Workflows | State machines or visual pipelines native to one cloud |
 | Container workflows and durable execution | Argo Workflows, Temporal | Steps as containers on Kubernetes; workflows that resume after failures |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 ### 9.2.5 Running the Orchestrator
 
@@ -762,7 +761,7 @@ for backfills, and it is now the most read page in the platform's documentation.
 
 ## 9.8 Further Reading
 
-- Harenslak, B. and de Ruiter, J. *Data Pipelines with Apache Airflow*. Manning, 2021.
+- de Ruiter, J. et al. *Data Pipelines with Apache Airflow*, 2nd ed. Manning. manning.com.
 - Beauchemin, M. "Functional Data Engineering: A Modern Paradigm for Batch Data Processing". Medium,
   2018.
 - Nygard, M. T. *Release It!*, 2nd ed. Pragmatic Bookshelf, 2018.

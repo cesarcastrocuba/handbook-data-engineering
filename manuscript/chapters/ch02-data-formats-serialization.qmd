@@ -425,7 +425,7 @@ timestamps. Bit packing stores small integers in few bits. Byte-stream splitting
 floating-point bytes to compress better. Writers choose encodings per column and page, often
 automatically.
 
-**Why it is needed.** A store identifier column with 220 distinct values over millions of rows
+**Why it is needed.** A store identifier with about 280 distinct values over millions of rows
 becomes a few bits per row with dictionary encoding. Sorted, it becomes a few runs. Encoding is why
 sorting data changes file size so dramatically.
 
@@ -607,8 +607,7 @@ consumer fails at night. It also documents what data flows where, which helps th
 | Registries of streaming vendors | Confluent Schema Registry | Source available or managed; the reference interface many tools expect |
 | Registries in cloud streaming services | AWS Glue Schema Registry, Azure Schema Registry (Event Hubs) | Nothing to operate; tied to the provider's streams and identities |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 ### 2.5.4 Schemas for Files and Tables
 
@@ -712,9 +711,10 @@ parsed them correctly.
 The tests had compared sample rows by eye and checked row counts per day. They had not compared
 sums. The parser was changed to read amounts directly as decimals and round half up to two decimals,
 as the tills did. A new test compared the total amount per store and day between raw files and the
-table, to the cent. History was rewritten again over a weekend. The 1,184 euros reappeared, and the
-reconciliation matched to the cent for the first time in seven years. The old text table had been
-off as well, by 37 euros, through a different rounding in the reporting tool. The test now runs
+table, to the cent. History was rewritten again over a weekend: from raw files for the last 13
+months and from the strings of the old text table for earlier years. The 1,184 euros reappeared, and
+the reconciliation matched to the cent for the first time in seven years. The old text table had
+been off as well, by 37 euros, through a different rounding in the reporting tool. The test now runs
 after every load. It caught a second problem three months later, when one store's new till firmware
 began writing amounts with three decimals.
 

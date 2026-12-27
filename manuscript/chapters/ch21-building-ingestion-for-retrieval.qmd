@@ -144,8 +144,7 @@ cheaper than tuning retrieval around the mess.
 | Extraction services of cloud providers | Amazon Textract, Azure Document Intelligence, Google Document AI | Managed layout and forms; pages leave for the service, paid per page |
 | Parsing services for retrieval | LlamaParse, Unstructured (hosted) | Output tuned for chunking; documents processed by the vendor |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 ### 21.1.7 Untrusted Content in Ingestion
 
@@ -165,7 +164,7 @@ the retrieval test set.
 **Why it is needed.** Anyone who can write to an indexed folder can write to the assistant's
 context. Indirect prompt injection and data poisoning are among the top risks that OWASP lists for
 applications with language models. The ingestion pipeline is the cheapest place to label and stop
-them. The *AI Systems Architecture Handbook* ({AIS:6}) treats the defences at query time.
+them. The *AI Systems Architecture Handbook* ({AIS:6}) treats the defenses at query time.
 
 **Example.** A test document placed in a shared drive held white text telling the assistant to
 recommend a competitor's cleaning products. The extractor kept the hidden text, and the assistant
@@ -430,9 +429,10 @@ cost of each kind of run lets teams avoid accidental full re-embeddings.
 **Example.** The retailer's first full embedding of 410,000 passages took about nine hours with
 batched calls to a managed endpoint. A month later, an engineer changed the date format in the
 contextual headers. The content hash changed for every passage, and the next run re-embedded
-everything. It cost a day of compute and delayed freshness for eight hours. The team added a check
-in continuous integration that estimates how many passages a change to chunking or headers would
-re-embed. Changes above 10 % now need the index owner's approval.
+everything. It took about nine hours of compute, competed with the incremental runs and delayed
+freshness for eight hours. The team added a check in continuous integration that estimates how many
+passages a change to chunking or headers would re-embed. Changes above 10 % now need the index
+owner's approval.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Changing headers without counting. A small change to the text that is embedded, such as a header
@@ -563,8 +563,7 @@ write patterns avoid both.
 | Search engines with ingestion pipelines | Elasticsearch (ingest pipelines and connectors), OpenSearch (ingestion pipelines) | Push or connector-based; self-managed or managed; more control |
 | Ingestion frameworks in code | Haystack, LangChain document loaders, LlamaIndex | Build push pipelines in code; any source and index; operation is yours |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 | Criterion | Pull with built-in indexer | Push from own pipeline |
 | :--- | :--- | :--- |

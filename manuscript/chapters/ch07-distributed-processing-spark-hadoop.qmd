@@ -640,8 +640,7 @@ mechanical. Rewriting jobs and translating security models take the time.
 | Managed Spark and Hadoop services of cloud providers | Amazon EMR, Azure HDInsight, Google Cloud Dataproc | Clusters provisioned on demand; integrated with the provider's storage and identities |
 | Data platforms with Spark at their core | Cloudera Data Platform, Databricks, Microsoft Fabric | Workspaces, catalogs and governance around the engine; in cloud, on premises or both |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 ### 7.5.3 Moving Data off HDFS
 

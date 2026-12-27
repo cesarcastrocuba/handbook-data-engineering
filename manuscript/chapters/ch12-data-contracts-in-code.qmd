@@ -612,8 +612,7 @@ fails to read it.
 | Contracts in transformation frameworks | dbt model contracts, SQLMesh column types and audits | Enforced at build time for models; limited to tables |
 | Schema registries | Apicurio Registry, AWS Glue Schema Registry, Azure Schema Registry, Confluent Schema Registry | Event schemas and compatibility; contracts beyond schema need other tools |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 ### 12.5.3 Generating Checks from Contracts
 
@@ -745,7 +744,7 @@ never finished; each incident shows what it still leaves unsaid.
 - [ ] Consumers declare the fields they use, and the producer's build checks those declarations.
 - [ ] Real data is validated against the contract at run time.
 - [ ] Breaking changes use expand and contract or a new major version with notice.
-- [ ] Fields that change meaning get a new name.
+- [ ] Fields that change meaning get a new name or a new major version.
 - [ ] Breaches are recorded, reported and escalated when repeated.
 - [ ] Contracts follow an open format and appear in the catalog.
 - [ ] Adoption starts with the data sets that broke most often.
@@ -774,7 +773,7 @@ never finished; each incident shows what it still leaves unsaid.
 ## 12.8 Further Reading
 
 - Jones, A. *Driving Data Quality with Data Contracts*. Packt, 2023.
-- Bitol project. *Open Data Contract Standard*, version 3. Linux Foundation AI & Data.
+- Bitol project. *Open Data Contract Standard*, version 3.1. Linux Foundation AI & Data, 2025.
 - Robinson, I. "Consumer-Driven Contracts: A Service Evolution Pattern". martinfowler.com, 2006.
 - Sato, D. "Parallel Change". martinfowler.com, 2014.
 - Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,

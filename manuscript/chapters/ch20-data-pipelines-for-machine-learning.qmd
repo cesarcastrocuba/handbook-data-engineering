@@ -286,8 +286,7 @@ existing one. It is a feature like any other, with the extra need to track which
 | Feature stores of data and cloud platforms | Amazon SageMaker Feature Store, Databricks Feature Store, Feature Store on Gemini Enterprise Agent Platform (Google Cloud) | Integrated with that platform's training and serving; less portable |
 | Commercial feature platforms | Tecton (Databricks) | Streaming and real-time features managed; license and platform dependency |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 | Concern | Without feature store | With feature store |
 | :--- | :--- | :--- |
@@ -341,8 +340,9 @@ behavior after retraining.
 
 **Why it is needed.** "Which data was this model trained on?" is a question asked months later.
 Without versions, the answer is a guess. With versions, it is a lookup. For high-risk systems, the
-EU AI Act (Article 10) requires governed training, validation and testing data, and versioned
-snapshots are how engineers show it.
+EU AI Act (Article 10) requires governed training, validation and testing data. As amended in 2026,
+this applies from December 2027 or August 2028, by type of system. Versioned snapshots are how
+engineers show it.
 
 ### 20.3.2 Snapshots in Table Formats
 
@@ -548,8 +548,7 @@ produced them.
 | Annotation platforms and services | Labelbox, Scale AI, SuperAnnotate | Tools plus managed workforces; data processed by the vendor |
 | Labeling in cloud ML platforms | Amazon SageMaker Ground Truth, Azure Machine Learning data labeling | Integrated with that platform's training; less portable |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 | Label source | Cost | Quality | Fits |
 | :--- | :--- | :--- | :--- |
@@ -690,8 +689,7 @@ safety.
 | Commercial model monitoring | Arize, Fiddler | Managed drift, performance and explainability; data sent to the service |
 | Monitoring in cloud ML platforms | Amazon SageMaker Model Monitor, Azure Machine Learning model monitoring, Model monitoring in Gemini Enterprise Agent Platform (Google Cloud) | Integrated with that platform's endpoints; less portable |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 | Monitor | Signal arrives | Catches | Action |
 | :--- | :--- | :--- | :--- |

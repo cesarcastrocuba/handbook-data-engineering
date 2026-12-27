@@ -44,12 +44,13 @@ storage. It turns them into a table with transactions, schema and history.
 
 **Purpose.** It gives files in a lake the guarantees that databases give tables.
 
-**What it includes.** Atomic commits: a write becomes visible completely or not at all. Snapshot
-isolation: readers see a consistent version while writers work. Schema and its evolution, tracked by
-column identifiers. Partitioning described in metadata, not inferred from folder names. Row-level
-updates and deletes. History of table versions for time travel. Statistics in metadata that let
-engines skip files without opening them. Several engines can read and write the same table, because
-the rules are written down.
+**What it includes.** The ACID guarantees (atomicity, consistency, isolation and durability) for
+each commit. Atomic commits: a write becomes visible completely or not at all. Snapshot isolation:
+readers see a consistent version while writers work. Schema and its evolution, tracked by column
+identifiers. Partitioning described in metadata, not inferred from folder names. Row-level updates
+and deletes. History of table versions for time travel. Statistics in metadata that let engines skip
+files without opening them. Several engines can read and write the same table, because the rules are
+written down.
 
 **Why it is needed.** Without a table format, every engine guesses what a folder means. Concurrent
 writes corrupt tables, deletes require rewriting partitions and history depends on backups. With
@@ -361,7 +362,7 @@ data files and schema of the snapshot. It does not undo external effects, such a
 sent.
 
 **Why it is needed.** A merge with a wrong key can update every row. In a folder of files, that is a
-disaster. In a table format, it is a two-minute fix. Teams should practise rollback before they need
+disaster. In a table format, it is a two-minute fix. Teams should practice rollback before they need
 it.
 
 ### 10.3.3 Branches and Tags
@@ -695,8 +696,7 @@ limits engines and security for years. A strong one makes engines interchangeabl
 | Catalogs of cloud providers | Amazon S3 Tables, AWS Glue Data Catalog, Google BigLake metastore | Native to one cloud's storage and identities; S3 Tables manages Iceberg tables and their maintenance |
 | Catalogs of data platforms | Databricks Unity Catalog, Snowflake Open Catalog | Governance, lineage and access across the platform; open interfaces for other engines |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 **Example.** The retailer's three divisions had three catalogs: an old Hadoop metastore, a cloud
 catalog and a platform catalog. The *Data Architecture Handbook* records the choice of one. The
@@ -744,7 +744,7 @@ table.
 | Measure | Folders of files | Open table |
 | :--- | :--- | :--- |
 | Half-written days seen by readers per year | 2 | 0 |
-| Time to apply erasure of one loyalty identifier | ~2 days by hand | ~10 minutes, row-level delete |
+| Time to apply erasure of one loyalty identifier | ~2 days by hand | ~10 minutes logically; physically purged after compaction and snapshot expiry |
 | Rollback of a bad load | Restore from backup | Minutes, by snapshot |
 | Typical store-month query | 40 s | 22 s, with clustering |
 | Engines reading the table | 4 | 4, through one catalog |
@@ -771,8 +771,9 @@ deleted them. They were the backfill's own output.
 At the end, the backfill committed a snapshot that referenced files that no longer existed. The
 commit succeeded, because the format does not check file existence at commit. Readers began failing
 with "file not found" errors on any query touching those eleven months. Store reports failed at
-06:00. The on-call engineer rolled the table back to the snapshot before the backfill within 40
-minutes, and reports recovered. The backfill was rerun the next night.
+06:00. The on-call engineer rolled the table back to the snapshot before the backfill and re-ran the
+one nightly load committed after it. Within 40 minutes, reports recovered. The backfill was rerun
+the next night.
 
 The orphan threshold went back to three days. The platform's maintenance code now refuses any
 threshold shorter than the longest job's maximum runtime plus a day. The setting moved from a free
@@ -789,7 +790,7 @@ older than a month, and a monthly cleanup with a long threshold removed them saf
 - [ ] Snapshot retention matches the recovery promise and the deletion policy.
 - [ ] Orphan removal thresholds exceed the longest running write.
 - [ ] Critical tables use write-audit-publish.
-- [ ] Rollback has been practised on a test table.
+- [ ] Rollback has been practiced on a test table.
 - [ ] Curated tables evolve through reviewed changes; automatic merging only on raw tables.
 - [ ] One catalog serves all engines, enforces access and is backed up.
 :::

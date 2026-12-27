@@ -141,8 +141,7 @@ each layer replaceable, since it can be rebuilt.
 | Low-latency key-value and document stores | Amazon DynamoDB, Azure Cosmos DB, MongoDB, Redis | Millisecond lookups by key; analytics stays elsewhere |
 | Warehouses and lakehouse engines | Amazon Redshift, Databricks SQL, Google BigQuery, Microsoft Fabric, Snowflake, Trino | Scans and aggregates over large history; latency in seconds |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 | Layer | Pattern | Latency | Freshness | Typical consumer |
 | :--- | :--- | :--- | :--- | :--- |
@@ -403,8 +402,7 @@ them, and syncing them by event wastes effort.
 | Reverse ETL services | Census (Fivetran), Hightouch, RudderStack | Connectors to many tools, change detection, audiences; data passes through the service |
 | Customer data platforms reading the warehouse | Adobe Real-Time CDP, Salesforce Data 360, Twilio Segment | Profiles and activation inside a marketing suite; the platform holds a copy of profiles |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 | Concern | Reverse ETL from tables | Events from streams |
 | :--- | :--- | :--- |
@@ -566,8 +564,7 @@ disputed metrics in a quarter ends most arguments. Success with those wins suppo
 | Semantic models in data platforms | Databricks metric views, Snowflake semantic views | Defined inside one platform; used by its tools and assistants |
 | Semantic models in reporting tools | Looker (LookML), Power BI semantic models, Tableau semantic layer | Rich inside that tool; other tools reach them less easily |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 | Step | Scope | Measure |
 | :--- | :--- | :--- |
@@ -742,7 +739,7 @@ managers used the same metrics through a metric tool.
 | Measure | Before | After one year |
 | :--- | :--- | :--- |
 | Definitions of net sales in use | 4 | 1, plus two named related metrics |
-| Largest difference between reports | 2.7 % | 0 % |
+| Largest difference between governed reports | 2.7 % | 0 % |
 | Governed metrics in the semantic layer | 0 | ~120 |
 | Share of report views on governed metrics | 0 | 72 % |
 | Monthly reconciliation with ledger | none | within 0.05 % |

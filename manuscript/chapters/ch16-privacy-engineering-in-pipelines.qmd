@@ -148,8 +148,7 @@ and creates an auditable decision.
 | Detection services of cloud providers | Amazon Macie, Google Cloud Sensitive Data Protection, Microsoft Purview | Scans storage in that cloud; managed classifiers |
 | Detection in catalogs and governance suites | BigID, Collibra, Informatica | Detection tied to catalog and policy workflows; license cost |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 | Method | Finds well | Misses | Cost |
 | :--- | :--- | :--- | :--- |
@@ -255,7 +254,8 @@ tokenization: values with few possibilities, such as phone numbers, can be found
 
 **Why it is needed.** Teams often "anonymize" with an unkeyed hash and believe the data is safe. A
 list of all phone numbers in a country is small enough to hash in minutes. A secret key makes that
-attack impossible without the key. Even keyed tokens remain personal data under the law.
+attack impossible without the key. Even keyed tokens remain personal data for the retailer, which
+holds the key.
 
 ### 16.2.5 Applying Protection by Policy
 
@@ -711,8 +711,7 @@ finds clear e-mails in a test schema and alerts its owner keeps the policy alive
 | Synthetic data and test data services | MOSTLY AI, Tonic.ai | Generators with fidelity and privacy reports; data or models processed by the service |
 | Test data management suites | Delphix (Perforce), K2view | Masked subsets and provisioning of environments; broader scope, heavier setup |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 | Method | Realism | Privacy risk | Effort | Fits |
 | :--- | :--- | :--- | :--- | :--- |

@@ -407,8 +407,7 @@ invest where agents help and stop where they do not.
 | Data agents in data platforms | BigQuery data agents (Google Cloud), Databricks Genie, Microsoft Fabric data agents, Snowflake Intelligence | Close to the platform's catalog, metrics and permissions; tied to that platform |
 | Catalog and warehouse tool servers | Model Context Protocol servers from catalog and database vendors | Expose metadata and queries to any agent; permissions set per server |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 | Agent use | Value | Main risk | Guardrail |
 | :--- | :--- | :--- | :--- |
@@ -643,9 +642,9 @@ rules for access to data from connected products. It also sets rules for switchi
 processing services, with switching charges phased out by January 2027. The Data Governance Act sets
 rules for data intermediaries and data altruism. Common European data spaces create shared
 infrastructure for sectors. The AI Act sets data quality and documentation duties for high-risk AI
-systems, with obligations applying in phases; check the current timetable, which amendments have
-changed. The *Data Governance Handbook* treats these laws; engineers build the interfaces and
-exports they require.
+systems, with obligations applying in phases. The 2026 amendment moved high-risk duties to 2
+December 2027 for Annex III systems and 2 August 2028 for Annex I systems. The *Data Governance
+Handbook* treats these laws; engineers build the interfaces and exports they require.
 
 **Why it is needed.** Portability and switching rules affect how platforms are built: data must
 leave in usable formats, and services must be replaceable. Teams that build on open formats and
@@ -741,12 +740,11 @@ compute. Review of agent translations found errors in about one in seven jobs, m
 handling and null semantics. All were caught by equivalence checks before cut-over. The tool was
 switched off on a Sunday in the sixteenth month. On Monday, no consumer noticed anything.
 
-**Failure scenario.** In May, after switch-off, a partner reported that an annual file had not
-arrived. The file was produced by a job that ran only once a year, in May, for an annual rebate
-statement. It had been in the inventory. At the usage check of its wave, in mid-May, days before
-that year's run, its last read output was just over twelve months old. The 365-day usage window had
-just missed it, and it was retired as unused. Nobody in the business had been asked, because no read
-had been recorded.
+**Failure scenario.** In the project's second May, a partner reported that an annual file had not
+arrived. The file was produced by a job that ran only once a year, at the end of May, for an annual
+rebate statement. It had been in the inventory. At the usage check of its wave, in mid-May, its last
+read output was just over twelve months old. The 365-day usage window had just missed it, and it was
+retired as unused. Nobody in the business had been asked, because no read had been recorded.
 
 The team rebuilt the job from the archived metadata export in two days, and the partner received the
 file a week late. The retirement checklist gained a rule: jobs with yearly, quarterly or irregular

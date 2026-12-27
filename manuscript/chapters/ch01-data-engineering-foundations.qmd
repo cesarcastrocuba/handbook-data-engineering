@@ -218,7 +218,7 @@ arrives.
 **What it includes.** Consumers read from an event log and update results as events come in. They
 keep state, handle events that arrive late or out of order, and must recover without losing or
 duplicating results. Uses include fraud signals, live stock, monitoring of refrigeration and
-personalisation. Chapter 8 treats the engines, time and state.
+personalization. Chapter 8 treats the engines, time and state.
 
 **Why it is needed.** Some decisions lose their value in minutes. A refrigeration alarm an hour late
 means discarded food. Streaming is the right tool there. It costs more to build and run, and it
@@ -673,7 +673,7 @@ Decide how much of the toolbox to standardize.
 from the early years fed two reporting tools. The online division ran its own Hadoop cluster.
 Domains had hired data engineers on their own. The chief data officer arrived with a mandate from
 the *Enterprise Architecture Handbook* ({EA:10}): one cloud lakehouse, one reporting tool and data
-products owned by domains. The first question was how to organize the people. There were 14
+products owned by domains. The first question was how to organize the people. There were nine
 engineers in a central platform team and about 30 in domains, with a budget of 4.2 million euros a
 year. It covered staff, tools and compute, but not storage.
 

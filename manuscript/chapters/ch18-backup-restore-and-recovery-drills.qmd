@@ -146,8 +146,7 @@ data to back up closes that gap.
 | Backup services of cloud providers | AWS Backup, Azure Backup, Google Cloud Backup and DR | Policies across services in that cloud; immutability options; limited beyond it |
 | Enterprise backup platforms | Cohesity, Commvault, Rubrik, Veeam | Many sources and clouds, immutable copies, ransomware features; license and agents |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 | Backup layer | Typical frequency | Restores | Limits loss to |
 | :--- | :--- | :--- | :--- |
@@ -755,9 +754,9 @@ drill.
 
 **Costs and measures.** The drill took a day for six people from the data team, the order system
 team and security. Restore compute and storage in the isolated environment cost about 2,000 euros.
-The findings led to two changes. Both curated tables were reclassified as critical, with 35-day
-snapshot retention and table backups. Tables with personal data keep their 7-day snapshot expiry
-from Chapter 16 and meet the window with table backups instead. A rule followed: any table listed as
+The findings led to two changes. Both curated tables were moved from recomputation to table backups,
+with 35-day snapshot retention. Tables with personal data keep their 7-day snapshot expiry from
+Chapter 16 and meet the window with table backups instead. A rule followed: any table listed as
 critical in the governance register must have a backup promise of at least its recovery window,
 checked nightly.
 

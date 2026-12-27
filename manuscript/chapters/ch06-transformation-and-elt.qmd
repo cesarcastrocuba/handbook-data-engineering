@@ -296,8 +296,7 @@ every model and macro. Criteria written down at the start keep the decision expl
 | Managed or commercial platforms | Coalesce, dbt platform (dbt Labs), Matillion | Hosted development, scheduling and governance features; licenses |
 | Declarative pipelines in data platforms | Dataform (Google Cloud), Dynamic Tables (Snowflake), Lakeflow Spark Declarative Pipelines (Databricks) | Integrated with one platform's engine and catalog |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 **Example.** The retailer's analytics engineers maintained about 640 models in one project.
 Continuous integration rebuilt everything for each change and took 70 minutes. Engineers batched
@@ -376,6 +375,7 @@ USING (
   FROM cleaned.sales_with_cost
   WHERE arrived_at >= :lookback_start
     AND arrived_at <  :interval_end
+  QUALIFY row_number() OVER (PARTITION BY sale_line_id ORDER BY arrived_at DESC) = 1
 ) s
 ON t.sale_line_id = s.sale_line_id   -- add a business_date range here to prune
 WHEN MATCHED THEN UPDATE SET net_amount_eur = s.net_amount_eur,

@@ -71,7 +71,9 @@ tables, so that sales and stock can be compared by the same product attributes.
 
 **Why it is needed.** Without dimensions, every query repeats the logic of categories, calendars and
 hierarchies, slightly differently each time. A good dimension is written once and reused by every
-fact. It is where the business vocabulary becomes concrete.
+fact. It is where the business vocabulary becomes concrete. One fact row can link to several members
+of a dimension, such as several promotions on one sales line. A bridge table then holds the pairs
+with a weight, so that totals are not counted twice.
 
 ### 4.1.3 Surrogate Keys
 
@@ -134,7 +136,7 @@ every fact table that uses it.
 **Purpose.** It makes measures from different processes comparable.
 
 **What it includes.** A product dimension used by sales, stock and returns facts. A store dimension
-shared by sales, labour hours and energy. A bus matrix lists business processes in rows and
+shared by sales, labor hours and energy. A bus matrix lists business processes in rows and
 dimensions in columns, showing which dimensions each process uses. In a platform with domain
 ownership, one domain owns each conformed dimension and publishes it as a data product, as Chapter
 13 describes.
@@ -238,7 +240,7 @@ WHEN MATCHED AND d.attr_hash <> s.attr_hash THEN
   UPDATE SET valid_to = s.loaded_at, is_current = FALSE;
 
 INSERT INTO dim_store (store_sk, store_nk, region, attr_hash, valid_from, valid_to, is_current)
-SELECT hash_key(s.store_nk, s.loaded_at), s.store_nk, s.region, s.attr_hash,
+SELECT hash_key(s.source_system, s.store_nk, s.loaded_at), s.store_nk, s.region, s.attr_hash,
        s.loaded_at, TIMESTAMP '9999-12-31', TRUE
 FROM stg_store s
 LEFT JOIN dim_store d ON d.store_nk = s.store_nk AND d.is_current
@@ -434,8 +436,7 @@ rebuild their marts whenever a source changes.
 | Open-source packages for transformation frameworks | AutomateDV, datavault4dbt | Macros that generate hubs, links and satellites inside a dbt project |
 | Commercial automation tools | VaultSpeed, WhereScape | Generate models and loads from source metadata; licenses and their own designers |
 
-Examples, not recommendations; names and offers change, so check the provider's current
-documentation.
+Examples, not recommendations; check the provider's current documentation.
 
 ### 4.3.6 Building Marts on a Vault
 

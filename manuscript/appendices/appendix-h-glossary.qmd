@@ -23,7 +23,7 @@ above all for catalogs, lakehouses and data products. Ask for the meaning before
 | Batch processing | Processing of a bounded set of records in one run. | 1.2.1 |
 | Bitemporal data | Data that records both valid time and transaction time. | 4.2.5 |
 | Blue-green re-indexing | Building a new index beside the old one and switching readers in one step. | 22.3.2 |
-| Bridge table | A table that pre-joins hubs and links of a Data Vault for faster queries. | 4.3.4 |
+| Bridge table | In dimensional modeling, a table that links one fact row to several members of a dimension, with weights; in a Data Vault, a table that pre-joins hubs and links for faster queries. | 4.1.2, 4.3.4 |
 | Broadcast join | A join that copies a small table to every worker instead of shuffling both sides. | 7.3.3 |
 | Business key | The identifier of an entity as the business knows it. | 4.3.3 |
 | Catalog (table) | The service that records where each table's current metadata is and who may use it. | 10.5.1 |

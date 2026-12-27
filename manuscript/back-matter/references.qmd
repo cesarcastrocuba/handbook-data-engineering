@@ -139,6 +139,7 @@ Sources are grouped by the parts of the handbook. They are the works recommended
 - Databricks. *Lakeflow Spark Declarative Pipelines*. docs.databricks.com.
 - Databricks. *Unity Catalog*. docs.databricks.com.
 - dbt Labs. *dbt Documentation*. docs.getdbt.com.
+- de Ruiter, J. et al. *Data Pipelines with Apache Airflow*, 2nd ed. Manning. manning.com.
 - Dean, J. and Ghemawat, S. "MapReduce: Simplified Data Processing on Large Clusters". *Proceedings
   of OSDI*, 2004.
 - Debezium project (Commonhaus Foundation). *Debezium Documentation*. debezium.io.
@@ -155,7 +156,6 @@ Sources are grouped by the parts of the handbook. They are the works recommended
 - Google Cloud. *Pub/Sub Documentation*. cloud.google.com.
 - Google Cloud. *Workflows Documentation*. cloud.google.com.
 - Handy, T. "What, Exactly, Is dbt?". dbt Labs blog, 2017.
-- Harenslak, B. and de Ruiter, J. *Data Pipelines with Apache Airflow*. Manning, 2021.
 - Hueske, F. and Kalavri, V. *Stream Processing with Apache Flink*. O'Reilly Media, 2019.
 - Karau, H. and Warren, R. *High Performance Spark*. O'Reilly Media, 2017.
 - Kimball, R. and Caserta, J. *The Data Warehouse ETL Toolkit*. Wiley, 2004.
@@ -211,7 +211,7 @@ Sources are grouped by the parts of the handbook. They are the works recommended
 - Atlan. *Documentation*. docs.atlan.com.
 - AtScale. *Documentation*. documentation.atscale.com.
 - Bigeye. *Documentation*. docs.bigeye.com.
-- Bitol project. *Open Data Contract Standard*, version 3. Linux Foundation AI & Data.
+- Bitol project. *Open Data Contract Standard*, version 3.1. Linux Foundation AI & Data, 2025.
 - Breck, E. et al. "Data Validation for Machine Learning". *Proceedings of SysML*, 2019.
 - Cagan, M. *Inspired: How to Create Tech Products Customers Love*, 2nd ed. Wiley, 2017.
 - ClickHouse. *ClickHouse Documentation*. clickhouse.com.
@@ -502,8 +502,8 @@ These works are listed in Appendix G and complete the sources of the chapters.
 - Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union
   (NIS2 Directive). 2022.
 - ISO 8000. *Data quality*, several parts.
-- ISO 8601-1:2019. *Date and time — Representations for information interchange — Part 1: Basic
-  rules*.
+- ISO 8601-1:2019 and Amd 1:2022. *Date and time — Representations for information interchange —
+  Part 1: Basic rules*.
 - ISO/IEC 25012:2008. *Software engineering — Software product Quality Requirements and Evaluation
   (SQuaRE) — Data quality model*.
 - ISO/IEC 27001:2022. *Information security, cybersecurity and privacy protection — Information
