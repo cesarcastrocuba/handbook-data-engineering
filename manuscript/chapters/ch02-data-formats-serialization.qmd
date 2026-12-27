@@ -691,7 +691,7 @@ followed later, as Chapter 10 describes.
 | Daily files in the table | 220 | 4 |
 | Storage cost of the table per year | ~4,100 EUR | ~400 EUR |
 
-![Figure 2.6 — From till files to compact columnar history, and the decimal that slipped](../../assets/diagrams/rendered/ch02-retailer-sales.png){#fig-2-6 width="100%"}
+![Figure 2.6 — Till files to sorted columnar history, the rounding path that lost 1,184 euros and the test that caught it](../../assets/diagrams/rendered/ch02-retailer-sales.png){#fig-2-6 width="100%"}
 
 **Costs and measures.** The work took 13 engineer-days. Rewriting seven years of history took 31
 hours of cluster time. The parser for the till files received 42 tests for dialect cases, including

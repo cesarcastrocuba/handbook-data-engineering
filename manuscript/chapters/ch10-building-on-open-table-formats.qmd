@@ -749,7 +749,7 @@ table.
 | Typical store-month query | 40 s | 22 s, with clustering |
 | Engines reading the table | 4 | 4, through one catalog |
 
-![Figure 10.6 — Sales history moved to an open table, and the cleanup that deleted a write in progress](../../assets/diagrams/rendered/ch10-retailer-open-tables.png){#fig-10-6 width="100%"}
+![Figure 10.6 — Sales history moved into an open table, and orphan removal that deleted a running backfill's files](../../assets/diagrams/rendered/ch10-retailer-open-tables.png){#fig-10-6 width="100%"}
 
 **Costs and measures.** The migration took about 30 engineer-days and about 9 hours of cluster time
 in total. Maintenance policies were set for the table: compaction after each nightly load, snapshot

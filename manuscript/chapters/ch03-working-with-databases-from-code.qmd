@@ -688,7 +688,7 @@ peak season, eight weeks away.
 | 4 Switch readers | Each reader moves to new columns | 3 weeks |
 | 5 Contract | Stop writing and drop the old column in one release, once the four listed readers had moved | 1 day |
 
-![Figure 3.6 — Five releases of the address change, and the reader that was missed](../../assets/diagrams/rendered/ch03-retailer-migration.png){#fig-3-6 width="100%"}
+![Figure 3.6 — Five releases of the address change, the reader no list contained and the check added before writes stop](../../assets/diagrams/rendered/ch03-retailer-migration.png){#fig-3-6 width="100%"}
 
 **Costs and measures.** The change took about 34 engineer-days across three teams. The backfill
 parsed 61 million addresses. About 1.4 % could not be parsed automatically and were left in a review

@@ -731,7 +731,7 @@ version, with keyed state, followed six weeks later.
 | Peak stock movements per second (sales, receipts, transfers, counts) | n/a | ~3,000 |
 | Product-location pairs kept in state | n/a | ~19 million |
 
-![Figure 8.6 — Live stock from store movements, and the quiet store whose sales were dropped](../../assets/diagrams/rendered/ch08-retailer-stock.png){#fig-8-6 width="100%"}
+![Figure 8.6 — Live store stock as keyed state, and the late sales that version one dropped](../../assets/diagrams/rendered/ch08-retailer-stock.png){#fig-8-6 width="100%"}
 
 **Costs and measures.** The stream pipeline took about 140 engineer-days in total, including the
 redesign. It runs on the shared stream engine with about 60 gigabytes of state. A nightly
@@ -752,12 +752,12 @@ counter existed in the job's metrics, but nobody had set an alert on it.
 
 The team recognized that stock is not an aggregate over time windows. It is a state that every
 movement changes, however late the movement arrives. The second version keeps a stock value per
-product and store and applies every event, with no dropping. Movements are deltas, applied in any
-order. Stock counts are absolute and carry their event time. A late delta older than the last
-applied count is already in that count, so it is logged and skipped; all others are applied. An
-alert fires when any store's heartbeat is more than five minutes old during opening hours. The shop
-uses the same threshold, and the alert would have caught the outage. The nightly reconciliation
-against store counts now runs per store, and differences above 2 % open a ticket.
+product and store and applies movements regardless of lateness, with no windows. Movements are
+deltas, applied in any order. Stock counts are absolute and carry their event time. A late delta
+older than the last applied count is already in that count, so it is logged and skipped; all others
+are applied. An alert fires when any store's heartbeat is more than five minutes old during opening
+hours. The shop uses the same threshold, and the alert would have caught the outage. The nightly
+reconciliation against store counts now runs per store, and differences above 2 % open a ticket.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Stream Processing"}
 - [ ] Streams carry event time, a unique identifier and a schema from a registry.

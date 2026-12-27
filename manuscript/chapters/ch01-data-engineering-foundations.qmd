@@ -696,7 +696,7 @@ catalog. Domain engineers built pipelines on them. Each critical data set got an
 | Pipelines with tests in continuous integration | 18 % | 71 % |
 | Incidents per month affecting reports | 9 | 4 |
 
-![Figure 1.6 — The retailer's data organization after the change, and the gap that remained](../../assets/diagrams/rendered/ch01-retailer-team.png){#fig-1-6 width="100%"}
+![Figure 1.6 — Platform products for domains, and the shared library that nobody owned](../../assets/diagrams/rendered/ch01-retailer-team.png){#fig-1-6 width="100%"}
 
 **Costs and measures.** The change took nine months. Two engineers moved from domains into the
 platform team, and three new ones were hired, which brought it to its present 14. The old ingestion

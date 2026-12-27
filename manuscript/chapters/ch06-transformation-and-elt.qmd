@@ -737,7 +737,7 @@ generated from code.
 | Tests | None | 210 |
 | People able to change it | 2 | 9 |
 
-![Figure 6.6 — The rebuilt margin model, and the cost corrections that arrived after the lookback](../../assets/diagrams/rendered/ch06-retailer-margin.png){#fig-6-6 width="100%"}
+![Figure 6.6 — 140 scripts became 46 layered models, and supplier cost corrections arrived after the three-day lookback](../../assets/diagrams/rendered/ch06-retailer-margin.png){#fig-6-6 width="100%"}
 
 **Costs and measures.** The rebuild took about 95 engineer-days, including six weeks of parallel
 running. Comparison showed differences above 0.1 % in four categories. Three came from known defects

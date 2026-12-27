@@ -697,7 +697,7 @@ consumers were retired, as Chapter 1 described. The rest became 64 graphs with d
 | Manual reruns per month | ~40 | ~5 |
 | Time to rerun a past day | Hours, by hand | One command |
 
-![Figure 9.6 — The night batch as data-dependency graphs, and the backfill that reached the warehouse](../../assets/diagrams/rendered/ch09-retailer-night.png){#fig-9-6 width="100%"}
+![Figure 9.6 — 410 clock-chained jobs became 64 data-dependency graphs, and a backfill without a pool reached the warehouse](../../assets/diagrams/rendered/ch09-retailer-night.png){#fig-9-6 width="100%"}
 
 **Costs and measures.** The migration took about 300 engineer-days over ten months. Graphs moved
 domain by domain, each with two weeks of parallel running and output comparison. The old scheduler

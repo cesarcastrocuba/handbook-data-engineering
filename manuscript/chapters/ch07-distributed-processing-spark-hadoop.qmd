@@ -758,7 +758,7 @@ so each receipt stayed whole in one partition.
 | Broadcast the small product filter table | 1 h 30 min to 1 h 10 min |
 | Enable adaptive execution, remove copied settings | 1 h 10 min to 50 min |
 
-![Figure 7.6 — The basket job before and after, and the forgotten setting that brought it back](../../assets/diagrams/rendered/ch07-retailer-nine-hours.png){#fig-7-6 width="100%"}
+![Figure 7.6 — The basket job's one huge task, the four changes that took it to 50 minutes and the reset that brought it back](../../assets/diagrams/rendered/ch07-retailer-nine-hours.png){#fig-7-6 width="100%"}
 
 **Costs and measures.** The diagnosis and changes took about eight engineer-days. Runtime fell from
 about nine hours to 50 minutes on a cluster of 20 machines. Annual compute cost for the job fell to

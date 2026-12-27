@@ -748,7 +748,7 @@ metadata and monitoring.
 | Interfaces and software-as-a-service | 48 | Connectors with overlap windows | 1 hour |
 | Event streams | 17 | Stream sinks with deduplication | 5 minutes |
 
-![Figure 5.6 — The retailer's ingestion after the move, and the consent changes that fell through a window](../../assets/diagrams/rendered/ch05-retailer-ingestion.png){#fig-5-6 width="100%"}
+![Figure 5.6 — About 200 sources in one landing structure, and the watermark that skipped late-indexed consent changes](../../assets/diagrams/rendered/ch05-retailer-ingestion.png){#fig-5-6 width="100%"}
 
 **Costs and measures.** The move took about 520 engineer-days. Managed connector costs rose by about
 90,000 euros a year. Retiring the four frameworks and their servers saved about 160,000 euros a

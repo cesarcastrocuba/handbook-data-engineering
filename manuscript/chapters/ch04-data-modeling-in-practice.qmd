@@ -767,7 +767,7 @@ derived from it.
 | Customer | Loyalty members only, pseudonymized key | ~4.6 million |
 | Promotion | Type 1 | ~38,000 |
 
-![Figure 4.6 — The retailer's sales star, and the planning tool that kept old keys](../../assets/diagrams/rendered/ch04-retailer-star.png){#fig-4-6 width="100%"}
+![Figure 4.6 — The sales star and its key choice, and the planning tool that stored keys a rebuild changed](../../assets/diagrams/rendered/ch04-retailer-star.png){#fig-4-6 width="100%"}
 
 **Costs and measures.** The model took 11 weeks with four engineers. Finance reconciled annual sales
 per country to within 0.01 % of the general ledger. The three old sales tables were retired over the
