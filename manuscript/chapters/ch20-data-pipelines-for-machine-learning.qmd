@@ -755,7 +755,7 @@ definition.
 | Features defined in two places | unknown | 6 | 0 |
 | Waste in fresh produce (index) | n/a | 100 | 91 |
 
-![Figure 20.6 — The skewed feature and its fix](../../assets/diagrams/rendered/ch20-retailer-forecast.png){#fig-20-6 width="100%"}
+![Figure 20.6 — The skewed feature: two definitions of last week's sales, the fix in the feature store, and the change in the world that no skew check sees](../../assets/diagrams/rendered/ch20-retailer-forecast.png){#fig-20-6 width="100%"}
 
 **Costs and measures.** Logging and comparison took two weeks for one data engineer. Moving all six
 double-defined features into the feature store took another six weeks. Skew monitoring became a

@@ -441,7 +441,7 @@ Decide what wakes the on-call engineer.
 Pipelines will fail. What matters is how quickly the right people know, how calmly they act and what
 the team learns.
 
-![Figure 19.4 — The data incident lifecycle](../../assets/diagrams/rendered/ch19-incident.png){#fig-19-4 width="100%"}
+![Figure 19.4 — The data incident lifecycle: severity decides who acts and when, mitigation comes before the fix, and every review feeds a new check](../../assets/diagrams/rendered/ch19-incident.png){#fig-19-4 width="100%"}
 
 ### 19.4.1 What Makes a Data Incident
 
@@ -724,7 +724,7 @@ to symptom-based alerts. Cost estimates were added to pull requests in the secon
 | Failures found by consumers | most | ~1 in 5 |
 | Platform compute cost | baseline | ~22 % lower |
 
-![Figure 19.6 — The delivery pipeline after the change](../../assets/diagrams/rendered/ch19-retailer-dataops.png){#fig-19-6 width="100%"}
+![Figure 19.6 — The delivery pipeline after the change: automated gates, where a person still approves, and the macro change the branch build missed](../../assets/diagrams/rendered/ch19-retailer-dataops.png){#fig-19-6 width="100%"}
 
 **Costs and measures.** The change took about five months for three platform engineers. Branch
 builds added compute cost of roughly 4,000 euros a month. Cost reductions from tags and guardrails,

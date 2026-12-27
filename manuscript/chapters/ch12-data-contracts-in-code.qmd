@@ -719,7 +719,7 @@ rejected incompatible schemas on the producer side.
 | Mean time to answer "who uses this field" | days | minutes |
 | Incidents in sales-based reports | 7 | 2 |
 
-![Figure 12.6 — The store sales contract and its checks](../../assets/diagrams/rendered/ch12-retailer-contract.png){#fig-12-6 width="100%"}
+![Figure 12.6 — The store sales contract: the checks in the producer build, the versioned path for breaking changes, and the semantic change that passed them](../../assets/diagrams/rendered/ch12-retailer-contract.png){#fig-12-6 width="100%"}
 
 **Costs and measures.** Writing the contract took four weeks of the point-of-sale lead and a data
 engineer. Consumer declarations took about a day per consumer. Each versioned change cost the

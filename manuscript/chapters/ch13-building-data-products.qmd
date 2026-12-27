@@ -659,7 +659,7 @@ buffer set per category.
 | Web shop orders cancelled for missing stock | ~2 % | ~1.3 % |
 | Consumers on the product | 0 | 6 |
 
-![Figure 13.6 — The available-stock product with its ports and consumers](../../assets/diagrams/rendered/ch13-retailer-stock.png){#fig-13-6 width="100%"}
+![Figure 13.6 — The available-stock product: one definition, three ports for six consumers, its promises, and the uncontracted input that failed](../../assets/diagrams/rendered/ch13-retailer-stock.png){#fig-13-6 width="100%"}
 
 **Costs and measures.** The product took five months with four engineers from Supply Chain and help
 from the platform team. Running costs were about 26,000 euros a month, mostly for stream processing

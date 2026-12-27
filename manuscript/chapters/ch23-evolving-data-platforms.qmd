@@ -732,7 +732,7 @@ month-end closings.
 | Duration | 16 months |
 | License and server savings | ~380 k EUR/yr license, plus servers |
 
-![Figure 23.6 — The retirement of the old ETL tool in numbers](../../assets/diagrams/rendered/ch23-retailer-etl.png){#fig-23-6 width="100%"}
+![Figure 23.6 — Retiring the old ETL tool: three routes for 1,150 jobs, the gates before switch-off, and the yearly job the usage window missed](../../assets/diagrams/rendered/ch23-retailer-etl.png){#fig-23-6 width="100%"}
 
 **Costs and measures.** The project used four engineers full time and the two specialists part time.
 Agent usage cost about 9,000 euros over the project. Parallel running added about 25,000 euros of

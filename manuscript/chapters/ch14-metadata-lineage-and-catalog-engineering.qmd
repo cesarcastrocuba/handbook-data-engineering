@@ -763,7 +763,7 @@ the full date, with access limited to their service identities.
 | Time to produce the list | 1 hour | 3 days (first time), 5 minutes after |
 | Assets changed | n/a | 54 |
 
-![Figure 14.6 — Where the date of birth flowed, found by column lineage](../../assets/diagrams/rendered/ch14-retailer-birthdate.png){#fig-14-6 width="100%"}
+![Figure 14.6 — Where the date of birth flowed: what table and column lineage found, what each group became, and the gap outside the graph](../../assets/diagrams/rendered/ch14-retailer-birthdate.png){#fig-14-6 width="100%"}
 
 **Costs and measures.** Enabling column lineage took three weeks for two engineers, mostly to
 install listeners and fix naming mismatches. The changes to the 54 assets took two months across six

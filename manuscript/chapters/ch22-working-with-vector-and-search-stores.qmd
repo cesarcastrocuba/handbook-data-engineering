@@ -719,7 +719,7 @@ index was kept for two weeks.
 | Downtime | n/a | 0 |
 | Rollback used | n/a | No |
 
-![Figure 22.6 — The blue-green change of embedding model](../../assets/diagrams/rendered/ch22-retailer-reindex.png){#fig-22-6 width="100%"}
+![Figure 22.6 — Changing the embedding model: test, build beside the live index, switch the alias, and the query instance that kept the old model](../../assets/diagrams/rendered/ch22-retailer-reindex.png){#fig-22-6 width="100%"}
 
 **Costs and measures.** The evaluation of candidates took a week of one engineer and two days of
 expert review. Re-embedding cost about 1,200 euros. Running both indexes for two weeks and two days

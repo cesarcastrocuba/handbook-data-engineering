@@ -744,7 +744,7 @@ managers used the same metrics through a metric tool.
 | Share of report views on governed metrics | 0 | 72 % |
 | Monthly reconciliation with ledger | none | within 0.05 % |
 
-![Figure 15.6 — Net sales defined once and served to every tool](../../assets/diagrams/rendered/ch15-retailer-metrics.png){#fig-15-6 width="100%"}
+![Figure 15.6 — Net sales defined once by finance, checked against the ledger, served to every tool, and the dashboard formula that went around the layer](../../assets/diagrams/rendered/ch15-retailer-metrics.png){#fig-15-6 width="100%"}
 
 **Costs and measures.** The project took four months with two analytics engineers and a finance
 analyst. The hardest part was agreement, not code: three workshops settled the definitions.

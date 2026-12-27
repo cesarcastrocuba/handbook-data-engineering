@@ -762,7 +762,7 @@ index with the sources. Lineage events recorded every run.
 | Unauthorized passages in role tests | 0 (after fix) |
 | Recall at 10 on 120 pre-launch questions | 0.84 at launch |
 
-![Figure 21.6 — The incremental ingestion pipeline for the procedures index](../../assets/diagrams/rendered/ch21-retailer-procedures.png){#fig-21-6 width="100%"}
+![Figure 21.6 — The procedures ingestion: from change feeds to a permission-aware index within 15 minutes, and the archive move that kept a withdrawn procedure live](../../assets/diagrams/rendered/ch21-retailer-procedures.png){#fig-21-6 width="100%"}
 
 **Costs and measures.** Building the pipeline took ten weeks for two data engineers and a search
 specialist. Running costs were about 3,500 euros a month: extraction compute, embeddings for changed

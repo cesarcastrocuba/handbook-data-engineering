@@ -448,7 +448,7 @@ Decide how to recover from a bad write.
 A drill is a planned restore under realistic conditions, measured against its objectives. It is the
 only proof that recovery works.
 
-![Figure 18.4 — A restore drill cycle: plan, restore, verify, measure, improve](../../assets/diagrams/rendered/ch18-drill.png){#fig-18-4 width="100%"}
+![Figure 18.4 — A restore drill: objectives from governance, a timed restore in isolation, verification beyond counts, and findings that the next drill re-tests](../../assets/diagrams/rendered/ch18-drill.png){#fig-18-4 width="100%"}
 
 ### 18.4.1 Why Drills
 
@@ -750,7 +750,7 @@ drill.
 | Recomputation time for the two missing tables | n/a | ~9 h (estimated) |
 | Reconciliation orders vs payments | exact | exact after 40 min of matching |
 
-![Figure 18.6 — The drill: what restored in time and what did not](../../assets/diagrams/rendered/ch18-retailer-drill.png){#fig-18-6 width="100%"}
+![Figure 18.6 — The quarterly drill: two restore paths measured against their objectives, the gap found, and the check that now blocks it](../../assets/diagrams/rendered/ch18-retailer-drill.png){#fig-18-6 width="100%"}
 
 **Costs and measures.** The drill took a day for six people from the data team, the order system
 team and security. Restore compute and storage in the isolated environment cost about 2,000 euros.

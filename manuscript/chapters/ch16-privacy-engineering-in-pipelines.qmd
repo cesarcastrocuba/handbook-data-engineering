@@ -776,7 +776,7 @@ Evidence was stored per request, with a hashed identifier.
 | Requests near the deadline | ~6 a year | 0 |
 | Manual tickets per request | ~12 | 1, for a legacy system |
 
-![Figure 16.6 — The deletion orchestrator and the places it reaches](../../assets/diagrams/rendered/ch16-retailer-erase.png){#fig-16-6 width="100%"}
+![Figure 16.6 — The erasure orchestrator: from a verified request to evidence, the places it reaches, and the restore that brought 43 customers back](../../assets/diagrams/rendered/ch16-retailer-erase.png){#fig-16-6 width="100%"}
 
 **Costs and measures.** Building the orchestrator and the first hooks took four months for three
 engineers. Each new data product got its hook from the product template of Chapter 13. One legacy

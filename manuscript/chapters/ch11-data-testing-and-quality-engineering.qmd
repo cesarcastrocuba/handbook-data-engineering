@@ -704,7 +704,7 @@ calendar and raise the limit for their run.
 | Mean time to detect a price fault | ~2 h | under 15 min |
 | Planned campaigns blocked by mistake | n/a | 2, both missing from the calendar |
 
-![Figure 11.6 — The price pipeline after the change, with a breaker before publication](../../assets/diagrams/rendered/ch11-retailer-prices.png){#fig-11-6 width="100%"}
+![Figure 11.6 — The price pipeline after the change: the checks, the breaker rule, who acts, and the launch fault it had to learn](../../assets/diagrams/rendered/ch11-retailer-prices.png){#fig-11-6 width="100%"}
 
 **Costs and measures.** The work took three weeks of one engineer and a pricing analyst. The
 distribution check adds about 40 seconds to each run. The breaker opened seven times in the first
