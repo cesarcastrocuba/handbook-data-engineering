@@ -104,10 +104,10 @@ avoids both confusion and inconsistent answers.
 
 ### 22.1.5 Index Build and Tuning Parameters
 
-**Definition.** Index build and tuning parameters are settings of approximate nearest neighbour
+**Definition.** Index build and tuning parameters are settings of approximate nearest neighbor
 indexes that trade speed, memory and recall.
 
-**Purpose.** They decide how fast queries are and how often the true nearest neighbours are found.
+**Purpose.** They decide how fast queries are and how often the true nearest neighbors are found.
 
 **What it includes.** Graph-based indexes with parameters for connections per node and search
 breadth. Partition-based indexes with numbers of partitions and partitions searched. Quantization
@@ -221,7 +221,7 @@ documents.
 
 ### 22.2.4 Filters before and after Search
 
-**Definition.** Pre-filtering applies metadata conditions before the nearest neighbour search;
+**Definition.** Pre-filtering applies metadata conditions before the nearest neighbor search;
 post-filtering applies them to its results.
 
 **Purpose.** The choice decides whether filtered queries return enough relevant results and whether
@@ -288,7 +288,7 @@ other step.
 | Vectors in existing databases | MongoDB Atlas Vector Search, Oracle AI Vector Search, pgvector for PostgreSQL | Vectors beside operational data; filters with joins; limits at very large scale |
 | Search engines with vectors | Elasticsearch, OpenSearch, Vespa | Keyword and vector search in one engine; hybrid queries native |
 | Dedicated vector databases | Chroma, LanceDB, Milvus, Pinecone, Qdrant, Weaviate | Built for vectors at scale; filtering and hybrid support vary |
-| Search services of cloud platforms | Amazon S3 Vectors, Azure AI Search, Vector Search in Gemini Enterprise Agent Platform (Google Cloud) | Managed, close to that cloud's storage and models |
+| Managed vector storage and search services | Amazon S3 Vectors, Azure AI Search, Vector Search in Gemini Enterprise Agent Platform (Google Cloud) | Managed, close to that cloud's storage and models |
 | Rerankers | BGE reranker, Cohere Rerank, Voyage AI (MongoDB) rerankers | Service or open weights; added latency per query |
 
 Examples, not recommendations; names and offers change, so check the provider's current
@@ -403,7 +403,7 @@ the current one on the company's own data.
 
 **What it includes.** Public benchmarks as a first filter. Evaluation on the company's test set, as
 the next section describes. Comparison of recall, ranking quality and latency. Language coverage for
-all countries served. Cost per query and per re-embedding. Data location and licence terms. A
+all countries served. Cost per query and per re-embedding. Data location and license terms. A
 decision recorded with the results.
 
 **Why it is needed.** A model at the top of a public leaderboard may do worse on retail procedures
@@ -768,7 +768,7 @@ together.
 ### 22.7.2 Review Questions
 
 1. Why should writes to a vector store be upserts by stable identifier (Section 22.1)?
-2. Why must permission filters be applied before or inside the nearest neighbour search (Section
+2. Why must permission filters be applied before or inside the nearest neighbor search (Section
    22.2)?
 3. What do dual writes add to a blue-green re-indexing (Section 22.3)?
 4. Why report retrieval metrics by segment and not only overall (Section 22.4)?

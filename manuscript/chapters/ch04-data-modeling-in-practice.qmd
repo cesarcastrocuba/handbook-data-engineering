@@ -168,7 +168,7 @@ Decide how surrogate keys are generated.
 
 | Option | Choose when | Consequences |
 | :--- | :--- | :--- |
-| Hash of natural key and source | Rebuilds, parallel loads, several sources | Stable across runs; longer keys, collision check |
+| Hash of natural key, source and, for versioned rows, valid-from | Rebuilds, parallel loads, several sources | Stable across runs; longer keys, collision check |
 | Sequence assigned at load | Single loader, rare rebuilds | Compact; keys change on reload |
 | Natural key from the source | One stable source, no history | Simple; breaks on collisions and source changes |
 :::
@@ -431,7 +431,7 @@ rebuild their marts whenever a source changes.
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source packages for transformation frameworks | AutomateDV, datavault4dbt | Macros that generate hubs, links and satellites inside a dbt project |
-| Commercial automation tools | VaultSpeed, WhereScape | Generate models and loads from source metadata; licences and their own designers |
+| Commercial automation tools | VaultSpeed, WhereScape | Generate models and loads from source metadata; licenses and their own designers |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.

@@ -17,7 +17,7 @@ stores. It sells through a web shop, a mobile app and a marketplace, in nine cou
 members.
 
 **The data estate.** The retailer stores about 2.1 petabytes. The lakehouse holds 0.9 petabytes in
-about 2,400 tables. About 310 database instances run on several engines. About 200 sources feed the
+about 2,400 tables. About 310 database instances run on nine engines. About 200 sources feed the
 platform, and about 900 pipelines are scheduled. Four data domains match the business domains; three
 of them appear most in the cases. A data governance office under a chief data officer sets policy.
 
@@ -168,7 +168,10 @@ document.
 
 | Fact | Value | Chapter |
 | :--- | :--- | :--- |
-| Stores | About 180 own, 40 acquired, 62 franchise | 4 |
+| Stores | About 180 own, 40 acquired, 62 franchise, in nine countries | 4 |
+| Customers | About 7.2 million accounts; about 4.6 million loyalty members | 4, 5 |
+| Data function | Governance office of 5; platform team of 14; about 30 domain data engineers | 1 |
+| Platform budget | About 4.2 million euros a year | 1 |
 | Data stored | About 2.1 petabytes; lakehouse 0.9 petabytes in about 2,400 tables | 1, 10, 17 |
 | Database instances | About 310 | 18 |
 | Sources | About 200: 64 databases, 71 file feeds, 48 interfaces, 17 streams | 5 |
@@ -181,13 +184,13 @@ document.
 | Hadoop retirement | 312 jobs: 121 without consumer, 140 to SQL, 51 to Spark | 7 |
 | Stream state | About 60 gigabytes; picking failures from 4 % to 0.7 % | 8 |
 | Orchestration | 64 graphs, 1,180 dependencies; reports by 06:00 from 85 % to 98 % | 9 |
-| Available stock | About 19 million pairs; freshness 41 seconds at the 95th percentile | 13 |
+| Available stock | About 19 million pairs; target freshness 60 seconds, measured 41 seconds at the 95th percentile | 13 |
 | Erasure requests | About 1,100 a year; 23 data sets; 19 days to four | 16 |
 | Restore drill | Order database restored in 3 hours 10 minutes | 18 |
 | Releases | Weekly to daily; change failures from 18 % to 6 % | 19 |
 | Fresh-food forecast | About 6,000 variants in about 220 stores | 20 |
 | Procedures index | About 38,000 documents, 410,000 passages, 15-minute freshness | 21, 22 |
-| Old ETL tool | About 1,150 jobs; licence about 380,000 euros a year | 23 |
+| Old ETL tool | About 1,150 jobs; license about 380,000 euros a year | 23 |
 
 : Canonical facts of the reference scenario
 

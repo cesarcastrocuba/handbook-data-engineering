@@ -144,7 +144,7 @@ data to back up closes that gap.
 | :--- | :--- | :--- |
 | Native and open-source database tools | Barman, pgBackRest, Percona XtraBackup, RMAN (Oracle) | Engine-specific, fine control of logs and restores; operation is yours |
 | Backup services of cloud providers | AWS Backup, Azure Backup, Google Cloud Backup and DR | Policies across services in that cloud; immutability options; limited beyond it |
-| Enterprise backup platforms | Cohesity, Commvault, Rubrik, Veeam | Many sources and clouds, immutable copies, ransomware features; licence and agents |
+| Enterprise backup platforms | Cohesity, Commvault, Rubrik, Veeam | Many sources and clouds, immutable copies, ransomware features; license and agents |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -175,9 +175,9 @@ Decide how a database is backed up.
 
 | Option | Choose when | Consequences |
 | :--- | :--- | :--- |
-| Managed service backups with cross-region copies | Cloud databases, standard needs | Little effort; check retention and deletion behaviour |
+| Managed service backups with cross-region copies | Cloud databases, standard needs | Little effort; check retention and deletion behavior |
 | Native tools with logs and vault copies | Self-managed or very large databases | Full control; team operates the tools |
-| Enterprise backup platform | Many engines and clouds, central team | One policy everywhere; licences and agents |
+| Enterprise backup platform | Many engines and clouds, central team | One policy everywhere; licenses and agents |
 :::
 
 ## 18.2 Backing Up Lakes and Object Stores {#sec-backing-up-lakes}

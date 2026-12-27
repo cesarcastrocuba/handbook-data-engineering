@@ -279,7 +279,7 @@ checks:
     severity: block
   - unique: [store_id, sale_date, product_id]
     severity: block
-  - freshness: {column: loaded_at, max_age: "PT8H"}
+  - freshness: {column: loaded_at, deadline: "08:00", timezone: store_local}
     severity: block
   - accepted_range: {column: net_amount, min: -50000, max: 500000}
     severity: warn
@@ -680,8 +680,8 @@ not null, positive, below 50,000 euros. It had no volume or distribution check. 
 morning, a supplier change in one country left two promotion rows for each affected product. The
 join doubled the rows, and a later aggregation summed them. About 11,800 sellable variants showed
 double prices for 2 hours 40 minutes. Every value check passed. A customer service agent noticed
-after three complaints. By then, 214 orders had been placed. The retailer honoured the shown price
-or cancelled with a voucher, at a cost of about 31,000 euros.
+after three complaints. By then, 214 orders had been placed. The retailer honored the shown price or
+cancelled with a voucher, at a cost of about 31,000 euros.
 
 **Alternatives considered.** The review discussed three responses.
 

@@ -185,8 +185,9 @@ consuming teams added automatically when the file changes. Generated documentati
 Open standards define the file layout, so that tools can read contracts from different teams.
 
 ```yaml
-# contracts/store_sales.yaml, in the style of the Open Data Contract Standard v3
-apiVersion: v3.0.2
+# contracts/store_sales.yaml, simplified in the style of the Open Data Contract
+# Standard v3; validate real files against the current schema (v3.1 since late 2025)
+apiVersion: v3.1.0
 kind: DataContract
 id: sales.store_sales
 name: Store sales events
@@ -212,7 +213,8 @@ schema:
         logicalType: timestamp
         required: true
     quality:
-      - rule: duplicateCount
+      - description: No duplicate sales
+        metric: duplicateValues
         mustBe: 0
 slaProperties:
   - property: latency
@@ -469,7 +471,7 @@ a contract.
 
 **Purpose.** They keep consumers within what the producer promised.
 
-**What it includes.** Use only fields and behaviours that the contract states. Declare dependencies,
+**What it includes.** Use only fields and behaviors that the contract states. Declare dependencies,
 through registration or lineage. Raise needs as change requests, not as private workarounds. Migrate
 within notice periods. Report suspected breaches with evidence. Do not depend on order of rows,
 internal columns or undocumented timing.
@@ -720,7 +722,8 @@ rejected incompatible schemas on the producer side.
 **Costs and measures.** Writing the contract took four weeks of the point-of-sale lead and a data
 engineer. Consumer declarations took about a day per consumer. Each versioned change cost the
 overlap: double storage and processing for the sales topic during 90 days, about 2,000 euros each
-time. The two versioned changes added self-checkout fields and a new tax structure for one country.
+time. The three versioned changes restructured the tender field for self-checkout, introduced a new
+tax structure for one country and corrected the rounding of discounts.
 
 **Failure scenario.** In the eleventh month, a point-of-sale release changed the rounding of
 discounts from line level to basket level. Every field kept its name and type. The registry accepted

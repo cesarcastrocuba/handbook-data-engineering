@@ -44,7 +44,7 @@ cheap.
 **What it includes.** Comma-separated files, JSON Lines, Avro container files and the pages of most
 operational databases. Appending a record is one write. Fetching a customer by key reads one place.
 The cost appears in analysis. A query that sums one amount column over a billion rows must still
-read every other column of every row. Row layouts also compress less well, because neighbouring
+read every other column of every row. Row layouts also compress less well, because neighboring
 values have different types and meanings. A string sits next to a date, which sits next to a number.
 
 **Why it is needed.** Operational systems need row layouts, and so do messages that carry one event
@@ -302,7 +302,8 @@ languages.
 classes that read and write them. Each field on the wire carries its number and wire type, not its
 name. Unknown fields are kept and passed on. Evolution rules are strict and simple: never reuse a
 field number, never change a field's type, and add new fields with new numbers. Reserved numbers
-prevent accidental reuse.
+prevent accidental reuse. Schema files declare proto2, proto3 or, since 2024, an edition such as
+2023, which sets behavior through features.
 
 **Why it is needed.** Protocol Buffers suit systems that share code and generate types, such as
 services that call each other. For analytics, the reliance on compiled schemas means a data platform
@@ -755,7 +756,7 @@ with three decimals.
 - Apache Software Foundation. *Apache ORC Specification*. orc.apache.org.
 - Apache Software Foundation. *Apache Avro Specification*. avro.apache.org.
 - Apache Software Foundation. *Apache Arrow Columnar Format*. arrow.apache.org.
-- Google. *Protocol Buffers Documentation: Language Guide (proto 3)*. protobuf.dev.
+- Google. *Protocol Buffers Documentation: Language Guide (editions)*. protobuf.dev.
 - Melnik, S. et al. "Dremel: Interactive Analysis of Web-Scale Datasets". *Proceedings of the VLDB
   Endowment* 3(1), 2010.
 - Abadi, D. et al. "The Design and Implementation of Modern Column-Oriented Database Systems".

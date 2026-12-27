@@ -268,7 +268,7 @@ conventions for fifty models with online serving is a burden. Choosing by need a
 customers, used as model inputs.
 
 **Purpose.** They give models dense information about entities learned from text, images or
-behaviour.
+behavior.
 
 **What it includes.** Embeddings computed by models from product descriptions, images or purchase
 sequences. Stored with the model version that produced them. Recomputed when the model changes, as
@@ -284,7 +284,7 @@ existing one. It is a feature like any other, with the extra need to track which
 | :--- | :--- | :--- |
 | Open-source feature stores | Feast, Hopsworks | Registry, offline and online stores, run in house or managed by a vendor |
 | Feature stores of data and cloud platforms | Amazon SageMaker Feature Store, Databricks Feature Store, Feature Store on Gemini Enterprise Agent Platform (Google Cloud) | Integrated with that platform's training and serving; less portable |
-| Commercial feature platforms | Tecton (Databricks) | Streaming and real-time features managed; licence and platform dependency |
+| Commercial feature platforms | Tecton (Databricks) | Streaming and real-time features managed; license and platform dependency |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -337,7 +337,7 @@ evaluated on, in a form that can be retrieved later.
 models trained on different data. Evidence for regulators and auditors about the data behind a
 decision, as the *Enterprise AI Governance Handbook* requires for high-risk systems. Deletion
 requests that must know which models used a person's data. Debugging of a model that changed
-behaviour after retraining.
+behavior after retraining.
 
 **Why it is needed.** "Which data was this model trained on?" is a question asked months later.
 Without versions, the answer is a guess. With versions, it is a lookup.

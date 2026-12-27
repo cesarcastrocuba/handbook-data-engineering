@@ -101,7 +101,7 @@ elements of both.
 
 **Why it is needed.** Consumers care about data, not jobs. "Is the margin table current?" is easier
 to answer when the orchestrator thinks in tables. Teams choosing a tool should know which model it
-favours.
+favors.
 
 ### 9.1.5 Parameters and Templating
 
@@ -154,10 +154,10 @@ produces. A short description and an owner on each graph.
 single owner. Many small graphs that depend on data can be owned, changed and rerun separately.
 
 **Example.** The retailer's first orchestrated graph for sales had 180 tasks, one per country and
-step. A failure in one store's task blocked the whole graph's downstream steps. The team
-restructured it into one task per step that processed all stores, with store-level failures written
-to quarantine. The graph shrank to 12 tasks, and a single store's bad file no longer delayed the
-country.
+step. A failure in one country's task, often caused by a single store, blocked the whole graph's
+downstream steps. The team restructured it into one task per step that processed all stores, with
+store-level failures written to quarantine. The graph shrank to 12 tasks, and a single store's bad
+file no longer delayed the country.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Computing "yesterday" inside the code. A job that asks the clock for yesterday cannot be rerun for
@@ -248,7 +248,7 @@ workflows. Durable execution handles them without a tangle of state tables.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source data orchestrators | Apache Airflow, Dagster, Prefect | Graphs in Python; Dagster centers on assets; run in house or as a service |
+| Open-source data orchestrators | Apache Airflow, Dagster, Prefect | Graphs in Python; Dagster centers on assets, and Airflow 3 added assets and versioned graphs; run in house or as a service |
 | Managed orchestration services | Amazon Managed Workflows for Apache Airflow, Astronomer, Dagster+, Google Cloud Composer, Prefect Cloud | Operated by a provider; upgrades and scaling handled |
 | Cloud workflow and integration services | AWS Step Functions, Azure Data Factory, Google Cloud Workflows | State machines or visual pipelines native to one cloud |
 | Container workflows and durable execution | Argo Workflows, Temporal | Steps as containers on Kubernetes; workflows that resume after failures |
@@ -280,7 +280,7 @@ depend on for years.
 
 **What it includes.** Criteria: model (tasks or assets), language, data intervals and backfills,
 integrations with the team's engines and frameworks, observability, multi-team support, managed
-options, licence and community. A trial with three real pipelines, including a backfill and a
+options, license and community. A trial with three real pipelines, including a backfill and a
 failure, shows more than a feature list.
 
 | Criterion | Question | Warning sign |
@@ -296,7 +296,7 @@ terms. A deliberate choice, tested with real pipelines, saves a painful migratio
 
 **Example.** The retailer ran three schedulers: the old warehouse's, a cron server for Hadoop jobs
 and a cloud integration service bought by the online division. The platform team chose one
-open-source data orchestrator, operated as a managed service. Migration took nine months. The cloud
+open-source data orchestrator, operated as a managed service. Migration took ten months. The cloud
 integration service stayed for two pipelines that only moved files between cloud services.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}

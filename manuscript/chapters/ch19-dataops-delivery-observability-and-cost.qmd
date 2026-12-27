@@ -232,7 +232,7 @@ real shapes. Matching data to test kind gives realism where it matters and safet
 **Definition.** Parity of configuration is the similarity of settings, versions and infrastructure
 between staging and production.
 
-**Purpose.** It ensures that tests in staging predict behaviour in production.
+**Purpose.** It ensures that tests in staging predict behavior in production.
 
 **What it includes.** Same engine versions and library versions. Same infrastructure modules with
 different sizes. Same orchestrator configuration and schedules. Differences documented and kept

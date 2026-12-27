@@ -20,7 +20,7 @@ with the retailer's effort to erase a customer everywhere.
 - You do not know which tables in the platform hold personal data.
 - Developers test pipelines on copies of production customer data.
 - Deletion requests take weeks and nobody can prove they reached every copy.
-- Analysts need customer behaviour without seeing who the customers are.
+- Analysts need customer behavior without seeing who the customers are.
 - A new rule from governance must be applied to hundreds of pipelines at once.
 :::
 
@@ -45,7 +45,7 @@ person. Data protection law, such as the General Data Protection Regulation, set
 
 **What it includes.** Direct identifiers such as name, e-mail, phone number, customer number and
 payment tokens. Indirect identifiers such as date of birth, postcode, device identifiers and IP
-addresses, which identify people in combination. Behavioural data linked to a person, such as
+addresses, which identify people in combination. Behavioral data linked to a person, such as
 purchases and app events. Special categories such as health data, which have stricter rules. Data
 about employees as well as customers. Pseudonymized data remains personal data for the company that
 can link it back. In 2025, the EU Court of Justice held (case C-413/23 P) that it may not be
@@ -146,7 +146,7 @@ and creates an auditable decision.
 | :--- | :--- | :--- |
 | Open-source detection libraries | Microsoft Presidio, spaCy (named-entity models) | Run in house; rules and models adjustable; operation is yours |
 | Detection services of cloud providers | Amazon Macie, Google Cloud Sensitive Data Protection, Microsoft Purview | Scans storage in that cloud; managed classifiers |
-| Detection in catalogs and governance suites | BigID, Collibra, Informatica | Detection tied to catalog and policy workflows; licence cost |
+| Detection in catalogs and governance suites | BigID, Collibra, Informatica | Detection tied to catalog and policy workflows; license cost |
 
 Examples, not recommendations; names and offers change, so check the provider's current
 documentation.
@@ -352,7 +352,8 @@ alphabet as its input.
 example, every ten-digit number maps to another ten-digit number. A key and an optional tweak, which
 changes the output for the same key, such as one tweak per field. Reversal with the key.
 Standardized modes in NIST Special Publication 800-38G, of which FF1 is the one in general use. The
-second draft of its revision, published in 2025, drops the FF3 mode after attacks on it.
+2019 draft revision replaced FF3 with FF3-1 after attacks; the 2025 second draft removes FF3-1 too
+and raises the minimum domain to one million values.
 
 **Why it is needed.** Legacy systems validate lengths and characters. A column defined as ten digits
 cannot hold a 44-character encrypted string. Format-preserving encryption protects the value without
@@ -381,11 +382,11 @@ of possible input values is small.
 
 **Purpose.** It warns engineers against protecting values that can be guessed.
 
-**What it includes.** A domain of a million values, such as six-digit numbers, can be enumerated.
-The standard sets minimum domain sizes for its modes. Fields such as birth years, postcodes or
-two-digit codes are too small to protect by encryption alone. Combining fields or using tweaks per
-record changes the domain but must be analysed. For small domains, generalization or redaction is
-safer.
+**What it includes.** A domain of a million values, such as six-digit numbers, is the smallest the
+2025 draft allows. Anyone with encryption access can still enumerate it. Larger domains are safer.
+Fields such as birth years, postcodes or two-digit codes are too small to protect by encryption
+alone. Combining fields or using tweaks per record changes the domain but must be analysed. For
+small domains, generalization or redaction is safer.
 
 **Why it is needed.** Encrypting a field with a hundred possible values gives a false sense of
 safety. An attacker with a few known pairs can rebuild the mapping. Knowing the domain size avoids
@@ -812,7 +813,7 @@ rejoins the present.
 
 ### 16.7.1 Key Takeaways
 
-- Personal data includes indirect identifiers and behaviour linked to a person, not only names.
+- Personal data includes indirect identifiers and behavior linked to a person, not only names.
 - Detect personal data where it enters, and keep detecting as sources change.
 - Apply masking and tokenization by policy from classifications, not by hand per pipeline.
 - Unkeyed hashes are not anonymization; keyed tokens remain personal data.

@@ -756,8 +756,9 @@ expiry at 35 days and orphan removal weekly with a three-day threshold.
 **Failure scenario.** Four months later, a cost report showed that orphan files in the lakehouse
 occupied about 18 terabytes. An engineer reviewing the report noticed that orphan removal ran weekly
 with a threshold of three days. They changed the platform default to run daily with a threshold of
-one hour, to free storage faster. The change passed review, because the setting looked like a simple
-cost optimization.
+one hour, to free storage faster. The format's own guard rejected thresholds under a day, so they
+also turned that check off. The change passed review, because the setting looked like a simple cost
+optimization.
 
 Two weeks later, a backfill rewrote eleven months of sales history after a correction in returns
 logic. The job ran for about three hours. It wrote new data files throughout, and committed them at

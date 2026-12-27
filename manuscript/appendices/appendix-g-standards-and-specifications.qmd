@@ -17,15 +17,15 @@ a clause or a date.
 
 | Specification | Issuer and edition | Use in pipelines | See |
 | :--- | :--- | :--- | :--- |
-| Apache Parquet | Apache Software Foundation, format specification | Columnar files for analytical tables | 2, 10 |
-| Apache ORC | Apache Software Foundation, format specification | Columnar files, common in older Hadoop estates | 2, 7 |
+| Apache Parquet | Apache Software Foundation, format specification 2.x | Columnar files for analytical tables | 2, 10 |
+| Apache ORC | Apache Software Foundation, specification v1 | Columnar files, common in older Hadoop estates | 2, 7 |
 | Apache Avro | Apache Software Foundation, specification 1.12 | Row-oriented messages and files with schemas | 2, 12 |
 | Protocol Buffers | Open source specification, proto3 and editions | Compact messages between services and streams | 2 |
 | JSON | IETF RFC 8259 | Exchange with interfaces and partners | 2, 5 |
 | JSON Lines | Open convention, one JSON value per line | Logs, exports and streaming files | 2, 5 |
 | JSON Schema | Draft 2020-12 | Schemas for JSON messages and files | 2 |
 | Comma-separated values | IETF RFC 4180 | Delimited files from partners | 2, 5 |
-| Apache Arrow | Apache Software Foundation, columnar format | In-memory exchange between engines and libraries | 2, 3 |
+| Apache Arrow | Apache Software Foundation, columnar format 1.x | In-memory exchange between engines and libraries | 2, 3 |
 | Zstandard | IETF RFC 8878 | Compression codec for files and messages | 2 |
 | ISO 8601* | ISO 8601-1:2019 | Text form of dates, times and offsets | 2, 4 |
 
@@ -58,7 +58,7 @@ a clause or a date.
 | Semantic Versioning | Version 2.0.0 | Promise on the compatibility of a version | 12, 13 |
 | PROV-O* | W3C Recommendation, 2013 | Vocabulary for provenance | 14 |
 | Model Context Protocol | Agentic AI Foundation, specification | Offering catalogs and queries to assistants and agents | 14, 15, 23 |
-| Croissant* | MLCommons, version 1.0 or later | Machine-readable description of data sets for learning | 20 |
+| Croissant* | MLCommons, version 1.1 | Machine-readable description of data sets for learning | 20 |
 
 : Contracts, metadata and lineage
 
@@ -66,7 +66,7 @@ a clause or a date.
 
 | Standard | Issuer and edition | Use in pipelines | See |
 | :--- | :--- | :--- | :--- |
-| AES | NIST FIPS 197 | Block cipher under most encryption at rest | 17 |
+| AES | NIST FIPS 197 (2001, updated 2023) | Block cipher under most encryption at rest | 17 |
 | GCM and GMAC | NIST SP 800-38D, 2007 | Authenticated encryption of files and columns | 17 |
 | Format-preserving encryption | NIST SP 800-38G, 2016 | Encryption that keeps the form of a value | 16 |
 | SIV | IETF RFC 5297 | Deterministic authenticated encryption | 17 |
@@ -76,7 +76,7 @@ a clause or a date.
 | Media sanitization* | NIST SP 800-88 Rev. 2, 2025 | Proof that deleted data cannot be recovered | 16, 18 |
 | Information security management* | ISO/IEC 27001:2022 | Controls that audits of data platforms expect | 16, 17 |
 | Sigstore | Open source project | Signing and verifying artifacts and pipeline code | 17 |
-| Post-quantum cryptography | NIST FIPS 203, 204 and 205, 2024; NIST IR 8547 draft | Algorithms and timetable for replacing public-key cryptography | 17 |
+| Post-quantum cryptography | NIST FIPS 203, 204 and 205, 2024; NIST IR 8547, 2026 | Algorithms and timetable for replacing public-key cryptography | 17 |
 | Top 10 for LLM Applications | OWASP GenAI Security Project, 2025 | Risks such as prompt injection and poisoned data in retrieval | 21 |
 
 : Security, privacy and integrity
@@ -87,7 +87,7 @@ a clause or a date.
 | :--- | :--- | :--- | :--- |
 | General Data Protection Regulation | Regulation (EU) 2016/679 | Lawful use, minimization, erasure in every copy | 16 |
 | Data Act | Regulation (EU) 2023/2854, applies from September 2025 | Access to product data, switching between providers | 23 |
-| AI Act | Regulation (EU) 2024/1689 | Data governance for training, validation and testing data | 23 |
+| AI Act | Regulation (EU) 2024/1689, obligations applying from 2025 to 2027, under amendment in 2026 | Data governance for training, validation and testing data | 23 |
 | NIS2 Directive* | Directive (EU) 2022/2555 | Security and continuity measures for essential services | 17, 18 |
 | Digital Operational Resilience Act* | Regulation (EU) 2022/2554 | Backup, restore and testing duties for financial entities | 18 |
 

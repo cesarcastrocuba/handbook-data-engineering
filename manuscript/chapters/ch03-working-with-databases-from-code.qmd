@@ -688,7 +688,7 @@ peak season, eight weeks away.
 | 2 Dual write | Order service writes old and new columns | 1 week in production |
 | 3 Backfill | Parse old addresses in batches of 5,000 rows | 9 nights |
 | 4 Switch readers | Each reader moves to new columns | 3 weeks |
-| 5 Contract | Stop writing old column a month after the switch, then drop it | 1 day after a month of dual writes |
+| 5 Contract | Stop writing the old column and drop it in one release | 1 day |
 
 ![Figure 3.6 — Five releases of the address change, and the reader that was missed](../../assets/diagrams/rendered/ch03-retailer-migration.png){#fig-3-6 width="100%"}
 

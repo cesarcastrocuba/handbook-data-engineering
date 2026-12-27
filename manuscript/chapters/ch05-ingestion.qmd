@@ -124,7 +124,7 @@ documentation.
 **Definition.** An access agreement records how the platform may read a source and what the source
 owner promises in return.
 
-**Purpose.** It turns ingestion from a favour into a supported interface.
+**Purpose.** It turns ingestion from a favor into a supported interface.
 
 **What it includes.** The method and identity of access, and the permitted load and time windows.
 The notice period for changes and the contact for incidents. The data classification. For important
@@ -270,7 +270,7 @@ care.
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source capture | Debezium | Runs on Kafka Connect or standalone; connectors for many databases; the team operates it |
-| Commercial replication products | Oracle GoldenGate, Qlik Replicate | Broad database support, management consoles; licences |
+| Commercial replication products | Oracle GoldenGate, Qlik Replicate | Broad database support, management consoles; licenses |
 | Cloud capture services | AWS Database Migration Service, Google Cloud Datastream | Managed; tied to the provider's targets and networks |
 
 Examples, not recommendations; names and offers change, so check the provider's current
@@ -611,7 +611,7 @@ WHERE business_date >= :interval_start AND business_date < :interval_end;
 
 INSERT INTO raw.pos_sales
 SELECT s.*, :batch_id AS batch_id, current_timestamp AS loaded_at
-FROM landing.pos_sales_files s
+FROM landing.pos_sales_files s   -- external table over the immutable landing files
 WHERE s.business_date >= :interval_start AND s.business_date < :interval_end;
 -- Both statements run in one transaction, or as one partition overwrite.
 ```

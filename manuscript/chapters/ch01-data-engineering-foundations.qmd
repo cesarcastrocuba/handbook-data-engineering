@@ -115,9 +115,9 @@ and its resilience belongs to the *Data Architecture Handbook*. The data enginee
 is laid out within it: formats, partitions, file sizes and retention of intermediate results.
 
 **Why it is needed.** Storage is cheap per gigabyte and expensive in total. The retailer stores
-about 2.1 petabytes, and the bill was 1.9 million euros a year before a review. Much of it came from
-intermediate files that no stage read again. Layout decisions made in code decide both the speed of
-queries and the size of that bill.
+about 2.1 petabytes, and the bill was 1.9 million euros a year before a review, including replicas,
+backups and requests. Much of it came from intermediate files that no stage read again. Layout
+decisions made in code decide both the speed of queries and the size of that bill.
 
 ### 1.1.6 Reverse Paths: Reprocessing and Quarantine
 
@@ -627,7 +627,7 @@ for years.
 **Purpose.** It balances fit, skills, cost and the ability to leave.
 
 **What it includes.** Criteria come in five groups. Open formats and standard interfaces. Support
-for version control and testing. Operational maturity. Community and skills in the market. Licence,
+for version control and testing. Operational maturity. Community and skills in the market. License,
 total cost and an exit path. The *Data Architecture Handbook* decides platforms. Teams still choose
 libraries, frameworks and development tools, and the same criteria apply.
 

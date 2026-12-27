@@ -96,7 +96,7 @@ technical leads and managers, and the security and operations engineers who revi
 
 Readers should have experience in software delivery: version control, automated tests and reviews.
 They should have worked with a database and written SQL. No vendor, cloud provider or industry is
-assumed. Code examples use SQL and occasionally Python, because many people can read them. Special
+assumed. Code examples use SQL, with some Python, YAML and JSON, because many people can read them. Special
 terms are explained where they first appear and listed in the glossary (Appendix H).
 
 ## Structure of the Handbook
@@ -189,7 +189,7 @@ alphabetically, with no scores, prices or rankings, and each name is cited in th
 
 **Cross-references.** References such as "Section 6.2" point within this handbook. References to the
 books of the other trilogies name the book and link to the exact section in its published edition.
-References to the sibling data books name the book and the chapter.
+References to the sibling data books name the book and its subject; section links will follow in a later edition, once all three are published.
 
 **Sources.** Each chapter lists its further reading. The References bring all sources together.
 

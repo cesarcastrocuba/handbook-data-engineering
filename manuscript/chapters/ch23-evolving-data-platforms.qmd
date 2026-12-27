@@ -59,9 +59,9 @@ pipeline, moves it with minimal change or redesigns it on the new platform.
 **Purpose.** It focuses effort where redesign brings value.
 
 **What it includes.** Retire: outputs without consumers, or duplicates of others. Rehost: pipelines
-whose logic is sound, translated with tools or by hand into the new platform with the same
-behaviour. Rebuild: pipelines whose logic is tangled, wrong or due for a new model. Criteria per
-decision. A target mix, such as a third retired, half rehosted and the rest rebuilt.
+whose logic is sound, translated with tools or by hand into the new platform with the same behavior.
+Rebuild: pipelines whose logic is tangled, wrong or due for a new model. Criteria per decision. A
+target mix, such as a third retired, half rehosted and the rest rebuilt.
 
 **Why it is needed.** Rebuilding everything doubles the migration and invites endless redesign.
 Rehosting everything carries old mistakes into the new platform. Deciding per pipeline keeps the
@@ -177,7 +177,7 @@ Decide how a pipeline is moved to a new platform.
 ## 23.2 Retiring Legacy ETL {#sec-retiring-legacy-etl}
 
 Legacy ETL tools hold years of business logic in a form few people can read. Retiring them is a
-project of its own, with knowledge, licences and risk at stake.
+project of its own, with knowledge, licenses and risk at stake.
 
 ![Figure 23.2 — Retiring a legacy ETL tool: extract knowledge, move jobs, switch off](../../assets/diagrams/rendered/ch23-legacy.png){#fig-23-2 width="100%"}
 
@@ -188,12 +188,12 @@ project of its own, with knowledge, licences and risk at stake.
 **Purpose.** Understanding why lets teams plan against the causes.
 
 **What it includes.** Business logic hidden in graphical mappings that only the tool can show. Jobs
-that run without owners and seem to work. Fear of breaking finance or regulatory outputs. Licence
+that run without owners and seem to work. Fear of breaking finance or regulatory outputs. License
 contracts renewed by default. Teams busy building new things rather than retiring old ones. Each
-year of delay adds licence cost and keeps two skill sets alive.
+year of delay adds license cost and keeps two skill sets alive.
 
 **Why it is needed.** Many companies run two or three generations of ETL tools at once. Each
-generation costs licences, servers and specialists. A retirement plan with a date and an owner is
+generation costs licenses, servers and specialists. A retirement plan with a date and an owner is
 the only thing that ends the overlap.
 
 ### 23.2.2 Extracting Logic from the Old Tool
@@ -248,16 +248,16 @@ can be subtly wrong.
 ### 23.2.5 Switching Off
 
 **Definition.** Switching off is the final shutdown of the legacy tool, its servers and its
-licences.
+licenses.
 
 **Purpose.** It realizes the savings and removes the risk of the old platform.
 
 **What it includes.** A final check that no job ran for a set period, such as 30 days. Archive of
 metadata exports and documentation for audit. Shutdown of servers and removal of credentials. Notice
-to the vendor and end of licence. Removal of the tool from the architecture inventory. A short
+to the vendor and end of license. Removal of the tool from the architecture inventory. A short
 celebration, because retirements rarely get one.
 
-**Why it is needed.** A tool that is "no longer used" but still installed keeps its licence, its
+**Why it is needed.** A tool that is "no longer used" but still installed keeps its license, its
 servers and its security exposure. Switching off is a deliberate act with a date, not a slow fade.
 
 | Phase | Main work | Exit criterion |
@@ -266,7 +266,7 @@ servers and its security exposure. Switching off is a deliberate act with a date
 | Freeze | No new jobs on old tool | Job count only falls |
 | Extract | Metadata, lineage, documentation | Rules readable outside the tool |
 | Migrate | Waves of retire, rehost, rebuild | All used outputs on new platform |
-| Switch off | Shutdown, archive, licence end | Tool gone from inventory |
+| Switch off | Shutdown, archive, license end | Tool gone from inventory |
 
 **Example.** The retailer's on-premises warehouse had been retired over fourteen months, as the
 *Data Architecture Handbook* describes. Its ETL tool remained, because it also fed finance and
@@ -699,7 +699,7 @@ Decide how a new technology is evaluated.
 
 **Context and constraints.** After the on-premises warehouse was retired, its ETL tool still ran
 about 1,150 jobs. They fed finance closings, partner exports, some lakehouse tables and a few
-reports. Two specialists knew the tool well; one planned to retire within two years. The licence
+reports. Two specialists knew the tool well; one planned to retire within two years. The license
 cost about 380,000 euros a year, plus servers. The governance office required that finance outputs
 reconcile exactly through any change. The chief data officer set a goal: switch off the tool within
 eighteen months.
@@ -708,7 +708,7 @@ eighteen months.
 
 | Option | Advantage | Reason for the decision |
 | :--- | :--- | :--- |
-| Upgrade the tool and keep it | No migration | Rejected: licence and skills risk remained |
+| Upgrade the tool and keep it | No migration | Rejected: license and skills risk remained |
 | Rebuild all jobs by hand on the lakehouse | Clean result | Rejected: estimated at three years |
 | Inventory, retire unused, translate with agents and converters, rebuild critical jobs | Finite and fast | Chosen |
 
@@ -728,7 +728,7 @@ month-end closings.
 | Rebuilt by engineers | ~170 |
 | Differences found in parallel runs | 214 (131 old bugs, 83 translation errors) |
 | Duration | 16 months |
-| Licence and server savings | ~380 k EUR/yr licence, plus servers |
+| License and server savings | ~380 k EUR/yr license, plus servers |
 
 ![Figure 23.6 — The retirement of the old ETL tool in numbers](../../assets/diagrams/rendered/ch23-retailer-etl.png){#fig-23-6 width="100%"}
 

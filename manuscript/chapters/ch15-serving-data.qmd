@@ -99,8 +99,8 @@ complex joins, compared with warehouses. Typical uses: store performance dashboa
 supplier portals that show sales to suppliers and monitoring.
 
 **Why it is needed.** A warehouse serves a few dozen analysts well. It struggles to serve five
-hundred store managers refreshing a dashboard every minute during Black Friday. Real-time analytical
-stores fill that gap.
+hundred store and department managers refreshing a dashboard every minute during Black Friday.
+Real-time analytical stores fill that gap.
 
 ### 15.1.5 Search and Vector Layers
 
@@ -153,10 +153,10 @@ documentation.
 | Reverse ETL | Records to tools | Minutes to hours | Hours | Marketing, sales, service |
 
 **Example.** During its first Black Friday with a new store dashboard, the retailer served 600 store
-managers from the warehouse. Queries queued, and the dashboard took up to two minutes to load at
-peak. The warehouse bill for the day was eight times normal. The next year, the dashboard read from
-a real-time analytical store fed by the sales stream. Loads stayed under one second at peak. The
-warehouse was left to analysts, who noticed that their queries were faster too.
+and department managers from the warehouse. Queries queued, and the dashboard took up to two minutes
+to load at peak. The warehouse bill for the day was eight times normal. The next year, the dashboard
+read from a real-time analytical store fed by the sales stream. Loads stayed under one second at
+peak. The warehouse was left to analysts, who noticed that their queries were faster too.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 One engine for every pattern. Using the warehouse for application lookups and live dashboards works
@@ -255,7 +255,7 @@ definitions rather than written by hand.
 **What it includes.** Tools that turn a table definition into read endpoints with filters and
 pagination. Interfaces generated from a semantic layer, which serve metrics by dimension.
 Configuration of exposed fields, filters and limits. Generated documentation and client libraries.
-Custom code only for behaviour that generation cannot express.
+Custom code only for behavior that generation cannot express.
 
 **Why it is needed.** Writing an interface by hand for every product is slow. Generated interfaces
 cover most lookups in hours. Their limits must still be set with care, since generation makes it
@@ -283,7 +283,7 @@ assistant cannot become a way around access control.
 | Resource-oriented over HTTP | Simple, cacheable | Over- or under-fetching | Partners, public interfaces |
 | Query language | Clients choose fields | Caching and cost control harder | Apps with varied screens |
 | Remote procedure calls | Fast, typed | Less friendly to browsers | Service-to-service |
-| Generated from tables | Quick to offer | Limited behaviour | Simple lookups |
+| Generated from tables | Quick to offer | Limited behavior | Simple lookups |
 | Tools for assistants | Narrow and safe | One tool per use | Assistants and agents |
 
 **Example.** The retailer opened a supplier portal that showed each supplier its sales and stock.
@@ -305,7 +305,7 @@ Decide how an application reads platform data.
 | Option | Choose when | Consequences |
 | :--- | :--- | :--- |
 | Interface over a low-latency store | Lookups at application speed | Fast and controlled; another layer to run |
-| Generated interface over tables | Simple reads, modest load | Quick; limited behaviour |
+| Generated interface over tables | Simple reads, modest load | Quick; limited behavior |
 | Direct query to the analytical layer | Internal, low volume, tolerant of seconds | Simplest; fragile at peak and hard to secure |
 :::
 
@@ -802,11 +802,11 @@ divergence only if adding to it is faster than working around it.
 
 ## 15.8 Further Reading
 
-- Databricks. *Unity Catalog Metric Views*. docs.databricks.com.
-- Snowflake. *Semantic Views*. docs.snowflake.com.
 - Kimball, R. and Ross, M. *The Data Warehouse Toolkit*, 3rd ed. Wiley, 2013.
 - Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
   2026.
+- Databricks. *Unity Catalog Metric Views*. docs.databricks.com.
+- Snowflake. *Semantic Views*. docs.snowflake.com.
 - Fielding, R. T. *Architectural Styles and the Design of Network-based Software Architectures*. PhD
   thesis, University of California, Irvine, 2000.
 - GraphQL Foundation. *GraphQL Specification*. spec.graphql.org.

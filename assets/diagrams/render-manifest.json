@@ -196,9 +196,9 @@
       "styled_source_sha256": "9ab83267bbaae14998a43402047453b9a757f4bd490f8f84ae95f7debdab4d7e"
     },
     "ch07-retailer-nine-hours": {
-      "png_sha256": "0f781a62942e671c38d04d5e403b6335c6153d7794d5ee6546264d08dbf4e13a",
-      "source_sha256": "3dd0659b4a1885e524716f6c66921ab3c0e4723f8f8dc2a425f90dfc88457105",
-      "styled_source_sha256": "2160e7c3d73821edd313809bfde467488acdd8018529f1f5f7e7e98d1390bb9d"
+      "png_sha256": "972e3d467d44cba4689c085b6b88083b3d35b550ccf5fcce5b3abaaf909a6848",
+      "source_sha256": "91ff24cbbe23c9760422e4c7db381a50bebb8bf436e4328d3a412027b1bfd475",
+      "styled_source_sha256": "ced6cfaa2ec7f0b658ed782661f013e1d5fe02a30327b23a93f4760dfc40ba41"
     },
     "ch07-skew": {
       "png_sha256": "e34fb547e3a3f95a0ae8ed0d5281a51a22159f4fdcafb926b50b26942dea93a2",
@@ -666,9 +666,9 @@
       "styled_source_sha256": "62c16e285c2f2ed4ee50696ae65e383b32cb87a65fbdcea4ab81cb86c00420e9"
     },
     "ch23-legacy": {
-      "png_sha256": "6fa61d968946274b693842ac57dbe9406010b23fc1ddd20e664714fff6669f44",
-      "source_sha256": "4a493e998cc547c6637fc1da4e62b5771307fe22af863bcca7c081d3d30fa24d",
-      "styled_source_sha256": "800a49ec579ce6f79a1adc91e539a8e16f24486565cb37d491cb9f00a06d5486"
+      "png_sha256": "27f2cea1e8b26e9a276ae89bad5450acda44612dd8821103411e5e98bbbfedda",
+      "source_sha256": "cde215af61c99cec7ff3a0797fa1bad11642a3fb1c7d788f0a7501b07fe57fbc",
+      "styled_source_sha256": "bb9a810c7f9046f20dec2db5b28d8f37e29dc39a6b3d158d7ecffb6fb66bd130"
     },
     "ch23-migrate": {
       "png_sha256": "919ecfc1cac0bcd507b55227bf793317bba5edc1b81320c9d7c598a6828a9720",
@@ -676,9 +676,9 @@
       "styled_source_sha256": "ccfe7e4a1e84c68e5b119c0f0b5fc84a38c47c718b3aaa88d44931c9e0bca463"
     },
     "ch23-retailer-etl": {
-      "png_sha256": "2dfc4ee7d5bec0f1600932d1766f2e2bd24a9d762fc2dd0d08de5da5f7a6964f",
-      "source_sha256": "83b2fdb3495a5742b93b92be979c4b758fc802bd1fb91777fcb103668906d233",
-      "styled_source_sha256": "2cd50d5da6750a6b447dc13319acdd2542138178e18e1bb77e4ac070fd43c4e0"
+      "png_sha256": "2603ed0bcdeb776291a0bced36889382cf976ce485c92c8cf62c310ad700b8b0",
+      "source_sha256": "c1d50b12fc5cf063781e4d3ae9f09775b6365aac57c9877c371ee32a31d0dba2",
+      "styled_source_sha256": "e530ab0a4c6bfe320c5f71a8e90d95accbe14ce4b0d591384a7274d3c3704d47"
     },
     "ch23-team": {
       "png_sha256": "da329fdbd5cebf0e335eae4ddc9361dd814ab595f38a8d24a253c415e3fc8574",

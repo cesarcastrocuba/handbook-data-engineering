@@ -1,11 +1,6 @@
 # References {.unnumbered}
 
-Sources are grouped by the parts of the handbook. They are the works recommended in the Further
-Reading sections of the chapters. A source that serves several chapters is listed once, under the
-part in which it is first used. Laws, standards and specifications are cited in the version that was
-current in December 2026. Online documentation is cited without a date when it is updated
-continuously. Product documentation supports the dated market tables; it is cited as an example, not
-as a recommendation.
+Sources are grouped by the parts of the handbook. They are the works recommended in the Further Reading sections of the chapters. A source that serves several chapters is listed once, under the part in which it is first used. Laws, standards and specifications are cited in the version that was current in December 2026. Online documentation is cited without a date when it is updated continuously. Product documentation supports the dated market tables; it is cited as an example, not as a recommendation.
 
 ## Foundations: Lifecycle, Formats, Databases and Models
 
@@ -38,7 +33,7 @@ as a recommendation.
 - Django Software Foundation. *Django Documentation: Migrations*. docs.djangoproject.com.
 - Forsgren, N., Humble, J. and Kim, G. *Accelerate*. IT Revolution Press, 2018.
 - Fowler, M. *Patterns of Enterprise Application Architecture*. Addison-Wesley, 2002.
-- Google. *Protocol Buffers Documentation: Language Guide (proto 3)*. protobuf.dev.
+- Google. *Protocol Buffers Documentation: Language Guide (editions)*. protobuf.dev.
 - Inmon, W. H. *Building the Data Warehouse*, 4th ed. Wiley, 2005.
 - Johnston, T. *Bitemporal Data: Theory and Practice*. Morgan Kaufmann, 2014.
 - JSON Schema. *JSON Schema Draft 2020-12*. json-schema.org.
@@ -340,8 +335,7 @@ as a recommendation.
 - Microsoft. *Azure Backup Documentation*. learn.microsoft.com.
 - Microsoft. *Azure Key Vault Documentation*. learn.microsoft.com.
 - Microsoft. *Microsoft Purview Data Classification*. learn.microsoft.com.
-- Moody, D. et al. *Transition to Post-Quantum Cryptography Standards*. NIST IR 8547, initial public
-  draft, 2024.
+- Moody, D. et al. *Transition to Post-Quantum Cryptography Standards*. NIST IR 8547, 2026.
 - MOSTLY AI. *Documentation*. mostly.ai/docs.
 - Narayanan, A. and Shmatikov, V. "Robust De-anonymization of Large Sparse Datasets". *IEEE
   Symposium on Security and Privacy*, 2008.

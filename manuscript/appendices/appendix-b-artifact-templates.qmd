@@ -37,7 +37,7 @@ One page agreed with the owner of each important source (Section 5.1.5).
 | Parties | Source team and data team, with contacts for incidents |
 | Interface | Method, identity used and objects permitted |
 | Load limits | Connections, pools, time windows and rate limits |
-| Change notice | Notice period for schema and behaviour changes |
+| Change notice | Notice period for schema and behavior changes |
 | Data classification | Classes involved, with rules from governance |
 | Monitoring | What each side monitors and how alerts reach the other |
 | Review | Date of next review |

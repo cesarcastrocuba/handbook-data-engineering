@@ -246,7 +246,7 @@ that read as units. Retrieval quality improves without any change to the model.
 **Definition.** Contextual headers are short texts added to each passage that state where it comes
 from: document title, section path, version and date.
 
-**Purpose.** They let a passage be understood and matched without its neighbours.
+**Purpose.** They let a passage be understood and matched without its neighbors.
 
 **What it includes.** A header such as "Store procedures > Refrigeration > Daily checks (version 7,
 valid from March)". Document type and audience. Product, store type or country when the document is
@@ -314,11 +314,11 @@ settles them in an afternoon. It also catches regressions when someone changes t
 | Enrichment | Summaries, questions, keywords | Bridges vocabulary; model cost per passage |
 
 **Example.** The retailer tested chunking variants with vector search on 120 questions written by
-store staff before launch. Fixed 500-token chunks found a relevant passage in the top ten for 64 %
-of questions. Structure-aware chunks reached 71 %. Structure-aware chunks with contextual headers
-reached 77 %. Adding generated questions to each passage raised it to 79 %, but cost about 1,400
-euros for the 410,000 passages. The team kept headers for all documents and generated questions only
-for the 2,000 most used procedures.
+store staff before launch. Recall at 10 was 0.64 for fixed 500-token chunks. Structure-aware chunks
+reached 0.71. Structure-aware chunks with contextual headers reached 0.77. Adding generated
+questions to each passage raised it to 0.79, but cost about 1,400 euros for the 410,000 passages.
+The team kept headers for all documents and generated questions only for the 2,000 most used
+procedures.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Choosing chunk size by habit. A size copied from a tutorial may suit nothing in your documents. Test
@@ -525,7 +525,7 @@ switching, as Chapter 22 describes.
     {"name": "passage_id", "type": "string", "key": true},
     {"name": "document_id", "type": "string", "filterable": true},
     {"name": "text", "type": "string", "searchable": true},
-    {"name": "embedding", "type": "vector", "dimensions": 1024},
+    {"name": "embedding", "type": "vector", "dimensions": 1024, "metric": "cosine"},
     {"name": "allowed_groups", "type": "string[]", "filterable": true},
     {"name": "country", "type": "string", "filterable": true},
     {"name": "trust_tier", "type": "string", "filterable": true},

@@ -20,7 +20,7 @@ the *Data Governance Handbook*. The design of stores, platforms and recovery is 
 
 | Occasion | Parts | Duration |
 | :--- | :--- | :--- |
-| New pipeline before production | D.3, D.4, D.6 | Two hours with the owner |
+| New pipeline before production | D.3, D.4, D.5, D.6 | Two hours with the owner |
 | New data product | D.6, D.7 | Half a day with producer and consumers |
 | New source with personal data | D.4, D.8 | One hour with privacy |
 | New retrieval index or feature pipeline | D.10 | Two hours |

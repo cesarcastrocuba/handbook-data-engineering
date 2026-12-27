@@ -660,7 +660,7 @@ latency.
 
 **What it includes.** Key-value or document stores keyed for the application's access pattern, as
 Chapter 4 describes. Versions or timestamps on each value, so that applications detect staleness.
-Caches with short lifetimes. Fallback behaviour when results are stale, such as showing "check
+Caches with short lifetimes. Fallback behavior when results are stale, such as showing "check
 availability in store". Chapter 15 treats serving in depth.
 
 **Why it is needed.** An application that shows stale data as current misleads customers. One that

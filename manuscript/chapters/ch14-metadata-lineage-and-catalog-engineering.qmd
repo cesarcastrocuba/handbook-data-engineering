@@ -75,10 +75,13 @@ written, and when.
   "outputs": [{
     "namespace": "lakehouse",
     "name": "modeled.fct_sales_line",
-    "facets": {"schema": {"fields": [
-      {"name": "sale_line_id", "type": "string"},
-      {"name": "net_amount_eur", "type": "decimal(12,2)"}
-    ]}}
+    "facets": {"schema": {
+      "_producer": "https://example.com/pipelines/sales",
+      "_schemaURL": "https://openlineage.io/spec/facets/1-1-1/SchemaDatasetFacet.json",
+      "fields": [
+        {"name": "sale_line_id", "type": "string"},
+        {"name": "net_amount_eur", "type": "decimal(12,2)"}
+      ]}}
   }],
   "producer": "https://example.com/pipelines/sales",
   "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent"
@@ -441,7 +444,7 @@ sharply. The catalog becomes the memory that keeps assistants honest about data.
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source catalogs and lineage | Apache Atlas, DataHub, Marquez, OpenMetadata | Run in house; open lineage support varies; the team operates them |
-| Commercial business catalogs | Alation, Atlan, Collibra | Search, governance workflows, many connectors; licence per user or asset |
+| Commercial business catalogs | Alation, Atlan, Collibra | Search, governance workflows, many connectors; license per user or asset |
 | Catalogs of cloud and data platforms | AWS Glue Data Catalog, Databricks Unity Catalog, Google Cloud Knowledge Catalog, Microsoft Purview, Snowflake Horizon Catalog | Close to the platform's engines and policies; weaker beyond it |
 
 Examples, not recommendations; names and offers change, so check the provider's current
@@ -473,8 +476,8 @@ Decide what the business catalog is built on.
 
 | Option | Choose when | Consequences |
 | :--- | :--- | :--- |
-| Open-source catalog run in house | Engineering capacity, open standards valued | Control and no licence; operation is yours |
-| Commercial catalog | Many non-technical users, governance workflows | Rich features; licence cost and connectors to check |
+| Open-source catalog run in house | Engineering capacity, open standards valued | Control and no license; operation is yours |
+| Commercial catalog | Many non-technical users, governance workflows | Rich features; license cost and connectors to check |
 | Catalog of the main data platform | Most data on one platform | Tight integration; weaker for other sources |
 :::
 

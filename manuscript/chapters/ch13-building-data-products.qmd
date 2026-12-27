@@ -111,7 +111,7 @@ what it takes to build, run and support.
 **Purpose.** Comparing them decides whether a product should grow, stay or be retired.
 
 **What it includes.** Value expressed through use cases, such as orders saved from cancellation or
-hours of manual work removed. Cost from compute, storage, licences and engineering time, tagged per
+hours of manual work removed. Cost from compute, storage, licenses and engineering time, tagged per
 product as Chapter 19 describes. Usage as a proxy for value when direct value is hard to measure. A
 yearly review of each product's value against its cost.
 
@@ -462,7 +462,7 @@ thousands of assets.
 
 **What it includes.** Names that use business words. Tags for domain, business concept,
 classification and certification. Synonyms in the glossary, so that "inventory" finds "stock".
-Ranking that favours certified products and those with more use. Hiding of deprecated and internal
+Ranking that favors certified products and those with more use. Hiding of deprecated and internal
 assets from default search. Search in natural language through assistants, described in Chapter 14.
 
 **Why it is needed.** In a catalog with 2,400 tables, a search for "stock" returns dozens. Without
@@ -569,7 +569,7 @@ consumers build their own copy.
 
 ### 13.5.4 Cost per Product
 
-**Definition.** Cost per product is the total of compute, storage, licences and effort attributed to
+**Definition.** Cost per product is the total of compute, storage, licenses and effort attributed to
 a data product.
 
 **Purpose.** It lets owners compare a product's cost with its use and value.
