@@ -365,19 +365,19 @@ Store sales may arrive up to two days late, supplier costs may be corrected week
 that is too short misses them. One that is too long costs nearly as much as a full rebuild.
 
 ```sql
--- Incremental margin model, a starting point: it misses cost corrections
--- older than the lookback (see 6.6) and does not handle deleted lines.
--- reprocess a lookback window, then merge by key.
--- :lookback_start = :interval_end minus a lookback set from measured lateness.
+-- Incremental margin model, a starting point: reprocess rows that arrived or
+-- changed in a lookback window, then merge by key. It does not handle deleted
+-- lines; Section 6.6 shows why cost corrections need their own path.
+-- :lookback_start = the watermark minus a lookback set from measured lateness.
 MERGE INTO modeled.fct_margin t
 USING (
   SELECT sale_line_id, business_date, net_amount_eur, cost_eur,
          net_amount_eur - cost_eur AS margin_eur
   FROM cleaned.sales_with_cost
-  WHERE business_date >= :lookback_start
-    AND business_date <  :interval_end
+  WHERE updated_at >= :lookback_start
+    AND updated_at <  :interval_end
 ) s
-ON t.sale_line_id = s.sale_line_id
+ON t.sale_line_id = s.sale_line_id   -- add a business_date range here to prune
 WHEN MATCHED THEN UPDATE SET net_amount_eur = s.net_amount_eur,
   cost_eur = s.cost_eur, margin_eur = s.margin_eur
 WHEN NOT MATCHED THEN INSERT

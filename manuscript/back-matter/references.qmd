@@ -236,6 +236,7 @@ Sources are grouped by the parts of the handbook. They are the works recommended
 - Google Cloud. *BigQuery Documentation*. docs.cloud.google.com.
 - Google Cloud. *Introduction to BigQuery Sharing*. docs.cloud.google.com.
 - Google Cloud. *Knowledge Catalog Overview*. docs.cloud.google.com.
+- Google Cloud. *Looker Documentation: LookML*. cloud.google.com.
 - Google Cloud. *LookML*. docs.cloud.google.com.
 - GraphQL Foundation. *GraphQL Specification*. spec.graphql.org.
 - Great Expectations. *GX Core Documentation*. docs.greatexpectations.io.

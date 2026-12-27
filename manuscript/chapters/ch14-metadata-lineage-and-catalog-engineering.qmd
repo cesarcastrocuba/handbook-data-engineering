@@ -233,7 +233,7 @@ with run(job="supply.stock_snapshot",
          outputs=["lakehouse.supply.stock_snapshot"]) as r:
     rows = build_snapshot(read_events(r.inputs[0]))
     write_table(r.outputs[0], rows)
-    r.add_facet("rowCount", {"value": len(rows)})
+    r.add_output_facet("outputStatistics", {"rowCount": len(rows)})
 ```
 
 **Why it is needed.** Custom code is often the most critical and least visible. A file transfer
@@ -751,8 +751,9 @@ data protection officer.
 jobs. It traced the date of birth through every derived column. Column lineage found 63 downstream
 assets. Twenty-nine copied the field directly, 21 derived an age or age band, and 13 used it only in
 filters, for example for birthday campaigns. Six assets were exports to partners. The team marked
-every derived column as personal through propagation and replaced the date with an age band in 54
-assets. The two permitted uses kept the full date, with access limited to their service identities.
+every derived column as personal through propagation and replaced the date with an age band or
+birthday month in 54 assets. Seven assets that nobody used were retired. The two permitted uses kept
+the full date, with access limited to their service identities.
 
 | Measure | Table lineage | Column lineage |
 | :--- | :--- | :--- |

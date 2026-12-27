@@ -96,9 +96,9 @@
       "styled_source_sha256": "a7dcc9ec9d625ab0f1a0e2221aceb6193fa1ac9cd1371e84da0306780d4fd740"
     },
     "ch04-retailer-star": {
-      "png_sha256": "f0c150c4f42ff2a4d87a2ba9966d6b7b5b0f9cf658de75789ec7a8d88045b7ee",
-      "source_sha256": "2d079ec452f3e898c29871311b1904fedef45a6869f4097a2ef91d805b4a39af",
-      "styled_source_sha256": "fe4d51703bdd4163bc4680cf7037e69ffc96c326bc55b64151f3752a1f06b53c"
+      "png_sha256": "52a60f2a1f0ebca34d1dca34c912d00e9fcf5845828850ecefbbc5d03e845081",
+      "source_sha256": "7c6082d45efa40b5b88d73622d8b1c961e00b1191bbc8f359ce0b15a5f896387",
+      "styled_source_sha256": "8892bea19ac2c926a4b25c681043cbcd59ea6c5a4298be36d0d5bb83485c6157"
     },
     "ch04-scd": {
       "png_sha256": "5d52582c8a98815416670f260e223d4036729891b758bb5199985997d7f8c32c",
@@ -196,9 +196,9 @@
       "styled_source_sha256": "9ab83267bbaae14998a43402047453b9a757f4bd490f8f84ae95f7debdab4d7e"
     },
     "ch07-retailer-nine-hours": {
-      "png_sha256": "972e3d467d44cba4689c085b6b88083b3d35b550ccf5fcce5b3abaaf909a6848",
-      "source_sha256": "91ff24cbbe23c9760422e4c7db381a50bebb8bf436e4328d3a412027b1bfd475",
-      "styled_source_sha256": "ced6cfaa2ec7f0b658ed782661f013e1d5fe02a30327b23a93f4760dfc40ba41"
+      "png_sha256": "f6729244512530b855282bba0f402b08ed543f23dee8550985ba5a33c142424e",
+      "source_sha256": "bb1bcd1c7423b01be3423115b653a21ffd67c7086f681a7f0e4d83bcbc195370",
+      "styled_source_sha256": "bd6d9920163c1ee0e24747ddd642155afb216b92bf345a6357c79b609f2d2b1a"
     },
     "ch07-skew": {
       "png_sha256": "e34fb547e3a3f95a0ae8ed0d5281a51a22159f4fdcafb926b50b26942dea93a2",

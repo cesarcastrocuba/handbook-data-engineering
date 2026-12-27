@@ -683,11 +683,11 @@ consumers notice quickly. A streaming pipeline without on-call ownership is a pr
 
 **Example.** The retailer's web shop shows stock per store for click-and-collect. The stock job
 writes to a key-value store keyed by product and store, with the event time of the latest update.
-The job also writes a heartbeat per store: the event time of the last sale it processed from that
-store. If a store's heartbeat is more than five minutes old, the shop shows "availability to be
-confirmed" for that store instead of a number. In the first month, this appeared for 0.2 % of views,
-mostly for stores with network problems. A product that simply has not sold for hours keeps its
-number.
+Each store's till system also sends a heartbeat event every minute, with or without sales, and the
+job records the latest one per store. If a store's heartbeat is more than five minutes old, the shop
+shows "availability to be confirmed" for that store instead of a number. In the first month, this
+appeared for 0.2 % of views, mostly for stores with network problems. A product that simply has not
+sold for hours keeps its number.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Commit intervals of seconds into tables. Very frequent commits create millions of small files and
@@ -755,10 +755,10 @@ counter existed in the job's metrics, but nobody had set an alert on it.
 The team recognized that stock is not an aggregate over time windows. It is a state that every
 movement changes, however late the movement arrives. The second version keeps a stock value per
 product and store and applies every event, with no dropping. Events are sorted per key by event time
-when needed. Late events are counted and logged, but always applied. An alert fires when any store
-has had no events for 20 minutes during opening hours, which would have caught the outage. The
-nightly reconciliation against store counts now runs per store, and differences above 2 % open a
-ticket.
+when needed. Late events are counted and logged, but always applied. An alert fires when any store's
+heartbeat is more than five minutes old during opening hours. The shop uses the same threshold, and
+the alert would have caught the outage. The nightly reconciliation against store counts now runs per
+store, and differences above 2 % open a ticket.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Stream Processing"}
 - [ ] Streams carry event time, a unique identifier and a schema from a registry.

@@ -743,9 +743,10 @@ compared them with offline values for the same products, stores and dates. Most 
 One did not: "sales in the last week". The ordering application had been built before the shared
 feature module existed, and nobody had moved it over. Training computed it from the offline store,
 by calendar week from Monday to Sunday. The serving path computed it in the ordering application, as
-the last seven days up to yesterday. On Tuesdays the two values were close; on Fridays they differed
-by up to a third. The team moved the feature into the feature store with one definition, the last
-seven days, used by both training and serving. It retrained the model on that definition.
+the last seven days up to yesterday. On Mondays the two values matched; later in the week they
+drifted apart, by up to a third. The team moved the feature into the feature store with one
+definition, the last seven days, used by both training and serving. It retrained the model on that
+definition.
 
 | Measure | Offline, before fix | Stores, before fix | Stores, after fix |
 | :--- | :--- | :--- | :--- |

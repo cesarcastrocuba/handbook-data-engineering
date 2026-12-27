@@ -302,8 +302,8 @@ languages.
 classes that read and write them. Each field on the wire carries its number and wire type, not its
 name. Unknown fields are kept and passed on. Evolution rules are strict and simple: never reuse a
 field number, never change a field's type, and add new fields with new numbers. Reserved numbers
-prevent accidental reuse. Schema files declare proto2, proto3 or, since 2024, an edition such as
-2023, which sets behavior through features.
+prevent accidental reuse. Schema files declare proto2, proto3 or, since 2024, editions such as 2023
+and 2024, which set behavior through features.
 
 **Why it is needed.** Protocol Buffers suit systems that share code and generate types, such as
 services that call each other. For analytics, the reliance on compiled schemas means a data platform
@@ -686,7 +686,7 @@ followed later, as Chapter 10 describes.
 
 | Measure | Before | After |
 | :--- | :--- | :--- |
-| History size, analysis table | 4.6 TB | 0.43 TB |
+| History size, analysis table | 4.6 TB | 0.35 TB |
 | Typical month query | 12 min | 40 s |
 | Bytes read by typical query | 54 GB | 1.3 GB |
 | Daily files in the table | 220 | 4 |
@@ -702,20 +702,20 @@ quoted semicolons and a store whose system wrote decimal commas.
 the general ledger. The new table was 1,184 euros lower over seven years. The difference was tiny in
 proportion, but finance did not accept unexplained differences of any size.
 
-The cause was the parser. Its first version had read amounts as floating-point numbers and converted
-them to decimals afterward. A value such as 0.29 became 0.28999999 as a floating-point number, and
-the conversion truncated it to 0.28. Across 6 billion lines, a fraction of a cent here and there
-added up. The old text table had kept amounts as strings, and the reporting tool had parsed them
-correctly.
+The cause was the parser. Discount lines from the acquired chain's tills carried amounts with three
+decimals. The first version read them as floating-point numbers and rounded to two decimals
+afterward. A halfway value such as 0.145 is stored in binary slightly below 0.145, so it became 0.14
+instead of 0.15. About 240,000 such lines in seven years, each half a cent short, added up. The old
+text table had kept amounts as strings, and the reporting tool had parsed them correctly.
 
 The tests had compared sample rows by eye and checked row counts per day. They had not compared
-sums. The parser was changed to read amounts directly as decimals with precision 12 and scale 2. A
-new test compared the total amount per store and day between raw files and the table, to the cent.
-History was rewritten again over a weekend. The 1,184 euros reappeared, and the reconciliation
-matched to the cent for the first time in seven years. The old text table had been off as well, by
-37 euros, through a different rounding in the reporting tool. The test now runs after every load. It
-caught a second problem three months later, when one store's new till firmware began writing amounts
-with three decimals.
+sums. The parser was changed to read amounts directly as decimals and round half up to two decimals,
+as the tills did. A new test compared the total amount per store and day between raw files and the
+table, to the cent. History was rewritten again over a weekend. The 1,184 euros reappeared, and the
+reconciliation matched to the cent for the first time in seven years. The old text table had been
+off as well, by 37 euros, through a different rounding in the reporting tool. The test now runs
+after every load. It caught a second problem three months later, when one store's new till firmware
+began writing amounts with three decimals.
 
 ::: {.callout-note .review appearance="simple" icon=false title="Review Checklist — Data Formats and Serialization"}
 - [ ] Raw data is kept as received before any conversion.

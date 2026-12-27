@@ -767,7 +767,7 @@ for backfills, and it is now the most read page in the platform's documentation.
   2018.
 - Nygard, M. T. *Release It!*, 2nd ed. Pragmatic Bookshelf, 2018.
 - Brooker, M. "Timeouts, Retries, and Backoff with Jitter". Amazon Builders' Library, 2019.
-- Beyer, B. et al., eds. *Site Reliability Engineering*. O'Reilly Media, 2016.
+- Beyer, B. et al. (eds.) *Site Reliability Engineering*. O'Reilly Media, 2016.
 - Apache Software Foundation. *Apache Airflow Documentation*. airflow.apache.org.
 - Dagster Labs. *Dagster Documentation*. docs.dagster.io.
 - Prefect. *Prefect Documentation*. docs.prefect.io.

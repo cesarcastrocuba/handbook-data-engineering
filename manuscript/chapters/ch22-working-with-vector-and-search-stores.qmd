@@ -706,11 +706,12 @@ questions with judged passages in five languages. On it, the model in use scored
 | Test candidates, then blue-green with dual writes | Measured choice, no downtime, rollback | Chosen |
 
 **Outcome.** The team tested three candidate models on the test set. One raised recall at 10 from
-0.78 to 0.86 overall, with the largest gains in the two weak languages. It built a new index with
-the new model's dimension. The full re-embedding of 410,000 passages took about five hours. During
-the build and two days of evaluation, the pipeline wrote every change to both indexes. Role tests
-confirmed that permission filters worked on the new index. The alias switched on a Tuesday morning,
-and the old index was kept for two weeks.
+0.78 to 0.86 overall, with the largest gains in the two weak languages. The new model also produced
+1,024-dimension vectors, so the index schema stayed the same; the team built a new index beside the
+old one. The full re-embedding of 410,000 passages took about five hours. During the build and two
+days of evaluation, the pipeline wrote every change to both indexes. Role tests confirmed that
+permission filters worked on the new index. The alias switched on a Tuesday morning, and the old
+index was kept for two weeks.
 
 | Measure | Old model | New model |
 | :--- | :--- | :--- |
@@ -729,10 +730,11 @@ quarterly survey.
 
 **Failure scenario.** On the second day after the switch, the assistant's query embedding service
 still used the old model for about 8 % of requests. One of four service instances had not picked up
-the new configuration because it had been restarted from an old image. Its queries, embedded with
-the old model, searched the new index and returned unrelated passages. Users of that instance
-received poor answers. Monitoring showed a rise in queries with very low top similarity scores,
-which led the team to the instance.
+the new configuration because it had been restarted from an old image; it had joined late and
+received a smaller share of traffic. Its queries, embedded with the old model, searched the new
+index without error, because the dimensions matched, and returned unrelated passages. Users of that
+instance received poor answers. Monitoring showed a rise in queries with very low top similarity
+scores, which led the team to the instance.
 
 The team fixed the image and added a check: every query carries the model version used to embed it,
 and the search layer rejects queries whose version does not match the index. The deployment pipeline

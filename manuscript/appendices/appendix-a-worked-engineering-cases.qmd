@@ -18,8 +18,8 @@ members.
 
 **The data estate.** The retailer stores about 2.1 petabytes. The lakehouse holds 0.9 petabytes in
 about 2,400 tables. About 310 database instances run on nine engines. About 200 sources feed the
-platform, and about 900 pipelines are scheduled. Four data domains match the business domains; three
-of them appear most in the cases. A data governance office under a chief data officer sets policy.
+platform, and about 900 pipelines are scheduled. Four data domains match the business domains: commerce, supply chain, customer and finance. The
+first three appear most in the cases. A data governance office under a chief data officer sets policy.
 
 **The data team.** A platform team of 14 people offers ingestion, orchestration, storage and the
 catalog as products. Engineers embedded in the domains build pipelines and data products on them.
@@ -44,7 +44,7 @@ team was given four products, and the queue for new data sets fell from eleven w
 shared library without an owner later shifted exchange rates for Swiss stores by one day.
 
 **Smaller sales files (Chapter 2).** Store sales run at about 2.4 million lines a day. Seven years
-of them shrank from 4.6 terabytes of text to 0.43 terabytes of sorted columnar files. A parser that
+of them shrank from 4.6 terabytes of text to 0.35 terabytes of sorted columnar files. A parser that
 read
 amounts as floating point left a difference of 1,184 euros against the ledger.
 
@@ -148,14 +148,14 @@ and a partner file failed to arrive.
 
 The failure scenarios fall into six groups, the classes of Appendix C.8.
 
-| Group | Failures | Common cause | First defence |
+| Group | Failures | Common cause | First defense |
 | :--- | :--- | :--- | :--- |
 | Unknown consumer | 3 (fraud query), 4 (planning tool), 14 (spreadsheet), 23 (yearly job) | Use that no lineage or log showed | Lineage, notice periods, asking the business |
-| Protection lost | 7 (salt count), 10 (orphan threshold), 18 (snapshot expiry), 19 (macro selection) | A default, template or optimization removed a safeguard | A test that fails when the protection disappears |
+| Protection lost | 7 (salt count), 10 (orphan threshold), 18 (snapshot expiry) | A default, template or optimization removed a safeguard | A test that fails when the protection disappears |
 | Wrong time | 5 (watermark), 6 (lookback), 8 (late sales), 20 (week definition, ordering day) | Lateness or time semantics assumed | Measured lateness, explicit time semantics |
 | Meaning changed under a stable schema | 12 (rounding), 13 (transfer events), 15 (tax in a formula) | Semantics not in the contract or not enforced | Semantics in contracts, metrics in one place |
-| Copy or path not covered | 16 (restored database), 17 (cached key), 21 (moved document), 22 (old image) | One path outside the designed process | Reconciliation across every copy and instance |
-| Unowned or untested shared thing | 1 (shared library), 2 (float parser), 9 (unlimited backfill), 11 (new products) | Nobody owned the rule or its edge case | Owners, tests with edge cases, pools |
+| Copy or path not covered | 16 (restored database), 17 (key in checkpoint), 21 (moved document), 22 (old image) | One path outside the designed process | Reconciliation across every copy and instance |
+| Unowned or untested shared thing | 1 (shared library), 2 (float parser), 9 (unlimited backfill), 11 (new products), 19 (shared macro) | Nobody owned the rule or its edge case | Owners, tests with edge cases, pools |
 
 : Failures by group
 
@@ -169,7 +169,7 @@ document.
 | Fact | Value | Chapter |
 | :--- | :--- | :--- |
 | Stores | About 180 own, 40 acquired, 62 franchise, in nine countries | 4 |
-| Customers | About 7.2 million accounts; about 4.6 million loyalty members | 4, 5 |
+| Customers | About 7.2 million accounts; about 4.6 million loyalty members | Introduction |
 | Data function | Governance office of 5; platform team of 14; about 30 domain data engineers | 1 |
 | Platform budget | About 4.2 million euros a year | 1 |
 | Data stored | About 2.1 petabytes; lakehouse 0.9 petabytes in about 2,400 tables | 1, 10, 17 |
@@ -177,7 +177,7 @@ document.
 | Sources | About 200: 64 databases, 71 file feeds, 48 interfaces, 17 streams | 5 |
 | Scheduled pipelines | About 900 | 14 |
 | Old shared scheduler | 410 jobs, 96 without owner, 55 switched off | 1, 9 |
-| Store sales | About 2.4 million lines a day; seven years in 0.43 terabytes | 2, 10 |
+| Store sales | About 2.4 million lines a day; seven years in 0.35 terabytes | 2, 10 |
 | Order database | 2.3 terabytes; recovery time four hours, recovery point 15 minutes | 3, 18 |
 | Product dimension | About 240,000 products | 4 |
 | Margin model | 140 scripts to 46 models and 210 tests | 6 |
@@ -189,7 +189,7 @@ document.
 | Restore drill | Order database restored in 3 hours 10 minutes | 18 |
 | Releases | Weekly to daily; change failures from 18 % to 6 % | 19 |
 | Fresh-food forecast | About 6,000 variants in about 220 stores | 20 |
-| Procedures index | About 38,000 documents, 410,000 passages, 15-minute freshness | 21, 22 |
+| Procedures index | About 38,000 documents, 410,000 passages; 15-minute freshness target, runs every 10 minutes | 21, 22 |
 | Old ETL tool | About 1,150 jobs; license about 380,000 euros a year | 23 |
 
 : Canonical facts of the reference scenario

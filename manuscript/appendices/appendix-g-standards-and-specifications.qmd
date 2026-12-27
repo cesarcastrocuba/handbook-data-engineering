@@ -1,7 +1,7 @@
 # Appendix G — Standards, Specifications and Frameworks
 
 This appendix brings together the standards, specifications, laws and frameworks that matter for
-building and running data pipelines. Each entry gives the edition on which the text relies, its use
+building and running data pipelines. Each entry gives the edition on which the text relies, where the specification is versioned, its use
 and the chapters to which it belongs. An asterisk after the name marks entries that no chapter
 names. They complete the picture, and their numbers point to chapters on a related subject. The
 References give the full details of the sources that the chapters recommend.
@@ -43,7 +43,7 @@ a clause or a date.
 | Arrow Database Connectivity | Apache Arrow project | Columnar access to databases from code | 3 |
 | SQL* | ISO/IEC 9075:2023 | Common core of query languages and dialects | 3, 6 |
 | OpenAPI Specification* | OpenAPI Initiative, version 3.2, 2025 | Description of data interfaces | 15 |
-| AsyncAPI* | AsyncAPI Initiative, version 3.0 | Description of event and stream interfaces | 8, 12 |
+| AsyncAPI* | AsyncAPI Initiative, version 3.1 | Description of event and stream interfaces | 8, 12 |
 | CloudEvents* | Cloud Native Computing Foundation, version 1.0 | Common envelope for events | 8, 9 |
 
 : Table formats, catalogs and interfaces
@@ -52,12 +52,13 @@ a clause or a date.
 
 | Specification | Issuer and edition | Use in pipelines | See |
 | :--- | :--- | :--- | :--- |
-| Open Data Contract Standard | Bitol project, Linux Foundation AI & Data, version 3 | Contracts as files with schema, quality and service levels | 12 |
-| OpenLineage | Linux Foundation AI & Data, specification | Lineage events for jobs, runs and data sets | 14 |
-| OpenTelemetry | Cloud Native Computing Foundation, specification | Traces, metrics and logs of pipelines | 19 |
+| Open Data Contract Standard | Bitol project, Linux Foundation AI & Data, version 3.1 (2025) | Contracts as files with schema, quality and service levels | 12 |
+| OpenLineage | Linux Foundation AI & Data, specification 2 | Lineage events for jobs, runs and data sets | 14 |
+| OpenTelemetry | Cloud Native Computing Foundation, specification 1.x |
+| DCAT* | W3C Recommendation, version 3, 2024 | Data sets and services described in catalogs | 13, 14 | Traces, metrics and logs of pipelines | 19 |
 | Semantic Versioning | Version 2.0.0 | Promise on the compatibility of a version | 12, 13 |
 | PROV-O* | W3C Recommendation, 2013 | Vocabulary for provenance | 14 |
-| Model Context Protocol | Agentic AI Foundation, specification | Offering catalogs and queries to assistants and agents | 14, 15, 23 |
+| Model Context Protocol | Agentic AI Foundation, specification of 2025-11-25 | Offering catalogs and queries to assistants and agents | 14, 15, 23 |
 | Croissant* | MLCommons, version 1.1 | Machine-readable description of data sets for learning | 20 |
 
 : Contracts, metadata and lineage
@@ -105,6 +106,8 @@ they reach the code: deletion, minimization, evidence and recovery.
 | Data Management Body of Knowledge | DAMA International, 2nd edition revised, 2024 | Shared vocabulary for data management | 14 |
 | Data quality model* | ISO/IEC 25012:2008 | Named dimensions of quality | 11 |
 | Data quality* | ISO 8000 series | Quality and portability of master data | 11 |
+| Data quality for analytics and machine learning* | ISO/IEC 5259 series, 2024–2025 | Quality measures and processes for training and analytical data | 11, 20 |
+| Privacy information management* | ISO/IEC 27701:2025 | Privacy controls as a management system | 16 |
 | Datasheets for Datasets | Gebru and others, 2021 | Documentation of training data | 20 |
 | Data Cards | Pushkarna and others, 2022 | Documentation of data sets for AI | 20 |
 | Contingency planning | NIST SP 800-34 Rev. 1, 2010 | Recovery planning and testing | 18 |

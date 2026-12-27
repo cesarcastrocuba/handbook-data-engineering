@@ -230,6 +230,7 @@ overlapping intervals and no gaps.
 
 ```sql
 -- Close current rows whose historic attributes changed, then insert new versions.
+-- Run both statements in one transaction.
 MERGE INTO dim_store d
 USING stg_store s
   ON d.store_nk = s.store_nk AND d.is_current
@@ -740,9 +741,10 @@ Decide how analytical results reach applications.
 **Context and constraints.** The retailer had three versions of sales: the old warehouse, the online
 division's Hadoop tables and the acquired chain's reports. Each used different calendars, product
 hierarchies and store lists. The chief data officer asked for one sales model on the lakehouse
-within a quarter. It had to cover about 220 own stores and 62 franchise stores, around 240,000
-sellable variants, seven years of history and loyalty members. The model would feed finance,
-merchandising and store reports, and later the semantic layer of Chapter 15.
+within a quarter. It had to cover about 180 own stores, 40 from the acquired chain and 62 franchise
+stores. It also had to cover around 240,000 sellable variants, seven years of history and loyalty
+members. The model would feed finance, merchandising and store reports, and later the semantic layer
+of Chapter 15.
 
 **Alternatives considered.** Three designs were compared.
 
@@ -757,7 +759,7 @@ derived from it.
 
 | Element | Design | Size |
 | :--- | :--- | :--- |
-| Fact: sales line | One row per line on a receipt or online order | ~6 billion rows, 7 years |
+| Fact: sales line | One row per line on a receipt or online order | ~8.5 billion rows, 7 years |
 | Date | Generated, retail week, holidays per country | 10 years |
 | Store | Type 2 on region and format; own and franchise | ~300 rows, ~520 versions |
 | Product | Type 2 on category and brand | ~240,000 variants, ~410,000 versions |

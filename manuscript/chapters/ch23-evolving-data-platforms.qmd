@@ -114,14 +114,17 @@ describes for output comparisons.
 
 ```sql
 -- Equivalence check between the old and the new output for one closing period.
+-- Run first on each side: keys must be unique, or the comparison is meaningless.
+--   SELECT account, count(*) FROM <table> WHERE period = :period
+--   GROUP BY account HAVING count(*) > 1;
 SELECT coalesce(o.account, n.account) AS account,
        o.amount_eur AS old_amount, n.amount_eur AS new_amount,
        coalesce(n.amount_eur, 0) - coalesce(o.amount_eur, 0) AS difference
-FROM old_etl.finance_closing o
-FULL OUTER JOIN modeled.finance_closing n
-  ON o.account = n.account AND o.period = n.period
-WHERE coalesce(o.period, n.period) = :period
-  AND coalesce(o.amount_eur, -1) <> coalesce(n.amount_eur, -1);
+FROM (SELECT * FROM old_etl.finance_closing WHERE period = :period) o
+FULL OUTER JOIN (SELECT * FROM modeled.finance_closing WHERE period = :period) n
+  ON o.account = n.account
+WHERE o.account IS NULL OR n.account IS NULL
+   OR o.amount_eur IS DISTINCT FROM n.amount_eur;
 -- Finance outputs must return no rows; every other difference is explained or fixed.
 ```
 
@@ -738,11 +741,11 @@ compute. Review of agent translations found errors in about one in seven jobs, m
 handling and null semantics. All were caught by equivalence checks before cut-over. The tool was
 switched off on a Sunday in the sixteenth month. On Monday, no consumer noticed anything.
 
-**Failure scenario.** Two months after switch-off, a partner reported that an annual file had not
+**Failure scenario.** In May, after switch-off, a partner reported that an annual file had not
 arrived. The file was produced by a job that ran only once a year, in May, for an annual rebate
-statement. It had been in the inventory, but its last read output was thirteen months old. The
-one-year usage window had just missed it, and it was retired as unused. Nobody in the business had
-been asked, because no read had been recorded.
+statement. It had been in the inventory. At the usage check of its wave the previous June, its last
+read output was thirteen months old. The one-year usage window had just missed it, and it was
+retired as unused. Nobody in the business had been asked, because no read had been recorded.
 
 The team rebuilt the job from the archived metadata export in two days, and the partner received the
 file a week late. The retirement checklist gained a rule: jobs with yearly, quarterly or irregular

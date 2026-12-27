@@ -680,7 +680,7 @@ peak season, eight weeks away.
 | New table for addresses, filled by a trigger | No change to existing readers | Rejected: hidden logic in the database, hard to test |
 | Expand and contract in five releases | Each step reversible, readers move at their own pace | Chosen |
 
-**Outcome.** The five steps ran over six weeks.
+**Outcome.** The five steps ran over about seven weeks.
 
 | Step | Change | Duration |
 | :--- | :--- | :--- |
@@ -688,7 +688,7 @@ peak season, eight weeks away.
 | 2 Dual write | Order service writes old and new columns | 1 week in production |
 | 3 Backfill | Parse old addresses in batches of 5,000 rows | 9 nights |
 | 4 Switch readers | Each reader moves to new columns | 3 weeks |
-| 5 Contract | Stop writing the old column and drop it in one release | 1 day |
+| 5 Contract | Stop writing the old column; drop it a week later, once the four listed readers had moved | 1 week |
 
 ![Figure 3.6 — Five releases of the address change, and the reader that was missed](../../assets/diagrams/rendered/ch03-retailer-migration.png){#fig-3-6 width="100%"}
 

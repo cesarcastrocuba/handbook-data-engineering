@@ -191,7 +191,7 @@ apiVersion: v3.1.0
 kind: DataContract
 id: sales.store_sales
 name: Store sales events
-version: 2.0.0
+version: 4.0.0
 status: active
 domain: commerce
 schema:
@@ -222,8 +222,10 @@ slaProperties:
     unit: s
     element: store_sales.event_time
 team:
-  - username: pos-data-owner
-    role: owner
+  name: pos-data
+  members:
+    - username: pos-data-owner
+      role: owner
 ```
 
 **Why it is needed.** A contract kept in a wiki changes without the code, and the code changes
@@ -243,7 +245,7 @@ optional field is safe, removing or renaming a field breaks, narrowing a type br
 perform such checks for event schemas. For tables, a test compares the contract with the model's
 schema in each build. Chapter 2 describes compatibility modes in detail.
 
-**Why it is needed.** Humans miss subtle changes, such as an integer becoming a decimal or a field
+**Why it is needed.** Humans miss subtle changes, such as a decimal's scale shrinking or a field
 becoming nullable. A machine never does. A failed compatibility check is a five-minute conversation;
 a broken consumer is a five-day incident.
 
@@ -576,10 +578,10 @@ tools can read it.
 **Purpose.** It allows contracts from many teams to be processed by the same tools.
 
 **What it includes.** Declarative files in YAML or JSON with sections for schema, quality, service
-levels and ownership. Open standards maintained by foundations, which define the sections and their
-fields. Extensions for company-specific attributes, such as cost center. Schema languages for
-events, such as Avro or Protobuf, referenced from the contract. A choice of one format across the
-company.
+levels and ownership. Open standards maintained by foundations, such as the Open Data Contract
+Standard (ODCS), which define the sections and their fields. Extensions for company-specific
+attributes, such as cost center. Schema languages for events, such as Avro or Protobuf, referenced
+from the contract. A choice of one format across the company.
 
 **Why it is needed.** If every team invents its own contract layout, no tool can read them all. An
 open standard gives a shared layout, tools that already understand it and a format that survives a

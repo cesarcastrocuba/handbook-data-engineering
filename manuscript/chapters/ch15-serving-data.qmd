@@ -837,5 +837,6 @@ divergence only if adding to it is faster than working around it.
 - AtScale. *Documentation*. documentation.atscale.com.
 - Cube. *Cube Documentation*. cube.dev/docs.
 - Google Cloud. *LookML*. docs.cloud.google.com.
+- Google Cloud. *Looker Documentation: LookML*. cloud.google.com.
 - Microsoft. *Semantic Models in Power BI*. learn.microsoft.com.
 - Tableau. *Tableau Semantics*. help.tableau.com.

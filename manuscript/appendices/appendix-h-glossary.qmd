@@ -72,7 +72,7 @@ above all for catalogs, lakehouses and data products. Ask for the meaning before
 | Indexer (built-in) | A service feature that pulls documents from storage into a search index. | 21.4.1 |
 | Keyed hashing | Hashing with a secret key so values cannot be guessed by hashing candidates. | 16.2.4 |
 | Keyed state | State kept per key in a stream job. | 8.4.1 |
-| Lakehouse | A platform that stores tables in open formats on object storage and serves both analysis and processing. | 10.1 |
+| Lakehouse | A platform that stores tables in open formats on object storage and serves both analysis and processing. | 10.1.1 |
 | Landing zone | Storage where data arrives exactly as delivered. | 5.4.1 |
 | Late event | An event that arrives after its window was computed. | 8.3.4 |
 | Lazy evaluation | Building a plan of operations and running it only when a result is needed. | 7.1.5 |

@@ -279,7 +279,7 @@ checks:
     severity: block
   - unique: [store_id, sale_date, product_id]
     severity: block
-  - freshness: {column: loaded_at, deadline: "08:00", timezone: store_local}
+  - freshness: {column: loaded_at, deadline: "06:00", timezone: store_local}
     severity: block
   - accepted_range: {column: net_amount, min: -50000, max: 500000}
     severity: warn

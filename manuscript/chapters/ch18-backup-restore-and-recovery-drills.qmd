@@ -403,9 +403,9 @@ runbook: restore order database to a point in time (side by side)
 2. choose the target time from the incident timeline    e.g. 2026-11-03T02:14:00Z
 3. restore to a NEW instance from backup plus logs      never over the original
 4. verify: row counts, order totals vs payment references, latest order time
-5. switch the application, or copy the missing rows back, as the owner decides
-6. reset change capture to a new snapshot; backfill downstream models for the gap
-7. re-apply deletions logged since the target time
+5. re-apply deletions logged since the target time, before anything reads it
+6. switch the application, or copy the missing rows back, as the owner decides
+7. reset change capture to a new snapshot; backfill downstream models for the gap
 8. resume pipelines; record times against the recovery objectives
 ```
 

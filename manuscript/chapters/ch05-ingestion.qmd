@@ -606,13 +606,17 @@ location and switched atomically.
 ```sql
 -- Idempotent daily load: replace the whole partition for the run's interval.
 -- :interval_start and :interval_end come from the orchestrator, never from now().
+-- raw.pos_sales is partitioned by arrival date, like the landing zone.
 DELETE FROM raw.pos_sales
-WHERE business_date >= :interval_start AND business_date < :interval_end;
+WHERE arrival_date >= :interval_start AND arrival_date < :interval_end;
 
-INSERT INTO raw.pos_sales
-SELECT s.*, :batch_id AS batch_id, current_timestamp AS loaded_at
+INSERT INTO raw.pos_sales (store_id, receipt_id, line_no, business_date,
+       product_id, quantity, net_amount_eur, arrival_date, batch_id, loaded_at)
+SELECT s.store_id, s.receipt_id, s.line_no, s.business_date,
+       s.product_id, s.quantity, s.net_amount_eur, s.arrival_date,
+       :batch_id, current_timestamp
 FROM landing.pos_sales_files s   -- external table over the immutable landing files
-WHERE s.business_date >= :interval_start AND s.business_date < :interval_end;
+WHERE s.arrival_date >= :interval_start AND s.arrival_date < :interval_end;
 -- Both statements run in one transaction, or as one partition overwrite.
 ```
 
@@ -702,7 +706,7 @@ deadline.
 of them appended rows instead of replacing partitions, and store sales for that night appeared twice
 in the raw tables. Cleaned tables were correct, because deduplication by receipt identifier removed
 the copies. The team still changed the twelve loads to replace by partition. Deduplication was the
-second line of defence, not the first.
+second line of defense, not the first.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Watermarks set from results. Storing the maximum timestamp of returned rows as the next starting
@@ -798,7 +802,7 @@ overlap.
 - Log-based capture sees everything, including deletes, and needs operating care.
 - Never set a watermark from results without an overlap.
 - Keep landing zones dumb, immutable and protected.
-- Idempotency is the first defence against duplicates; deduplication is the second.
+- Idempotency is the first defense against duplicates; deduplication is the second.
 - Silent gaps are found only by reconciliation.
 
 ### 5.7.2 Review Questions
