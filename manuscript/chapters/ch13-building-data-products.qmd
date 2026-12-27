@@ -314,6 +314,21 @@ for build, test and deployment. Standard control ports. Default monitoring, cost
 policies. A command that creates a new product from the template and registers it. The template is
 versioned, and products can adopt new versions.
 
+```yaml
+# product.yaml at the root of a product repository created from the template
+name: available-stock
+domain: supply-chain
+owner: {team: supply-stock, contact: stock-product-owner}
+template: data-product-template@3.2.0      # upgrades are tracked per product
+contract: contracts/available_stock.yaml
+output_ports:
+  - {name: stock_table, kind: table, location: lakehouse.supply.available_stock}
+  - {name: stock_api, kind: api, path: /stock/v1}
+  - {name: stock_events, kind: stream, topic: supply.stock.changed.v1}
+control_ports: [freshness, quality, lineage, usage, cost]
+classification: internal
+```
+
 **Why it is needed.** Asking every domain to assemble a product from scratch produces as many shapes
 as domains. A template produces the same shape every time. It also carries the platform's
 improvements to all products that adopt them.

@@ -81,13 +81,17 @@ dependency graph. Builds in a temporary schema or branch of the lakehouse. Input
 tables read through zero-copy clones or branches, or from masked subsets, as Chapter 16 describes.
 Tests and expectations run on the outputs. Temporary environments removed after merge.
 
-```text
-continuous integration for a pull request (state-based selection):
-1. compare the pull request with the manifest of production: changed models
-2. add every model downstream of a changed model, macro or seed
-3. build the selection on a zero-copy branch of production tables
-4. run tests on the selection; compare outputs with production (rows, sums, keys)
-5. post the comparison and a cost estimate in the pull request
+```yaml
+# CI job for a pull request with state-based selection (neutral form)
+on: pull_request
+steps:
+  - name: changed models and everything downstream
+    run: transform build --select "state:modified+" --defer --state prod-manifest/
+    env: {TARGET: ci_branch}                  # zero-copy branch of production tables
+  - name: compare outputs with production (rows, sums, keys)
+    run: transform compare --select "state:modified+" --against prod
+  - name: post comparison and cost estimate
+    run: post-to-pull-request reports/compare.md reports/cost.md
 ```
 
 **Why it is needed.** Building every model for every change is slow and expensive. Building none

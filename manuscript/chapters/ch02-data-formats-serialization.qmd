@@ -225,6 +225,21 @@ tiny files, sometimes thousands of a few kilobytes. Each file costs a request to
 a footer read. Compaction, described in Chapter 10, rewrites small files into large ones. Writers
 can also buffer data to reach a target size.
 
+```python
+# Write a day of sales as Parquet: sorted for skipping, sized row groups,
+# explicit codec and statistics instead of engine defaults.
+import pyarrow.compute as pc
+import pyarrow.parquet as pq
+
+def write_day(table, path):
+    order = pc.sort_indices(table, sort_keys=[("store_id", "ascending"),
+                                              ("product_id", "ascending")])
+    pq.write_table(table.take(order), path,
+                   compression="zstd", compression_level=3,
+                   row_group_size=1_000_000,      # rows; aim for 64-512 MB groups
+                   write_statistics=True)
+```
+
 **Why it is needed.** The small-files problem is the most common performance problem in data lakes.
 A table with a million tiny files may take longer to plan than to read. Sizes are not set once. They
 are monitored.
@@ -285,6 +300,21 @@ Avro container files store the schema once in the header, followed by blocks of 
 messages, the schema is usually kept in a registry, and each message carries a small schema
 identifier. Readers resolve the writer's schema against their own: new fields with defaults are
 filled, and removed fields are ignored. Avro is common in event streaming and change data capture.
+
+```json
+{
+  "type": "record", "name": "SaleLine", "namespace": "retail.sales",
+  "fields": [
+    {"name": "sale_line_id", "type": "string"},
+    {"name": "store_id", "type": "string"},
+    {"name": "net_amount_eur",
+     "type": {"type": "bytes", "logicalType": "decimal", "precision": 12, "scale": 2}},
+    {"name": "event_time",
+     "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "channel", "type": ["null", "string"], "default": null}
+  ]
+}
+```
 
 **Why it is needed.** Binary records without names are compact but unreadable without the schema.
 Avro's rule that the writer's schema must be available makes the format safe to evolve. It also
