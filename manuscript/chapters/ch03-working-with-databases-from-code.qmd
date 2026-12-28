@@ -240,9 +240,9 @@ before migration, and as a tempting place for new transformations.
 
 **Why it is needed.** Logic in procedures is often the only description of a business rule. When the
 database is replaced, the rule must be found, understood and rewritten. The *Data Architecture
-Handbook*, Chapter 23 (Evolving Data Architectures), describes the retirement of the retailer's
-merchandising database, with about 1,400 procedures. New logic belongs in versioned, tested code,
-even when it runs inside the database.
+Handbook*, [Chapter 23 (Evolving Data Architectures)]({DA:23}), describes the retirement of the
+retailer's merchandising database, with about 1,400 procedures. New logic belongs in versioned,
+tested code, even when it runs inside the database.
 
 ### 3.2.6 Transactions and Isolation
 
@@ -390,7 +390,7 @@ Wide-column stores are designed around their query patterns, so extraction often
 or a change stream. Graph stores use their own query languages. Search engines accept documents
 through bulk indexing interfaces. Most offer change streams, which suit extraction better than
 repeated scans. The choice among these families is treated in the *Data Architecture Handbook*,
-Chapter 3 (Choosing Data Stores).
+[Chapter 3 (Choosing Data Stores)]({DA:3}).
 
 **Why it is needed.** Some pipelines treat every store like a relational database. They scan a
 key-value store, or pull a document store into flat rows and lose its structure. Each family has a
@@ -463,7 +463,8 @@ edges.
 **Why it is needed.** A pipeline that walks an object graph one reference at a time sends millions
 of small reads. Flattening without stable identifiers breaks every later join. Node and edge tables
 keep the graph usable for analysis and let a graph be rebuilt elsewhere. The *Data Architecture
-Handbook*, Chapter 7 (Graph, Object and Multi-Model Databases), treats when these stores fit.
+Handbook*, [Chapter 7 (Graph, Object and Multi-Model Databases)]({DA:7}), treats when these stores
+fit.
 
 **Example.** The retailer's product catalog lived in a document store. The first export flattened
 each product into one row and stored variants as a text column. Analysts parsed the text in every

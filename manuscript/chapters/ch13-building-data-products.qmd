@@ -219,7 +219,7 @@ customer, product, store and date.
 number from the product information system. Mapping tables for legacy identifiers, published as
 products themselves. Standard formats for dates, currencies and countries. Rules in the contract
 that state which identifier each key uses. Master data management in the *Data Architecture
-Handbook*, Chapter 2 (Data Modeling), designs the sources of these identifiers.
+Handbook*, [Chapter 2 (Data Modeling)]({DA:2}), designs the sources of these identifiers.
 
 **Why it is needed.** Products that cannot be joined are islands. The value of a product often comes
 from combining it with others, such as stock with sales. Shared identifiers make that combination a
@@ -494,7 +494,7 @@ permission to read a product.
 classified as internal, under policy. Owner approval for confidential data and governance approval
 for personal data. Time-limited access with review. Access granted to groups or service identities,
 not individuals where possible. A record of every grant. Chapter 16 and the *Data Governance
-Handbook*, Chapter 11 (De-identification and Obfuscation), set the rules.
+Handbook*, [Chapter 11 (De-identification and Obfuscation)]({DG:11}), set the rules.
 
 **Why it is needed.** If access takes weeks, consumers find ways around it, such as asking a
 colleague for an extract. A fast, recorded process keeps use inside the controls. Most requests for

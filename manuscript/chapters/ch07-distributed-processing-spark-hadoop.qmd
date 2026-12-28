@@ -135,8 +135,8 @@ trade-offs.
 Stream processors built for continuous work, described in Chapter 8. Python-native frameworks that
 scale data frames and machine learning across machines. Single-machine engines that handle
 surprisingly large data through columnar processing. Engines that run Spark's interface on faster
-native code. The choice of platform belongs to the *Data Architecture Handbook*, Chapter 12 (Data
-Lakes and the Hadoop Ecosystem).
+native code. The choice of platform belongs to the *Data Architecture Handbook*, [Chapter 12 (Data
+Lakes and the Hadoop Ecosystem)]({DA:12}).
 
 **Why it is needed.** Spark is often used for work that a SQL engine or a single machine would do
 faster and cheaper. Knowing the alternatives prevents a cluster from becoming the default answer to
@@ -538,9 +538,9 @@ Preemptible or spot machines for fault-tolerant batch work, with on-demand machi
 Limits on maximum size to cap costs.
 
 **Why it is needed.** Long-running clusters sized for the peak are idle most of the day. Job
-clusters with autoscaling pay for what each job uses. The *Data Architecture Handbook*, Chapter 19
-(Performance, Scale and Cost), reports that idle clusters were among the largest items in the
-retailer's analytics bill.
+clusters with autoscaling pay for what each job uses. The *Data Architecture Handbook*, [Chapter 19
+(Performance, Scale and Cost)]({DA:19}), reports that idle clusters were among the largest items in
+the retailer's analytics bill.
 
 ### 7.4.6 Cost per Job
 
@@ -708,12 +708,12 @@ describes ({SEC:16.4}). Update the inventory and catalog.
 Some are turned back on years later by someone who needed one old table. Retirement with evidence
 closes the chapter.
 
-**Example.** The *Data Architecture Handbook*, Chapter 12 (Data Lakes and the Hadoop Ecosystem),
-describes the retirement of the retailer's Hadoop cluster from the architecture side: of 370
-terabytes, about 150 moved to the lakehouse, 70 were archived and the rest deleted. On the
-engineering side, 312 jobs were found. Usage logs showed that 121 had no consumer. Of the remaining
-191, 140 became SQL models and 51 became Spark jobs. The job count fell by 39 %, and total runtime
-by about 70 %.
+**Example.** The *Data Architecture Handbook*, [Chapter 12 (Data Lakes and the Hadoop
+Ecosystem)]({DA:12}), describes the retirement of the retailer's Hadoop cluster from the
+architecture side: of 370 terabytes, about 150 moved to the lakehouse, 70 were archived and the rest
+deleted. On the engineering side, 312 jobs were found. Usage logs showed that 121 had no consumer.
+Of the remaining 191, 140 became SQL models and 51 became Spark jobs. The job count fell by 39 %,
+and total runtime by about 70 %.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Migrating jobs before asking who uses them. Teams translate every job and only then discover that a

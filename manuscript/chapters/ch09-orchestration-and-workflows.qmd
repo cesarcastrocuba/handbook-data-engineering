@@ -14,9 +14,9 @@ those that do not. It also reruns the past when the past was wrong. This chapter
 graphs and schedulers and the tools that run them. It then treats dependencies and backfills,
 failure handling and retries, and pipelines driven by events instead of clocks. The *Software
 Architecture Handbook* ({SW:15.4}) treats timeouts and retries between services. Here they apply to
-pipelines that run for hours. The *Data Architecture Handbook*, Chapter 22 (Data Operations and
-Observability), places orchestration among the platform's operations. The closing example untangles
-the retailer's night batch and shows what an unlimited backfill does to a warehouse.
+pipelines that run for hours. The *Data Architecture Handbook*, [Chapter 22 (Data Operations and
+Observability)]({DA:22}), places orchestration among the platform's operations. The closing example
+untangles the retailer's night batch and shows what an unlimited backfill does to a warehouse.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - Jobs start at fixed times and hope that their inputs are ready.

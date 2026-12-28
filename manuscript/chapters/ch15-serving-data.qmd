@@ -373,8 +373,8 @@ purpose, and only for people who agreed where needed, is synchronized.
 **What it includes.** Filters on consent flags for marketing destinations. Purpose rules from
 governance that state which fields may go to which tool. Removal of records when consent is
 withdrawn, sent as deletes. Records of what was sent, to whom and when. Chapter 16 treats deletion
-across systems. The *Data Governance Handbook*, Chapter 10 (Privacy Governance), sets the purpose
-rules.
+across systems. The *Data Governance Handbook*, [Chapter 10 (Privacy Governance)]({DG:10}), sets the
+purpose rules.
 
 **Why it is needed.** Reverse ETL makes it easy to send data to many tools. It also makes it easy to
 send data that should not go there. Consent filters in the sync are the last chance to stop a breach

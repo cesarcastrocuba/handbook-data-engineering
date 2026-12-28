@@ -9,11 +9,11 @@ No data platform is finished. Sources change, tools age, teams grow and new ways
 The pipelines written in the first year will be migrated, rewritten or retired in the fifth. A
 platform that cannot change becomes the legacy that the next team must escape. The *Software
 Architecture Handbook* ({SW:23}) treats the evolution of software systems. The *Data Architecture
-Handbook*, Chapter 23 (Evolving Data Architectures), plans the evolution of stores and platforms.
-This chapter treats the engineering of change: migrating pipelines, retiring legacy ETL, working
-with AI agents in data engineering, growing the team and watching the directions that will shape the
-next years. It closes with the retailer's retirement of its old ETL tool, a sixteen-month effort
-that ended with a switch nobody noticed.
+Handbook*, [Chapter 23 (Evolving Data Architectures)]({DA:23}), plans the evolution of stores and
+platforms. This chapter treats the engineering of change: migrating pipelines, retiring legacy ETL,
+working with AI agents in data engineering, growing the team and watching the directions that will
+shape the next years. It closes with the retailer's retirement of its old ETL tool, a sixteen-month
+effort that ended with a switch nobody noticed.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - A large share of your pipelines run on a tool or platform you plan to leave.
@@ -273,11 +273,11 @@ servers and its security exposure. Switching off is a deliberate act with a date
 | Switch off | Shutdown, archive, license end | Tool gone from inventory |
 
 **Example.** The retailer's on-premises warehouse had been retired over fourteen months, as the
-*Data Architecture Handbook*, Chapter 23 (Evolving Data Architectures), describes. Its ETL tool
-remained, because it also fed finance and partner exports. The tool's metadata export showed about
-1,150 jobs. The team parsed the export into a table of sources, targets and expressions and joined
-it with lineage. About 380 jobs had not produced any read output for a year. That single query
-reduced the migration by a third before any code was written.
+*Data Architecture Handbook*, [Chapter 23 (Evolving Data Architectures)]({DA:23}), describes. Its
+ETL tool remained, because it also fed finance and partner exports. The tool's metadata export
+showed about 1,150 jobs. The team parsed the export into a table of sources, targets and expressions
+and joined it with lineage. About 380 jobs had not produced any read output for a year. That single
+query reduced the migration by a third before any code was written.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Retirement without a freeze. Teams keep adding jobs to the old tool because it is familiar. Freeze
@@ -645,8 +645,8 @@ rules for data intermediaries and data altruism. Common European data spaces cre
 infrastructure for sectors. The AI Act sets data quality and documentation duties for high-risk AI
 systems, with obligations applying in phases. The 2026 amendment moved high-risk duties to 2
 December 2027 for Annex III systems and 2 August 2028 for Annex I systems. The *Data Governance
-Handbook*, Chapter 20 (The Regulatory Landscape for Data), treats these laws; engineers build the
-interfaces and exports they require.
+Handbook*, [Chapter 20 (The Regulatory Landscape for Data)]({DG:20}), treats these laws; engineers
+build the interfaces and exports they require.
 
 **Why it is needed.** Portability and switching rules affect how platforms are built: data must
 leave in usable formats, and services must be replaceable. Teams that build on open formats and

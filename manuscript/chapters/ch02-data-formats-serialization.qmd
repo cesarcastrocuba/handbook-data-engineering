@@ -698,9 +698,9 @@ Decide the default compatibility rule for event schemas.
 Each store's till system sent a daily semicolon-separated file at night. The platform stored them as
 received and converted them into a table of comma-separated files that analysts queried. Seven years
 of history occupied about 4.6 terabytes. A typical query on one month and a few stores ran for 12
-minutes. The storage review of the *Data Governance Handbook*, Chapter 18 (Storage Strategy and Cost
-Governance), targeted a third less storage. The data team had three weeks and could not change the
-till systems.
+minutes. The storage review of the *Data Governance Handbook*, [Chapter 18 (Storage Strategy and
+Cost Governance)]({DG:18}), targeted a third less storage. The data team had three weeks and could
+not change the till systems.
 
 **Alternatives considered.** The team compared three designs on one month of data.
 

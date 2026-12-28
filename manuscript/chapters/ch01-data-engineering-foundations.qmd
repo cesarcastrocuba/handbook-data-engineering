@@ -324,8 +324,8 @@ data.
 **What it includes.** Least privilege for pipeline identities and secrets outside code. Encryption
 at rest and in transit. Masking and tokenization of personal data, deletion on request and audit of
 access. Chapters 16 and 17 show the code. The policy behind it is set in the *Data Governance
-Handbook*, Chapter 13 (Sovereignty, Transfers and Sharing). The architecture of controls is
-described in the *Security Architecture Handbook* ({SEC:14}).
+Handbook*, [Chapter 13 (Sovereignty, Transfers and Sharing)]({DG:13}). The architecture of controls
+is described in the *Security Architecture Handbook* ({SEC:14}).
 
 **Why it is needed.** A data platform concentrates data that was spread across many systems. A
 single pipeline credential may read more customer data than any application. Treated as an
@@ -507,9 +507,9 @@ breaking changes before they happen.
 
 **What it includes.** An owner for each critical data set, named in the catalog. Duties: keep the
 contract, fix incidents, approve changes and retire the data set when its time comes. The retailer
-has named owners for 60 critical data sets, following the *Data Governance Handbook*, Chapter 3
-(Operating Model, Roles and Stewardship). Ownership of the pipeline and ownership of the data may
-differ, and both must be written down.
+has named owners for 60 critical data sets, following the *Data Governance Handbook*, [Chapter 3
+(Operating Model, Roles and Stewardship)]({DG:3}). Ownership of the pipeline and ownership of the
+data may differ, and both must be written down.
 
 **Why it is needed.** Data sets without owners do not disappear. They keep running, cost money and
 occasionally break something important. Ownership is the cheapest control a data team has.
@@ -569,8 +569,8 @@ thousands.
 **What it includes.** Database and warehouse engines that run SQL. Distributed engines such as Spark
 for large batch and streaming work, described in Chapter 7. Stream processors, described in Chapter
 8. Single-machine engines for data that fits in memory, which have become surprisingly capable. The
-choice of platform belongs to the *Data Architecture Handbook*, Chapter 1 (Data Architecture
-Foundations). The engineer chooses how to use it.
+choice of platform belongs to the *Data Architecture Handbook*, [Chapter 1 (Data Architecture
+Foundations)]({DA:1}). The engineer chooses how to use it.
 
 **Why it is needed.** Many data sets are smaller than teams assume. Running a cluster for a gigabyte
 costs more and fails more often than one machine. Running one machine for ten terabytes simply
@@ -631,9 +631,9 @@ for years.
 
 **What it includes.** Criteria come in five groups. Open formats and standard interfaces. Support
 for version control and testing. Operational maturity. Community and skills in the market. License,
-total cost and an exit path. The *Data Architecture Handbook*, Chapter 1 (Data Architecture
-Foundations), decides platforms. Teams still choose libraries, frameworks and development tools, and
-the same criteria apply.
+total cost and an exit path. The *Data Architecture Handbook*, [Chapter 1 (Data Architecture
+Foundations)]({DA:1}), decides platforms. Teams still choose libraries, frameworks and development
+tools, and the same criteria apply.
 
 | Criterion | Question to ask | Warning sign |
 | :--- | :--- | :--- |

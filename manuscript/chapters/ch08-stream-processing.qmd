@@ -81,8 +81,8 @@ latest event for each key.
 Size-based retention deletes when a topic exceeds a size. Compacted topics keep the latest value per
 key indefinitely, which makes them act as a changelog of current state. Tiered storage moves older
 segments to object storage and makes long retention affordable. Retention is set per topic, from the
-needs of consumers and the policy of the *Data Governance Handbook*, Chapter 16 (Retention Schedules
-and Legal Hold).
+needs of consumers and the policy of the *Data Governance Handbook*, [Chapter 16 (Retention
+Schedules and Legal Hold)]({DG:16}).
 
 **Why it is needed.** A consumer that falls behind by more than the retention loses events for good.
 A stream used to rebuild state must keep enough history or a compacted copy. Retention is a contract
@@ -286,9 +286,9 @@ checkpoint. Backpressure that propagates from a slow sink to the sources, raisin
 crashing. Autoscaling in some managed services, based on lag and processing time.
 
 **Why it is needed.** Peaks are where streaming pipelines fail. Black Friday raises the retailer's
-online orders about fivefold, as the *Data Architecture Handbook*, Chapter 10 (Distributed Data
-Systems), notes. A job that cannot scale or that crashes under backpressure fails exactly when its
-results matter most.
+online orders about fivefold, as the *Data Architecture Handbook*, [Chapter 10 (Distributed Data
+Systems)]({DA:10}), notes. A job that cannot scale or that crashes under backpressure fails exactly
+when its results matter most.
 
 **Example.** The retailer ran its first streaming pipelines on a library inside the services that
 owned them. As the number of pipelines grew to 30, several needed joins across domains and large
@@ -728,8 +728,8 @@ out in the morning. Only the web shop's own warehouse feed was fresher, at about
 % of click-and-collect orders failed at picking. The *Enterprise Architecture Handbook* ({EA:10.3})
 had named available stock the first enterprise data product, with a freshness of 60 seconds from a
 store sale. This chapter shows the stream processing. The data product itself is built in Chapter
-13, and the *Data Architecture Handbook*, Chapter 14 (Data Integration and Streaming), describes its
-architecture.
+13, and the *Data Architecture Handbook*, [Chapter 14 (Data Integration and Streaming)]({DA:14}),
+describes its architecture.
 
 **Alternatives considered.** Three designs were compared.
 
