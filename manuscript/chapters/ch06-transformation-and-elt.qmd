@@ -536,8 +536,9 @@ what happens when a test fails.
 
 **What it includes.** Minimum tests per layer, enforced in continuous integration: every model has a
 key test, every fact has relationship tests. Severity levels such as warn and error, with thresholds
-for some tests. Critical data sets, named by the *Data Governance Handbook*, Chapter 3 (Operating
-Model, Roles and Stewardship), have stricter coverage. Coverage is measured and reported per domain.
+for some tests. Critical data sets, named by the *Data Governance Handbook*, [Chapter 3 (Operating
+Model, Roles and Stewardship)]({DG:3}), have stricter coverage. Coverage is measured and reported
+per domain.
 
 **Why it is needed.** Without rules, tests accumulate where engineers are careful and are missing
 where they are rushed. Minimums ensure a floor everywhere. Severity prevents alert fatigue from

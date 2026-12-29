@@ -184,8 +184,8 @@ judged.
 follow types, formats and allowed ranges. Uniqueness: no unwanted duplicates. Consistency: related
 values agree across tables and systems. Timeliness: data is as fresh as promised. Accuracy: values
 match the real world, which usually needs an external reference. The *Data Governance Handbook*,
-Chapter 7 (Data Quality Management), defines the dimensions as policy and sets targets for critical
-data sets. This book implements them as checks.
+[Chapter 7 (Data Quality Management)]({DG:7}), defines the dimensions as policy and sets targets for
+critical data sets. This book implements them as checks.
 
 **Why it is needed.** Without shared dimensions, every team writes checks in its own words, and
 nobody can compare quality across data sets. With them, a report can say that completeness holds

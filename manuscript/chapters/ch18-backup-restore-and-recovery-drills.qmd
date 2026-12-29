@@ -10,12 +10,12 @@ reaches and what the pipelines do when the restored system rejoins them. Backups
 Restores are. A backup that has never been restored is a hope with a storage bill. The *Data
 Governance Handbook*, Chapter 17 (Backup, Recovery and Continuity Policy), sets recovery objectives
 per data set: how much data may be lost and how long recovery may take. The *Data Architecture
-Handbook*, Chapter 18 (Backup, Restore and Disaster Recovery), designs the stores, replicas and
-vaults that make those objectives possible. The *Security Architecture Handbook* ({SEC:21})
-describes cyber resilience and the retailer's recovery vault. This chapter treats the work of data
-engineers: backing up databases and lakes in code, recovering to a point in time, running restore
-drills and bringing pipelines back after an incident. It closes with the retailer's quarterly
-restore drill and the two tables that could not go back far enough.
+Handbook*, [Chapter 18 (Backup, Restore and Disaster Recovery)]({DA:18}), designs the stores,
+replicas and vaults that make those objectives possible. The *Security Architecture Handbook*
+({SEC:21}) describes cyber resilience and the retailer's recovery vault. This chapter treats the
+work of data engineers: backing up databases and lakes in code, recovering to a point in time,
+running restore drills and bringing pipelines back after an incident. It closes with the retailer's
+quarterly restore drill and the two tables that could not go back far enough.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - Nobody has restored a production database in the last year.

@@ -10,11 +10,11 @@ back. In production, the details decide everything. How are records updated with
 Which filters run before the similarity search and which after? What happens when the embedding
 model changes and every vector becomes obsolete? How does anyone know whether retrieval got better
 or worse after a change? The *AI Systems Architecture Handbook* ({AIS:6.2}) chooses retrieval
-designs and stores. The *Data Architecture Handbook*, Chapter 9 (Vector Databases and Indexes),
-places vector and search stores among the other store families. This chapter covers the engineering
-work: writing to vector stores, queries with filters and hybrid search, re-indexing when embedding
-models change, testing retrieval and managing performance and cost. It closes with the retailer's
-change of embedding model for the store assistant.
+designs and stores. The *Data Architecture Handbook*, [Chapter 9 (Vector Databases and
+Indexes)]({DA:9}), places vector and search stores among the other store families. This chapter
+covers the engineering work: writing to vector stores, queries with filters and hybrid search,
+re-indexing when embedding models change, testing retrieval and managing performance and cost. It
+closes with the retailer's change of embedding model for the store assistant.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - You load embeddings into a vector or search store and must keep them current.

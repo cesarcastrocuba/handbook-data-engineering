@@ -11,11 +11,11 @@ PDF is read as a jumble of numbers. A procedure updated on Monday still answers 
 version on Friday. A document from the finance drive appears in answers to store staff who should
 never see it. Retrieval-augmented generation, usually called RAG, looks up passages and gives them
 to a model as context. The *AI Systems Architecture Handbook* ({AIS:6.1}) designs the retrieval
-architecture. The *Data Architecture Handbook*, Chapter 21 (Retrieval over Enterprise Storage),
-places indexes and stores over storage. This chapter builds the pipeline that turns files in storage
-into a fresh, permissioned index: extraction, chunking and enrichment, embedding at scale, indexers
-and push interfaces, and freshness with permissions. It closes with the ingestion of the retailer's
-store procedures.
+architecture. The *Data Architecture Handbook*, [Chapter 21 (Retrieval over Enterprise
+Storage)]({DA:21}), places indexes and stores over storage. This chapter builds the pipeline that
+turns files in storage into a fresh, permissioned index: extraction, chunking and enrichment,
+embedding at scale, indexers and push interfaces, and freshness with permissions. It closes with the
+ingestion of the retailer's store procedures.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - You are asked to make documents in storage searchable by an assistant.

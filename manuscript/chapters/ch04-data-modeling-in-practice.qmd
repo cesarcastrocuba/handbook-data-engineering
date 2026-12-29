@@ -545,8 +545,8 @@ queries to aggregates without users knowing.
 
 **Why it is needed.** A dashboard that sums two billion rows on each refresh is slow and costly. One
 such dashboard at the retailer consumed about 14 % of the analytics bill. The *Data Architecture
-Handbook*, Chapter 19 (Performance, Scale and Cost), reports it. An aggregate refreshed hourly would
-have served it for a fraction.
+Handbook*, [Chapter 19 (Performance, Scale and Cost)]({DA:19}), reports it. An aggregate refreshed
+hourly would have served it for a fraction.
 
 ### 4.4.5 Arrays, Structs and Nested Facts
 

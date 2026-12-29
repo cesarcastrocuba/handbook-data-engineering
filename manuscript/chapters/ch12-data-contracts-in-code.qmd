@@ -62,8 +62,8 @@ business terms.
 **What it includes.** A definition for the record, such as "one line per item sold, net of
 discounts, before returns". A definition per field, with units, currency, time zone and rounding.
 The grain of the data set. Rules for nulls and special values. Links to business glossary terms
-owned under the *Data Governance Handbook*, Chapter 5 (Inventory, Catalog and Metadata). Examples of
-typical records.
+owned under the *Data Governance Handbook*, [Chapter 5 (Inventory, Catalog and Metadata)]({DG:5}).
+Examples of typical records.
 
 **Why it is needed.** A field named amount says nothing about tax, currency or returns. Teams fill
 the gap with assumptions, and their reports disagree. A definition in the contract ends the guessing
@@ -128,8 +128,8 @@ data.
 **What it includes.** Classification of the data set and of sensitive fields, such as personal or
 confidential. Retention period and deletion rule. Allowed regions of storage and processing. Masking
 rules for fields with personal data, which Chapter 16 implements. Legal basis or purpose where
-governance requires it. The values come from policies set in the *Data Governance Handbook*, Chapter
-4 (Policies, Standards and Controls); the contract records which apply.
+governance requires it. The values come from policies set in the *Data Governance Handbook*,
+[Chapter 4 (Policies, Standards and Controls)]({DG:4}); the contract records which apply.
 
 **Why it is needed.** Policy written only in documents is enforced by memory. Policy carried in the
 contract can be read by the pipeline, the catalog and the access system. A field marked personal can
@@ -526,8 +526,8 @@ partners, such as suppliers, franchisees or service providers.
 **What it includes.** The technical contract attached to a commercial or data-sharing agreement.
 Formats and schemas agreed with the partner. Validation on receipt, with rejection reports sent
 back. Notice periods written into the commercial agreement. Personal data and transfer rules set by
-governance and law. The *Data Governance Handbook*, Chapter 13 (Sovereignty, Transfers and Sharing),
-treats data sharing agreements; this section treats their technical side.
+governance and law. The *Data Governance Handbook*, [Chapter 13 (Sovereignty, Transfers and
+Sharing)]({DG:13}), treats data sharing agreements; this section treats their technical side.
 
 **Why it is needed.** External partners change formats without warning more often than internal
 teams. A contract with validation on receipt turns a silent failure into a rejection report that the

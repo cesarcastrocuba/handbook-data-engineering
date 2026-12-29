@@ -617,7 +617,7 @@ little as possible.
 **What it includes.** Columnar formats and compression, as Chapter 2 describes. Partitioning and
 clustering on common filters. Right-sized files, maintained by compaction, as Chapter 10 describes.
 Pruning of unused columns from wide tables. Lifecycle rules that move old data to cheaper tiers,
-designed in the *Data Architecture Handbook*, Chapter 4 (Storage Architecture).
+designed in the *Data Architecture Handbook*, [Chapter 4 (Storage Architecture)]({DA:4}).
 
 **Why it is needed.** The same query on a well-laid-out table can cost a hundredth of its cost on a
 badly laid-out one. Layout is the largest lever on query cost.
@@ -680,9 +680,9 @@ questioned.
 by 10 %. Cost tags showed that 20 models caused 45 % of transformation cost. Eleven of them rebuilt
 full history every night. Converting them to incremental processing and adding auto-stop to
 interactive clusters cut platform compute cost by about 22 %. This saving was part of the reduction
-in analytics compute described in the *Data Architecture Handbook*, Chapter 19 (Performance, Scale
-and Cost). A cost estimate in pull requests then flagged two new models that would have added 8 %
-back.
+in analytics compute described in the *Data Architecture Handbook*, [Chapter 19 (Performance, Scale
+and Cost)]({DA:19}). A cost estimate in pull requests then flagged two new models that would have
+added 8 % back.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Optimizing without measuring. Teams tune the jobs they know instead of the jobs that cost most. Tag

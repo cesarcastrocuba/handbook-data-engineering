@@ -101,7 +101,7 @@ storage, file shares and collaboration drives.
 Detection on the extracted text. Results stored per file with locations and types found.
 Prioritization by sensitivity and exposure, such as files shared widely. Incremental scans of new
 and changed files. The retailer's 12 million files in shares and drives were scanned this way, as
-the *Data Governance Handbook*, Chapter 6 (Classification and Sensitivity), describes.
+the *Data Governance Handbook*, [Chapter 6 (Classification and Sensitivity)]({DG:6}), describes.
 
 **Why it is needed.** Spreadsheets exported from reports and attached to e-mails carry customer
 lists far from any protected table. Without scanning, they are invisible. Chapter 21 shows that the
@@ -198,9 +198,9 @@ values at query time according to the reader's permissions.
 
 **What it includes.** Static masking writes a new table or file with values replaced, used for test
 environments and for exports. Dynamic masking keeps clear values in storage and applies masking
-functions in views or policies. The *Data Architecture Handbook*, Chapter 16 (Data Security
-Architecture), designs it. Dynamic masking depends on the engine's policy features and on correct
-classification. Static masking produces data that can leave the protected zone.
+functions in views or policies. The *Data Architecture Handbook*, [Chapter 16 (Data Security
+Architecture)]({DA:16}), designs it. Dynamic masking depends on the engine's policy features and on
+correct classification. Static masking produces data that can leave the protected zone.
 
 **Why it is needed.** Using dynamic masking for a test copy leaves clear data in an environment with
 weaker controls. Using static masking for analysts multiplies copies. Each method fits its own case,
@@ -350,7 +350,7 @@ Scanners with a check-digit test find card numbers in files, logs and free text 
 **Why it is needed.** Card numbers that reach the lake bring the whole lake into the assessment. The
 usual engineering answer is to keep them out: the payment provider returns a token, and pipelines
 carry only the token and the last four digits. The policy is set in the *Data Governance Handbook*,
-Chapter 11 (De-identification and Obfuscation), and the security design in the *Security
+[Chapter 11 (De-identification and Obfuscation)]({DG:11}), and the security design in the *Security
 Architecture Handbook* ({SEC:14}).
 
 **Example.** The retailer's analysts used the customer profile with clear e-mails, phones and
@@ -676,8 +676,8 @@ FROM expiring;
 **Why it is needed.** Retention written in a policy but not in code does not happen, and data kept
 too long is a liability. Expiry that ignores holds is worse: it destroys evidence. An erasure
 request for held data is recorded and completed when the hold is released, as legal advises. The
-schedule and the holds are set in the *Data Governance Handbook*, Chapter 16 (Retention Schedules
-and Legal Hold).
+schedule and the holds are set in the *Data Governance Handbook*, [Chapter 16 (Retention Schedules
+and Legal Hold)]({DG:16}).
 
 **Example.** The retailer's deletion orchestrator sends each request to 23 deletion hooks. Each hook
 returns a receipt with the data set, the rows removed and the time. A request closes when every hook
