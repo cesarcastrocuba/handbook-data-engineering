@@ -291,6 +291,11 @@
       "title": "11. De-identification and Obfuscation",
       "url": "https://cesarcastrocuba.github.io/handbook-data-governance/manuscript/chapters/ch11-de-identification-and-obfuscation.html#sec-de-identification"
     },
+    "DG:12": {
+      "number": "12",
+      "title": "12. Protection and Encryption Policy",
+      "url": "https://cesarcastrocuba.github.io/handbook-data-governance/manuscript/chapters/ch12-protection-and-encryption-policy.html#sec-protection-and-encryption-policy"
+    },
     "DG:13": {
       "number": "13",
       "title": "13. Sovereignty, Transfers and Sharing",

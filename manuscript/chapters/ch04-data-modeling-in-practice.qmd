@@ -741,8 +741,8 @@ Decide how analytical results reach applications.
 ## 4.6 Worked Example — Building the Sales Star {#sec-building-the-sales-star}
 
 **Context and constraints.** The retailer had three versions of sales: the old warehouse, the online
-division's Hadoop tables and the acquired chain's reports. Each used different calendars, product
-hierarchies and store lists. The chief data officer asked for one sales model on the lakehouse
+division's Hadoop tables and the archived reports of the acquired chain. Each used different
+calendars, product hierarchies and store lists. The chief data officer asked for one sales model on the lakehouse
 within a quarter. It had to cover about 180 own stores, 40 from the acquired chain and 62 franchise
 stores. It also had to cover around 240,000 sellable variants, seven years of history and loyalty
 members. The model would feed finance, merchandising and store reports, and later the semantic layer

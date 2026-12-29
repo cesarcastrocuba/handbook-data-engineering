@@ -109,9 +109,8 @@ set and how to reach them.
 **Purpose.** It makes sure that every question and incident has a destination.
 
 **What it includes.** Owning team and accountable person. Technical contact and on-call rotation.
-Channel for questions and for change notices. Link to the issue tracker. The data set's
-classification and retention, taken from governance policy. The date of the last review of the
-contract.
+Channel for questions and for change notices. Link to the issue tracker. The date of the last
+review of the contract.
 
 **Why it is needed.** A contract without an owner is a document without a signature. When something
 breaks, consumers need a person, not a page. Ownership also tells governance who must approve
@@ -186,9 +185,9 @@ consuming teams added automatically when the file changes. Generated documentati
 Open standards define the file layout, so that tools can read contracts from different teams.
 
 ```yaml
-# contracts/store_sales.yaml, simplified in the style of the Open Data Contract
-# Standard; v3.1.0 shown, v3.2 is current (2026); validate against the schema
-apiVersion: v3.1.0
+# contracts/store_sales.yaml, simplified, in the format of the Open Data Contract
+# Standard v3.2.0; validate it against the standard's JSON schema
+apiVersion: v3.2.0
 kind: DataContract
 id: sales.store_sales
 name: Store sales events
@@ -229,6 +228,9 @@ team:
     - username: pos-data-owner
       role: owner
 ```
+
+The percentile and the 24-hour bound sit in the description, because the standard has no field
+for them. The monitoring of Chapter 11 checks them.
 
 **Why it is needed.** A contract kept in a wiki changes without the code, and the code changes
 without it. In the repository, a pull request that renames a column must also change the contract.
@@ -277,7 +279,11 @@ data set it relies on. It runs in the producer's build.
 **What it includes.** Each consumer declares the fields, types and rules it uses. The producer's
 build runs all consumer declarations. A failure names the consumer that would break. The idea comes
 from consumer-driven contracts between services. For data, the declarations can be generated from
-lineage, which Chapter 14 describes, instead of written by hand.
+lineage, which Chapter 14 describes, instead of written by hand. A declaration is a short file in
+the consumer's repository. It names the data set, the contract's major version, the fields used and
+the rules relied on, such as "store_id never null". The producer's build collects all declarations.
+It fails when a proposed change removes or alters a declared field. The failure message names the
+consumer and its owner.
 
 **Why it is needed.** A producer with 14 consumers cannot know which uses which field. Consumer
 declarations make dependencies explicit. The producer can then remove an unused field freely and
@@ -421,7 +427,7 @@ stay.
 | Remove or rename field | Yes | Expand and contract, or major version |
 | Change type or unit | Yes | New field, then contract |
 | Change grain | Yes | New data set or major version |
-| Change meaning, same name | Yes, silently | New field with new name |
+| Change meaning, same name | Yes, silently | New field with new name, or new major version |
 | Deliver later | Yes, for service | Agree new service level first |
 
 **Example.** The retailer's product team wanted to change prices from gross to net of tax in the
@@ -433,7 +439,8 @@ It was retired, and the gross field was removed on day 92.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Changing meaning under the same name. A field that keeps its name and type while its meaning changes
-passes every check and breaks every consumer. Give a field with a new meaning a new name.
+passes every check and breaks every consumer. Give a field with a new meaning a new name, or
+publish it in a new major version.
 :::
 
 ::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}

@@ -711,8 +711,8 @@ closes the chapter.
 **Example.** The *Data Architecture Handbook*, [Chapter 12 (Data Lakes and the Hadoop
 Ecosystem)]({DA:12}), describes the retirement of the retailer's Hadoop cluster from the
 architecture side: of 370 terabytes, about 150 moved to the lakehouse, 70 were archived and the rest
-deleted. On the engineering side, 312 jobs were found. Usage logs showed that 121 had no consumer.
-Of the remaining 191, 140 became SQL models and 51 became Spark jobs. The job count fell by 39 %,
+deleted. On the engineering side, 412 jobs were found. Usage logs showed that 252 had no consumer.
+Of the remaining 160, 109 became SQL models and 51 became Spark jobs. The job count fell by 61 %,
 and total runtime by about 70 %.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
