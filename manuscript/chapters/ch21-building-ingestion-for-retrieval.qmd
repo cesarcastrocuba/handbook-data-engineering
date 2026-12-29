@@ -141,9 +141,9 @@ cheaper than tuning retrieval around the mess.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Libraries run in house | Apache Tika, Docling, Unstructured | Documents stay inside; layout and table quality depend on models and hardware |
-| Extraction services of cloud providers | Amazon Textract, Azure Document Intelligence, Google Document AI | Managed layout and forms; pages leave for the service, paid per page |
-| Parsing services for retrieval | LlamaParse, Unstructured (hosted) | Output tuned for chunking; documents processed by the vendor |
+| Libraries run in house | [Apache Tika]{product=apache-tika}, [Docling]{product=docling}, [Unstructured]{product=unstructured} | Documents stay inside; layout and table quality depend on models and hardware |
+| Extraction services of cloud providers | [Amazon Textract]{product=amazon-textract}, [Azure Document Intelligence]{product=azure-document-intelligence}, [Google Document AI]{product=google-document-ai} | Managed layout and forms; pages leave for the service, paid per page |
+| Parsing services for retrieval | [LlamaParse]{product=llamaparse}, Unstructured (hosted) | Output tuned for chunking; documents processed by the vendor |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -577,9 +577,9 @@ write patterns avoid both.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Search services with built-in indexers over storage | Agent Search in Gemini Enterprise Agent Platform (Google Cloud), Amazon Bedrock Knowledge Bases, Azure AI Search indexers | Pull from that cloud's storage and some collaboration sources; built-in extraction and embedding steps |
-| Search engines with ingestion pipelines | Elasticsearch (ingest pipelines and connectors), OpenSearch (ingestion pipelines) | Push or connector-based; self-managed or managed; more control |
-| Ingestion frameworks in code | Haystack, LangChain document loaders, LlamaIndex | Build push pipelines in code; any source and index; operation is yours |
+| Search services with built-in indexers over storage | [Agent Search in Gemini Enterprise Agent Platform]{product=search-gemini-enterprise-agent-platform} (Google Cloud), [Amazon Bedrock Knowledge Bases]{product=amazon-bedrock-knowledge-bases}, [Azure AI Search]{product=azure-ai-search} indexers | Pull from that cloud's storage and some collaboration sources; built-in extraction and embedding steps |
+| Search engines with ingestion pipelines | [Elasticsearch]{product=elasticsearch} (ingest pipelines and connectors), [OpenSearch]{product=opensearch} (ingestion pipelines) | Push or connector-based; self-managed or managed; more control |
+| Ingestion frameworks in code | [Haystack]{product=haystack}, [LangChain]{product=langchain} document loaders, [LlamaIndex]{product=llamaindex} | Build push pipelines in code; any source and index; operation is yours |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -836,13 +836,13 @@ The lesson was that a fresh index must also know what is no longer valid, not on
 
 ## 21.8 Further Reading
 
-- OWASP GenAI Security Project. *OWASP Top 10 for LLM Applications 2025*. 2024.
+<!-- library:further-reading ch21 -->
+- OWASP GenAI Security Project. *OWASP Top 10 for LLM Applications 2026*. 2026.
 - Greshake, K. et al. "Not What You've Signed Up For: Compromising Real-World LLM-Integrated
-  Applications with Indirect Prompt Injection". *Proceedings of the ACM Workshop on Artificial
-  Intelligence and Security (AISec)*, 2023.
+  Applications with Indirect Prompt Injection". *AISec*, 2023.
 - Lewis, P. et al. "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks". *Advances in
-  Neural Information Processing Systems* 33, 2020.
-- Anthropic. "Introducing Contextual Retrieval". anthropic.com, 2024.
+  Neural Information Processing Systems 33*, 2020.
+- Anthropic. "Introducing Contextual Retrieval". 2024.
 - Gao, Y. et al. "Retrieval-Augmented Generation for Large Language Models: A Survey".
   arXiv:2312.10997, 2023.
 - Microsoft. "Indexers in Azure AI Search". learn.microsoft.com.
@@ -860,3 +860,5 @@ The lesson was that a fresh index must also know what is no longer valid, not on
 - deepset. *Haystack Documentation*. docs.haystack.deepset.ai.
 - LangChain. *Document Loaders*. docs.langchain.com.
 - LlamaIndex. *LlamaIndex Documentation*. developers.llamaindex.ai.
+
+<!-- /library -->

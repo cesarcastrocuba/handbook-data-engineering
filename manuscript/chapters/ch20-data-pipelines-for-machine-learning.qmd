@@ -284,9 +284,9 @@ existing one. It is a feature like any other, with the extra need to track which
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source feature stores | Feast, Hopsworks | Registry, offline and online stores, run in house or managed by a vendor |
-| Feature stores of data and cloud platforms | Amazon SageMaker Feature Store, Databricks Feature Engineering in Unity Catalog, Feature Store on Gemini Enterprise Agent Platform (Google Cloud) | Integrated with that platform's training and serving; less portable |
-| Commercial feature platforms | Tecton (Databricks) | Streaming and real-time features managed; license and platform dependency |
+| Open-source feature stores | [Feast]{product=feast}, [Hopsworks]{product=hopsworks} | Registry, offline and online stores, run in house or managed by a vendor |
+| Feature stores of data and cloud platforms | [Amazon SageMaker]{product=amazon-sagemaker-ai} Feature Store, [Databricks]{product=databricks} Feature Engineering in Unity Catalog, Feature Store on [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform} (Google Cloud) | Integrated with that platform's training and serving; less portable |
+| Commercial feature platforms | [Tecton]{product=tecton} (Databricks) | Streaming and real-time features managed; license and platform dependency |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -342,7 +342,7 @@ behavior after retraining.
 
 **Why it is needed.** "Which data was this model trained on?" is a question asked months later.
 Without versions, the answer is a guess. With versions, it is a lookup. For high-risk systems, the
-EU AI Act (Article 10) requires governed training, validation and testing data. As amended by
+[EU AI Act]{source=eu-regulation-2024-1689} (Article 10) requires governed training, validation and testing data. As amended by
 Regulation (EU) 2026/1744, this applies from 2 December 2027 or 2 August 2028, by type of system.
 Versioned snapshots are how engineers show it.
 
@@ -546,9 +546,9 @@ produced them.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source annotation tools | CVAT, Label Studio | Run in house; text, image and audio tasks; workforce is yours |
-| Annotation platforms and services | Labelbox, Scale AI, SuperAnnotate | Tools plus managed workforces; data processed by the vendor |
-| Labeling in cloud ML platforms | Amazon SageMaker Ground Truth, Azure Machine Learning data labeling | Integrated with that platform's training; less portable |
+| Open-source annotation tools | [CVAT]{product=cvat}, [Label Studio]{product=label-studio} | Run in house; text, image and audio tasks; workforce is yours |
+| Annotation platforms and services | [Labelbox]{product=labelbox}, [Scale AI]{product=scale-ai}, [SuperAnnotate]{product=superannotate} | Tools plus managed workforces; data processed by the vendor |
+| Labeling in cloud ML platforms | [Amazon SageMaker]{product=amazon-sagemaker-ai} Ground Truth, [Azure Machine Learning]{product=azure-machine-learning} data labeling | Integrated with that platform's training; less portable |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -687,9 +687,9 @@ safety.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source monitoring libraries | Evidently, NannyML (Soda) | Drift and performance reports in house; dashboards and alerts to build |
-| Commercial model monitoring | Arize, Fiddler | Managed drift, performance and explainability; data sent to the service |
-| Monitoring in cloud ML platforms | Amazon SageMaker Model Monitor, Azure Machine Learning model monitoring, Model monitoring in Gemini Enterprise Agent Platform (Google Cloud) | Integrated with that platform's endpoints; less portable |
+| Open-source monitoring libraries | [Evidently]{product=evidently}, [NannyML]{product=nannyml} (Soda) | Drift and performance reports in house; dashboards and alerts to build |
+| Commercial model monitoring | [Arize]{product=arize-ax}, [Fiddler]{product=fiddler} | Managed drift, performance and explainability; data sent to the service |
+| Monitoring in cloud ML platforms | [Amazon SageMaker]{product=amazon-sagemaker-ai} Model Monitor, [Azure Machine Learning]{product=azure-machine-learning} model monitoring, Model monitoring in [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform} (Google Cloud) | Integrated with that platform's endpoints; less portable |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -816,17 +816,17 @@ but only monitoring of outcomes by segment shows when the world itself has moved
 
 ## 20.8 Further Reading
 
+<!-- library:further-reading ch20 -->
 - Huyen, C. *Designing Machine Learning Systems*. O'Reilly Media, 2022.
 - Sculley, D. et al. "Hidden Technical Debt in Machine Learning Systems". *Advances in Neural
   Information Processing Systems* 28, 2015.
-- Gebru, T. et al. "Datasheets for Datasets". *Communications of the ACM* 64(12), 2021.
+- Gebru, T. et al. "Datasheets for Datasets". *Communications of the ACM*, 64(12), 2021.
 - Pushkarna, M., Zaldivar, A. and Kjartansson, O. "Data Cards: Purposeful and Transparent Dataset
-  Documentation for Responsible AI". *Proceedings of FAccT*, 2022.
+  Documentation for Responsible AI". *ACM FAccT*, 2022.
 - Settles, B. *Active Learning*. Morgan & Claypool, 2012.
-- Polyzotis, N. et al. "Data Lifecycle Challenges in Production Machine Learning: A Survey". *ACM
-  SIGMOD Record* 47(2), 2018.
-- Hyndman, R. J. and Athanasopoulos, G. *Forecasting: Principles and Practice*, 3rd ed. OTexts,
-  2021.
+- Polyzotis, N., Roy, S., Whang, S. E. and Zinkevich, M. "Data Lifecycle Challenges in Production
+  Machine Learning: A Survey". *ACM SIGMOD Record* 47(2), 2018.
+- Hyndman, R. and Athanasopoulos, G. *Forecasting: Principles and Practice*, 3rd ed. OTexts, 2021.
 - Feast documentation. docs.feast.dev.
 - Hopsworks. *Hopsworks Documentation*. docs.hopsworks.ai.
 - Amazon Web Services. *Amazon SageMaker Feature Store*. docs.aws.amazon.com.
@@ -847,3 +847,5 @@ but only monitoring of outcomes by segment shows when the world itself has moved
 - Amazon Web Services. *Amazon SageMaker Model Monitor*. docs.aws.amazon.com.
 - Microsoft. *Azure Machine Learning Model Monitoring*. learn.microsoft.com.
 - Google Cloud. *Model Monitoring Overview*. docs.cloud.google.com.
+
+<!-- /library -->

@@ -292,9 +292,9 @@ every model and macro. Criteria written down at the start keep the decision expl
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source frameworks | dbt Core, SQLMesh | Models as files; run anywhere; SQLMesh, now hosted by the Linux Foundation, tracks model versions and state natively |
-| Managed or commercial platforms | Coalesce, dbt platform (dbt Labs, merged with Fivetran in 2026), Matillion | Hosted development, scheduling and governance features; licenses |
-| Declarative pipelines in data platforms | Dataform (Google Cloud), Dynamic Tables (Snowflake), Lakeflow Spark Declarative Pipelines (Databricks) | Integrated with one platform's engine and catalog |
+| Open-source frameworks | [dbt Core]{product=dbt}, [SQLMesh]{product=sqlmesh} | Models as files; run anywhere; SQLMesh, now hosted by the Linux Foundation, tracks model versions and state natively |
+| Managed or commercial platforms | [Coalesce]{product=coalesce}, dbt platform (dbt Labs, merged with Fivetran in 2026), [Matillion]{product=matillion} | Hosted development, scheduling and governance features; licenses |
+| Declarative pipelines in data platforms | [Dataform]{product=google-cloud-dataform} (Google Cloud), Dynamic Tables (Snowflake), [Lakeflow Spark Declarative Pipelines]{product=lakeflow-spark-declarative-pipelines} (Databricks) | Integrated with one platform's engine and catalog |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -801,7 +801,8 @@ input, not only the main one.
 
 ## 6.8 Further Reading
 
-- Reis, J. and Housley, M. *Fundamentals of Data Engineering*, Chapter 8. O'Reilly Media, 2022.
+<!-- library:further-reading ch06 -->
+- Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly Media, 2022.
 - Kimball, R. and Caserta, J. *The Data Warehouse ETL Toolkit*. Wiley, 2004.
 - Handy, T. "What, Exactly, Is dbt?". dbt Labs blog, 2017.
 - Beck, K. *Test-Driven Development: By Example*. Addison-Wesley, 2002.
@@ -813,3 +814,5 @@ input, not only the main one.
 - Google Cloud. *Dataform Documentation*. cloud.google.com.
 - Snowflake. *Dynamic Tables*. docs.snowflake.com.
 - Databricks. *Lakeflow Spark Declarative Pipelines*. docs.databricks.com.
+
+<!-- /library -->

@@ -293,9 +293,9 @@ pipeline and leave a history.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source check libraries | Deequ, Great Expectations, Pandera, Soda Core | Run inside the pipeline; checks as code; the team operates them |
-| Checks in transformation frameworks | dbt tests, SQLMesh audits | Live next to the models; limited to what SQL expresses |
-| Data observability services | Anomalo, Bigeye, Monte Carlo, Soda Cloud | Learned thresholds, lineage-aware alerts, dashboards; data or metadata leaves to the service |
+| Open-source check libraries | [Deequ]{product=deequ}, [Great Expectations]{product=great-expectations}, [Pandera]{product=pandera}, [Soda]{product=soda} Core | Run inside the pipeline; checks as code; the team operates them |
+| Checks in transformation frameworks | [dbt]{product=dbt} tests, [SQLMesh]{product=sqlmesh} audits | Live next to the models; limited to what SQL expresses |
+| Data observability services | [Anomalo]{product=anomalo}, [Bigeye]{product=bigeye}, [Monte Carlo]{product=monte-carlo}, Soda Cloud | Learned thresholds, lineage-aware alerts, dashboards; data or metadata leaves to the service |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -757,11 +757,13 @@ beginning.
 
 ## 11.8 Further Reading
 
+<!-- library:further-reading ch11 -->
 - Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly Media, 2022.
 - Moses, B., Gavish, L. and Vorwerck, M. *Data Quality Fundamentals*. O'Reilly Media, 2022.
 - Schelter, S. et al. "Automating Large-Scale Data Quality Verification". *Proceedings of the VLDB
   Endowment* 11(12), 2018.
-- Beyer, B. et al. (eds.) *Site Reliability Engineering*. O'Reilly Media, 2016.
+- Betsy Beyer, Chris Jones, Jennifer Petoff and Niall Richard Murphy (eds.). *Site Reliability
+  Engineering: How Google Runs Production Systems*. O'Reilly Media, 2016.
 - Redman, T. C. *Data Driven: Profiting from Your Most Important Business Asset*. Harvard Business
   Press, 2008.
 - Breck, E. et al. "Data Validation for Machine Learning". *Proceedings of SysML*, 2019.
@@ -774,3 +776,5 @@ beginning.
 - Anomalo. *Product Documentation*. anomalo.com.
 - Bigeye. *Documentation*. docs.bigeye.com.
 - Monte Carlo. *Documentation*. docs.getmontecarlo.com.
+
+<!-- /library -->

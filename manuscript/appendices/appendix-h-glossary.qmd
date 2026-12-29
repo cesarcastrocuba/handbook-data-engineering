@@ -11,7 +11,8 @@ above all for catalogs, lakehouses and data products. Ask for the meaning before
 
 ## H.1 Terms
 
-| Term | Meaning | See |
+<!-- library:glossary terms -->
+| Term | Meaning | Defined in |
 | :--- | :--- | :--- |
 | Adaptive query execution | Re-planning of a distributed query between stages from measured sizes. | 7.2.5 |
 | Analytics engineer | A person who turns raw data into tested, documented models for analysis. | 1.4.2 |
@@ -33,7 +34,7 @@ above all for catalogs, lakehouses and data products. Ask for the meaning before
 | Circuit breaker | A check that stops publication when data fails a critical rule. | 11.4.2 |
 | Column lineage | Lineage that records which input columns produce each output column. | 14.4 |
 | Column-oriented layout | Storage that keeps the values of each column together. | 2.1.2 |
-| Compaction | Rewriting many small files into fewer large ones. | 10.2.2 |
+| Compaction (files) | Rewriting many small files into fewer large ones. | 10.2.2 |
 | Compatibility rule | A rule that says which schema changes old readers or writers survive. | 2.5.2 |
 | Conformed dimension | A dimension with the same keys and meaning in several fact tables. | 4.1.6 |
 | Connection pool | A set of open database connections that a process reuses. | 3.1.2 |
@@ -47,7 +48,7 @@ above all for catalogs, lakehouses and data products. Ask for the meaning before
 | Data interval | The period of data that one run of a pipeline processes. | 9.1.2 |
 | Data product | A data set offered to consumers with an owner, contract, documentation and support. | 13.1.1 |
 | Data test | A check on the content of data at run time. | 11.1.4 |
-| Data Vault | A modeling method with hubs, links and satellites for integrating many sources. | 4.3 |
+| Data vault | A modeling method with hubs, links and satellites for integrating many sources. | 4.3 |
 | DataOps | Practices that bring version control, testing, delivery and observability to data work. | 1.3.5 |
 | Deletion vector | A file that marks deleted rows without rewriting the data file. | 10.1.2 |
 | Directed acyclic graph | A graph of tasks with dependencies and no cycles. | 9.1.1 |
@@ -88,8 +89,8 @@ above all for catalogs, lakehouses and data products. Ask for the meaning before
 | Open table format | A specification that turns files in object storage into tables with commits. | 10.1.1 |
 | Orphan file | A file in table storage that no snapshot references. | 10.2.4 |
 | Outbox | A table written in the same transaction as business data and published as events. | 5.2.6 |
+| Partition | An ordered log that holds part of a topic. | 8.1.2 |
 | Partition (table) | A subset of a table's files grouped by the value of a column. | 7.3.6 |
-| Partition (topic) | An ordered log that holds part of a topic. | 8.1.2 |
 | Partition evolution | Changing how a table is partitioned without rewriting old data. | 10.4.4 |
 | Point-in-time correctness | Using only data known at the time of each training example. | 20.1.5 |
 | Port | The way consumers read from or producers write to a data product. | 13.2 |
@@ -137,8 +138,11 @@ above all for catalogs, lakehouses and data products. Ask for the meaning before
 
 : Terms
 
+<!-- /library -->
+
 ## H.2 Acronyms
 
+<!-- library:glossary acronyms -->
 | Acronym | Meaning | See |
 | :--- | :--- | :--- |
 | ACID | Atomicity, consistency, isolation, durability | 10.1.1 |
@@ -167,3 +171,5 @@ above all for catalogs, lakehouses and data products. Ask for the meaning before
 | YARN | Yet Another Resource Negotiator, the resource manager of Hadoop | 7.1.3 |
 
 : Acronyms
+
+<!-- /library -->

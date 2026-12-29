@@ -349,7 +349,7 @@ on each line of a file.
 
 **What it includes.** Objects, arrays, strings, numbers, true, false and null. No dates, no decimals
 and no binary type: these are conventions on top. Field names are repeated in every record, so files
-are large. JSON Lines makes files splittable and streamable. JSON Schema can describe and validate
+are large. JSON Lines makes files splittable and streamable. [JSON Schema]{source=json-schema-2020-json-schema-specification} can describe and validate
 documents. Interfaces of many software-as-a-service tools return JSON.
 
 **Why it is needed.** JSON is the common language of the web, so it will arrive. The question is how
@@ -395,7 +395,7 @@ needs a written description of its dialect and a parser with tests for awkward c
 | :--- | :--- | :--- | :--- | :--- |
 | Avro | Required, in file or registry | Small | Reader and writer resolution | Events, change data capture |
 | Protocol Buffers | Compiled, numbered fields | Smallest | Add fields, never reuse numbers | Service messages, events |
-| JSON | Optional, JSON Schema | Large | Informal | Interfaces, raw landing |
+| JSON | Optional, [JSON Schema]{source=json-schema-2020-json-schema-specification} | Large | Informal | Interfaces, raw landing |
 | CSV | None | Medium | Breaks easily | Exchange with partners |
 
 ### 2.3.6 Choosing a Format for Messages
@@ -431,7 +431,7 @@ Decide the encoding of internal events.
 | :--- | :--- | :--- |
 | Avro with a registry | Analytics and change data capture are main consumers | Compact, evolvable; registry is critical |
 | Protocol Buffers with published schemas | Service-to-service events, shared generated code | Smallest, typed; schemas needed to decode |
-| JSON with JSON Schema | Few consumers, external partners | Readable; larger, weaker typing |
+| JSON with [JSON Schema]{source=json-schema-2020-json-schema-specification} | Few consumers, external partners | Readable; larger, weaker typing |
 :::
 
 ## 2.4 Compression and Encoding {#sec-compression-encoding}
@@ -633,9 +633,9 @@ consumer fails at night. It also documents what data flows where, which helps th
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source registries run in house | Apicurio Registry, Karapace | Self-operated; Apicurio also stores interface definitions; Karapace offers an interface compatible with Confluent's |
-| Registries of streaming vendors | Confluent Schema Registry | Source available or managed; the reference interface many tools expect |
-| Registries in cloud streaming services | AWS Glue Schema Registry, Azure Schema Registry (Event Hubs) | Nothing to operate; tied to the provider's streams and identities |
+| Open-source registries run in house | [Apicurio Registry]{product=apicurio-registry}, [Karapace]{product=karapace} | Self-operated; Apicurio also stores interface definitions; Karapace offers an interface compatible with Confluent's |
+| Registries of streaming vendors | [Confluent Schema Registry]{product=confluent-schema-registry} | Source available or managed; the reference interface many tools expect |
+| Registries in cloud streaming services | [AWS Glue]{product=aws-glue} Schema Registry, [Azure Schema Registry]{product=azure-schema-registry} (Event Hubs) | Nothing to operate; tied to the provider's streams and identities |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -784,24 +784,26 @@ began writing amounts with three decimals.
 
 ## 2.8 Further Reading
 
-- Apache Software Foundation. *Apache Parquet Format Specification*. parquet.apache.org.
+<!-- library:further-reading ch02 -->
+- Apache Software Foundation. Apache Parquet format specification. parquet.apache.org.
 - Apache Software Foundation. *Apache ORC Specification*. orc.apache.org.
 - Apache Software Foundation. *Apache Avro Specification*. avro.apache.org.
 - Apache Software Foundation. *Apache Arrow Columnar Format*. arrow.apache.org.
 - Google. *Protocol Buffers Documentation: Language Guide (editions)*. protobuf.dev.
-- Melnik, S. et al. "Dremel: Interactive Analysis of Web-Scale Datasets". *Proceedings of the VLDB
-  Endowment* 3(1), 2010.
+- Melnik, S. et al. "Dremel: Interactive Analysis of Web-Scale Datasets". *PVLDB*, 2010.
 - Abadi, D. et al. "The Design and Implementation of Modern Column-Oriented Database Systems".
-  *Foundations and Trends in Databases* 5(3), 2013.
+  *Foundations and Trends in Databases*, 2013.
 - Bray, T., ed. *The JavaScript Object Notation (JSON) Data Interchange Format*. RFC 8259, IETF,
   2017.
 - Shafranovich, Y. *Common Format and MIME Type for Comma-Separated Values (CSV) Files*. RFC 4180,
   IETF, 2005.
 - Collet, Y. and Kucherawy, M. *Zstandard Compression and the 'application/zstd' Media Type*. RFC
   8878, IETF, 2021.
-- JSON Schema. *JSON Schema Draft 2020-12*. json-schema.org.
+- JSON Schema. *JSON Schema Specification*, Draft 2020-12.
 - Apicurio. *Apicurio Registry Documentation*. apicur.io.
 - Amazon Web Services. *AWS Glue Schema Registry*. docs.aws.amazon.com.
 - Microsoft. *Azure Schema Registry in Azure Event Hubs*. learn.microsoft.com.
 - Confluent. *Schema Registry Documentation*. docs.confluent.io.
 - Aiven. *Karapace*. github.com/Aiven-Open/karapace.
+
+<!-- /library -->

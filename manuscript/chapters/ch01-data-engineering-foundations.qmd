@@ -761,6 +761,7 @@ products, and four were copied into the domains that used them.
 
 ## 1.8 Further Reading
 
+<!-- library:further-reading ch01 -->
 - Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly Media, 2022.
 - Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
   2026.
@@ -768,7 +769,11 @@ products, and four were copied into the domains that used them.
 - Kreps, J. "Questioning the Lambda Architecture". O'Reilly Radar, 2014.
 - Marz, N. and Warren, J. *Big Data: Principles and Best Practices of Scalable Realtime Data
   Systems*. Manning, 2015.
-- Skelton, M. and Pais, M. *Team Topologies*, 2nd ed. IT Revolution Press, 2025.
+- Skelton, M. and Pais, M. *Team Topologies: Organizing Business and Technology Teams for Fast
+  Flow*, 2nd ed. IT Revolution, 2025.
 - Dehghani, Z. *Data Mesh: Delivering Data-Driven Value at Scale*. O'Reilly Media, 2022.
 - Densmore, J. *Data Pipelines Pocket Reference*. O'Reilly Media, 2021.
-- Forsgren, N., Humble, J. and Kim, G. *Accelerate*. IT Revolution Press, 2018.
+- Forsgren, N., Humble, J. and Kim, G. *Accelerate: The Science of Lean Software and DevOps*. IT
+  Revolution, 2018.
+
+<!-- /library -->
