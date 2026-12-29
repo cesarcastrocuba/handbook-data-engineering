@@ -77,8 +77,8 @@ parallelism tends to grow.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source poolers run in house | PgBouncer, Pgpool-II, ProxySQL | Self-operated; PgBouncer and Pgpool-II for PostgreSQL, ProxySQL for MySQL-compatible servers and, in recent versions, PostgreSQL |
-| Poolers in managed database services | Amazon RDS Proxy, PgBouncer built into Azure Database for PostgreSQL | Nothing to operate; tied to the provider's database service |
+| Open-source poolers run in house | [PgBouncer]{product=pgbouncer}, [Pgpool-II]{product=pgpool-ii}, [ProxySQL]{product=proxysql} | Self-operated; PgBouncer and Pgpool-II for PostgreSQL, ProxySQL for MySQL-compatible servers and, in recent versions, PostgreSQL |
+| Poolers in managed database services | [Amazon RDS]{product=amazon-rds} Proxy, PgBouncer built into [Azure Database for PostgreSQL]{product=azure-database-for-postgresql} | Nothing to operate; tied to the provider's database service |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -454,7 +454,7 @@ by navigation, not by joins.
 
 **What it includes.** Object databases persist an application's classes, and reading them usually
 needs the application's model or an export to documents. Graph databases are read with query
-languages such as the ISO standard GQL (2024) or Cypher-like dialects, or by bulk export. Extraction
+languages such as the ISO standard [GQL]{source=iso-iec-39075} (2024) or Cypher-like dialects, or by bulk export. Extraction
 keeps stable identifiers for each object or node. It writes one table per type of node and one per
 type of edge, with source and target identifiers. Traversals run in the store, not in a loop of
 single reads from the pipeline. Change feeds, where offered, capture new and changed nodes and
@@ -515,8 +515,8 @@ hand two years ago. Versioning makes drift visible and repairable.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Standalone migration tools | Atlas, Flyway, Liquibase, Sqitch | Work with many databases and languages; Atlas also compares a desired schema with the current one |
-| Migrations inside frameworks | Alembic (SQLAlchemy), Django migrations, Entity Framework Core migrations | Generated from the application's models; tied to its language and mapper |
+| Standalone migration tools | [Atlas]{product=atlas-schema}, [Flyway]{product=flyway}, [Liquibase]{product=liquibase}, [Sqitch]{product=sqitch} | Work with many databases and languages; Atlas also compares a desired schema with the current one |
+| Migrations inside frameworks | [Alembic]{product=alembic} (SQLAlchemy), [Django migrations]{product=django-migrations}, [Entity Framework Core]{product=entity-framework-core} migrations | Generated from the application's models; tied to its language and mapper |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -823,14 +823,15 @@ more unknown readers surfaced in the process.
 
 ## 3.8 Further Reading
 
-- Winand, M. *SQL Performance Explained*. Markus Winand, 2012.
+<!-- library:further-reading ch03 -->
+- Winand, M. *SQL Performance Explained*. Self-published, 2012.
 - Karwin, B. *SQL Antipatterns, Volume 1*. Pragmatic Bookshelf, 2022.
 - Fowler, M. *Patterns of Enterprise Application Architecture*. Addison-Wesley, 2002.
-- Ambler, S. W. and Sadalage, P. J. *Refactoring Databases: Evolutionary Database Design*.
-  Addison-Wesley, 2006.
-- Petrov, A. *Database Internals*. O'Reilly Media, 2019.
-- ISO/IEC 39075:2024. *Information technology — Database languages — GQL*.
-- Berenson, H. et al. "A Critique of ANSI SQL Isolation Levels". *Proceedings of ACM SIGMOD*, 1995.
+- Ambler, S. and Sadalage, P. *Refactoring Databases: Evolutionary Database Design*. Addison-Wesley,
+  2006.
+- Petrov, A. *Database Internals*. O’Reilly, 2019.
+- ISO/IEC 39075:2024, Information technology — Database languages — GQL.
+- Berenson, H. et al. “A Critique of ANSI SQL Isolation Levels.” Proceedings of ACM SIGMOD, 1995.
 - PostgreSQL Global Development Group. *PostgreSQL Documentation: COPY, Explicit Locking, Routine
   Vacuuming*. postgresql.org.
 - Apache Software Foundation. *Arrow Database Connectivity (ADBC)*. arrow.apache.org.
@@ -846,3 +847,5 @@ more unknown readers surfaced in the process.
 - SQLAlchemy. *Alembic Documentation*. alembic.sqlalchemy.org.
 - Django Software Foundation. *Django Documentation: Migrations*. docs.djangoproject.com.
 - Microsoft. *Entity Framework Core: Migrations Overview*. learn.microsoft.com.
+
+<!-- /library -->

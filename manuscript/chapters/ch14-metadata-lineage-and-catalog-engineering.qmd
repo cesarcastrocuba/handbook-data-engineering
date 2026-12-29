@@ -224,7 +224,7 @@ covers, such as scripts and custom services.
 **What it includes.** Client libraries that build and send events. A wrapper in the platform's
 shared library that emits start and end events around a function. Explicit declaration of inputs and
 outputs in the code. A test in continuous integration that fails if a job declares no outputs. A
-short example with the OpenLineage Python client (version 1.56), sending to the console here and to
+short example with the [OpenLineage]{source=openlineage-specification} Python client (version 1.56), sending to the console here and to
 the lineage service in production:
 
 ```python
@@ -448,7 +448,7 @@ safely.
 
 **What it includes.** Search over descriptions, glossary and lineage in natural language. Retrieval
 of table schemas and definitions as context for query generation. Tool interfaces, such as servers
-of the Model Context Protocol, that expose catalog search to assistants. Permissions applied per
+of the [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol}, that expose catalog search to assistants. Permissions applied per
 user, so an assistant never reveals assets the user cannot see. The *AI Systems Architecture
 Handbook* ({AIS:6.2}) treats retrieval design.
 
@@ -460,9 +460,9 @@ sharply. The catalog becomes the memory that keeps assistants honest about data.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source catalogs and lineage | Apache Atlas, DataHub, Marquez, OpenMetadata | Run in house; open lineage support varies; the team operates them |
-| Commercial business catalogs | Alation, Atlan, Collibra | Search, governance workflows, many connectors; license per user or asset |
-| Catalogs of cloud and data platforms | AWS Glue Data Catalog, Databricks Unity Catalog, Google Cloud Knowledge Catalog, Microsoft Purview, Snowflake Horizon Catalog | Close to the platform's engines and policies; weaker beyond it |
+| Open-source catalogs and lineage | [Apache Atlas]{product=apache-atlas}, [DataHub]{product=datahub}, [Marquez]{product=marquez}, [OpenMetadata]{product=openmetadata} | Run in house; open lineage support varies; the team operates them |
+| Commercial business catalogs | [Alation]{product=alation}, [Atlan]{product=atlan}, [Collibra]{product=collibra} | Search, governance workflows, many connectors; license per user or asset |
+| Catalogs of cloud and data platforms | [AWS Glue]{product=aws-glue} Data Catalog, [Databricks Unity Catalog]{product=unity-catalog}, [Google Cloud Knowledge Catalog]{product=google-cloud-knowledge-catalog}, [Microsoft Purview]{product=microsoft-purview}, [Snowflake Horizon Catalog]{product=snowflake-horizon-catalog} | Close to the platform's engines and policies; weaker beyond it |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -836,17 +836,17 @@ the gaps need their own list.
 
 ## 14.8 Further Reading
 
-- OpenLineage project. *OpenLineage Specification*. Linux Foundation AI & Data, openlineage.io.
+<!-- library:further-reading ch14 -->
+- OpenLineage. *OpenLineage Specification*. LF AI and Data Foundation.
 - Ikeda, R. and Widom, J. "Data Lineage: A Survey". Stanford InfoLab Technical Report, 2009.
 - Halevy, A. et al. "Goods: Organizing Google's Datasets". *Proceedings of SIGMOD*, 2016.
 - Strengholt, P. *Data Management at Scale*, 2nd ed. O'Reilly Media, 2023.
 - DAMA International. *DAMA-DMBOK: Data Management Body of Knowledge*, 2nd ed., revised. Technics
   Publications, 2024.
 - Agentic AI Foundation. *Model Context Protocol Specification*, version 2026-07-28.
-  modelcontextprotocol.io.
 - Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly Media, 2022.
 - Apache Software Foundation. *Apache Atlas*. atlas.apache.org.
-- DataHub Project. *DataHub Documentation*. docs.datahub.com.
+- DataHub Project. *DataHub Documentation*. LF AI & Data Foundation.
 - Marquez Project. *Marquez*. marquezproject.ai.
 - OpenMetadata. *OpenMetadata Documentation*. docs.open-metadata.org.
 - Alation. *Documentation*. docs.alation.com.
@@ -857,3 +857,5 @@ the gaps need their own list.
 - Google Cloud. *Knowledge Catalog Overview*. docs.cloud.google.com.
 - Microsoft. *Microsoft Purview Unified Catalog*. learn.microsoft.com.
 - Snowflake. *Snowflake Horizon Catalog*. docs.snowflake.com.
+
+<!-- /library -->

@@ -145,9 +145,9 @@ and creates an auditable decision.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source detection libraries | Microsoft Presidio, spaCy (named-entity models) | Run in house; rules and models adjustable; operation is yours |
-| Detection services of cloud providers | Amazon Macie, Google Cloud Sensitive Data Protection, Microsoft Purview | Scans storage in that cloud; managed classifiers |
-| Detection in catalogs and governance suites | BigID, Collibra, Informatica | Detection tied to catalog and policy workflows; license cost |
+| Open-source detection libraries | [Microsoft Presidio]{product=microsoft-presidio}, [spaCy]{product=spacy} (named-entity models) | Run in house; rules and models adjustable; operation is yours |
+| Detection services of cloud providers | [Amazon Macie]{product=amazon-macie}, Google Cloud [Sensitive Data Protection]{product=google-sensitive-data-protection}, [Microsoft Purview]{product=microsoft-purview} | Scans storage in that cloud; managed classifiers |
+| Detection in catalogs and governance suites | [BigID]{product=bigid}, [Collibra]{product=collibra}, [Informatica]{product=informatica-idmc} | Detection tied to catalog and policy workflows; license cost |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -339,7 +339,7 @@ under the PCI Data Security Standard.
 **Purpose.** It keeps card numbers out of the data platform, or makes them unreadable where they
 must be stored.
 
-**What it includes.** PCI DSS version 4.0.1 (2024) requires the primary account number to be
+**What it includes.** [PCI DSS]{source=pci-dss-4-0-1} version 4.0.1 (2024) requires the primary account number to be
 unreadable wherever it is stored: by a token, truncation, a keyed hash of the whole number or strong
 encryption (requirement 3.5). Sensitive authentication data, such as the security code, is never
 stored after authorization. Displays show at most the first six and last four digits. A truncated
@@ -790,9 +790,9 @@ finds clear e-mails in a test schema and alerts its owner keeps the policy alive
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source synthetic data libraries | Synthetic Data Vault (SDV), Synthpop | Run in house; fidelity and privacy checks partly yours |
-| Synthetic data and test data services | MOSTLY AI, Tonic.ai | Generators with fidelity and privacy reports; data or models processed by the service |
-| Test data management suites | Delphix (Perforce), K2view | Masked subsets and provisioning of environments; broader scope, heavier setup |
+| Open-source synthetic data libraries | [Synthetic Data Vault]{product=synthetic-data-vault} (SDV), [Synthpop]{product=synthpop} | Run in house; fidelity and privacy checks partly yours |
+| Synthetic data and test data services | [MOSTLY AI]{product=mostly-ai}, [Tonic.ai]{product=tonic-ai} | Generators with fidelity and privacy reports; data or models processed by the service |
+| Test data management suites | [Delphix]{product=perforce-delphix} (Perforce), [K2view]{product=k2view} | Masked subsets and provisioning of environments; broader scope, heavier setup |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -915,25 +915,24 @@ rejoins the present.
 
 ## 16.8 Further Reading
 
-- Court of Justice of the European Union. *EDPS v SRB*, Case C-413/23 P, judgment of 4 September
-  2025.
-- European Union. Regulation (EU) 2016/679 (General Data Protection Regulation), Articles 4, 12 and
-  17.
+<!-- library:further-reading ch16 -->
+- Court of Justice of the European Union. Judgment of 4 September 2025, *EDPS v SRB*, C-413/23 P.
+- Regulation (EU) 2016/679 (General Data Protection Regulation). 2016.
 - Dworkin, M. *Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving
-  Encryption*. NIST Special Publication 800-38G, 2016, and Rev. 1 second public draft, 2025.
+  Encryption*. NIST Special Publication 800-38G, 2016.
 - Sweeney, L. "k-Anonymity: A Model for Protecting Privacy". *International Journal of Uncertainty,
-  Fuzziness and Knowledge-Based Systems* 10(5), 2002.
+  Fuzziness and Knowledge-Based Systems*, 10(5), 2002.
 - Narayanan, A. and Shmatikov, V. "Robust De-anonymization of Large Sparse Datasets". *IEEE
   Symposium on Security and Privacy*, 2008.
 - Krawczyk, H., Bellare, M. and Canetti, R. *HMAC: Keyed-Hashing for Message Authentication*. RFC
   2104, 1997.
-- European Data Protection Board. *Guidelines 01/2025 on Pseudonymisation*, 2025.
-- PCI Security Standards Council. *Payment Card Industry Data Security Standard*, version 4.0.1,
-  2024.
+- European Data Protection Board. *Guidelines 01/2025 on Pseudonymisation*. EDPB, 2025.
+- PCI Security Standards Council. *Payment Card Industry Data Security Standard: Requirements and
+  Testing Procedures, Version 4.0.1*. PCI SSC, 2024.
 - Cronk, R. J. *Strategic Privacy by Design*, 2nd ed. IAPP, 2022.
 - Microsoft Presidio documentation. microsoft.github.io/presidio.
 - Explosion. *spaCy Documentation*. spacy.io.
-- Amazon Web Services. *Amazon Macie User Guide*. docs.aws.amazon.com.
+- Amazon Web Services. *Amazon Macie User Guide*.
 - Google Cloud. *Sensitive Data Protection*. docs.cloud.google.com.
 - Microsoft. *Microsoft Purview Data Classification*. learn.microsoft.com.
 - BigID. *Documentation*. bigid.com.
@@ -946,3 +945,5 @@ rejoins the present.
 - Tonic.ai. *Documentation*. docs.tonic.ai.
 - Perforce. *Delphix Documentation*. help.delphix.com.
 - K2view. *Test Data Management*. support.k2view.com.
+
+<!-- /library -->

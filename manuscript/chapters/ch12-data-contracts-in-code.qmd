@@ -581,7 +581,7 @@ tools can read it.
 
 **What it includes.** Declarative files in YAML or JSON with sections for schema, quality, service
 levels and ownership. Open standards maintained by foundations, such as the Open Data Contract
-Standard (ODCS), which define the sections and their fields. Extensions for company-specific
+Standard ([ODCS]{source=bitol-odcs-odps}), which define the sections and their fields. Extensions for company-specific
 attributes, such as cost center. Schema languages for events, such as Avro or Protobuf, referenced
 from the contract. A choice of one format across the company.
 
@@ -609,9 +609,9 @@ fails to read it.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open contract standards and tools | Data Contract CLI, Open Data Contract Standard (ODCS) | Vendor-neutral files; checks generated from the contract |
-| Contracts in transformation frameworks | dbt model contracts, SQLMesh column types and audits | Enforced at build time for models; limited to tables |
-| Schema registries | Apicurio Registry, AWS Glue Schema Registry, Azure Schema Registry, Confluent Schema Registry | Event schemas and compatibility; contracts beyond schema need other tools |
+| Open contract standards and tools | [Data Contract CLI]{product=data-contract-cli}, [Open Data Contract Standard]{source=bitol-odcs-odps} (ODCS) | Vendor-neutral files; checks generated from the contract |
+| Contracts in transformation frameworks | [dbt]{product=dbt} model contracts, [SQLMesh]{product=sqlmesh} column types and audits | Enforced at build time for models; limited to tables |
+| Schema registries | [Apicurio Registry]{product=apicurio-registry}, [AWS Glue]{product=aws-glue} Schema Registry, [Azure Schema Registry]{product=azure-schema-registry}, [Confluent Schema Registry]{product=confluent-schema-registry} | Event schemas and compatibility; contracts beyond schema need other tools |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -774,14 +774,16 @@ never finished; each incident shows what it still leaves unsaid.
 
 ## 12.8 Further Reading
 
+<!-- library:further-reading ch12 -->
 - Jones, A. *Driving Data Quality with Data Contracts*. Packt, 2023.
-- Bitol project. *Open Data Contract Standard*, version 3.2. Linux Foundation AI & Data, 2026.
+- Bitol project, Linux Foundation AI and Data. Open Data Contract Standard and Open Data Product
+  Standard. bitol.io.
 - Robinson, I. "Consumer-Driven Contracts: A Service Evolution Pattern". martinfowler.com, 2006.
 - Sato, D. "Parallel Change". martinfowler.com, 2014.
 - Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
   2026.
 - Dehghani, Z. *Data Mesh: Delivering Data-Driven Value at Scale*. O'Reilly Media, 2022.
-- Preston-Werner, T. *Semantic Versioning 2.0.0*. semver.org.
+- Preston-Werner, T. *Semantic Versioning*, version 2.0.0.
 - Data Contract CLI. *Documentation*. cli.datacontract.com.
 - dbt Labs. *Model Contracts*. docs.getdbt.com.
 - Apicurio. *Apicurio Registry Documentation*. apicur.io.
@@ -789,3 +791,5 @@ never finished; each incident shows what it still leaves unsaid.
 - Microsoft. *Azure Schema Registry in Azure Event Hubs*. learn.microsoft.com.
 - Confluent. *Schema Registry Documentation*. docs.confluent.io.
 - SQLMesh project. *SQLMesh*. Linux Foundation. github.com/SQLMesh/sqlmesh.
+
+<!-- /library -->

@@ -26,7 +26,7 @@ This catalog lists the recurring decisions from the Decision & Trade-off callout
 | :--- | :--- | :--- |
 | The layout for a new analytical data set | Columnar files under an open table format; Tables inside one analytical database; Row-oriented files | 2.1 |
 | How columnar files are laid out | Partition by date, sort by main filter column; Partition only; Clustering managed by the table format | 2.2 |
-| The encoding of internal events | Avro with a registry; Protocol Buffers with published schemas; JSON with JSON Schema | 2.3 |
+| The encoding of internal events | Avro with a registry; Protocol Buffers with published schemas; JSON with [JSON Schema]{source=json-schema-2020-json-schema-specification} | 2.3 |
 | The default codec for analytical files | Zstandard, moderate level; Snappy; gzip or high Zstandard | 2.4 |
 | The default compatibility rule for event schemas | Backward, transitive; Full, transitive; Forward | 2.5 |
 

@@ -266,9 +266,9 @@ its own.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Branching for lakes and catalogs | Apache Iceberg branches, lakeFS, Project Nessie | Git-like branches over object storage or tables; merge for publication |
-| Clones in warehouses and lakehouses | BigQuery table clones, Databricks Delta clones, Snowflake zero-copy cloning | Fast clones inside one platform; billed for changed data |
-| Branching for operational databases | Neon (Databricks), PlanetScale branching, Xata | Copies of databases for tests and previews; engine-specific |
+| Branching for lakes and catalogs | [Apache Iceberg]{product=apache-iceberg} branches, [lakeFS]{product=lakefs}, [Project Nessie]{product=project-nessie} | Git-like branches over object storage or tables; merge for publication |
+| Clones in warehouses and lakehouses | [BigQuery]{product=google-bigquery} table clones, [Databricks]{product=databricks} Delta clones, [Snowflake]{product=snowflake} zero-copy cloning | Fast clones inside one platform; billed for changed data |
+| Branching for operational databases | [Neon]{product=neon} (Databricks), [PlanetScale]{product=planetscale} branching, [Xata]{product=xata} | Copies of databases for tests and previews; engine-specific |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -332,7 +332,7 @@ jobs, engines and orchestrators.
 **Purpose.** It makes pipelines observable by default rather than by effort.
 
 **What it includes.** A shared library or base image that emits standard metrics and structured
-logs. Open standards for telemetry, such as OpenTelemetry, so that signals go to any backend.
+logs. Open standards for telemetry, such as [OpenTelemetry]{source=opentelemetry-specification}, so that signals go to any backend.
 Orchestrator integrations for run and task events. Engine metrics for stages, shuffles and spills,
 as Chapter 7 describes. Consistent labels: domain, product, pipeline, environment and owner.
 
@@ -406,9 +406,9 @@ jobs. A trace shows which step took longer than usual. Without it, engineers che
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open telemetry standards and backends | Grafana, OpenTelemetry, Prometheus | Open formats, self-hosted or managed; dashboards and alerts to build |
-| Commercial observability platforms | Datadog, Dynatrace, New Relic, Splunk Observability | Broad integrations, managed; cost grows with data volume |
-| Data observability services | Bigeye, Monte Carlo, Sifflet | Data signals, lineage-aware alerts; complement infrastructure monitoring |
+| Open telemetry standards and backends | [Grafana]{product=grafana}, [OpenTelemetry]{product=opentelemetry}, [Prometheus]{product=prometheus} | Open formats, self-hosted or managed; dashboards and alerts to build |
+| Commercial observability platforms | [Datadog]{product=datadog}, [Dynatrace]{product=dynatrace}, [New Relic]{product=new-relic}, [Splunk Observability]{product=splunk-observability} | Broad integrations, managed; cost grows with data volume |
+| Data observability services | [Bigeye]{product=bigeye}, [Monte Carlo]{product=monte-carlo}, [Sifflet]{product=sifflet} | Data signals, lineage-aware alerts; complement infrastructure monitoring |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -786,13 +786,16 @@ change can reach, not only the files it touches.
 
 ## 19.8 Further Reading
 
+<!-- library:further-reading ch19 -->
 - Humble, J. and Farley, D. *Continuous Delivery*. Addison-Wesley, 2010.
-- Forsgren, N., Humble, J. and Kim, G. *Accelerate*. IT Revolution Press, 2018.
-- Beyer, B. et al. (eds.) *Site Reliability Engineering*. O'Reilly Media, 2016.
+- Forsgren, N., Humble, J. and Kim, G. *Accelerate: The Science of Lean Software and DevOps*. IT
+  Revolution, 2018.
+- Betsy Beyer, Chris Jones, Jennifer Petoff and Niall Richard Murphy (eds.). *Site Reliability
+  Engineering: How Google Runs Production Systems*. O'Reilly Media, 2016.
 - Bergh, C., Benghiat, G. and Strod, E. *The DataOps Cookbook*, 2nd ed. DataKitchen, 2019.
-- Storment, J. R. and Fuller, M. *Cloud FinOps*, 2nd ed. O'Reilly Media, 2023.
-- OpenTelemetry specification. opentelemetry.io.
-- Majors, C., Fong-Jones, L. and Miranda, G. *Observability Engineering*. O'Reilly Media, 2022.
+- Storment, J.R. and Fuller, M. *Cloud FinOps*. O'Reilly Media, 2nd edition, 2023.
+- OpenTelemetry Authors. *OpenTelemetry Specification*. Cloud Native Computing Foundation.
+- Majors, C., Fong-Jones, L. and Miranda, G. *Observability Engineering*. O'Reilly, 2022.
 - Apache Software Foundation. *Iceberg Branching and Tagging*. iceberg.apache.org.
 - lakeFS. *lakeFS Documentation*. docs.lakefs.io.
 - Project Nessie. *Nessie Documentation*. projectnessie.org.
@@ -811,3 +814,5 @@ change can reach, not only the files it touches.
 - Monte Carlo. *Documentation*. docs.getmontecarlo.com.
 - Bigeye. *Documentation*. docs.bigeye.com.
 - Sifflet. *Documentation*. docs.siffletdata.com.
+
+<!-- /library -->

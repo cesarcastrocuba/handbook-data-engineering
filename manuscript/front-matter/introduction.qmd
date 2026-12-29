@@ -180,7 +180,7 @@ consumers with a contract, an owner and service levels, as Chapter 13 describes.
 must be measured again in each organization. Technical defaults, such as file sizes or partition
 counts, are starting points that depend on engines and versions.
 
-**Code.** Examples are short and use open libraries, such as Arrow, PySpark, OpenLineage and the
+**Code.** Examples are short and use open libraries, such as Arrow, PySpark, [OpenLineage]{source=openlineage-specification} and the
 Python `cryptography` package, or plain Python. The Python and SQL examples were parsed, and most
 were run on test data. They show a structure and leave out logging, configuration and error
 handling that production needs. SQL uses a neutral dialect; engines differ in details. Calls to a

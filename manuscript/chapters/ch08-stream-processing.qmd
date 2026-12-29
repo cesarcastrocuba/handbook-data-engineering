@@ -126,9 +126,9 @@ code.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source and source-available brokers | Apache Kafka, Apache Pulsar, Redpanda | Run in house; Pulsar separates storage and serving; Redpanda offers a Kafka-compatible interface |
-| Managed Kafka services | Amazon MSK, Confluent Cloud | Kafka operated by a provider; tiered storage and connectors |
-| Cloud streaming services | Amazon Kinesis Data Streams, Azure Event Hubs, Google Cloud Pub/Sub | Native to one cloud; Event Hubs also accepts Kafka clients |
+| Open-source and source-available brokers | [Apache Kafka]{product=apache-kafka}, [Apache Pulsar]{product=apache-pulsar}, [Redpanda]{product=redpanda} | Run in house; Pulsar separates storage and serving; Redpanda offers a Kafka-compatible interface |
+| Managed Kafka services | [Amazon MSK]{product=amazon-msk}, [Confluent Cloud]{product=confluent-cloud} | Kafka operated by a provider; tiered storage and connectors |
+| Cloud streaming services | [Amazon Kinesis Data Streams]{product=amazon-kinesis}, [Azure Event Hubs]{product=azure-event-hubs}, [Google Cloud Pub/Sub]{product=google-pub-sub} | Native to one cloud; Event Hubs also accepts Kafka clients |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -267,9 +267,9 @@ benchmarks often find that operations, not speed, decides their success.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source engines and libraries | Apache Beam, Apache Flink, Kafka Streams, Spark Structured Streaming | Run in house; Beam is a programming model with several runners; Kafka Streams is a library |
-| Managed stream processing services | Amazon Managed Service for Apache Flink, Azure Stream Analytics, Confluent Cloud for Apache Flink, Google Cloud Dataflow | Operated by a provider; Dataflow runs Beam pipelines; Stream Analytics uses SQL |
-| Streaming databases | Materialize, RisingWave | Incrementally maintained views queried with SQL |
+| Open-source engines and libraries | [Apache Beam]{product=apache-beam}, [Apache Flink]{product=apache-flink}, [Kafka Streams]{product=apache-kafka-streams}, [Spark Structured Streaming]{product=apache-spark} | Run in house; Beam is a programming model with several runners; Kafka Streams is a library |
+| Managed stream processing services | [Amazon Managed Service for Apache Flink]{product=amazon-managed-service-for-apache-flink}, [Azure Stream Analytics]{product=azure-stream-analytics}, [Confluent Cloud]{product=confluent-cloud} for Apache Flink, Google Cloud [Dataflow]{product=google-cloud-dataflow} | Operated by a provider; Dataflow runs Beam pipelines; Stream Analytics uses SQL |
+| Streaming databases | [Materialize]{product=materialize}, [RisingWave]{product=risingwave} | Incrementally maintained views queried with SQL |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -813,7 +813,8 @@ counts now runs per store, and differences above 2 % open a ticket.
 
 ## 8.8 Further Reading
 
-- Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O'Reilly Media, 2018.
+<!-- library:further-reading ch08 -->
+- Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018.
 - Akidau, T. et al. "The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and
   Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing". *Proceedings of the VLDB
   Endowment* 8(12), 2015.
@@ -846,3 +847,5 @@ counts now runs per store, and differences above 2 % open a ticket.
 - Google Cloud. *Dataflow Documentation*. cloud.google.com.
 - Materialize. *Materialize Documentation*. materialize.com/docs.
 - RisingWave Labs. *RisingWave Documentation*. docs.risingwave.com.
+
+<!-- /library -->

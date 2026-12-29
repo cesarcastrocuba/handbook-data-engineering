@@ -433,8 +433,8 @@ rebuild their marts whenever a source changes.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source packages for transformation frameworks | AutomateDV, datavault4dbt | Macros that generate hubs, links and satellites inside a dbt project |
-| Commercial automation tools | VaultSpeed, WhereScape | Generate models and loads from source metadata; licenses and their own designers |
+| Open-source packages for transformation frameworks | [AutomateDV]{product=automatedv}, [datavault4dbt]{product=datavault4dbt} | Macros that generate hubs, links and satellites inside a dbt project |
+| Commercial automation tools | [VaultSpeed]{product=vaultspeed}, [WhereScape]{product=wherescape} | Generate models and loads from source metadata; licenses and their own designers |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -831,6 +831,7 @@ receives natural keys or a published identifier with a contract.
 
 ## 4.8 Further Reading
 
+<!-- library:further-reading ch04 -->
 - Kimball, R. and Ross, M. *The Data Warehouse Toolkit*, 3rd ed. Wiley, 2013.
 - Linstedt, D. and Olschimke, M. *Building a Scalable Data Warehouse with Data Vault 2.0*. Morgan
   Kaufmann, 2015.
@@ -846,3 +847,5 @@ receives natural keys or a published identifier with a contract.
 - Scalefree. *datavault4dbt*. github.com/ScalefreeCOM/datavault4dbt.
 - VaultSpeed. *VaultSpeed Documentation*. vaultspeed.com.
 - WhereScape. *WhereScape Data Vault Express*. wherescape.com.
+
+<!-- /library -->

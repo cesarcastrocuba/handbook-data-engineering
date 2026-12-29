@@ -112,9 +112,9 @@ and that costs grow with volume. A written rule avoids deciding from scratch eac
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source connector platforms and libraries | Airbyte, dlt, Kafka Connect, Meltano (Singer) | Run in house; connectors maintained by a community or written by the team |
-| Managed connector services | Airbyte Cloud, Fivetran | Nothing to operate; hundreds of ready connectors; billed by volume or rows |
-| Data movement in cloud platforms | AWS Glue, Azure Data Factory, Google Cloud Data Fusion | Integrated with the provider's storage, identities and orchestration |
+| Open-source connector platforms and libraries | [Airbyte]{product=airbyte}, [dlt]{product=dlt}, [Kafka Connect]{product=kafka-connect}, [Meltano]{product=meltano} (Singer) | Run in house; connectors maintained by a community or written by the team |
+| Managed connector services | Airbyte Cloud, [Fivetran]{product=fivetran} | Nothing to operate; hundreds of ready connectors; billed by volume or rows |
+| Data movement in cloud platforms | [AWS Glue]{product=aws-glue}, [Azure Data Factory]{product=azure-data-factory}, [Google Cloud Data Fusion]{product=google-cloud-data-fusion} | Integrated with the provider's storage, identities and orchestration |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -268,9 +268,9 @@ system attached to another production system, and it needs the same care.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source capture | Debezium | Runs on Kafka Connect or standalone; connectors for many databases; the team operates it |
-| Commercial replication products | Oracle GoldenGate, Qlik Replicate | Broad database support, management consoles; licenses |
-| Cloud capture services | AWS Database Migration Service, Google Cloud Datastream | Managed; tied to the provider's targets and networks |
+| Open-source capture | [Debezium]{product=debezium} | Runs on Kafka Connect or standalone; connectors for many databases; the team operates it |
+| Commercial replication products | [Oracle GoldenGate]{product=oracle-goldengate}, [Qlik Replicate]{product=qlik-replicate} | Broad database support, management consoles; licenses |
+| Cloud capture services | [AWS Database Migration Service]{product=aws-database-migration-service}, [Google Cloud Datastream]{product=google-cloud-datastream} | Managed; tied to the provider's targets and networks |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -816,16 +816,17 @@ overlap.
 
 ## 5.8 Further Reading
 
-- Reis, J. and Housley, M. *Fundamentals of Data Engineering*, Chapter 7. O'Reilly Media, 2022.
+<!-- library:further-reading ch05 -->
+- Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly Media, 2022.
 - Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
   2026.
-- Kreps, J. "The Log: What Every Software Engineer Should Know about Real-Time Data's Unifying
-  Abstraction". LinkedIn Engineering, 2013.
+- Kreps, J. "The Log: What every software engineer should know about real-time data's unifying
+  abstraction". LinkedIn Engineering, 2013.
 - Das, S. et al. "All Aboard the Databus! LinkedIn's Scalable Consistent Change Data Capture
   Platform". *Proceedings of ACM SoCC*, 2012.
 - Andreakis, A. and Papapanagiotou, I. "DBLog: A Watermark Based Change-Data-Capture Framework".
   arXiv 2010.12597, 2020.
-- Richardson, C. *Microservices Patterns*. Manning, 2018.
+- Richardson, C. *Microservices Patterns*. Manning, 2019.
 - Debezium project (Commonhaus Foundation). *Debezium Documentation*. debezium.io.
 - Apache Software Foundation. *Kafka Connect*. kafka.apache.org.
 - Airbyte. *Airbyte Documentation*. docs.airbyte.com.
@@ -839,3 +840,5 @@ overlap.
 - Qlik. *Qlik Replicate Documentation*. help.qlik.com.
 - Amazon Web Services. *AWS Database Migration Service User Guide*. docs.aws.amazon.com.
 - Google Cloud. *Datastream Documentation*. cloud.google.com.
+
+<!-- /library -->

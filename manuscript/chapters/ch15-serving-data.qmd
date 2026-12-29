@@ -137,9 +137,9 @@ each layer replaceable, since it can be rebuilt.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Real-time analytical stores | Apache Druid, Apache Pinot, ClickHouse, StarRocks | Fresh aggregates for many users; joins more limited than warehouses |
-| Low-latency key-value and document stores | Amazon DynamoDB, Azure Cosmos DB, MongoDB, Redis | Millisecond lookups by key; analytics stays elsewhere |
-| Warehouses and lakehouse engines | Amazon Redshift, Databricks SQL, Google BigQuery, Microsoft Fabric, Snowflake, Trino | Scans and aggregates over large history; latency in seconds |
+| Real-time analytical stores | [Apache Druid]{product=apache-druid}, [Apache Pinot]{product=apache-pinot}, [ClickHouse]{product=clickhouse}, [StarRocks]{product=starrocks} | Fresh aggregates for many users; joins more limited than warehouses |
+| Low-latency key-value and document stores | [Amazon DynamoDB]{product=amazon-dynamodb}, [Azure Cosmos DB]{product=azure-cosmos-db}, [MongoDB]{product=mongodb}, [Redis]{product=redis} | Millisecond lookups by key; analytics stays elsewhere |
+| Warehouses and lakehouse engines | [Amazon Redshift]{product=amazon-redshift}, [Databricks]{product=databricks} SQL, [Google BigQuery]{product=google-bigquery}, [Microsoft Fabric]{product=microsoft-fabric}, [Snowflake]{product=snowflake}, [Trino]{product=trino} | Scans and aggregates over large history; latency in seconds |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -270,7 +270,7 @@ language model applications to read data safely.
 **What it includes.** Narrow tools with clear descriptions, such as "get available stock for a
 product in a store". Parameters validated before execution. Results limited in size and stripped of
 fields the user may not see. The user's identity passed through, so that permissions apply. Logging
-of each call. Tool servers of the Model Context Protocol are one way to expose them. The *AI Systems
+of each call. Tool servers of the [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol} are one way to expose them. The *AI Systems
 Architecture Handbook* ({AIS:8.2}) treats tool design.
 
 **Why it is needed.** An assistant given a database connection can read anything and write expensive
@@ -400,8 +400,8 @@ them, and syncing them by event wastes effort.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Reverse ETL services | Census (Fivetran), Hightouch, RudderStack | Connectors to many tools, change detection, audiences; data passes through the service |
-| Customer data platforms reading the warehouse | Adobe Real-Time CDP, Salesforce Data 360, Twilio Segment | Profiles and activation inside a marketing suite; the platform holds a copy of profiles |
+| Reverse ETL services | [Census]{product=census} (Fivetran), [Hightouch]{product=hightouch}, [RudderStack]{product=rudderstack} | Connectors to many tools, change detection, audiences; data passes through the service |
+| Customer data platforms reading the warehouse | [Adobe Real-Time CDP]{product=adobe-real-time-cdp}, [Salesforce Data 360]{product=salesforce-data-360}, [Twilio Segment]{product=twilio-segment} | Profiles and activation inside a marketing suite; the platform holds a copy of profiles |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -560,10 +560,10 @@ disputed metrics in a quarter ends most arguments. Success with those wins suppo
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Standalone semantic layers | AtScale, Cube | Serve many tools through standard interfaces; another service to run |
-| Semantic layers in transformation frameworks | dbt Semantic Layer (MetricFlow, open source) | Metrics next to models; tool support through integrations |
-| Semantic models in data platforms | Databricks metric views, Snowflake semantic views | Defined inside one platform; used by its tools and assistants |
-| Semantic models in reporting tools | Looker (LookML), Power BI semantic models, Tableau semantic layer | Rich inside that tool; other tools reach them less easily |
+| Standalone semantic layers | [AtScale]{product=atscale}, [Cube]{product=cube} | Serve many tools through standard interfaces; another service to run |
+| Semantic layers in transformation frameworks | [dbt]{product=dbt} Semantic Layer (MetricFlow, open source) | Metrics next to models; tool support through integrations |
+| Semantic models in data platforms | [Databricks]{product=databricks} metric views, [Snowflake]{product=snowflake} semantic views | Defined inside one platform; used by its tools and assistants |
+| Semantic models in reporting tools | [Looker]{product=looker} (LookML), [Power BI]{product=microsoft-power-bi} semantic models, [Tableau]{product=tableau} semantic layer | Rich inside that tool; other tools reach them less easily |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -802,18 +802,18 @@ divergence only if adding to it is faster than working around it.
 
 ## 15.8 Further Reading
 
+<!-- library:further-reading ch15 -->
 - Kimball, R. and Ross, M. *The Data Warehouse Toolkit*, 3rd ed. Wiley, 2013.
 - Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
   2026.
 - Databricks. *Unity Catalog Metric Views*. docs.databricks.com.
 - Snowflake. *Semantic Views*. docs.snowflake.com.
-- Fielding, R. T. *Architectural Styles and the Design of Network-based Software Architectures*. PhD
-  thesis, University of California, Irvine, 2000.
+- Fielding, R. T. *Architectural Styles and the Design of Network-based Software Architectures*.
+  Doctoral dissertation, University of California, Irvine, 2000.
 - GraphQL Foundation. *GraphQL Specification*. spec.graphql.org.
 - Reis, J. and Housley, M. *Fundamentals of Data Engineering*. O'Reilly Media, 2022.
 - dbt Labs. "About MetricFlow". docs.getdbt.com.
 - Agentic AI Foundation. *Model Context Protocol Specification*, version 2026-07-28.
-  modelcontextprotocol.io.
 - Apache Software Foundation. *Apache Druid*. druid.apache.org.
 - Apache Software Foundation. *Apache Pinot*. pinot.apache.org.
 - ClickHouse. *ClickHouse Documentation*. clickhouse.com.
@@ -841,3 +841,5 @@ divergence only if adding to it is faster than working around it.
 - Google Cloud. *Looker Documentation: LookML*. cloud.google.com.
 - Microsoft. *Semantic Models in Power BI*. learn.microsoft.com.
 - Tableau. *Tableau Semantics*. help.tableau.com.
+
+<!-- /library -->

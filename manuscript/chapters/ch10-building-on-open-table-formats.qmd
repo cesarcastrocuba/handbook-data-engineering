@@ -693,9 +693,9 @@ limits engines and security for years. A strong one makes engines interchangeabl
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source catalogs | Apache Polaris, Project Nessie, Unity Catalog (open source) | Run in house; Polaris and Nessie implement the Iceberg REST interface; Nessie versions the whole catalog |
-| Catalogs of cloud providers | Amazon S3 Tables, AWS Glue Data Catalog, Google BigLake metastore | Native to one cloud's storage and identities; S3 Tables manages Iceberg tables and their maintenance |
-| Catalogs of data platforms | Databricks Unity Catalog, Snowflake Open Catalog | Governance, lineage and access across the platform; open interfaces for other engines |
+| Open-source catalogs | [Apache Polaris]{product=apache-polaris}, [Project Nessie]{product=project-nessie}, [Unity Catalog]{product=unity-catalog} (open source) | Run in house; Polaris and Nessie implement the Iceberg REST interface; Nessie versions the whole catalog |
+| Catalogs of cloud providers | [Amazon S3 Tables]{product=amazon-s3-tables}, [AWS Glue]{product=aws-glue} Data Catalog, [Google BigLake metastore]{product=google-biglake} | Native to one cloud's storage and identities; S3 Tables manages Iceberg tables and their maintenance |
+| Catalogs of data platforms | Databricks Unity Catalog, [Snowflake]{product=snowflake} Open Catalog | Governance, lineage and access across the platform; open interfaces for other engines |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -820,23 +820,25 @@ older than a month, and a monthly cleanup with a long threshold removed them saf
 
 ## 10.8 Further Reading
 
+<!-- library:further-reading ch10 -->
 - Armbrust, M. et al. "Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores".
   *Proceedings of the VLDB Endowment* 13(12), 2020.
 - Armbrust, M., Ghodsi, A., Xin, R. and Zaharia, M. "Lakehouse: A New Generation of Open Platforms
-  that Unify Data Warehousing and Advanced Analytics". *Proceedings of CIDR*, 2021.
-- Shiran, T., Hughes, J. and Merced, A. *Apache Iceberg: The Definitive Guide*. O'Reilly Media,
-  2024.
-- Lee, D. et al. *Delta Lake: The Definitive Guide*. O'Reilly Media, 2024.
-- Apache Software Foundation. *Apache Iceberg Table Spec*. iceberg.apache.org.
+  that Unify Data Warehousing and Advanced Analytics". *CIDR*, 2021.
+- Shiran, T., Hughes, J. and Merced, A. *Apache Iceberg: The Definitive Guide*. O'Reilly, 2024.
+- Lee, D., Wentling, T., Haines, S. and Babu, P. *Delta Lake: The Definitive Guide*. O'Reilly, 2024.
+- Apache Iceberg. Table Spec and REST Catalog Specification. iceberg.apache.org.
 - Apache Software Foundation. *Apache Iceberg REST Catalog API Specification*. iceberg.apache.org.
 - Delta Lake Project. *Delta Transaction Log Protocol*. github.com/delta-io/delta.
 - Apache Software Foundation. *Apache Hudi Documentation*. hudi.apache.org.
 - Apache Software Foundation. *Apache Paimon Documentation*. paimon.apache.org.
 - Apache Software Foundation. *Apache Polaris Documentation*. polaris.apache.org.
 - Project Nessie. *Nessie Documentation*. projectnessie.org.
-- Unity Catalog. *Unity Catalog Open Source Documentation*. unitycatalog.io.
+- Unity Catalog. *Unity Catalog Documentation*. LF AI & Data Foundation.
 - Amazon Web Services. *AWS Glue Data Catalog*. docs.aws.amazon.com.
 - Amazon Web Services. *Amazon S3 Tables*. docs.aws.amazon.com.
 - Google Cloud. *BigLake Metastore*. cloud.google.com.
 - Databricks. *Unity Catalog*. docs.databricks.com.
 - Snowflake. *Snowflake Open Catalog*. docs.snowflake.com.
+
+<!-- /library -->

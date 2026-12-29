@@ -143,9 +143,9 @@ data to back up closes that gap.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Native and open-source database tools | Barman, pgBackRest, Percona XtraBackup, RMAN (Oracle) | Engine-specific, fine control of logs and restores; operation is yours |
-| Backup services of cloud providers | AWS Backup, Azure Backup, Google Cloud Backup and DR | Policies across services in that cloud; immutability options; limited beyond it |
-| Enterprise backup platforms | Cohesity, Commvault, Rubrik, Veeam | Many sources and clouds, immutable copies, ransomware features; license and agents |
+| Native and open-source database tools | [Barman]{product=barman}, [pgBackRest]{product=pgbackrest}, [Percona XtraBackup]{product=percona-xtrabackup}, [RMAN]{product=oracle-rman} (Oracle) | Engine-specific, fine control of logs and restores; operation is yours |
+| Backup services of cloud providers | [AWS Backup]{product=aws-backup}, [Azure Backup]{product=azure-backup}, [Google Cloud Backup and DR]{product=google-backup-and-dr} | Policies across services in that cloud; immutability options; limited beyond it |
+| Enterprise backup platforms | [Cohesity]{product=cohesity}, [Commvault]{product=commvault}, [Rubrik]{product=rubrik}, [Veeam]{product=veeam} | Many sources and clouds, immutable copies, ransomware features; license and agents |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -827,14 +827,16 @@ touch the same setting, and both owners must see the change.
 
 ## 18.8 Further Reading
 
+<!-- library:further-reading ch18 -->
 - Preston, W. C. *Modern Data Protection*. O'Reilly Media, 2021.
-- Swanson, M. et al. *Contingency Planning Guide for Federal Information Systems*. NIST Special
-  Publication 800-34 Rev. 1, 2010.
+- Swanson, M. et al. *NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information
+  Systems*. NIST, May 2010.
 - National Cyber Security Centre (UK). "Principles for Ransomware-Resistant Cloud Backups".
   ncsc.gov.uk, 2023.
-- CISA. *#StopRansomware Guide*. cisa.gov, 2023.
-- Beyer, B. et al. (eds.) *Site Reliability Engineering*, Chapter 26 "Data Integrity". O'Reilly
-  Media, 2016.
+- Cybersecurity and Infrastructure Security Agency and Multi-State Information Sharing and Analysis
+  Center. *#StopRansomware Guide*. 2023.
+- Betsy Beyer, Chris Jones, Jennifer Petoff and Niall Richard Murphy (eds.). *Site Reliability
+  Engineering: How Google Runs Production Systems*. O'Reilly Media, 2016.
 - PostgreSQL documentation. "Continuous Archiving and Point-in-Time Recovery". postgresql.org.
 - Apache Iceberg documentation. "Maintenance: Expire Snapshots". iceberg.apache.org.
 - Barman. *Barman Documentation*. pgbarman.org.
@@ -848,3 +850,5 @@ touch the same setting, and both owners must see the change.
 - Commvault. *Documentation*. documentation.commvault.com.
 - Rubrik. *Documentation*. docs.rubrik.com.
 - Veeam. *Help Center*. helpcenter.veeam.com.
+
+<!-- /library -->

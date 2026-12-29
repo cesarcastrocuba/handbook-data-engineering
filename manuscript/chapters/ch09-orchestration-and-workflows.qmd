@@ -249,10 +249,10 @@ workflows. Durable execution handles them without a tangle of state tables.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source data orchestrators | Apache Airflow, Dagster, Prefect | Graphs in Python; Dagster centers on assets, and Airflow 3 added assets and versioned graphs; run in house or as a service |
-| Managed orchestration services | Amazon Managed Workflows for Apache Airflow, Astronomer, Dagster+, Google Cloud Composer, Prefect Cloud | Operated by a provider; upgrades and scaling handled |
-| Cloud workflow and integration services | AWS Step Functions, Azure Data Factory, Google Cloud Workflows | State machines or visual pipelines native to one cloud |
-| Container workflows and durable execution | Argo Workflows, Temporal | Steps as containers on Kubernetes; workflows that resume after failures |
+| Open-source data orchestrators | [Apache Airflow]{product=apache-airflow}, [Dagster]{product=dagster}, [Prefect]{product=prefect} | Graphs in Python; Dagster centers on assets, and Airflow 3 added assets and versioned graphs; run in house or as a service |
+| Managed orchestration services | [Amazon Managed Workflows for Apache Airflow]{product=amazon-mwaa}, [Astronomer]{product=astronomer}, Dagster+, [Google Cloud Composer]{product=google-cloud-composer}, Prefect Cloud | Operated by a provider; upgrades and scaling handled |
+| Cloud workflow and integration services | [AWS Step Functions]{product=aws-step-functions}, [Azure Data Factory]{product=azure-data-factory}, [Google Cloud Workflows]{product=google-cloud-workflows} | State machines or visual pipelines native to one cloud |
+| Container workflows and durable execution | [Argo Workflows]{product=argo-workflows}, [Temporal]{product=temporal} | Steps as containers on Kubernetes; workflows that resume after failures |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -781,12 +781,14 @@ for backfills, and it is now the most read page in the platform's documentation.
 
 ## 9.8 Further Reading
 
+<!-- library:further-reading ch09 -->
 - de Ruiter, J. et al. *Data Pipelines with Apache Airflow*, 2nd ed. Manning, 2025.
 - Beauchemin, M. "Functional Data Engineering: A Modern Paradigm for Batch Data Processing". Medium,
   2018.
 - Nygard, M. T. *Release It!*, 2nd ed. Pragmatic Bookshelf, 2018.
-- Brooker, M. "Timeouts, Retries, and Backoff with Jitter". Amazon Builders' Library, 2019.
-- Beyer, B. et al. (eds.) *Site Reliability Engineering*. O'Reilly Media, 2016.
+- Brooker, M. "Timeouts, Retries, and Backoff with Jitter". Amazon Builders' Library.
+- Betsy Beyer, Chris Jones, Jennifer Petoff and Niall Richard Murphy (eds.). *Site Reliability
+  Engineering: How Google Runs Production Systems*. O'Reilly Media, 2016.
 - Apache Software Foundation. *Apache Airflow Documentation*. airflow.apache.org.
 - Dagster Labs. *Dagster Documentation*. docs.dagster.io.
 - Prefect. *Prefect Documentation*. docs.prefect.io.
@@ -798,3 +800,5 @@ for backfills, and it is now the most read page in the platform's documentation.
 - Google Cloud. *Workflows Documentation*. cloud.google.com.
 - Argo Project. *Argo Workflows Documentation*. argoproj.github.io.
 - Temporal Technologies. *Temporal Documentation*. docs.temporal.io.
+
+<!-- /library -->

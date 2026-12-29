@@ -639,9 +639,9 @@ mechanical. Rewriting jobs and translating security models take the time.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Open-source engines run in house | Apache Hadoop, Apache Spark (on Kubernetes or standalone) | Full control; the team operates clusters and upgrades |
-| Managed Spark and Hadoop services of cloud providers | Amazon EMR, Azure HDInsight, Google Cloud Dataproc | Clusters provisioned on demand; integrated with the provider's storage and identities |
-| Data platforms with Spark at their core | Cloudera Data Platform, Databricks, Microsoft Fabric | Workspaces, catalogs and governance around the engine; in cloud, on premises or both |
+| Open-source engines run in house | [Apache Hadoop]{product=apache-hadoop}, [Apache Spark]{product=apache-spark} (on Kubernetes or standalone) | Full control; the team operates clusters and upgrades |
+| Managed Spark and Hadoop services of cloud providers | [Amazon EMR]{product=amazon-emr}, [Azure HDInsight]{product=azure-hdinsight}, [Google Cloud Dataproc]{product=google-cloud-dataproc} | Clusters provisioned on demand; integrated with the provider's storage and identities |
+| Data platforms with Spark at their core | [Cloudera Data Platform]{product=cloudera-data-platform}, [Databricks]{product=databricks}, [Microsoft Fabric]{product=microsoft-fabric} | Workspaces, catalogs and governance around the engine; in cloud, on premises or both |
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -821,19 +821,18 @@ and announce every change of defaults.
 
 ## 7.8 Further Reading
 
-- Dean, J. and Ghemawat, S. "MapReduce: Simplified Data Processing on Large Clusters". *Proceedings
-  of OSDI*, 2004.
-- Shvachko, K. et al. "The Hadoop Distributed File System". *Proceedings of IEEE MSST*, 2010.
-- Vavilapalli, V. K. et al. "Apache Hadoop YARN: Yet Another Resource Negotiator". *Proceedings of
-  ACM SoCC*, 2013.
+<!-- library:further-reading ch07 -->
+- Dean, J. and Ghemawat, S. "MapReduce: Simplified Data Processing on Large Clusters". *OSDI*, 2004.
+- Shvachko, K. et al. "The Hadoop Distributed File System". *IEEE MSST*, 2010.
+- Vavilapalli, V. K. et al. "Apache Hadoop YARN: Yet Another Resource Negotiator". *SoCC*, 2013.
 - Zaharia, M. et al. "Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory
-  Cluster Computing". *Proceedings of NSDI*, 2012.
+  Cluster Computing". *NSDI*, 2012.
 - Armbrust, M. et al. "Spark SQL: Relational Data Processing in Spark". *Proceedings of ACM SIGMOD*,
   2015.
 - Chambers, B. and Zaharia, M. *Spark: The Definitive Guide*. O'Reilly Media, 2018.
 - Damji, J. S. et al. *Learning Spark*, 2nd ed. O'Reilly Media, 2020.
 - Karau, H. and Warren, R. *High Performance Spark*. O'Reilly Media, 2017.
-- White, T. *Hadoop: The Definitive Guide*, 4th ed. O'Reilly Media, 2015.
+- White, T. *Hadoop: The Definitive Guide*, 4th ed. O'Reilly, 2015.
 - Apache Software Foundation. *Apache Spark Documentation: Performance Tuning and Adaptive Query
   Execution*. spark.apache.org.
 - Apache Software Foundation. *Apache Hadoop Documentation*. hadoop.apache.org.
@@ -843,3 +842,5 @@ and announce every change of defaults.
 - Cloudera. *Cloudera Data Platform Documentation*. docs.cloudera.com.
 - Databricks. *Databricks Documentation*. docs.databricks.com.
 - Microsoft. *Apache Spark in Microsoft Fabric*. learn.microsoft.com.
+
+<!-- /library -->
