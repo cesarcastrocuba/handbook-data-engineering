@@ -156,8 +156,8 @@ formats, but each bridge adds a component to operate.
 workloads, including concurrent writes, deletes and the slowest engine in the estate, is worth more
 than any comparison table.
 
-**Example.** The retailer's three divisions used three approaches: plain Parquet folders, one format
-in the online division and another in a platform bought by the acquired chain. The *Data
+**Example.** The retailer's data used three approaches: plain Parquet folders, one format in the
+online division and another in the archive kept from the acquired chain's reporting. The *Data
 Architecture Handbook*, Chapter 13 (Lakehouse and Open Table Formats), describes the decision for
 one format and one catalog. On the engineering side, the team wrote a test suite of 40 scenarios,
 covering concurrent appends, merges, deletes, schema changes and reads from four engines. Two

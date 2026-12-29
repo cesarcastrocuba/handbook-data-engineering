@@ -67,8 +67,8 @@ fell from five hours to 40 minutes. A three-day lookback missed supplier cost co
 first quarterly close showed 0.6 % too much margin.
 
 **Spark and Hadoop (Chapter 7).** A basket job fell from nine hours to about 50 minutes after
-salting and a broadcast join. The Hadoop cluster's 312 jobs were retired, rewritten as SQL models or
-moved to Spark. A template upgrade later reset the salt count.
+salting and a broadcast join. Of the Hadoop cluster's 412 jobs, 252 were retired; the other 160
+were rewritten as SQL models or moved to Spark. A template upgrade later reset the salt count.
 
 **Live stock (Chapter 8).** A stream job fed available stock for click and collect, and picking
 failures fell from about 4 % to 0.7 %. The first version dropped 1,900 late sales from a store that
@@ -114,9 +114,9 @@ database brought back 43 erased customers, because the deletion log did not cove
 2,400 tables in about three hours. A streaming job failed because its checkpoint held a data key
 wrapped by the retired key version.
 
-**The quarterly restore drill (Chapter 18).** The order database came back in 3 hours 10 minutes,
-within its four-hour objective. Two lakehouse tables could not, because their snapshot expiry was
-shorter than the recovery window. The nightly check then found 14 tables whose backup copy retention
+**The quarterly restore drill (Chapter 18).** Restored from backup copies, the order database came
+back in 3 hours 10 minutes, within its four-hour objective. Two lakehouse tables could not,
+because their snapshot expiry was shorter than the recovery window. The nightly check then found 14 tables whose backup copy retention
 a cost change had cut to seven days.
 
 **Daily releases (Chapter 19).** Weekly batches of 30 to 60 changes became small releases on demand,
@@ -170,7 +170,7 @@ document.
 | Staff | About 7,200 | Introduction |
 | Customers | About 7.2 million accounts; about 4.6 million loyalty members | Introduction, 4 |
 | Data function | Governance office of 5; platform team of 14; about 30 domain data engineers | Introduction, 1 |
-| Platform budget | About 4.2 million euros a year | 1 |
+| Platform budget | About 4.2 million euros a year for the platform team, tools and compute; domain engineers paid by domains | 1 |
 | Data stored | About 2.1 petabytes; lakehouse 0.9 petabytes in about 2,400 tables | 1, 17, 18 |
 | Critical data sets | 60, each with a named owner | 1, 12, 18 |
 | Database instances | About 310, on nine engines | 18 |
@@ -178,11 +178,11 @@ document.
 | Scheduled pipelines | About 900 | 14 |
 | Old shared scheduler | 410 jobs, 96 without owner, 55 switched off (one restored) | 1, 9 |
 | Store sales | About 2.4 million lines a day; seven years in 0.35 terabytes | 2, 10 |
-| Order database | 2.3 terabytes; recovery time four hours, recovery point 15 minutes | 3, 18 |
+| Order database | 2.3 terabytes; recovery point 5 minutes; recovery time 1 hour after corruption, 4 hours from backup copies after loss of the region | 3, 18 |
 | Product dimension | About 240,000 sellable variants | 4 |
 | Sales fact | About 8.5 billion lines in all channels over seven years | 4 |
 | Margin model | 140 scripts to 46 models and 210 tests | 6 |
-| Hadoop retirement | 312 jobs: 121 without consumer, 140 to SQL, 51 to Spark | 7 |
+| Hadoop retirement | 412 jobs: 252 without consumer, 109 to SQL, 51 to Spark | 7 |
 | Stream state | About 60 gigabytes; picking failures from 4 % to 0.7 % | 8 |
 | Orchestration | 410 jobs and 1,180 dependencies mapped, 64 graphs; reports by 06:00 from 85 % to 98 % | 9 |
 | Available stock | About 19 million pairs; target freshness 60 seconds, measured 41 seconds at the 95th percentile | 13 |

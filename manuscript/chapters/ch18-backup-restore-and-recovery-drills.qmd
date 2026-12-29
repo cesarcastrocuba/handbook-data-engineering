@@ -739,12 +739,13 @@ Decide how pipelines resume after a source restore.
 ## 18.6 Worked Example — The Quarterly Restore Drill {#sec-quarterly-restore-drill}
 
 **Context and constraints.** The governance office had set recovery objectives for 40 of its 60
-critical data sets. The order database had a recovery time of four hours and a recovery point of
-fifteen minutes. Critical lakehouse tables had to be restorable to any day within the last 35 days,
+critical data sets. The order database had a recovery point of five minutes. After corruption, a
+point-in-time clone had to restore it within one hour. After the loss of its region, a restore from
+the backup copies had four hours. Critical lakehouse tables had to be restorable to any day within the last 35 days,
 matching the central backup retention. The data team ran drills, but they covered databases only.
 The lakehouse had never been part of one. The quarterly drill in the second year combined both:
-restore the order database and five critical tables to a chosen moment twelve days earlier, in an
-isolated environment.
+restore the order database from its backup copies and five critical tables to a chosen moment
+twelve days earlier, in an isolated environment.
 
 **Alternatives considered.** The drill design was debated.
 
@@ -755,7 +756,7 @@ isolated environment.
 | Database and lake tables to the same moment, from backups | Realistic, tests consistency | Chosen |
 
 **Outcome.** The order database (2.3 terabytes) was restored to the chosen moment and verified in 3
-hours 10 minutes, within its objective: 2 hours 30 minutes of restore and 40 minutes of checks.
+hours 10 minutes, within its four-hour objective: 2 hours 30 minutes of restore and 40 minutes of checks.
 Verification passed: counts matched, and orders reconciled with payment references. Three of the
 five lakehouse tables were restored from table-level backups to the same moment. Two could not be:
 they were curated tables that had been classed for recomputation, and their snapshot expiry was
@@ -764,8 +765,8 @@ drill.
 
 | Measure | Objective | Result |
 | :--- | :--- | :--- |
-| Order database recovery time | 4 h | 3 h 10 min |
-| Order database recovery point | 15 min | 5 min |
+| Order database recovery time from backup copies | 4 h | 3 h 10 min |
+| Order database recovery point | 5 min | 5 min |
 | Lake tables restorable to day minus 12 | 5 of 5 | 3 of 5 |
 | Recomputation time for the two missing tables | n/a | ~9 h (estimated) |
 | Reconciliation orders vs payments | exact | exact after 40 min of matching |

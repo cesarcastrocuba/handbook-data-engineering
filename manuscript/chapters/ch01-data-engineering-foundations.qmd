@@ -34,7 +34,7 @@ every day.
 Every pipeline, however small, passes through the same stages. Naming them helps a team see what it
 has built and what it has forgotten.
 
-![Figure 1.1 — The data engineering lifecycle from generation to serving, with storage under every stage](../../assets/diagrams/rendered/ch01-lifecycle.png){#fig-1-1 width="100%"}
+![Figure 1.1 — The data engineering lifecycle from generation to serving, with storage under every stage and the reverse paths (dashed): quarantine and reprocessing](../../assets/diagrams/rendered/ch01-lifecycle.png){#fig-1-1 width="100%"}
 
 ### 1.1.1 Generation
 
@@ -111,9 +111,10 @@ lifecycle.
 
 **What it includes.** Object storage holds raw and modeled files. Databases serve operational and
 serving needs. Streaming logs hold events in motion, and caches give fast reads. The choice of store
-and its resilience belongs to the *Data Architecture Handbook*, Chapters 3 (Choosing Data Stores)
-and 18 (Backup, Restore and Disaster Recovery). The data engineer decides how data is laid out
-within it: formats, partitions, file sizes and retention of intermediate results.
+and its resilience are set in the *Data Architecture Handbook*: [Chapter 3 (Choosing Data
+Stores)]({DA:3}) and [Chapter 18 (Backup, Restore and Disaster Recovery)]({DA:18}). The data
+engineer decides how data is laid out within it: formats, partitions, file sizes and retention of
+intermediate results.
 
 **Why it is needed.** Storage is cheap per gigabyte and expensive in total. The retailer stores
 about 2.1 petabytes, and the bill was 1.9 million euros a year before a review, including replicas,
@@ -306,7 +307,7 @@ Decide the processing rhythm for a new data set.
 | Streaming | Seconds change the outcome | Freshest; highest build and operating cost |
 :::
 
-## 1.3 Undercurrents: Security, Quality and Orchestration {#sec-undercurrents}
+## 1.3 Undercurrents across the Lifecycle {#sec-undercurrents}
 
 Some concerns do not belong to one stage. They run under all of them, and a pipeline is only as good
 as the weakest of them.
@@ -324,7 +325,8 @@ data.
 **What it includes.** Least privilege for pipeline identities and secrets outside code. Encryption
 at rest and in transit. Masking and tokenization of personal data, deletion on request and audit of
 access. Chapters 16 and 17 show the code. The policy behind it is set in the *Data Governance
-Handbook*, [Chapter 13 (Sovereignty, Transfers and Sharing)]({DG:13}). The architecture of controls
+Handbook*, [Chapter 10 (Privacy Governance)]({DG:10}) and [Chapter 12 (Protection and Encryption
+Policy)]({DG:12}). The architecture of controls
 is described in the *Security Architecture Handbook* ({SEC:14}).
 
 **Why it is needed.** A data platform concentrates data that was spread across many systems. A
@@ -583,9 +585,10 @@ code.
 
 **Purpose.** It shortens the loop between an idea and a tested change.
 
-**What it includes.** An editor or integrated development environment with language support. Local
-engines for small data and notebooks for exploration. A personal environment on the shared platform,
-with sample data. Code moves from notebooks into modules before it goes into production.
+**What it includes.** An editor or integrated development environment with language support,
+linters and a debugger. Notebooks for exploration. A project layout that keeps modules, tests and
+configuration apart. Code moves from notebooks into modules before it goes into production. The
+engines and data that this code runs on are treated in Section 1.5.5.
 
 **Why it is needed.** Notebooks are good for exploration and bad for production. Hidden state and
 the order in which cells ran make results irreproducible. Teams that schedule notebooks directly
@@ -678,8 +681,9 @@ from the early years fed two reporting tools. The online division ran its own Ha
 Domains had hired data engineers on their own. The chief data officer arrived with a mandate from
 the *Enterprise Architecture Handbook* ({EA:10}): one cloud lakehouse, one reporting tool and data
 products owned by domains. The first question was how to organize the people. There were nine
-engineers in a central platform team and about 30 in domains, with a budget of 4.2 million euros a
-year. It covered staff, tools and compute, but not storage.
+engineers in a central platform team and about 30 in domains. The platform budget of 4.2 million
+euros a year covered the platform team, tools and compute, but not storage. Domains paid their own
+engineers.
 
 **Alternatives considered.** Three structures were discussed for six weeks.
 

@@ -213,7 +213,10 @@ one ranking.
 **What it includes.** Two queries over the same records with the same filters. Fusion methods such
 as reciprocal rank fusion, which combine ranks rather than raw scores. Weights between the two,
 tuned by testing. Stores that run hybrid queries natively, or pipelines that merge results from two
-systems. Tests that compare vector-only, keyword-only and hybrid retrieval.
+systems. Tests that compare vector-only, keyword-only and hybrid retrieval. Some stores also hold
+learned sparse vectors, which weight terms by meaning, or several vectors per passage for late
+interaction. Both sit between keyword and dense search. They raise storage and must be tested like
+any other method.
 
 **Why it is needed.** In many evaluations, hybrid search outperforms either method alone. The gain
 is largest for questions that mix concepts with exact terms, which are common in operational
@@ -246,7 +249,9 @@ pre-filtered, as Chapter 21 requires.
 ```
 
 **Why it is needed.** Take a user who can see 2 % of documents. A post-filtered query may return two
-results out of ten requested, or none. Pre-filtering returns ten permitted results. For permissions,
+results out of ten requested, or none. Pre-filtering keeps results to permitted records. With very
+selective filters, graph indexes may lose recall or switch to exhaustive search, so test latency and
+recall per role. For permissions,
 post-filtering also risks leaks through logs and caches.
 
 ### 22.2.5 Reranking
@@ -389,8 +394,8 @@ limits and batch interfaces. Time for index build and tuning. Evaluation time. A
 the first full load, adjusted for the new model's speed and price. Approval by the index owner for
 runs above a threshold.
 
-**Why it is needed.** A model change for a small index costs little. For millions of passages, it
-may cost thousands and take days. Knowing the numbers lets teams time changes, for example after a
+**Why it is needed.** A model change for a small index costs little. For millions of passages,
+interface fees stay modest; time, throughput limits and evaluation dominate. Knowing the numbers lets teams time changes, for example after a
 peak season.
 
 ### 22.3.5 Deciding Whether to Change Models
@@ -492,7 +497,8 @@ passages retrieved.
 retrieved passages. Graders who are experts, or language models used as judges with checked
 agreement against experts. Checks for citations: does each claim cite a passage that supports it?
 Separate measurement of retrieval and generation, so that failures can be attributed. The *AI
-Software Engineering Handbook* treats evaluation of AI applications in depth.
+Software Engineering Handbook*, Chapter 10 (Testing and Evaluation in Code), treats evaluation of
+AI applications in depth.
 
 **Why it is needed.** Retrieval can find the right passage and the model can still answer wrongly.
 Evaluating answers shows that. Evaluating retrieval separately shows whether the fault lies in
@@ -691,9 +697,9 @@ Decide how to reduce vector store cost.
 **Context and constraints.** A year after launch, the store assistant's embedding model was weak in
 two of the five languages. Its provider would retire it in eight months. The index held about
 410,000 passages, updated every 10 minutes with about 300 changed documents a day. The assistant had
-to stay available, with permission filters, during any change. The test set had grown to 300
-questions with judged passages in five languages. On it, the model in use scored 0.78, below the
-0.84 measured on the smaller launch set.
+to stay available, with permission filters, during any change. The test set of 300 questions,
+refreshed with new usage, showed the model in use at 0.78, down from 0.80 in its second month. That
+was also below the 0.84 measured on the smaller launch set.
 
 **Alternatives considered.** The team compared three approaches.
 
@@ -722,7 +728,8 @@ index. The alias switched on a Tuesday morning, and the old index was kept for t
 ![Figure 22.6 — Changing the embedding model: test, build beside the live index, switch the alias, and the query instance that kept the old model. Dotted: evaluation input.](../../assets/diagrams/rendered/ch22-retailer-reindex.png){#fig-22-6 width="95%"}
 
 **Costs and measures.** The evaluation of candidates took a week of one engineer and two days of
-expert review. Re-embedding cost about 1,200 euros. Running both indexes for two weeks and two days
+expert review. Re-embedding cost under 100 euros in interface fees; evaluation and expert review
+were the real cost. Running both indexes for two weeks and two days
 added about 900 euros. Store staff in the two weak languages rated answers higher in the next
 quarterly survey.
 

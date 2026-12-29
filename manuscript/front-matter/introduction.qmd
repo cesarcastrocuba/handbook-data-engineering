@@ -216,8 +216,8 @@ following assumptions matter:
 - Its data estate holds about 2.1 petabytes. Around 200 sources feed the data platform, and about
   310 database instances run on nine engines.
 - A chief data officer leads the data function. It has a governance office of five, a central data
-  platform team of 14 and about 30 data engineers in the domains. The platform budget is about 4.2
-  million euros a year.
+  platform team of 14 and about 30 data engineers in the domains. The platform budget of about 4.2
+  million euros a year covers the platform team, tools and compute; domains pay their own engineers.
 - The direction is one cloud lakehouse on open table formats and one reporting tool. An on-premises
   warehouse and a Hadoop cluster from the online division are being retired. Available stock is the
   first enterprise data product, with a freshness of 60 seconds.

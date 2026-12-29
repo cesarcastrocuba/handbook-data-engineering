@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- se [label="Software engineers:\nsources"]; de [class="focal", label="Data engineers:\npipelines"]; ae [label="Analytics engineers:\nmodels"]; an [label="Analysts and\nscientists: use"]; pe [label="Platform team:\ntools"]; se -> de -> ae -> an; pe -> de [style=dashed]; pe -> ae [style=dashed];
+ se [label="Software engineers:\nsources"]; de [class="focal", label="Data engineers:\npipelines"]; ae [label="Analytics engineers:\nmodels"]; an [label="Analysts and\nscientists: use"]; ml [label="ML engineers:\nfeatures, models"]; pe [label="Platform team:\ntools"]; se -> de -> ae -> an; de -> ml; pe -> de [style=dashed]; pe -> ae [style=dashed];
 }
