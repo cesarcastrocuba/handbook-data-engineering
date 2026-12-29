@@ -1,68 +1,68 @@
 {
   "books": {
     "AIS": {
-      "edition": "1.8.0",
+      "edition": "1.9.0",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-ai-systems-architecture/",
       "slug": "ai-systems-architecture-handbook",
-      "source": "https://github.com/cesarcastrocuba/handbook-ai-systems-architecture/releases/download/v1.8.0/book-source.zip",
-      "source_sha256": "843a08c9a6b7851c3dcdc8db3698939d83960876723886d74a4ddd52333d53fa",
-      "tag": "v1.8.0"
+      "source": "https://github.com/cesarcastrocuba/handbook-ai-systems-architecture/releases/download/v1.9.0/book-source.zip",
+      "source_sha256": "41ff2e5a2e1f94e6a7d0d9e8755def46002209ba86deaad25971f4ebdbf34c3d",
+      "tag": "v1.9.0"
     },
     "DA": {
-      "edition": "1.0.0",
+      "edition": "1.0.1",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-data-architecture/",
       "slug": "data-architecture-handbook",
-      "source": "https://github.com/cesarcastrocuba/handbook-data-architecture/releases/download/v1.0.0/book-source.zip",
-      "source_sha256": "fde7bf6217d3fcc2cbb41a396c35e78b476863f518f7de6e5965b28956b19d99",
-      "tag": "v1.0.0"
-    },
-    "DG": {
-      "edition": "1.0.1",
-      "reading_url": "https://cesarcastrocuba.github.io/handbook-data-governance/",
-      "slug": "data-governance-handbook",
-      "source": "https://github.com/cesarcastrocuba/handbook-data-governance/releases/download/v1.0.1/book-source.zip",
-      "source_sha256": "37fb295026e7f60b1bf525d868286a7db931fd8f9f041e584dff5177ecae60a0",
+      "source": "https://github.com/cesarcastrocuba/handbook-data-architecture/releases/download/v1.0.1/book-source.zip",
+      "source_sha256": "63b3312b1a8a7bc50d47ea42154b96236745c620e2b7d117aedd73e4cb32206c",
       "tag": "v1.0.1"
     },
+    "DG": {
+      "edition": "1.1.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-data-governance/",
+      "slug": "data-governance-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-data-governance/releases/download/v1.1.0/book-source.zip",
+      "source_sha256": "79d4f6a1ee2a5577f16bfd7e9579c05d6d23c9d81d0065def71a3c3dc92bf91d",
+      "tag": "v1.1.0"
+    },
     "EA": {
-      "edition": "1.10.1",
+      "edition": "1.11.0",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-enterprise-architecture/",
       "slug": "enterprise-architecture-handbook",
-      "source": "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/releases/download/v1.10.1/book-source.zip",
-      "source_sha256": "c22f425bff17643ad5a14a3c308f526aba1ee507d4471d1009d456ed081e5837",
-      "tag": "v1.10.1"
+      "source": "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/releases/download/v1.11.0/book-source.zip",
+      "source_sha256": "a58996603898e66c2f50542e14d542c294b84215577aa323a73ae12e99bb8a5c",
+      "tag": "v1.11.0"
     },
     "SA": {
-      "edition": "6.13.1",
+      "edition": "6.14.0",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-solutions-architecture/",
       "slug": "solutions-architecture-handbook",
-      "source": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.1/book-source.zip",
-      "source_sha256": "7fab16eab49d4fc58099ecfb45bc0378f4f1377faa73a284ca393252e85893a8",
-      "tag": "v6.13.1"
+      "source": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.14.0/book-source.zip",
+      "source_sha256": "937f7ea2bc369fc6a0dcff55b2dd7c6e41d26e64f47a0649a56dcafd16c36bca",
+      "tag": "v6.14.0"
     },
     "SEC": {
-      "edition": "1.13.1",
+      "edition": "1.14.0",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-security-architecture/",
       "slug": "security-architecture-handbook",
-      "source": "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/download/v1.13.1/book-source.zip",
-      "source_sha256": "dd4ee5880d4e9eba90abc081cb68ef08b304eed91b6db446a978330629ba668c",
-      "tag": "v1.13.1"
+      "source": "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/download/v1.14.0/book-source.zip",
+      "source_sha256": "4dc8ca7655c4278a5b84cc96fe78c6755354f77ec691e4f11afe64fc4ad9186f",
+      "tag": "v1.14.0"
     },
     "SSD": {
-      "edition": "1.13.1",
+      "edition": "1.14.0",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/",
       "slug": "secure-software-delivery-handbook",
-      "source": "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/releases/download/v1.13.1/book-source.zip",
-      "source_sha256": "f725b329fd448c21f51f86a397debb25f8e16a8f7a3c5ef25bfcc516add33be1",
-      "tag": "v1.13.1"
+      "source": "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/releases/download/v1.14.0/book-source.zip",
+      "source_sha256": "3fda62fe0cd035096803f74a76f9df48c72448cac4a38951e5ce57f1bc6aeb02",
+      "tag": "v1.14.0"
     },
     "SW": {
-      "edition": "1.10.2",
+      "edition": "1.11.0",
       "reading_url": "https://cesarcastrocuba.github.io/handbook-software-architecture/",
       "slug": "software-architecture-handbook",
-      "source": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.10.2/book-source.zip",
-      "source_sha256": "3a5941bb56c98290faf0e4a076b15926d43874f98ea7bc23d6cfc4525e0d6f0d",
-      "tag": "v1.10.2"
+      "source": "https://github.com/cesarcastrocuba/handbook-software-architecture/releases/download/v1.11.0/book-source.zip",
+      "source_sha256": "911232b03cf972451ab897571fd495c735b7f51227c45b4d47536b6c2ea37551",
+      "tag": "v1.11.0"
     }
   },
   "companions": [
@@ -82,7 +82,7 @@
           ],
           "slug": "erase-rotate-restore",
           "title": "A restore is a time machine",
-          "url": "https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/erase-rotate-restore/index.html"
+          "url": "https://cesarcastrocuba.github.io/docforge-data-engineering/site/erase-rotate-restore/index.html"
         },
         {
           "sections": [
@@ -96,7 +96,7 @@
           ],
           "slug": "keys-and-definitions",
           "title": "Bananas with the targets of a garden hose",
-          "url": "https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/keys-and-definitions/index.html"
+          "url": "https://cesarcastrocuba.github.io/docforge-data-engineering/site/keys-and-definitions/index.html"
         },
         {
           "sections": [
@@ -111,7 +111,7 @@
           ],
           "slug": "night-batch",
           "title": "Nothing failed, everything was late",
-          "url": "https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/night-batch/index.html"
+          "url": "https://cesarcastrocuba.github.io/docforge-data-engineering/site/night-batch/index.html"
         },
         {
           "sections": [
@@ -126,7 +126,7 @@
           ],
           "slug": "price-pipeline",
           "title": "Every value check passed",
-          "url": "https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/price-pipeline/index.html"
+          "url": "https://cesarcastrocuba.github.io/docforge-data-engineering/site/price-pipeline/index.html"
         },
         {
           "sections": [
@@ -140,7 +140,7 @@
           ],
           "slug": "procedures-index",
           "title": "An index that remembers what was withdrawn",
-          "url": "https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/procedures-index/index.html"
+          "url": "https://cesarcastrocuba.github.io/docforge-data-engineering/site/procedures-index/index.html"
         },
         {
           "sections": [
@@ -153,12 +153,12 @@
           ],
           "slug": "store-sales-pipeline",
           "title": "The cent that came back",
-          "url": "https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/store-sales-pipeline/index.html"
+          "url": "https://cesarcastrocuba.github.io/docforge-data-engineering/site/store-sales-pipeline/index.html"
         }
       ],
       "index": "https://github.com/cesarcastrocuba/docforge-data-engineering/releases/latest/download/cases-index.json",
-      "index_sha256": "4da12d3a82b438ebdd4b3afce40560f93caea8db5bed166ebdb8b5961a34a6dd",
-      "release_url": "https://github.com/cesarcastrocuba/docforge-data-engineering/releases/download/v1.0.0/",
+      "index_sha256": "8bdc78432663f61681bd9fbe94b8ffa27529f8d333c974ea1fe05a7fe10cedcf",
+      "release_url": "https://github.com/cesarcastrocuba/docforge-data-engineering/releases/download/v1.0.2/",
       "repository": "https://github.com/cesarcastrocuba/docforge-data-engineering",
       "site": "https://cesarcastrocuba.github.io/docforge-data-engineering/",
       "title": "Data engineering cases"

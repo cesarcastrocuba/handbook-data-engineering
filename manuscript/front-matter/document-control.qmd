@@ -6,7 +6,7 @@
 | Subtitle | Pipelines, Products and Operations |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 1.0.1 |
+| Version | 1.1.0 |
 | Status | Released |
 | Date | December 2026 |
 | Language | English |
@@ -21,6 +21,7 @@
 
 | Version | Date | Summary of changes |
 | :--- | :--- | :--- |
+| 1.1.0 | December 2026 | Shared library: the references, the further reading and the glossary are generated from the shared records of the handbook library, and the standards, laws and market products named in the text are linked to those records. Every chapter was reviewed: Chapter 21 cites the 2026 edition of the OWASP Top 10 for LLM Applications; the links to the companion cases point at the Data Engineering case site (toolkit 0.53.0). |
 | 1.0.1 | December 2026 | Links within the data trilogy: 51 references to chapters of the *Data Governance Handbook* and *Data Architecture Handbook* become links. The link lock is refreshed, so the sections that the companion case site develops show the line "Developed as a case". No other text changes. |
 | 1.0.0 | December 2026 | First edition: front matter, Chapters 1–23 in five parts, Conclusions, Appendices A–H and References, written to the standard handbook profile with the omnichannel retailer reference scenario |
 
