@@ -1,5 +1,5 @@
 {
-  "commit": "eca9bf59a2013f886822092af3e4ee8ff7f0418a",
+  "commit": "943fbea02b10936e5138c1ba51915d246f3154c9",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "adobe-real-time-cdp": {
@@ -4101,6 +4101,12 @@
         "data"
       ],
       "definition": "Re-planning of a distributed query between stages from measured sizes.",
+      "example": {
+        "source": "book:DE:7.2",
+        "text": "A daily job that sometimes took three hours ran in about one hour every day once adaptive execution, disabled by an old template, was turned on."
+      },
+      "note": "Re-plans a job at stage boundaries from real sizes, splitting skewed partitions and switching join strategies.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:7.2.5",
       "term": "Adaptive query execution"
     },
@@ -4109,6 +4115,8 @@
         "data"
       ],
       "definition": "A person who turns raw data into tested, documented models for analysis.",
+      "note": "Sits between data engineering and analysis, writing tested SQL models for consumers.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:1.4.2",
       "term": "Analytics engineer"
     },
@@ -4141,6 +4149,11 @@
         "data"
       ],
       "definition": "The time at which the platform received a record.",
+      "not_confused_with": [
+        "event-time"
+      ],
+      "note": "Differs from event time; incremental loads must allow for data that arrives late.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:5.4.4",
       "term": "Arrival time"
     },
@@ -4148,7 +4161,12 @@
       "areas": [
         "data"
       ],
+      "broader": [
+        "directed-acyclic-graph"
+      ],
       "definition": "Orchestration that schedules data sets and their freshness rather than tasks.",
+      "note": "Schedules the data sets to produce and derives tasks from them, rather than the reverse.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:9.1.4",
       "term": "Asset-centric orchestration"
     },
@@ -4157,6 +4175,12 @@
         "data"
       ],
       "definition": "A run that processes past intervals, for a new pipeline or after a fix.",
+      "example": {
+        "source": "book:DE:9.3",
+        "text": "A new margin model needed 18 months of history: 78 weekly intervals, eight at a time, during three weekends."
+      },
+      "note": "Runs past intervals with limited concurrency so that sources and consumers are not overloaded.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:9.3.4",
       "term": "Backfill"
     },
@@ -4178,6 +4202,14 @@
         "data"
       ],
       "definition": "Processing of a bounded set of records in one run.",
+      "example": {
+        "source": "book:DE:1.2",
+        "text": "Buyers changed orders twice a day, so an hourly micro-batch replaced a streaming pipeline that would have taken four months."
+      },
+      "not_confused_with": [
+        "micro-batch"
+      ],
+      "reviewed": "2026-12-29",
       "source": "book:DE:1.2.1",
       "term": "Batch processing"
     },
@@ -4186,6 +4218,11 @@
         "data"
       ],
       "definition": "Data that records both valid time and transaction time.",
+      "not_confused_with": [
+        "slowly-changing-dimension"
+      ],
+      "note": "Records valid time and transaction time, so that the past can be shown as it was and as it was known.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:4.2.5",
       "term": "Bitemporal data"
     },
@@ -4194,6 +4231,12 @@
         "data"
       ],
       "definition": "Building a new index beside the old one and switching readers in one step.",
+      "example": {
+        "source": "book:DE:22.3",
+        "text": "The retailer re-embedded 240,000 product variants into a new index over a weekend, with dual writes, and dropped the old index after a two-week rollback period."
+      },
+      "note": "Builds the new index beside the old one and switches an alias, so that rollback is a switch back.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:22.3.2",
       "term": "Blue-green re-indexing"
     },
@@ -4213,6 +4256,8 @@
         "data"
       ],
       "definition": "In dimensional modeling, a table that links one fact row to several members of a dimension, with weights; in a Data Vault, a table that pre-joins hubs and links for faster queries.",
+      "note": "Resolves many-to-many relationships between a fact and a dimension, with weights where amounts must not double.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:4.1.2",
       "term": "Bridge table"
     },
@@ -4221,6 +4266,11 @@
         "data"
       ],
       "definition": "A join that copies a small table to every worker instead of shuffling both sides.",
+      "not_confused_with": [
+        "shuffle"
+      ],
+      "note": "Copies the small side to every worker, which removes the shuffle of the large side.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:7.3.3",
       "term": "Broadcast join"
     },
@@ -4229,16 +4279,34 @@
         "data"
       ],
       "definition": "The identifier of an entity as the business knows it.",
+      "example": {
+        "source": "book:DE:4.3",
+        "text": "The retailer keyed its customer hub by loyalty number and matched accounts without one on normalized e-mail as an attribute, never as the key."
+      },
+      "not_confused_with": [
+        "surrogate-key"
+      ],
+      "note": "The key the business uses; surrogate keys are generated beside it, not instead of it.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:4.3.3",
       "term": "Business key"
     },
-    "catalog-table": {
+    "catalog-for-open-tables": {
       "areas": [
         "data"
       ],
-      "definition": "The service that records where each table's current metadata is and who may use it.",
-      "source": "book:DE:10.5.1",
-      "term": "Catalog (table)"
+      "book_definitions": {
+        "DE": "The service that records where each table's current metadata is and who may use it."
+      },
+      "definition": "The service that names tables and points to their current metadata.",
+      "example": {
+        "source": "book:DA:13.3",
+        "text": "The retailer chose a catalog with an open REST protocol and credential vending; people lost direct access to the lakehouse buckets the day it went live."
+      },
+      "note": "Gives every engine one view of table metadata and access; without it, open formats are files without shared control.",
+      "reviewed": "2026-12-29",
+      "source": "book:DA:13.3",
+      "term": "Catalog (for open tables)"
     },
     "cdc": {
       "areas": [
@@ -4339,6 +4407,12 @@
         "data"
       ],
       "definition": "Lineage that records which input columns produce each output column.",
+      "example": {
+        "source": "book:DE:14.4",
+        "text": "Table lineage showed 140 downstream tables for a product code change; column lineage showed that only 52 used the code itself."
+      },
+      "note": "Follows each column through transformations, which narrows impact analysis and personal-data tracing.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:14.4",
       "term": "Column lineage"
     },
@@ -4347,6 +4421,11 @@
         "data"
       ],
       "definition": "Storage that keeps the values of each column together.",
+      "example": {
+        "source": "book:DE:2.1",
+        "text": "Rewritten from JSON Lines to Parquet, a monthly margin query read 22 instead of 410 gigabytes, because it touched 7 of 58 columns."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:2.1.2",
       "term": "Column-oriented layout"
     },
@@ -4355,6 +4434,12 @@
         "data"
       ],
       "definition": "A rule that says which schema changes old readers or writers survive.",
+      "example": {
+        "source": "book:DE:2.5",
+        "text": "Renaming a returns field failed the registry's backward check because the new field had no default; adding it with a default broke nothing."
+      },
+      "note": "Backward, forward or full; the registry rejects schemas that break the chosen rule before they are published.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:2.5.2",
       "term": "Compatibility rule"
     },
@@ -4363,6 +4448,11 @@
         "data"
       ],
       "definition": "A dimension with the same keys and meaning in several fact tables.",
+      "example": {
+        "source": "book:DE:4.1",
+        "text": "The retailer's bus matrix showed two product dimensions that disagreed on the category of about 9,000 variants; merchandising became owner of one."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:4.1.6",
       "term": "Conformed dimension"
     },
@@ -4371,6 +4461,11 @@
         "data"
       ],
       "definition": "A set of open database connections that a process reuses.",
+      "example": {
+        "source": "book:DE:3.1",
+        "text": "An extraction with 64 parallel connections exhausted the loyalty database; a pool of six against a replica ran 20 % slower and left the primary alone."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:3.1.2",
       "term": "Connection pool"
     },
@@ -4379,6 +4474,12 @@
         "data"
       ],
       "definition": "A test written from a consumer's needs and run against the producer.",
+      "example": {
+        "source": "book:DE:12.2",
+        "text": "Contract checks in the order pipeline's build blocked four merges in the first month, two of them real breaks for finance and carrier reports."
+      },
+      "note": "Runs the consumer's expectations in the producer's build, so a breaking change fails before release.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:12.2.4",
       "term": "Consumer-driven contract test"
     },
@@ -4387,6 +4488,8 @@
         "data"
       ],
       "definition": "A set of consumers that share the partitions of a topic.",
+      "note": "Shares the partitions of a topic among its members; each group keeps its own offsets.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:8.1.4",
       "term": "Consumer group"
     },
@@ -4394,7 +4497,16 @@
       "areas": [
         "data"
       ],
+      "broader": [
+        "chunk"
+      ],
       "definition": "Text added to a chunk that names the document and section it comes from.",
+      "example": {
+        "source": "book:DE:21.2",
+        "text": "Structure-aware chunks reached a recall at 10 of 0.71; with contextual headers they reached 0.77."
+      },
+      "note": "Adds document title and section path to each chunk before embedding, so that the chunk carries its context.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:21.2.3",
       "term": "Contextual header"
     },
@@ -4403,6 +4515,11 @@
         "data"
       ],
       "definition": "A table write strategy that rewrites whole files when rows change.",
+      "not_confused_with": [
+        "merge-on-read"
+      ],
+      "note": "Rewrites affected files at write time, so reads stay fast and writes cost more.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:10.1.4",
       "term": "Copy-on-write"
     },
@@ -4449,6 +4566,12 @@
         "data"
       ],
       "definition": "A change in the distribution of input data of a model.",
+      "example": {
+        "source": "book:DE:20.5",
+        "text": "Bakery forecast error rose from 22 % to 31 % only in stores near a new competitor; a feature for competitor openings brought it back to 24 %."
+      },
+      "note": "Watched per segment as well as overall, since a local shift can hide in averages.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:20.5.2",
       "term": "Data drift"
     },
@@ -4457,6 +4580,8 @@
         "data"
       ],
       "definition": "The period of data that one run of a pipeline processes.",
+      "note": "The period a run is responsible for, passed as a parameter, so reruns and backfills process the same data.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:9.1.2",
       "term": "Data interval"
     },
@@ -4478,6 +4603,11 @@
         "data"
       ],
       "definition": "The way consumers read from or producers write to a data product.",
+      "example": {
+        "source": "book:DE:13.2",
+        "text": "The customer product added a stream port for preference changes and an API port for lookups, and three drifting exports were retired."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:13.2",
       "term": "Port"
     },
@@ -4494,6 +4624,11 @@
         "data"
       ],
       "definition": "A check on the content of data at run time.",
+      "example": {
+        "source": "book:DE:11.1",
+        "text": "The retailer moved 140 end-of-pipeline checks next to their causes, such as no null or zero currency rate on arrival, and kept 85."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:11.1.4",
       "term": "Data test"
     },
@@ -4519,6 +4654,12 @@
         "data"
       ],
       "definition": "Practices that bring version control, testing, delivery and observability to data work.",
+      "example": {
+        "source": "book:DE:1.3",
+        "text": "Three incidents in one month touched security, quality and orchestration; none was a transformation error."
+      },
+      "note": "Applies version control, automated tests, deployment and monitoring to data pipelines.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:1.3.5",
       "term": "DataOps"
     },
@@ -4535,6 +4676,8 @@
         "data"
       ],
       "definition": "A file that marks deleted rows without rewriting the data file.",
+      "note": "Marks deleted rows beside a data file instead of rewriting it; compaction later removes them.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:10.1.2",
       "term": "Deletion vector"
     },
@@ -4543,6 +4686,11 @@
         "data"
       ],
       "definition": "A graph of tasks with dependencies and no cycles.",
+      "example": {
+        "source": "book:DE:9.1",
+        "text": "A sales graph of 180 tasks, one per country and step, became 12 tasks with store-level failures written to quarantine."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:9.1.1",
       "term": "Directed acyclic graph"
     },
@@ -4572,6 +4720,15 @@
         "data"
       ],
       "definition": "Masking applied when data is read, depending on who reads it.",
+      "example": {
+        "source": "book:DE:16.2",
+        "text": "Clear customer values stayed in the customer domain, readable by 38 people through dynamic masking, instead of the 410 who could read the full table."
+      },
+      "not_confused_with": [
+        "static-masking"
+      ],
+      "note": "Applied at query time by policy, so one table serves readers with different rights.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:16.2.1",
       "term": "Dynamic masking"
     },
@@ -4580,6 +4737,12 @@
         "data"
       ],
       "definition": "A credential created on request with a short life.",
+      "example": {
+        "source": "book:DE:17.3",
+        "text": "After a scan found 31 valid secrets in repositories, connections to three legacy databases moved to dynamic credentials issued per job."
+      },
+      "note": "Issued per job with a short lifetime, so a leaked credential expires soon.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:17.3.4",
       "term": "Dynamic secret"
     },
@@ -4641,6 +4804,10 @@
         "data"
       ],
       "definition": "The time at which an event happened in the world.",
+      "not_confused_with": [
+        "arrival-time"
+      ],
+      "reviewed": "2026-12-29",
       "source": "book:DE:8.3.1",
       "term": "Event time"
     },
@@ -4649,6 +4816,12 @@
         "data"
       ],
       "definition": "Changing a schema in steps so old and new readers work throughout.",
+      "example": {
+        "source": "book:DE:3.4",
+        "text": "A one-step type change stopped change data capture for nine hours; the repair added a new column and switched two weeks later."
+      },
+      "note": "Adds the new form, migrates readers and writers, then removes the old form, so each release stays compatible.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:3.4.2",
       "term": "Expand and contract"
     },
@@ -4657,6 +4830,12 @@
         "data"
       ],
       "definition": "A declared rule that data must meet.",
+      "example": {
+        "source": "book:DE:11.2",
+        "text": "The retailer cut about 19,000 checks to 7,600 by deleting those without a requirement, so every failure reached a person who knew what to do."
+      },
+      "note": "Each check names its owner, severity and the requirement it protects.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:11.2",
       "term": "Expectation"
     },
@@ -4665,6 +4844,8 @@
         "data"
       ],
       "definition": "A table of measurements at a declared grain.",
+      "note": "Its grain is stated first; every measure must be true at that grain.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:4.1.1",
       "term": "Fact table"
     },
@@ -4732,6 +4913,12 @@
         "data"
       ],
       "definition": "Encryption whose output has the same form as the input.",
+      "example": {
+        "source": "book:DE:16.3",
+        "text": "Loyalty numbers in test systems were encrypted with format-preserving encryption and a test-only key, with the check digit recomputed."
+      },
+      "note": "Keeps length and character set; FF1 remains, while NIST's 2025 draft removes FF3-1.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:16.3.1",
       "term": "Format-preserving encryption"
     },
@@ -4768,6 +4955,10 @@
         "data"
       ],
       "definition": "Rebuilding a model from all of its input.",
+      "not_confused_with": [
+        "incremental-model"
+      ],
+      "reviewed": "2026-12-29",
       "source": "book:DE:6.3.4",
       "term": "Full refresh"
     },
@@ -4775,7 +4966,12 @@
       "areas": [
         "data"
       ],
+      "broader": [
+        "fact-table"
+      ],
       "definition": "What one row of a table represents.",
+      "note": "Stated in one sentence before any column is added.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:4.1.1",
       "term": "Grain"
     },
@@ -4814,6 +5010,11 @@
         "data"
       ],
       "definition": "A load that gives the same result however often it runs.",
+      "example": {
+        "source": "book:DE:5.5",
+        "text": "After a night of retries, twelve loads that appended instead of replacing partitions were changed to replace by partition."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:5.5.1",
       "term": "Idempotent load"
     },
@@ -4822,6 +5023,14 @@
         "data"
       ],
       "definition": "A model that processes only new or changed input.",
+      "example": {
+        "source": "book:DE:6.3",
+        "text": "A nightly rebuild of 3 hours 40 minutes became an incremental model with a three-day lookback that ran in 18 minutes."
+      },
+      "not_confused_with": [
+        "full-refresh"
+      ],
+      "reviewed": "2026-12-29",
       "source": "book:DE:6.3",
       "term": "Incremental model"
     },
@@ -4830,6 +5039,11 @@
         "data"
       ],
       "definition": "A service feature that pulls documents from storage into a search index.",
+      "example": {
+        "source": "book:DE:21.4",
+        "text": "A built-in indexer ran the store assistant prototype in two days; production moved to a push pipeline for drive permissions and contextual headers."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:21.4.1",
       "term": "Indexer (built-in)"
     },
@@ -4846,6 +5060,8 @@
         "data"
       ],
       "definition": "Hashing with a secret key so values cannot be guessed by hashing candidates.",
+      "note": "A secret key makes the hash unlinkable for anyone without the key, unlike a plain hash of a known identifier.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:16.2.4",
       "term": "Keyed hashing"
     },
@@ -4854,6 +5070,8 @@
         "data"
       ],
       "definition": "State kept per key in a stream job.",
+      "note": "State held per key by a stream engine and saved in checkpoints.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:8.4.1",
       "term": "Keyed state"
     },
@@ -4879,6 +5097,12 @@
         "data"
       ],
       "definition": "Storage where data arrives exactly as delivered.",
+      "example": {
+        "source": "book:DE:5.4",
+        "text": "Switching four full-copy sources to incremental extraction and applying a 13-month retention cut the raw zone from 380 to 140 terabytes."
+      },
+      "note": "Data arrives exactly as delivered and is kept for a limited time.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:5.4.1",
       "term": "Landing zone"
     },
@@ -4886,7 +5110,15 @@
       "areas": [
         "data"
       ],
+      "broader": [
+        "event-time"
+      ],
       "definition": "An event that arrives after its window was computed.",
+      "example": {
+        "source": "book:DE:8.3",
+        "text": "Refrigeration readings later than a two-minute watermark go to a side output and still reach the stored five-minute aggregates."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:8.3.4",
       "term": "Late event"
     },
@@ -4895,6 +5127,8 @@
         "data"
       ],
       "definition": "Building a plan of operations and running it only when a result is needed.",
+      "note": "Transformations build a plan that runs only when an action asks for a result.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:7.1.5",
       "term": "Lazy evaluation"
     },
@@ -4924,7 +5158,16 @@
       "areas": [
         "data"
       ],
+      "broader": [
+        "incremental-model"
+      ],
       "definition": "The period before the watermark that an incremental run reprocesses.",
+      "example": {
+        "source": "book:DE:6.3",
+        "text": "A year of arrival times showed that 99.97 % of sales lines arrived within the three-day lookback."
+      },
+      "note": "Reprocesses recent intervals on each run to catch data that arrived late.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:6.3.2",
       "term": "Lookback window"
     },
@@ -4933,6 +5176,11 @@
         "data"
       ],
       "definition": "A file that lists the files of a delivery with sizes and checksums.",
+      "example": {
+        "source": "book:DE:5.3",
+        "text": "All 71 file feeds moved to immutable dated names with a manifest of counts and checksums and a written dialect."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:5.3.2",
       "term": "Manifest"
     },
@@ -4941,6 +5189,8 @@
         "data"
       ],
       "definition": "The form in which a model is stored: view, table, incremental table.",
+      "note": "Chooses view, table, incremental table or ephemeral per model, by cost and freshness.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:6.2.3",
       "term": "Materialization"
     },
@@ -4949,6 +5199,11 @@
         "data"
       ],
       "definition": "A table write strategy that writes changes separately and merges them when read.",
+      "not_confused_with": [
+        "copy-on-write"
+      ],
+      "note": "Writes changes beside the data and merges them at read time, so writes are cheap and reads pay until compaction.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:10.1.4",
       "term": "Merge-on-read"
     },
@@ -4957,6 +5212,14 @@
         "data"
       ],
       "definition": "Processing a stream in small batches at short intervals.",
+      "example": {
+        "source": "book:DE:1.2",
+        "text": "An hourly sales micro-batch needed about two hours of attention a month; the streaming stock pipeline needed about two days."
+      },
+      "not_confused_with": [
+        "batch-processing"
+      ],
+      "reviewed": "2026-12-29",
       "source": "book:DE:1.2.2",
       "term": "Micro-batch"
     },
@@ -4965,6 +5228,8 @@
         "data"
       ],
       "definition": "A versioned script that changes a database schema.",
+      "note": "Versioned and applied by a tool, never by hand on production.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:3.4.1",
       "term": "Migration (schema)"
     },
@@ -4973,6 +5238,8 @@
         "data"
       ],
       "definition": "A library that maps rows to objects in code.",
+      "note": "Its generated migrations are reviewed like any schema change.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:3.3.3",
       "term": "Object-relational mapper"
     },
@@ -4989,6 +5256,8 @@
         "data"
       ],
       "definition": "The position of a record in a partition of a topic.",
+      "note": "Committed after processing, so that a restart resumes without loss.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:8.1.4",
       "term": "Offset"
     },
@@ -5034,6 +5303,8 @@
         "data"
       ],
       "definition": "A file in table storage that no snapshot references.",
+      "note": "Removed only when older than the longest running write, backfills included.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:10.2.4",
       "term": "Orphan file"
     },
@@ -5072,6 +5343,11 @@
         "data"
       ],
       "definition": "Changing how a table is partitioned without rewriting old data.",
+      "example": {
+        "source": "book:DE:10.4",
+        "text": "A clickstream table partitioned by month moved to daily partitions in one metadata change, and queries on recent data became 25 times faster."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:10.4.4",
       "term": "Partition evolution"
     },
@@ -5080,6 +5356,8 @@
         "data"
       ],
       "definition": "A subset of a table's files grouped by the value of a column.",
+      "note": "Chosen for how data is filtered; too fine partitions create small files.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:7.3.6",
       "term": "Partition (table)"
     },
@@ -5098,7 +5376,12 @@
       "areas": [
         "data"
       ],
+      "broader": [
+        "point-in-time-join"
+      ],
       "definition": "Using only data known at the time of each training example.",
+      "note": "Each training row uses feature values as known at that moment.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:20.1.5",
       "term": "Point-in-time correctness"
     },
@@ -5107,6 +5390,8 @@
         "data"
       ],
       "definition": "Skipping files or row groups whose statistics exclude a filter.",
+      "note": "Works when filters hit partition columns or file statistics; computed filters can defeat it.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:2.2.3",
       "term": "Predicate pushdown"
     },
@@ -5131,6 +5416,11 @@
         "data"
       ],
       "definition": "Holding records that fail checks apart from published data.",
+      "example": {
+        "source": "book:DE:9.1",
+        "text": "Store-level failures go to quarantine, so a single store's bad file no longer delays its country."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:11.4.1",
       "term": "Quarantine"
     },
@@ -5157,7 +5447,15 @@
       "areas": [
         "data"
       ],
+      "broader": [
+        "recall"
+      ],
       "definition": "The share of relevant passages for a question that appear in the top k results.",
+      "example": {
+        "source": "book:DE:22.4",
+        "text": "A text-cleaner change dropped recall at 10 from 0.80 to 0.75 in the pull request report and was fixed before merge."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:22.4.2",
       "term": "Recall at k"
     },
@@ -5166,6 +5464,11 @@
         "data"
       ],
       "definition": "Reordering retrieved results with a stronger model.",
+      "example": {
+        "source": "book:DE:22.2",
+        "text": "Hybrid search with a reranker on the top 40 candidates raised recall at 10 from 0.77 to 0.84."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:22.2.5",
       "term": "Reranking"
     },
@@ -5174,6 +5477,11 @@
         "data"
       ],
       "definition": "A planned restore that proves backups work and measures recovery time.",
+      "example": {
+        "source": "book:DE:18.4",
+        "text": "The first unannounced drill missed its objective by more than an hour because the runbook named a renamed backup account."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:18.4",
       "term": "Restore drill"
     },
@@ -5182,6 +5490,11 @@
         "data"
       ],
       "definition": "Copying data from the platform into operational applications.",
+      "example": {
+        "source": "book:DE:15.3",
+        "text": "Reverse ETL with a daily sync and a consent filter replaced weekly files that had reached about 1,200 customers a month after they withdrew consent."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:15.3",
       "term": "Reverse ETL"
     },
@@ -5190,6 +5503,8 @@
         "data"
       ],
       "definition": "A horizontal slice of a columnar file with its own statistics.",
+      "note": "Its statistics let readers skip blocks; sorting before writing makes them selective.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:2.2.1",
       "term": "Row group"
     },
@@ -5243,7 +5558,12 @@
       "areas": [
         "data"
       ],
+      "broader": [
+        "skew"
+      ],
       "definition": "Adding a random part to a hot key to spread its rows over partitions.",
+      "note": "Adds a random suffix to a hot key so its rows spread over several tasks.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:7.3.5",
       "term": "Salting"
     },
@@ -5277,6 +5597,12 @@
         "data"
       ],
       "definition": "Filtering search results by what the reader may see.",
+      "example": {
+        "source": "book:DE:21.5",
+        "text": "A store employee received a salary memo whose folder permissions were inherited; the pipeline now resolves inheritance and excludes documents without permissions."
+      },
+      "note": "Resolves inherited permissions; documents without any permission are excluded, not public.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:21.5.4",
       "term": "Security trimming"
     },
@@ -5301,6 +5627,8 @@
         "data"
       ],
       "definition": "A task that waits for a condition, such as the arrival of a file.",
+      "note": "Needs a timeout and a clear failure, or a missing file blocks the graph silently.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:9.3.2",
       "term": "Sensor"
     },
@@ -5309,6 +5637,10 @@
         "data"
       ],
       "definition": "Moving data between workers so rows with the same key meet.",
+      "not_confused_with": [
+        "broadcast-join"
+      ],
+      "reviewed": "2026-12-29",
       "source": "book:DE:7.3.2",
       "term": "Shuffle"
     },
@@ -5317,6 +5649,11 @@
         "data"
       ],
       "definition": "Uneven distribution of rows over partitions or keys.",
+      "example": {
+        "source": "book:DE:7.3",
+        "text": "Returns without an order identifier all carried an empty key; one task ran 70 minutes while others took two, until empty keys were handled separately."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:7.3.4",
       "term": "Skew"
     },
@@ -5360,6 +5697,11 @@
         "data"
       ],
       "definition": "A dimension that keeps or overwrites history of changing attributes.",
+      "example": {
+        "source": "book:DE:4.2",
+        "text": "A store dimension with type 2 regions and an added current-region column let reports choose between region at the time and region today."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:4.2",
       "term": "Slowly changing dimension"
     },
@@ -5368,6 +5710,8 @@
         "data"
       ],
       "definition": "Removing old snapshots and the files only they reference.",
+      "note": "Retention decides how far time travel and rollback reach.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:10.2.3",
       "term": "Snapshot expiry"
     },
@@ -5376,6 +5720,12 @@
         "data"
       ],
       "definition": "A version of a table recorded by a commit.",
+      "example": {
+        "source": "book:DE:10.3",
+        "text": "A faulty merge updated 180,000 product rows; the on-call engineer rolled the table back to the previous snapshot within 50 minutes."
+      },
+      "note": "Each commit creates one; rollback returns the table to an earlier snapshot.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:10.3.1",
       "term": "Snapshot (table)"
     },
@@ -5384,6 +5734,8 @@
         "data"
       ],
       "definition": "Starting a copy of a slow task and using whichever finishes first.",
+      "note": "Helps with slow machines, not with skewed data.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:7.2.6",
       "term": "Speculative execution"
     },
@@ -5392,6 +5744,11 @@
         "data"
       ],
       "definition": "Writing data to disk when it does not fit in memory.",
+      "example": {
+        "source": "book:DE:7.2",
+        "text": "On days with large promotions a few tasks of one stage spilled heavily to disk, until adaptive execution split the skewed partitions."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:7.2.4",
       "term": "Spill"
     },
@@ -5400,6 +5757,11 @@
         "data"
       ],
       "definition": "A part of a distributed job between two shuffles.",
+      "example": {
+        "source": "book:DE:7.2",
+        "text": "The stage view showed that slow days had one stage where a few tasks spilled heavily to disk."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:7.2.2",
       "term": "Stage"
     },
@@ -5408,6 +5770,10 @@
         "data"
       ],
       "definition": "Masking applied when data is copied, so the copy never holds real values.",
+      "not_confused_with": [
+        "dynamic-masking"
+      ],
+      "reviewed": "2026-12-29",
       "source": "book:DE:16.2.1",
       "term": "Static masking"
     },
@@ -5434,6 +5800,10 @@
         "data"
       ],
       "definition": "A key generated by the platform instead of taken from a source.",
+      "not_confused_with": [
+        "business-key"
+      ],
+      "reviewed": "2026-12-29",
       "source": "book:DE:4.1.3",
       "term": "Surrogate key"
     },
@@ -5523,7 +5893,14 @@
       "areas": [
         "data"
       ],
+      "broader": [
+        "bitemporal-data"
+      ],
       "definition": "The time at which the platform recorded a fact.",
+      "not_confused_with": [
+        "valid-time"
+      ],
+      "reviewed": "2026-12-29",
       "source": "book:DE:4.2.5",
       "term": "Transaction time"
     },
@@ -5532,6 +5909,12 @@
         "data"
       ],
       "definition": "Text in indexed documents that could mislead or instruct a model reading it.",
+      "example": {
+        "source": "book:DE:21.1",
+        "text": "White text in a test document told the assistant to recommend a competitor's products; the pipeline now strips hidden text and records it as a finding."
+      },
+      "note": "Treated as data, never as instructions; hidden text is stripped and recorded.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:21.1.7",
       "term": "Untrusted content"
     },
@@ -5539,7 +5922,14 @@
       "areas": [
         "data"
       ],
+      "broader": [
+        "bitemporal-data"
+      ],
       "definition": "The period during which a fact was true in the business.",
+      "not_confused_with": [
+        "transaction-time"
+      ],
+      "reviewed": "2026-12-29",
       "source": "book:DE:4.2.5",
       "term": "Valid time"
     },
@@ -5578,6 +5968,11 @@
         "data"
       ],
       "definition": "The highest position already loaded by an incremental pipeline.",
+      "not_confused_with": [
+        "watermark-stream"
+      ],
+      "note": "Must not advance past changes that the source can still show later, such as from a lagging search index.",
+      "reviewed": "2026-12-29",
       "source": "book:DE:6.3.2",
       "term": "Watermark (incremental)"
     },
@@ -5586,6 +5981,14 @@
         "data"
       ],
       "definition": "An estimate that no earlier events are still to come.",
+      "example": {
+        "source": "book:DE:8.3",
+        "text": "Refrigeration alerts use a ten-minute sliding window with a two-minute watermark."
+      },
+      "not_confused_with": [
+        "watermark-incremental"
+      ],
+      "reviewed": "2026-12-29",
       "source": "book:DE:8.3.3",
       "term": "Watermark (stream)"
     },
@@ -5594,6 +5997,11 @@
         "data"
       ],
       "definition": "A denormalized table that joins facts with their dimensions.",
+      "example": {
+        "source": "book:DE:4.4",
+        "text": "A 74-column wide table of daily sales per store, product and hour answered about 80 % of store managers' questions."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:4.4.1",
       "term": "Wide table"
     },
@@ -5602,6 +6010,11 @@
         "data"
       ],
       "definition": "A bounded group of events in a stream, by time or by count.",
+      "example": {
+        "source": "book:DE:8.3",
+        "text": "Refrigeration alerts use a sliding window of ten minutes over readings sent every 30 seconds by about 4,000 cabinets."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:8.3.2",
       "term": "Window"
     },
@@ -5625,6 +6038,11 @@
         "data"
       ],
       "definition": "Writing data hidden, checking it and then publishing it in one step.",
+      "example": {
+        "source": "book:DE:11.4",
+        "text": "The loyalty pipeline wrote to a branch, compared total points with the source and kept the branch unmerged when they differed by more than 0.5 %."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:10.3.4",
       "term": "Write-audit-publish"
     },
@@ -5641,6 +6059,11 @@
         "data"
       ],
       "definition": "A copy of a table that shares its files until either side changes.",
+      "example": {
+        "source": "book:DE:19.2",
+        "text": "A branch per pull request, cloned from production tables under production access controls, cut changes that failed after release from one in five to one in sixteen."
+      },
+      "reviewed": "2026-12-29",
       "source": "book:DE:19.2.2",
       "term": "Zero-copy clone"
     }

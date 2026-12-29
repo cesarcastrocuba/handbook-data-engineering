@@ -27,7 +27,7 @@ above all for catalogs, lakehouses and data products. Ask for the meaning before
 | Bridge table | In dimensional modeling, a table that links one fact row to several members of a dimension, with weights; in a Data Vault, a table that pre-joins hubs and links for faster queries. | 4.1.2, 4.3.4 |
 | Broadcast join | A join that copies a small table to every worker instead of shuffling both sides. | 7.3.3 |
 | Business key | The identifier of an entity as the business knows it. | 4.3.3 |
-| Catalog (table) | The service that records where each table's current metadata is and who may use it. | 10.5.1 |
+| Catalog (for open tables) | The service that records where each table's current metadata is and who may use it. | 10.5.1 |
 | Change data capture | Reading the changes of a source database as a stream of inserts, updates and deletes. | 5.2 |
 | Checkpoint | A consistent snapshot of a stream job's state and positions, used to recover. | 8.4.2 |
 | Chunk | A passage of a document stored and retrieved as one unit for retrieval. | 21.2.1 |
