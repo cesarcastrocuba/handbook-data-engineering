@@ -31,7 +31,7 @@ recoverable, decide what happens to late events and reconcile with a batch view 
 ## 8.1 Streams and Topics {#sec-streams-and-topics}
 
 A stream is an unbounded sequence of events. Topics on a broker store streams durably, so that many
-consumers can read them at their own pace.
+consumers can read them at their own pace (Figure 8.1).
 
 ![Figure 8.1 — A topic split into partitions, read by consumer groups at their own offsets](../../assets/diagrams/rendered/ch08-topics.png){#fig-8-1 width="100%"}
 
@@ -171,7 +171,7 @@ Decide how long a topic retains events.
 ## 8.2 Stream Processing Engines {#sec-stream-processing-engines}
 
 Engines read streams, transform them, keep state and write results. They differ in model, latency
-and operation.
+and operation (Figure 8.2).
 
 ![Figure 8.2 — Three kinds of stream processing engines](../../assets/diagrams/rendered/ch08-engines.png){#fig-8-2 width="100%"}
 
@@ -316,7 +316,7 @@ Decide where a new stream pipeline runs.
 ## 8.3 Windows, Time and Watermarks {#sec-windows-time-watermarks}
 
 Streams never end, so aggregations need boundaries. Windows provide them, and watermarks decide when
-a window is complete enough.
+a window is complete enough (Figure 8.3).
 
 ![Figure 8.3 — Event time, processing time and a watermark deciding when a window closes](../../assets/diagrams/rendered/ch08-windows.png){#fig-8-3 width="100%"}
 
@@ -465,7 +465,7 @@ Decide how late events are treated.
 ## 8.4 Exactly Once and State {#sec-exactly-once-and-state}
 
 Stream processors keep state across events. Recovering that state without losing or duplicating
-effects is the core difficulty.
+effects is the core difficulty (Figure 8.4).
 
 ![Figure 8.4 — Checkpoints capture state and source positions together](../../assets/diagrams/rendered/ch08-state.png){#fig-8-4 width="100%"}
 
@@ -598,7 +598,7 @@ Decide how strong the delivery guarantee must be.
 ## 8.5 Streaming into Tables {#sec-streaming-into-tables}
 
 Most streams end in tables. Writing them well decides whether analysts and applications can use the
-results.
+results (Figure 8.5).
 
 ![Figure 8.5 — Streams written into tables with commits, compaction and a batch view](../../assets/diagrams/rendered/ch08-sink.png){#fig-8-5 width="100%"}
 
@@ -765,7 +765,7 @@ version, with keyed state, followed six weeks later.
 
 **Costs and measures.** The stream pipeline took about 140 engineer-days in total, including the
 redesign. It runs on the shared stream engine with about 60 gigabytes of state. A nightly
-reconciliation compares computed stock with the stock count of the store systems.
+reconciliation compares computed stock with the stock count of the store systems (Figure 8.6).
 
 **Failure scenario.** In the third week of the first version, a store in a mountain town lost its
 network. It was a busy Saturday, and the outage lasted three hours. Its tills kept selling and

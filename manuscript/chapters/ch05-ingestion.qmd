@@ -33,7 +33,7 @@ to wrong numbers.
 
 ## 5.1 Sources and Connectors {#sec-sources-connectors}
 
-Every source has its own way of exposing data. Connectors translate those ways into a common one.
+Every source has its own way of exposing data. Connectors translate those ways into a common one (Figure 5.1).
 
 ![Figure 5.1 — Kinds of sources and the connectors that read them](../../assets/diagrams/rendered/ch05-sources.png){#fig-5-1 width="100%"}
 
@@ -175,7 +175,7 @@ Decide how a new software-as-a-service source is connected.
 ## 5.2 Change Data Capture in Practice {#sec-cdc-in-practice}
 
 Change data capture reads changes from a database's log instead of querying its tables. It is
-powerful and full of details.
+powerful and full of details (Figure 5.2).
 
 ![Figure 5.2 — Change data capture from a database log to the platform](../../assets/diagrams/rendered/ch05-cdc.png){#fig-5-2 width="100%"}
 
@@ -315,7 +315,7 @@ Decide how changes are taken from an important database.
 
 ## 5.3 Files and APIs {#sec-files-and-apis}
 
-Files and interfaces remain the most common sources. Each needs discipline to be reliable.
+Files and interfaces remain the most common sources. Each needs discipline to be reliable (Figure 5.3).
 
 ![Figure 5.3 — Files and interfaces arrive differently and need different checks](../../assets/diagrams/rendered/ch05-filesapis.png){#fig-5-3 width="100%"}
 
@@ -452,7 +452,7 @@ Decide how a partner delivers large daily data.
 ## 5.4 Landing Zones and Raw Storage {#sec-landing-zones-raw}
 
 The landing zone receives data exactly as it arrived. It is the platform's memory of what sources
-said.
+said (Figure 5.4).
 
 ![Figure 5.4 — Raw data lands unchanged, then moves into cleaned layers](../../assets/diagrams/rendered/ch05-landing.png){#fig-5-4 width="100%"}
 
@@ -591,7 +591,7 @@ Decide how long raw data is kept.
 
 ## 5.5 Idempotency and Reprocessing {#sec-idempotency-reprocessing}
 
-Every load will run twice one day. Idempotent loads make that harmless.
+Every load will run twice one day. Idempotent loads make that harmless (Figure 5.5).
 
 ![Figure 5.5 — An idempotent load produces the same result however often it runs](../../assets/diagrams/rendered/ch05-idem.png){#fig-5-5 width="100%"}
 
@@ -763,7 +763,7 @@ metadata and monitoring.
 **Costs and measures.** The move took about 520 engineer-days. Managed connector costs rose by about
 90,000 euros a year. Retiring the four frameworks and their servers saved about 160,000 euros a
 year. Incidents caused by ingestion fell from about six a month to two. Every source got a freshness
-monitor and an owner contact.
+monitor and an owner contact (Figure 5.6).
 
 **Failure scenario.** In the tenth month, a customer complained to the data protection officer. They
 had withdrawn their consent to marketing e-mails in the app three weeks earlier and still received

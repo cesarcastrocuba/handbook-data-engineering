@@ -531,7 +531,7 @@ These works are listed in Appendix G and complete the sources of the chapters.
 - ISO/IEC 5259 series. *Artificial intelligence — Data quality for analytics and machine learning
   (ML)*, Parts 1 to 5. 2024 and 2025.
 - ISO/IEC 27701:2025. *Privacy Information Management Systems — Requirements and Guidance*.
-- MLCommons. *Croissant Format Specification*, version 1.1. mlcommons.org.
+- MLCommons. *Croissant Format Specification*, version 1.1. mlcommons.org, February 2026.
 - National Institute of Standards and Technology. *Guidelines for Media Sanitization*. NIST Special
   Publication 800-88 Revision 2, 2025.
 - OpenAPI Initiative. *OpenAPI Specification 3.2.0*. September 2025.

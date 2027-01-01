@@ -33,7 +33,7 @@ decays. Build lineage into the pipeline, not into a spreadsheet.
 ## 14.1 Open Lineage Standards {#sec-open-lineage-standards}
 
 Lineage was long locked inside each tool. Open standards let every engine, orchestrator and catalog
-speak the same language about runs, jobs and data sets.
+speak the same language about runs, jobs and data sets (Figure 14.1).
 
 ![Figure 14.1 — The core model of open lineage: runs of jobs that read and write data sets, with facets](../../assets/diagrams/rendered/ch14-lineage-model.png){#fig-14-1 width="100%"}
 
@@ -195,7 +195,7 @@ Decide how lineage is collected.
 ## 14.2 Emitting Metadata from Pipelines {#sec-emitting-metadata}
 
 The best metadata is produced by the work itself. Pipelines know what they read, what they wrote and
-how it went. They should say so.
+how it went. They should say so (Figure 14.2).
 
 ![Figure 14.2 — Where metadata is emitted along a pipeline](../../assets/diagrams/rendered/ch14-emit.png){#fig-14-2 width="100%"}
 
@@ -356,7 +356,7 @@ Decide where business metadata is maintained.
 ## 14.3 Catalog Integration {#sec-catalog-integration}
 
 The catalog is where people and tools look up metadata. Integrating with it is an engineering task,
-not a data entry task.
+not a data entry task (Figure 14.3).
 
 ![Figure 14.3 — A catalog fed by pipelines, repositories and platforms, read by people and tools](../../assets/diagrams/rendered/ch14-catalog.png){#fig-14-3 width="100%"}
 
@@ -506,7 +506,7 @@ Decide what the business catalog is built on.
 ## 14.4 Column-Level Lineage {#sec-column-level-lineage}
 
 Table lineage tells which tables feed which. Column lineage tells which fields feed which. Many
-important questions need the finer grain.
+important questions need the finer grain (Figure 14.4).
 
 ![Figure 14.4 — Table lineage shows a link; column lineage shows which fields carry the data](../../assets/diagrams/rendered/ch14-column.png){#fig-14-4 width="100%"}
 
@@ -641,7 +641,7 @@ Decide how column lineage is obtained.
 ## 14.5 Lineage in Operations {#sec-lineage-in-operations}
 
 Lineage pays for itself in daily operation. It speeds up incidents, guides changes and supports
-audits.
+audits (Figure 14.5).
 
 ![Figure 14.5 — Lineage used for incidents: upstream to find the cause, downstream to find the impact](../../assets/diagrams/rendered/ch14-ops.png){#fig-14-5 width="100%"}
 
@@ -800,7 +800,7 @@ the full date, with access limited to their service identities.
 **Costs and measures.** Enabling column lineage took three weeks for two engineers, mostly to
 install listeners and fix naming mismatches. The changes to the 54 assets took two months across six
 teams. The list of affected assets became a saved query. When a second field, the customer's phone
-number, came under review, the list took five minutes.
+number, came under review, the list took five minutes (Figure 14.6).
 
 **Failure scenario.** A month after the change, the marketing team's birthday campaign still used
 full dates. The privacy office found it during a routine check of campaign data. The campaign tool

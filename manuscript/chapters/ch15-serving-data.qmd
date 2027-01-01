@@ -32,7 +32,7 @@ code. Two definitions of one metric will eventually produce two numbers.
 ## 15.1 Serving Layers {#sec-serving-layers}
 
 A serving layer is the store and interface from which consumers read. Different access patterns need
-different layers.
+different layers (Figure 15.1).
 
 ![Figure 15.1 — Serving layers by access pattern, all fed from the modeled core](../../assets/diagrams/rendered/ch15-serving.png){#fig-15-1 width="100%"}
 
@@ -177,7 +177,7 @@ Decide the serving layer for a new consumer.
 ## 15.2 APIs over Data {#sec-apis-over-data}
 
 Applications and partners often need data through an interface rather than a table. An interface
-over data adds contracts, security and limits to the read path.
+over data adds contracts, security and limits to the read path (Figure 15.2).
 
 ![Figure 15.2 — An interface over data with its controls](../../assets/diagrams/rendered/ch15-api.png){#fig-15-2 width="100%"}
 
@@ -315,7 +315,7 @@ Decide how an application reads platform data.
 ## 15.3 Reverse ETL {#sec-reverse-etl}
 
 Reverse ETL sends modeled data from the platform back into operational tools, so that the people who
-act on data see it where they work.
+act on data see it where they work (Figure 15.3).
 
 ![Figure 15.3 — Reverse ETL from the modeled core to operational tools](../../assets/diagrams/rendered/ch15-reverse.png){#fig-15-3 width="100%"}
 
@@ -445,7 +445,7 @@ Decide how data reaches an operational tool.
 ## 15.4 Semantic Layers and Metrics in Code {#sec-semantic-layers-metrics}
 
 A metric defined in five reports will have five values. A semantic layer defines metrics once, in
-code, and lets every tool use the same definition.
+code, and lets every tool use the same definition (Figure 15.4).
 
 ![Figure 15.4 — A semantic layer between modeled tables and every consumer](../../assets/diagrams/rendered/ch15-semantic.png){#fig-15-4 width="100%"}
 
@@ -608,7 +608,7 @@ Decide where governed metrics are defined.
 ## 15.5 Caching Results {#sec-caching-results}
 
 Many consumers ask the same questions. Caching answers them once and serves the result many times,
-as long as the result is still true.
+as long as the result is still true (Figure 15.5).
 
 ![Figure 15.5 — Cache levels between consumers and engines](../../assets/diagrams/rendered/ch15-caching.png){#fig-15-5 width="100%"}
 
@@ -766,7 +766,7 @@ through a metric tool.
 **Costs and measures.** The project took four months with two analytics engineers and a finance
 analyst. The hardest part was agreement, not code: three workshops settled the definitions.
 Rebuilding the three reports took six weeks. Cost of the semantic layer service was modest, and the
-result cache reduced warehouse cost for the reports by about a third.
+result cache reduced warehouse cost for the reports by about a third (Figure 15.6).
 
 **Failure scenario.** In the seventh month, the online team created a new dashboard for a
 marketplace launch. It needed net sales by seller, a dimension not yet in the semantic layer. An

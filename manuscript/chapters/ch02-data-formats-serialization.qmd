@@ -31,7 +31,7 @@ analysis, row formats serve records in motion, and every format needs a schema t
 ## 2.1 Row and Columnar Formats {#sec-row-columnar-formats}
 
 Data can be laid out record by record or column by column. The choice decides which questions are
-cheap.
+cheap (Figure 2.1).
 
 ![Figure 2.1 — The same table stored by rows and by columns](../../assets/diagrams/rendered/ch02-layouts.png){#fig-2-1 width="100%"}
 
@@ -152,7 +152,7 @@ Decide the layout for a new analytical data set.
 ## 2.2 Parquet and ORC {#sec-parquet-orc}
 
 Parquet and ORC are the two common columnar file formats. Understanding their inside explains most
-tuning advice.
+tuning advice (Figure 2.2).
 
 ![Figure 2.2 — Inside a Parquet file: row groups, column chunks, pages and the footer](../../assets/diagrams/rendered/ch02-parquet.png){#fig-2-2 width="100%"}
 
@@ -288,7 +288,7 @@ Decide how columnar files are laid out.
 
 ## 2.3 Avro, Protocol Buffers and JSON {#sec-avro-protobuf-json}
 
-Records in motion need row formats. The three common ones differ in how they carry their schema.
+Records in motion need row formats. The three common ones differ in how they carry their schema (Figure 2.3).
 
 ![Figure 2.3 — Three row formats and where each carries its schema](../../assets/diagrams/rendered/ch02-rowformats.png){#fig-2-3 width="100%"}
 
@@ -443,7 +443,7 @@ Decide the encoding of internal events.
 ## 2.4 Compression and Encoding {#sec-compression-encoding}
 
 Encoding exploits the structure of values, and compression removes remaining redundancy. Columnar
-formats use both.
+formats use both (Figure 2.4).
 
 ![Figure 2.4 — Values pass through encoding, then compression, before they reach storage](../../assets/diagrams/rendered/ch02-encoding.png){#fig-2-4 width="100%"}
 
@@ -577,7 +577,7 @@ Decide the default codec for analytical files.
 ## 2.5 Schemas and Registries {#sec-schemas-registries}
 
 A schema says what data means and how it is encoded. A registry keeps schemas and enforces rules for
-changing them.
+changing them (Figure 2.5).
 
 ![Figure 2.5 — A schema registry between producers and consumers](../../assets/diagrams/rendered/ch02-registry.png){#fig-2-5 width="100%"}
 
@@ -740,7 +740,7 @@ followed later, as Chapter 10 describes.
 
 **Costs and measures.** The work took 13 engineer-days. Rewriting seven years of history took 31
 hours of cluster time. The parser for the till files received 42 tests for dialect cases, including
-quoted semicolons and a store whose system wrote decimal commas.
+quoted semicolons and a store whose system wrote decimal commas (Figure 2.6).
 
 **Failure scenario.** Two weeks after the switch, a finance analyst reconciled annual sales against
 the general ledger. The new table was 1,184 euros lower over seven years. The difference was tiny in

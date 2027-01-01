@@ -31,7 +31,7 @@ Retire the old as deliberately as you build the new, or you will run both foreve
 ## 23.1 Migrating Pipelines {#sec-migrating-pipelines}
 
 Migrations move pipelines from one tool, engine or platform to another. Most fail not on technology
-but on the long tail of pipelines that nobody owns.
+but on the long tail of pipelines that nobody owns (Figure 23.1).
 
 ![Figure 23.1 — A migration in waves with parallel running and equivalence checks](../../assets/diagrams/rendered/ch23-migrate.png){#fig-23-1 width="100%"}
 
@@ -183,7 +183,7 @@ Decide how a pipeline is moved to a new platform.
 ## 23.2 Retiring Legacy ETL {#sec-retiring-legacy-etl}
 
 Legacy ETL tools hold years of business logic in a form few people can read. Retiring them is a
-project of its own, with knowledge, licenses and risk at stake.
+project of its own, with knowledge, licenses and risk at stake (Figure 23.2).
 
 ![Figure 23.2 — Retiring a legacy ETL tool: extract knowledge, move jobs, switch off](../../assets/diagrams/rendered/ch23-legacy.png){#fig-23-2 width="100%"}
 
@@ -301,7 +301,7 @@ Decide how legacy jobs are translated.
 ## 23.3 Agents in Data Engineering {#sec-agents-in-data-engineering}
 
 AI agents now write SQL, build models, diagnose failures and answer questions about data. Used well,
-they speed up engineering. Used carelessly, they spread errors and expose data.
+they speed up engineering. Used carelessly, they spread errors and expose data (Figure 23.3).
 
 ![Figure 23.3 — Agents in the data engineering loop with human review and guardrails](../../assets/diagrams/rendered/ch23-agents.png){#fig-23-3 width="100%"}
 
@@ -450,7 +450,7 @@ Decide how far agents act on their own.
 ## 23.4 Growing the Team {#sec-growing-the-team}
 
 Platforms evolve only as fast as the people who build them. Growing a data team means hiring,
-onboarding, spreading knowledge and keeping practices alive as people change.
+onboarding, spreading knowledge and keeping practices alive as people change (Figure 23.4).
 
 ![Figure 23.4 — Growing a data team: paved paths, onboarding, guilds and career paths](../../assets/diagrams/rendered/ch23-team.png){#fig-23-4 width="100%"}
 
@@ -570,7 +570,7 @@ Decide how the team grows its skills.
 ## 23.5 Emerging Directions {#sec-emerging-directions}
 
 Some changes now visible will shape data engineering over the next years. Watching them, testing a
-few and ignoring the rest is part of the job.
+few and ignoring the rest is part of the job (Figure 23.5).
 
 ![Figure 23.5 — Directions to watch and how to treat them](../../assets/diagrams/rendered/ch23-trends.png){#fig-23-5 width="100%"}
 
@@ -755,7 +755,7 @@ Agent usage cost about 9,000 euros over the project. Parallel running added abou
 compute. Equivalence checks found translation errors in about one agent-translated job in seven,
 about 83 jobs, mostly in date handling and null semantics. Engineers fixed each one, and none
 reached cut-over. The tool was switched off on a Sunday in the sixteenth month. On Monday, no
-consumer noticed anything.
+consumer noticed anything (Figure 23.6).
 
 **Failure scenario.** In the project's second May, a partner reported that an annual file had not
 arrived. The file was produced by a job that ran only once a year, at the end of May, for an annual

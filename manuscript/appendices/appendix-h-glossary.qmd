@@ -98,7 +98,7 @@ above all for catalogs, lakehouses and data products. Ask for the meaning before
 | Quantization | Storing vectors with fewer bits to save memory, at some cost in recall. | 22.5.2 |
 | Quarantine | Holding records that fail checks apart from published data. | 11.4.1 |
 | Recall at k | The share of relevant passages for a question that appear in the top k results. | 22.4.2 |
-| Reconciliation | Comparing counts or totals between a source and a target. | 5.5.5 |
+| Reconciliation | Comparing a source and a target to detect missing, extra or different records. | 5.5.5 |
 | Reranking | Reordering retrieved results with a stronger model. | 22.2.5 |
 | Restore drill | A planned restore that proves backups work and measures recovery time. | 18.4 |
 | Reverse ETL | Copying data from the platform into operational applications. | 15.3 |

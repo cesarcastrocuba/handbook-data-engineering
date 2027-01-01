@@ -1,5 +1,5 @@
 {
-  "commit": "c559c6c0650e3314fd97f66ce1edd0bf01c5715b",
+  "commit": "e54d6b0ac52759d16f3f7b7918e48002a0b17493",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "adobe-real-time-cdp": {
@@ -2036,6 +2036,7 @@
       "citation": "Apache Software Foundation. *Apache Arrow Columnar Format*. arrow.apache.org.",
       "kind": "standard",
       "label": "Apache Arrow columnar format",
+      "reviewed": "2027-01-01",
       "title": "Apache Arrow Columnar Format"
     },
     "astronomer-astro-documentation": {
@@ -2050,6 +2051,7 @@
       "citation": "AsyncAPI Initiative. *AsyncAPI Specification*. asyncapi.com.",
       "kind": "standard",
       "label": "AsyncAPI",
+      "reviewed": "2027-01-01",
       "title": "AsyncAPI Specification"
     },
     "atlan-documentation": {
@@ -2071,6 +2073,7 @@
       "citation": "Apache Software Foundation. *Apache Avro Specification*. avro.apache.org.",
       "kind": "standard",
       "label": "Apache Avro specification",
+      "reviewed": "2027-01-01",
       "title": "Apache Avro Specification"
     },
     "awsl-deequ": {
@@ -2139,7 +2142,8 @@
       ],
       "citation": "Bitol project, Linux Foundation AI and Data. Open Data Contract Standard and Open Data Product Standard. bitol.io.",
       "kind": "standard",
-      "label": "Open Data Contract Standard"
+      "label": "Open Data Contract Standard",
+      "reviewed": "2027-01-01"
     },
     "breck-2019-data-validation-machine": {
       "citation": "Breck, E. et al. \"Data Validation for Machine Learning\". *Proceedings of SysML*, 2019.",
@@ -2196,6 +2200,7 @@
     "cjeu-2025-case-c-413": {
       "citation": "Court of Justice of the European Union. Judgment of 4 September 2025, *EDPS v SRB*, C-413/23 P.",
       "kind": "law",
+      "reviewed": "2027-01-01",
       "title": "EDPS v SRB",
       "year": 2025
     },
@@ -2213,6 +2218,7 @@
       "citation": "CloudEvents. *CloudEvents Specification*, version 1.0. Cloud Native Computing Foundation.",
       "kind": "specification",
       "label": "CloudEvents",
+      "reviewed": "2027-01-01",
       "title": "CloudEvents Specification"
     },
     "coalesce-coalesce-documentation": {
@@ -2423,12 +2429,14 @@
     "delta-sharing-protocol": {
       "citation": "Delta Sharing protocol specification. delta.io.",
       "kind": "standard",
-      "label": "Delta Sharing protocol"
+      "label": "Delta Sharing protocol",
+      "reviewed": "2027-01-01"
     },
     "delta-transaction-log-protocol": {
       "citation": "Delta Lake Project. *Delta Transaction Log Protocol*. github.com/delta-io/delta.",
       "kind": "standard",
       "label": "Delta transaction log protocol",
+      "reviewed": "2027-01-01",
       "title": "Delta Transaction Log Protocol"
     },
     "densmore-2021-data-pipelines-pocket": {
@@ -2464,6 +2472,7 @@
     "edpb-guidelines-01-2025": {
       "citation": "European Data Protection Board. *Guidelines 01/2025 on Pseudonymisation*. EDPB, 2025.",
       "kind": "guideline",
+      "reviewed": "2027-01-01",
       "title": "Guidelines 01/2025 on Pseudonymisation",
       "year": 2025
     },
@@ -2588,6 +2597,7 @@
       "citation": "National Institute of Standards and Technology. *Advanced Encryption Standard (AES)*, FIPS 197. 2001, updated 2023.",
       "kind": "standard",
       "label": "FIPS 197",
+      "reviewed": "2027-01-01",
       "title": "Advanced Encryption Standard (AES)",
       "year": 2023
     },
@@ -2819,6 +2829,7 @@
       "citation": "GraphQL Foundation. *GraphQL Specification*. spec.graphql.org.",
       "kind": "standard",
       "label": "GraphQL specification",
+      "reviewed": "2027-01-01",
       "title": "GraphQL Specification"
     },
     "great-expectations-gx-core-documentation": {
@@ -2892,12 +2903,14 @@
       "citation": "Apache Software Foundation. *Apache Iceberg REST Catalog API Specification*. iceberg.apache.org.",
       "kind": "standard",
       "label": "Apache Iceberg REST catalog specification",
+      "reviewed": "2027-01-01",
       "title": "Apache Iceberg REST Catalog API Specification"
     },
     "iceberg-table-spec": {
       "citation": "Apache Iceberg. Table Spec and REST Catalog Specification. iceberg.apache.org.",
       "kind": "standard",
-      "label": "Apache Iceberg table specification"
+      "label": "Apache Iceberg table specification",
+      "reviewed": "2027-01-01"
     },
     "ikeda-2009-data-lineage-survey": {
       "citation": "Ikeda, R. and Widom, J. \"Data Lineage: A Survey\". Stanford InfoLab Technical Report, 2009.",
@@ -2920,12 +2933,14 @@
       "citation": "ISO 8000. *Data quality*, several parts.",
       "kind": "standard",
       "label": "ISO 8000",
+      "reviewed": "2027-01-01",
       "title": "Data quality"
     },
     "iso-8601-1": {
       "citation": "ISO 8601-1:2019 and Amd 1:2022. *Date and time — Representations for information interchange — Part 1: Basic rules*.",
       "kind": "standard",
       "label": "ISO 8601-1",
+      "reviewed": "2027-01-01",
       "title": "Date and time — Representations for information interchange — Part 1: Basic rules",
       "year": 2022
     },
@@ -2934,6 +2949,7 @@
       "edition": "2008",
       "kind": "standard",
       "label": "ISO/IEC 25012",
+      "reviewed": "2027-01-01",
       "title": "Software engineering — Software product Quality Requirements and Evaluation (SQuaRE) — Data quality model",
       "year": 2008
     },
@@ -2970,6 +2986,7 @@
       "edition": "2024",
       "kind": "standard",
       "label": "GQL",
+      "reviewed": "2027-01-01",
       "year": 2024
     },
     "iso-iec-5259-series": {
@@ -2986,6 +3003,7 @@
       "citation": "ISO/IEC 9075. *Information technology — Database languages — SQL*. System-versioned temporal tables were introduced in SQL:2011; the current edition is SQL:2023.",
       "kind": "standard",
       "label": "ISO/IEC 9075",
+      "reviewed": "2027-01-01",
       "title": "Information technology — Database languages — SQL",
       "year": 2023
     },
@@ -3017,6 +3035,7 @@
       "citation": "JSON Schema. *JSON Schema Specification*, Draft 2020-12.",
       "kind": "specification",
       "label": "JSON Schema",
+      "reviewed": "2027-01-01",
       "title": "JSON Schema Specification",
       "year": 2020
     },
@@ -3322,10 +3341,12 @@
       "title": "Milvus Documentation"
     },
     "mlcommons-2026-croissant-1-1": {
-      "citation": "MLCommons. *Croissant Format Specification*, version 1.1. mlcommons.org.",
+      "citation": "MLCommons. *Croissant Format Specification*, version 1.1. mlcommons.org, February 2026.",
       "kind": "standard",
       "label": "Croissant 1.1",
+      "reviewed": "2027-01-01",
       "title": "Croissant Format Specification",
+      "url": "https://mlcommons.org/2026/02/croissant-1-1-standard/",
       "year": 2026
     },
     "mongodb-atlas-vector-search": {
@@ -3415,6 +3436,7 @@
       "citation": "Dworkin, M. *Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC*. NIST Special Publication 800-38D, 2007.",
       "kind": "standard",
       "label": "NIST SP 800-38D",
+      "reviewed": "2027-01-01",
       "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
       "year": 2007
     },
@@ -3490,6 +3512,7 @@
       "citation": "OpenAPI Initiative. *OpenAPI Specification 3.2.0*. September 2025.",
       "kind": "standard",
       "label": "OpenAPI 3.2",
+      "reviewed": "2027-01-01",
       "title": "OpenAPI Specification 3.2.0",
       "year": 2025
     },
@@ -3502,6 +3525,7 @@
       "citation": "OpenLineage. *OpenLineage Specification*. LF AI and Data Foundation.",
       "kind": "standard",
       "label": "OpenLineage",
+      "reviewed": "2027-01-01",
       "title": "OpenLineage Specification"
     },
     "openmetadata-openmetadata-documentation": {
@@ -3548,6 +3572,7 @@
       "citation": "Apache Software Foundation. *Apache ORC Specification*. orc.apache.org.",
       "kind": "standard",
       "label": "Apache ORC specification",
+      "reviewed": "2027-01-01",
       "title": "Apache ORC Specification"
     },
     "owasp-secrets-management-cheat": {
@@ -3558,7 +3583,8 @@
     "parquet-format-spec": {
       "citation": "Apache Software Foundation. Apache Parquet format specification. parquet.apache.org.",
       "kind": "standard",
-      "label": "Apache Parquet format"
+      "label": "Apache Parquet format",
+      "reviewed": "2027-01-01"
     },
     "pci-dss-4-0-1": {
       "aliases": [
@@ -3649,6 +3675,7 @@
       "citation": "Preston-Werner, T. *Semantic Versioning*, version 2.0.0.",
       "kind": "specification",
       "label": "Semantic Versioning",
+      "reviewed": "2027-01-01",
       "title": "Semantic Versioning"
     },
     "project-nessie-nessie-documentation": {
@@ -3724,6 +3751,7 @@
       "citation": "Krawczyk, H., Bellare, M. and Canetti, R. *HMAC: Keyed-Hashing for Message Authentication*. RFC 2104, 1997.",
       "kind": "standard",
       "label": "RFC 2104",
+      "reviewed": "2027-01-01",
       "title": "HMAC: Keyed-Hashing for Message Authentication",
       "year": 1997
     },
@@ -3731,6 +3759,7 @@
       "citation": "Shafranovich, Y. *Common Format and MIME Type for Comma-Separated Values (CSV) Files*. RFC 4180, IETF, 2005.",
       "kind": "standard",
       "label": "RFC 4180",
+      "reviewed": "2027-01-01",
       "title": "Common Format and MIME Type for Comma-Separated Values (CSV) Files",
       "year": 2005
     },
@@ -3738,6 +3767,7 @@
       "citation": "Harkins, D. *Synthetic Initialization Vector (SIV) Authenticated Encryption Using AES*. RFC 5297, 2008.",
       "kind": "standard",
       "label": "RFC 5297",
+      "reviewed": "2027-01-01",
       "title": "Synthetic Initialization Vector (SIV) Authenticated Encryption Using AES",
       "year": 2008
     },
@@ -3745,6 +3775,7 @@
       "citation": "Bray, T., ed. *The JavaScript Object Notation (JSON) Data Interchange Format*. RFC 8259, IETF, 2017.",
       "kind": "standard",
       "label": "RFC 8259",
+      "reviewed": "2027-01-01",
       "title": "The JavaScript Object Notation (JSON) Data Interchange Format",
       "year": 2017
     },
@@ -3760,6 +3791,7 @@
       "citation": "Collet, Y. and Kucherawy, M. *Zstandard Compression and the 'application/zstd' Media Type*. RFC 8878, IETF, 2021.",
       "kind": "standard",
       "label": "RFC 8878",
+      "reviewed": "2027-01-01",
       "title": "Zstandard Compression and the 'application/zstd' Media Type",
       "year": 2021
     },
@@ -4054,6 +4086,7 @@
       "citation": "W3C. *Data Catalog Vocabulary (DCAT) — Version 3*. W3C Recommendation, 2024.",
       "kind": "standard",
       "label": "DCAT",
+      "reviewed": "2027-01-01",
       "title": "Data Catalog Vocabulary (DCAT) — Version 3",
       "year": 2024
     },
@@ -4061,6 +4094,7 @@
       "citation": "W3C. *PROV-O: The PROV Ontology*. Recommendation, 2013.",
       "kind": "standard",
       "label": "PROV-O",
+      "reviewed": "2027-01-01",
       "title": "PROV-O: The PROV Ontology",
       "year": 2013
     },
@@ -4116,6 +4150,7 @@
       ],
       "definition": "Atomicity, consistency, isolation, durability",
       "full_name": "Atomicity, consistency, isolation, durability",
+      "reviewed": "2027-01-01",
       "term": "ACID"
     },
     "adaptive-query-execution": {
@@ -4164,6 +4199,7 @@
       ],
       "definition": "Adaptive query execution",
       "full_name": "Adaptive query execution",
+      "reviewed": "2027-01-01",
       "term": "AQE"
     },
     "arrival-time": {
@@ -4271,6 +4307,7 @@
       },
       "definition": "A formula for ranking texts by the terms of a question",
       "full_name": "A formula for ranking texts by the terms of a question",
+      "reviewed": "2027-01-01",
       "term": "BM25"
     },
     "bridge-table": {
@@ -4356,6 +4393,7 @@
         "DE": "Reading the changes of a source database as a stream of inserts, updates and deletes."
       },
       "definition": "The capture of changes from a database's logs so that they can be applied to another system, keeping it current (CDC).",
+      "reviewed": "2027-01-01",
       "source": "book:CNA:20.3.2",
       "term": "Change data capture"
     },
@@ -4401,6 +4439,7 @@
       },
       "definition": "Continuous integration",
       "full_name": "Continuous integration",
+      "reviewed": "2027-01-01",
       "term": "CI"
     },
     "circuit-breaker": {
@@ -4568,6 +4607,7 @@
       ],
       "definition": "Directed acyclic graph",
       "full_name": "Directed acyclic graph",
+      "reviewed": "2027-01-01",
       "term": "DAG"
     },
     "data-contract": {
@@ -4581,6 +4621,7 @@
         "SA": "The versioned agreement between a data owner and its consumers covering schema, meaning, quality, freshness, permitted use and compatibility."
       },
       "definition": "An agreement between a data producer and its consumers on meaning, quality, freshness and changes.",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:17.2.2",
       "term": "Data contract"
     },
@@ -4618,6 +4659,7 @@
         "EA": "A data set published by a domain for others to use, with an owner, a contract, documentation and service levels."
       },
       "definition": "A maintained set of data with an owner, a description and a promise to its users.",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:17.2.1",
       "term": "Data product"
     },
@@ -4636,10 +4678,20 @@
     },
     "data-reconciliation": {
       "areas": [
+        "architecture",
         "data"
       ],
-      "definition": "Comparing counts or totals between a source and a target.",
-      "source": "book:DE:5.5.5",
+      "book_definitions": {
+        "DE": "Comparing a source and a target to detect missing, extra or different records."
+      },
+      "definition": "The process that detects and closes divergence between an authority and its copies.",
+      "example": {
+        "source": "book:DE:11.4",
+        "text": "After a replay doubled loyalty points, the pipeline compared total points issued with the loyalty system before publishing."
+      },
+      "note": "Compares counts or totals between source and target after each load.",
+      "reviewed": "2026-12-29",
+      "source": "book:SA:9.3.6; 10.4.4",
       "term": "Reconciliation"
     },
     "data-test": {
@@ -4692,6 +4744,7 @@
       ],
       "definition": "Data encryption key",
       "full_name": "Data encryption key",
+      "reviewed": "2027-01-01",
       "term": "DEK"
     },
     "deletion-vector": {
@@ -4775,6 +4828,7 @@
       ],
       "definition": "Extract, load, transform",
       "full_name": "Extract, load, transform",
+      "reviewed": "2027-01-01",
       "term": "ELT"
     },
     "embedding": {
@@ -4821,6 +4875,7 @@
       ],
       "definition": "Extract, transform, load",
       "full_name": "Extract, transform, load",
+      "reviewed": "2027-01-01",
       "term": "ETL"
     },
     "event-time": {
@@ -4952,6 +5007,7 @@
       ],
       "definition": "Format-preserving encryption",
       "full_name": "Format-preserving encryption",
+      "reviewed": "2027-01-01",
       "term": "FPE"
     },
     "freshness": {
@@ -5005,6 +5061,7 @@
       ],
       "definition": "Hadoop Distributed File System",
       "full_name": "Hadoop Distributed File System",
+      "reviewed": "2027-01-01",
       "term": "HDFS"
     },
     "hybrid-search": {
@@ -5077,6 +5134,7 @@
       ],
       "definition": "Key-encryption key",
       "full_name": "Key-encryption key",
+      "reviewed": "2027-01-01",
       "term": "KEK"
     },
     "keyed-hashing": {
@@ -5273,6 +5331,7 @@
       ],
       "definition": "Open Data Contract Standard",
       "full_name": "Open Data Contract Standard",
+      "reviewed": "2027-01-01",
       "term": "ODCS"
     },
     "offset": {
@@ -5291,6 +5350,7 @@
       ],
       "definition": "Online analytical processing",
       "full_name": "Online analytical processing",
+      "reviewed": "2027-01-01",
       "term": "OLAP"
     },
     "open-table-format": {
@@ -5394,6 +5454,7 @@
       },
       "definition": "Point-in-time restore",
       "full_name": "Point-in-time restore",
+      "reviewed": "2027-01-01",
       "term": "PITR"
     },
     "point-in-time-correctness": {
@@ -5598,6 +5659,7 @@
       ],
       "definition": "Slowly changing dimension",
       "full_name": "Slowly changing dimension",
+      "reviewed": "2027-01-01",
       "term": "SCD"
     },
     "schema-registry": {
@@ -5986,6 +6048,7 @@
       ],
       "definition": "Write-audit-publish",
       "full_name": "Write-audit-publish",
+      "reviewed": "2027-01-01",
       "term": "WAP"
     },
     "watermark-incremental": {
@@ -6078,6 +6141,7 @@
       ],
       "definition": "Yet Another Resource Negotiator, the resource manager of Hadoop",
       "full_name": "Yet Another Resource Negotiator, the resource manager of Hadoop",
+      "reviewed": "2027-01-01",
       "term": "YARN"
     },
     "zero-copy-clone": {

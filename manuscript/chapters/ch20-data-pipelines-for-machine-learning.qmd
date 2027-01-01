@@ -34,7 +34,7 @@ of models in production are failures of the data pipelines around them.
 ## 20.1 Feature Pipelines {#sec-feature-pipelines}
 
 A feature is an input to a model computed from raw data. Feature pipelines compute features
-reliably, at the freshness the model needs, for training and for prediction.
+reliably, at the freshness the model needs, for training and for prediction (Figure 20.1).
 
 ![Figure 20.1 — Feature pipelines feed both training and serving from the same definitions](../../assets/diagrams/rendered/ch20-features.png){#fig-20-1 width="100%"}
 
@@ -180,7 +180,7 @@ Decide how fresh a feature must be.
 ## 20.2 Feature Stores in Code {#sec-feature-stores}
 
 A feature store manages feature definitions, their computation, their storage for training and
-serving, and their discovery.
+serving, and their discovery (Figure 20.2).
 
 ![Figure 20.2 — A feature store with offline and online stores fed from one definition](../../assets/diagrams/rendered/ch20-store.png){#fig-20-2 width="100%"}
 
@@ -327,7 +327,7 @@ Decide how features are managed.
 ## 20.3 Versioning Training Data {#sec-versioning-training-data}
 
 A model is the product of code, configuration and data. Code and configuration are versioned by
-habit. Data must be versioned too, or results cannot be reproduced.
+habit. Data must be versioned too, or results cannot be reproduced (Figure 20.3).
 
 ![Figure 20.3 — A model version linked to the versions of its code, data and features](../../assets/diagrams/rendered/ch20-version.png){#fig-20-3 width="100%"}
 
@@ -450,7 +450,7 @@ Decide how training data is versioned.
 ## 20.4 Labeling and Annotation {#sec-labeling-and-annotation}
 
 Supervised models learn from labeled examples. Labels are data, and their pipelines need the same
-care as any other.
+care as any other (Figure 20.4).
 
 ![Figure 20.4 — A labeling pipeline with quality checks and feedback](../../assets/diagrams/rendered/ch20-labels.png){#fig-20-4 width="100%"}
 
@@ -594,7 +594,7 @@ Decide how labels are produced for a new model.
 ## 20.5 Monitoring Model Data {#sec-monitoring-model-data}
 
 Models do not fail loudly. They drift. Monitoring the data that models receive and produce catches
-drift before the business does.
+drift before the business does (Figure 20.5).
 
 ![Figure 20.5 — Monitoring inputs, predictions and outcomes of a model in production](../../assets/diagrams/rendered/ch20-drift.png){#fig-20-5 width="100%"}
 
@@ -778,7 +778,7 @@ definition.
 double-defined features into the feature store took another six weeks. Skew monitoring became a
 standard check on every model: served features are sampled daily and compared with offline values.
 Waste in fresh produce fell by about 9 % over the following quarter, which the commercial team
-valued well above the project's cost.
+valued well above the project's cost (Figure 20.6).
 
 **Failure scenario.** Three months later, error in ready meals rose again, to 29 %. Skew checks were
 green. Monitoring of outcomes by segment showed the rise in stores that had changed their ordering

@@ -34,7 +34,7 @@ where the current state is.
 ## 10.1 Tables in Iceberg, Delta Lake and Hudi {#sec-iceberg-delta-hudi}
 
 Three open table formats dominate, with a fourth growing. They solve the same problem with different
-structures.
+structures (Figure 10.1).
 
 ![Figure 10.1 — An open table format: data files, metadata that lists them and a catalog that points to the current state](../../assets/diagrams/rendered/ch10-tableformat.png){#fig-10-1 width="100%"}
 
@@ -184,7 +184,7 @@ Decide the default table format of a platform.
 ## 10.2 Compaction and Maintenance {#sec-compaction-maintenance}
 
 Every commit adds files. Without maintenance, tables slow down and storage grows, even when data
-volume does not.
+volume does not (Figure 10.2).
 
 ![Figure 10.2 — Maintenance jobs that keep a table fast and small](../../assets/diagrams/rendered/ch10-maintenance.png){#fig-10-2 width="100%"}
 
@@ -334,7 +334,7 @@ Decide how table maintenance runs.
 ## 10.3 Time Travel and Rollback {#sec-time-travel-rollback}
 
 Table formats keep history as snapshots. Engineers use it to query the past, debug changes and undo
-bad writes.
+bad writes (Figure 10.3).
 
 ![Figure 10.3 — Snapshots let readers query the past and writers roll back](../../assets/diagrams/rendered/ch10-timetravel.png){#fig-10-3 width="100%"}
 
@@ -467,7 +467,7 @@ Decide how new data reaches readers.
 ## 10.4 Schema and Partition Evolution {#sec-schema-partition-evolution}
 
 Tables change over their lives. Table formats let schemas and partitioning evolve without rewriting
-data.
+data (Figure 10.4).
 
 ![Figure 10.4 — Schema and partition changes recorded in metadata, without rewriting files](../../assets/diagrams/rendered/ch10-evolution.png){#fig-10-4 width="100%"}
 
@@ -598,7 +598,7 @@ Decide how curated tables evolve.
 ## 10.5 Catalog Integration {#sec-table-catalog-integration}
 
 A catalog says which tables exist and where their current state is. Engines and people find tables
-through it.
+through it (Figure 10.5).
 
 ![Figure 10.5 — One catalog shared by engines, with access control and discovery](../../assets/diagrams/rendered/ch10-catalog.png){#fig-10-5 width="100%"}
 
@@ -766,7 +766,7 @@ table.
 **Costs and measures.** The migration took about 30 engineer-days and about 9 hours of cluster time
 in total. Maintenance policies were set for the table: compaction after each nightly load, snapshot
 expiry at seven days and orphan removal weekly with a three-day threshold. Seven days apply because
-the table holds loyalty identifiers (Chapter 16); table backups cover 35 days (Chapter 18).
+the table holds loyalty identifiers (Chapter 16); table backups cover 35 days (Chapter 18; Figure 10.6).
 
 **Failure scenario.** Four months later, a cost report showed that orphan files in the lakehouse
 occupied about 18 terabytes. An engineer reviewing the report noticed that orphan removal ran weekly

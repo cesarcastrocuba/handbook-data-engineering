@@ -33,7 +33,7 @@ Each of the three steps needs code that runs in every pipeline, not a project th
 ## 16.1 Detecting Personal Data {#sec-detecting-personal-data}
 
 Personal data cannot be protected if nobody knows where it is. Detection finds it in columns, files
-and free text, and keeps finding it as new data arrives.
+and free text, and keeps finding it as new data arrives (Figure 16.1).
 
 ![Figure 16.1 — Detection feeds classification, which drives protection](../../assets/diagrams/rendered/ch16-detect.png){#fig-16-1 width="100%"}
 
@@ -187,7 +187,7 @@ Decide how personal data is detected.
 ## 16.2 Masking and Tokenization Implemented {#sec-masking-tokenization}
 
 Once personal data is found, most consumers should not see it in clear. Masking hides it;
-tokenization replaces it with a stand-in that can, under control, be reversed.
+tokenization replaces it with a stand-in that can, under control, be reversed (Figure 16.2).
 
 ![Figure 16.2 — Masking for display, tokenization for joins, both applied by policy](../../assets/diagrams/rendered/ch16-protect.png){#fig-16-2 width="100%"}
 
@@ -385,7 +385,7 @@ Decide how analysts receive customer data.
 
 Some systems require that a protected value keep the format of the original: a card-like number must
 still look like a card number, a phone number like a phone number. Format-preserving encryption
-meets that need.
+meets that need (Figure 16.3).
 
 ![Figure 16.3 — Format-preserving encryption keeps length and alphabet of a value](../../assets/diagrams/rendered/ch16-fpe.png){#fig-16-3 width="100%"}
 
@@ -509,7 +509,7 @@ Decide how to protect an identifier that must keep its format.
 ## 16.4 Deletion Requests in Pipelines {#sec-deletion-requests}
 
 A person may ask to be erased. Law sets a deadline, usually a month. Meeting it means finding every
-copy and removing it, including copies that pipelines made.
+copy and removing it, including copies that pipelines made (Figure 16.4).
 
 ![Figure 16.4 — A deletion request fanned out to every system and data set that holds the person](../../assets/diagrams/rendered/ch16-erase.png){#fig-16-4 width="100%"}
 
@@ -712,7 +712,7 @@ Decide how deletion reaches derived data.
 ## 16.5 Test Data without Personal Data {#sec-test-data}
 
 Developers need realistic data to build and test pipelines. Production copies give realism and risk.
-Better test data gives realism without the risk.
+Better test data gives realism without the risk (Figure 16.5).
 
 ![Figure 16.5 — Three ways to obtain test data, from riskiest to safest](../../assets/diagrams/rendered/ch16-testdata.png){#fig-16-5 width="100%"}
 
@@ -878,7 +878,7 @@ Evidence was stored per request, with a hashed identifier.
 **Costs and measures.** Building the orchestrator and the first hooks took four months for three
 engineers. Each new data product got its hook from the product template of Chapter 13. One legacy
 system without an interface still needed a manual ticket. Daily batching of deletes in open tables
-kept compute costs low, at about 600 euros a month for rewrites and clean-up.
+kept compute costs low, at about 600 euros a month for rewrites and clean-up (Figure 16.6).
 
 **Failure scenario.** In the ninth month, the support desk restored a customer service database
 after a faulty upgrade. The upgrade had also corrupted the archived logs, so the last clean point

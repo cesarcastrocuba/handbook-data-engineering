@@ -32,7 +32,7 @@ and make history explicit. Such a model can be built in any engine and trusted b
 ## 4.1 Dimensional Models Built {#sec-dimensional-models-built}
 
 Dimensional models organize data into facts and dimensions. They are the most widely used analytical
-models because people understand them.
+models because people understand them (Figure 4.1).
 
 ![Figure 4.1 — A star schema: one fact table and the dimensions around it](../../assets/diagrams/rendered/ch04-star.png){#fig-4-1 width="100%"}
 
@@ -180,7 +180,7 @@ Decide how surrogate keys are generated.
 ## 4.2 Slowly Changing Dimensions {#sec-slowly-changing-dimensions}
 
 Dimension attributes change. Slowly changing dimensions decide whether facts see the old value, the
-new one or both.
+new one or both (Figure 4.2).
 
 ![Figure 4.2 — Three common ways to handle a changed attribute in a dimension](../../assets/diagrams/rendered/ch04-scd.png){#fig-4-2 width="100%"}
 
@@ -342,7 +342,7 @@ Decide how history is kept for an attribute.
 ## 4.3 Data Vault Built {#sec-data-vault-built}
 
 Data Vault is a modeling method for integrating many sources with full history before their meaning
-is settled. It sits between raw data and the models people query.
+is settled. It sits between raw data and the models people query (Figure 4.3).
 
 ![Figure 4.3 — Hubs, links and satellites in a Data Vault](../../assets/diagrams/rendered/ch04-vault.png){#fig-4-3 width="100%"}
 
@@ -483,7 +483,7 @@ Decide whether to add a Data Vault layer.
 ## 4.4 Wide Tables and One Big Table {#sec-wide-tables-obt}
 
 Fast columnar engines make joins cheaper and repetition affordable. Wide tables exploit both, with
-their own costs.
+their own costs (Figure 4.4).
 
 ![Figure 4.4 — From a star to a wide table that repeats dimension attributes](../../assets/diagrams/rendered/ch04-wide.png){#fig-4-4 width="100%"}
 
@@ -619,7 +619,7 @@ Decide what users query directly.
 ## 4.5 Models for Documents and Key-Value Stores {#sec-models-documents-kv}
 
 Not every model ends in an analytical table. Data engineers also design data for document and
-key-value stores that serve applications.
+key-value stores that serve applications (Figure 4.5).
 
 ![Figure 4.5 — Modeling for access patterns in a document or key-value store](../../assets/diagrams/rendered/ch04-access.png){#fig-4-5 width="100%"}
 
@@ -782,7 +782,7 @@ derived from it.
 
 **Costs and measures.** The model took 11 weeks with four engineers. Finance reconciled annual sales
 per country to within 0.01 % of the general ledger. The three old sales tables were retired over the
-following six months. Queries by store managers ran in a median of two seconds on the wide tables.
+following six months. Queries by store managers ran in a median of two seconds on the wide tables (Figure 4.6).
 
 **Failure scenario.** In the fifth month, the team found an error in the product history. Some
 category changes had been loaded in the wrong order during the initial backfill. The fix was simple:

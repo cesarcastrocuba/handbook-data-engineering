@@ -33,7 +33,7 @@ incremental runs, lineage and permissions that travel with every passage.
 ## 21.1 Extracting Documents from Storage {#sec-extracting-documents}
 
 Documents live in object storage, file shares and collaboration drives, in many formats. Extraction
-turns them into clean text and structure that later steps can use.
+turns them into clean text and structure that later steps can use (Figure 21.1).
 
 ![Figure 21.1 — From files in storage to structured text with metadata](../../assets/diagrams/rendered/ch21-extract.png){#fig-21-1 width="100%"}
 
@@ -207,7 +207,7 @@ Decide how documents are extracted.
 ## 21.2 Chunking and Enrichment {#sec-chunking-and-enrichment}
 
 Models receive passages, not whole documents. Chunking cuts documents into passages; enrichment adds
-what each passage needs to be found and understood alone.
+what each passage needs to be found and understood alone (Figure 21.2).
 
 ![Figure 21.2 — Chunking by structure with context added to each passage](../../assets/diagrams/rendered/ch21-chunk.png){#fig-21-2 width="100%"}
 
@@ -342,7 +342,7 @@ Decide how documents are chunked.
 ## 21.3 Embedding at Scale {#sec-embedding-at-scale}
 
 Embeddings turn passages into vectors that capture meaning. Computing them for hundreds of thousands
-of passages, and again when documents change, is a pipeline problem.
+of passages, and again when documents change, is a pipeline problem (Figure 21.3).
 
 ![Figure 21.3 — Embedding passages in batches with caching and version tracking](../../assets/diagrams/rendered/ch21-embed.png){#fig-21-3 width="100%"}
 
@@ -477,7 +477,7 @@ Decide where embeddings are computed.
 ## 21.4 Indexers and Push Interfaces {#sec-indexers-and-push}
 
 Passages and vectors must reach a search or vector index. Two patterns exist: the index service
-pulls from storage with its own indexer, or the pipeline pushes to the index.
+pulls from storage with its own indexer, or the pipeline pushes to the index (Figure 21.4).
 
 ![Figure 21.4 — Pull with a service's indexer, or push from the team's pipeline](../../assets/diagrams/rendered/ch21-pullpush.png){#fig-21-4 width="100%"}
 
@@ -624,7 +624,7 @@ Decide how an index is filled.
 ## 21.5 Fresh and Permissioned Indexes {#sec-fresh-and-permissioned}
 
 An index must reflect the current documents and the current permissions. Both drift unless the
-pipeline keeps them in step.
+pipeline keeps them in step (Figure 21.5).
 
 ![Figure 21.5 — Permissions captured at ingestion and applied at query time](../../assets/diagrams/rendered/ch21-perm.png){#fig-21-5 width="100%"}
 
@@ -799,7 +799,7 @@ index with the sources. Lineage events recorded every run.
 **Costs and measures.** Building the pipeline took ten weeks for two data engineers and a search
 specialist. Running costs were about 3,500 euros a month: extraction compute, embeddings for changed
 passages and the search service. The first full ingestion cost about 1,800 euros. The role tests ran
-in continuous integration on every change to the pipeline.
+in continuous integration on every change to the pipeline (Figure 21.6).
 
 **Failure scenario.** Six weeks after launch, staff in one country received answers from a
 refrigeration procedure that had been withdrawn two weeks earlier. The procedure had not been

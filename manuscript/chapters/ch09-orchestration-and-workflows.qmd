@@ -34,7 +34,7 @@ take from shared systems.
 
 ## 9.1 Directed Graphs and Schedulers {#sec-directed-graphs-schedulers}
 
-A pipeline is a graph of steps with dependencies. A scheduler decides when the graph runs.
+A pipeline is a graph of steps with dependencies. A scheduler decides when the graph runs (Figure 9.1).
 
 ![Figure 9.1 — A directed acyclic graph of pipeline steps with a schedule and a sensor](../../assets/diagrams/rendered/ch09-dag.png){#fig-9-1 width="100%"}
 
@@ -178,7 +178,7 @@ Decide how pipelines are modeled in the orchestrator.
 ## 9.2 Orchestration Tools {#sec-orchestration-tools}
 
 Orchestrators differ in model, operation and integration. Most teams use one main orchestrator for
-data pipelines.
+data pipelines (Figure 9.2).
 
 ![Figure 9.2 — The parts of an orchestrator](../../assets/diagrams/rendered/ch09-orchestrator.png){#fig-9-2 width="100%"}
 
@@ -319,7 +319,7 @@ Decide how the orchestrator is operated.
 ## 9.3 Dependencies and Backfills {#sec-dependencies-backfills}
 
 Dependencies decide when a step can run. Backfills rerun the past. Both need care with shared
-systems.
+systems (Figure 9.3).
 
 ![Figure 9.3 — A backfill reruns past intervals with limited concurrency](../../assets/diagrams/rendered/ch09-backfill.png){#fig-9-3 width="100%"}
 
@@ -453,7 +453,7 @@ Decide how cross-team pipelines wait for each other.
 ## 9.4 Failure Handling and Retries {#sec-failure-handling-retries}
 
 Pipelines fail. Good orchestration distinguishes failures that pass from failures that need people,
-and handles each accordingly.
+and handles each accordingly (Figure 9.4).
 
 ![Figure 9.4 — From a failure to retry, alert or skip](../../assets/diagrams/rendered/ch09-failures.png){#fig-9-4 width="100%"}
 
@@ -579,7 +579,7 @@ Decide what happens when a critical step fails at night.
 
 ## 9.5 Event-Driven Pipelines {#sec-event-driven-pipelines}
 
-Not every pipeline should wait for a clock. Events can start runs as soon as data arrives.
+Not every pipeline should wait for a clock. Events can start runs as soon as data arrives (Figure 9.5).
 
 ![Figure 9.5 — Events from storage, streams and other pipelines start runs](../../assets/diagrams/rendered/ch09-events.png){#fig-9-5 width="100%"}
 
@@ -725,7 +725,7 @@ consumers were retired, as Chapter 1 described. The rest became 64 graphs with d
 ![Figure 9.6 — 410 clock-chained jobs became 64 data-dependency graphs, and a backfill without a pool reached the warehouse](../../assets/diagrams/rendered/ch09-retailer-night.png){#fig-9-6 width="100%"}
 
 The remaining gap to the 99 % target came mostly from late source files, which the team then took up
-with their owners.
+with their owners (Figure 9.6).
 
 **Costs and measures.** The migration took about 300 engineer-days over ten months. Graphs moved
 domain by domain, each with two weeks of parallel running and output comparison. The old scheduler

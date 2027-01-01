@@ -32,7 +32,7 @@ or a plan that does more than the question needs.
 ## 7.1 From MapReduce to Spark {#sec-mapreduce-to-spark}
 
 Each generation of engines solved the main limit of the previous one. Knowing that history explains
-why the engines work as they do.
+why the engines work as they do (Figure 7.1).
 
 ![Figure 7.1 — From MapReduce on disks to Spark in memory to engines on object storage](../../assets/diagrams/rendered/ch07-history.png){#fig-7-1 width="100%"}
 
@@ -176,7 +176,7 @@ Decide which engine runs a new batch workload.
 ## 7.2 The Spark Execution Model {#sec-spark-execution-model}
 
 A Spark program becomes jobs, stages and tasks running on executors. Each level explains a different
-kind of problem.
+kind of problem (Figure 7.2).
 
 ![Figure 7.2 — From application to job, stages and tasks on executors](../../assets/diagrams/rendered/ch07-execution.png){#fig-7-2 width="100%"}
 
@@ -306,7 +306,7 @@ Decide how executors are sized.
 ## 7.3 Partitions, Shuffles and Skew {#sec-partitions-shuffles-skew}
 
 Data is processed in partitions and moved in shuffles. Uneven partitions, called skew, are the most
-common cause of slow jobs.
+common cause of slow jobs (Figure 7.3).
 
 ![Figure 7.3 — A shuffle spreads keys over partitions, and one heavy key makes one task slow](../../assets/diagrams/rendered/ch07-skew.png){#fig-7-3 width="100%"}
 
@@ -462,7 +462,7 @@ Decide how to handle a skewed join.
 
 ## 7.4 Tuning and Cost {#sec-tuning-and-cost}
 
-Tuning makes jobs faster, and cost control makes them cheaper. They overlap but are not the same.
+Tuning makes jobs faster, and cost control makes them cheaper. They overlap but are not the same (Figure 7.4).
 
 ![Figure 7.4 — A tuning loop: measure, find the bottleneck, change one thing, measure again](../../assets/diagrams/rendered/ch07-tuning.png){#fig-7-4 width="100%"}
 
@@ -594,7 +594,7 @@ Decide how batch compute is provisioned.
 ## 7.5 Hadoop Workloads Today {#sec-hadoop-workloads-today}
 
 Many organizations still run Hadoop clusters. Most are moving their workloads to object storage,
-open tables and managed engines.
+open tables and managed engines (Figure 7.5).
 
 ![Figure 7.5 — Hadoop components and where their workloads move](../../assets/diagrams/rendered/ch07-hadoop.png){#fig-7-5 width="100%"}
 
@@ -778,7 +778,7 @@ so each receipt stayed whole in one partition.
 
 **Costs and measures.** The diagnosis and changes took about eight engineer-days. Runtime fell from
 about nine hours to 50 minutes on a cluster of 20 machines. Annual compute cost for the job fell to
-about 7,000 euros. The app had fresh recommendations every morning from the first week.
+about 7,000 euros. The app had fresh recommendations every morning from the first week (Figure 7.6).
 
 **Failure scenario.** Five months later, the job was back at seven hours. Nothing in its code had
 changed. A platform engineer had upgraded the shared job template to a newer engine version. The

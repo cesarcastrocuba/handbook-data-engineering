@@ -33,7 +33,7 @@ cause it. Data teams that do these three things release more often with fewer in
 
 Continuous integration tests every change before it merges. Continuous delivery releases every
 merged change through automated steps. For data, both need tests on data and a safe way to deploy
-logic that rewrites tables.
+logic that rewrites tables (Figure 19.1).
 
 ![Figure 19.1 — A delivery pipeline for data code, from pull request to production](../../assets/diagrams/rendered/ch19-cicd.png){#fig-19-1 width="100%"}
 
@@ -183,7 +183,7 @@ Decide how a changed transformation is released.
 ## 19.2 Environments and Test Data {#sec-environments-and-test-data}
 
 Data code needs environments where it can run on realistic data without harming production or
-exposing personal data.
+exposing personal data (Figure 19.2).
 
 ![Figure 19.2 — Environments for data, from personal sandboxes to production](../../assets/diagrams/rendered/ch19-envs.png){#fig-19-2 width="100%"}
 
@@ -308,7 +308,7 @@ Decide how pull requests get test data.
 ## 19.3 Pipeline Observability {#sec-pipeline-observability}
 
 Observability means being able to tell, from outside, what a pipeline is doing and why. For data,
-that includes the data itself.
+that includes the data itself (Figure 19.3).
 
 ![Figure 19.3 — Signals of pipeline observability and where they are used](../../assets/diagrams/rendered/ch19-observe.png){#fig-19-3 width="100%"}
 
@@ -450,7 +450,7 @@ Decide what wakes the on-call engineer.
 ## 19.4 Incidents and On-Call {#sec-incidents-and-on-call}
 
 Pipelines will fail. What matters is how quickly the right people know, how calmly they act and what
-the team learns.
+the team learns (Figure 19.4).
 
 ![Figure 19.4 — The data incident lifecycle: severity decides who acts and when, mitigation comes before the fix, and every review feeds a new check. Dotted: optional or parallel steps; dashed: the learning loop.](../../assets/diagrams/rendered/ch19-incident.png){#fig-19-4 width="100%"}
 
@@ -581,7 +581,7 @@ Decide who is on call for data.
 ## 19.5 Cost Control in Code {#sec-cost-control-in-code}
 
 Cloud data platforms charge for every byte stored, scanned and moved. Cost control works best when
-it is built into code and visible to the engineers who make the choices.
+it is built into code and visible to the engineers who make the choices (Figure 19.5).
 
 ![Figure 19.5 — Cost made visible and controlled in code](../../assets/diagrams/rendered/ch19-cost.png){#fig-19-5 width="100%"}
 
@@ -749,7 +749,7 @@ to symptom-based alerts. Cost estimates were added to pull requests in the secon
 **Costs and measures.** The change took about five months for three platform engineers. Branch
 builds added compute cost of roughly 4,000 euros a month. Cost reductions from tags and guardrails,
 made in the same period, more than offset it. The weekly release meeting, which took eight people
-two hours, was dropped.
+two hours, was dropped (Figure 19.6).
 
 **Failure scenario.** In the fourth month, a merged change to a shared macro deployed automatically
 and broke 37 models across four domains. The macro formatted store codes. Unit tests covered it, but
