@@ -73,12 +73,12 @@ statements; protocol-level prepared statements work only where the pooler suppor
 of the server one client may take. Without it, the pipeline's parallelism decides the load, and
 parallelism tends to grow.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source poolers run in house | [PgBouncer]{product=pgbouncer}, [Pgpool-II]{product=pgpool-ii}, [ProxySQL]{product=proxysql} | Self-operated; PgBouncer and Pgpool-II for PostgreSQL, ProxySQL for MySQL-compatible servers and, in recent versions, PostgreSQL |
 | Poolers in managed database services | [Amazon RDS]{product=amazon-rds} Proxy, PgBouncer built into [Azure Database for PostgreSQL]{product=azure-database-for-postgresql} | Nothing to operate; tied to the provider's database service |
+
+: Market examples of connection poolers (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -269,6 +269,8 @@ moments may find lines whose order does not yet exist. Both are common, and both
 | Blocked maintenance | Bloat, slow application | Long-running transaction | Short transactions, snapshots |
 | Incoherent extract | Orphan lines | Tables read at different times | One snapshot for related tables |
 
+: Extraction problems, their causes and remedies
+
 **Example.** A margin query at the retailer joined order lines to a promotions table on product and
 date. One product had two promotions on the same day in one country. Its lines appeared twice, and
 margin in that country looked 1.8 % better for a week. A test that compared the number of lines
@@ -406,6 +408,8 @@ source.
 | Graph | Export of node and edge lists, query | Change feed, where offered | Single reads in a loop |
 | Search | Scroll or point-in-time read | Usually none, re-read source | Index treated as the source of truth |
 
+: Reading from each store family
+
 ### 3.3.6 Distributed Stores from Code
 
 **Definition.** Working with distributed stores from code means writing and reading across
@@ -511,12 +515,12 @@ the current one, which needs careful review because generated drops can destroy 
 production. A change that worked in test fails in production because a column was added there by
 hand two years ago. Versioning makes drift visible and repairable.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Standalone migration tools | [Atlas]{product=atlas-schema}, [Flyway]{product=flyway}, [Liquibase]{product=liquibase}, [Sqitch]{product=sqitch} | Work with many databases and languages; Atlas also compares a desired schema with the current one |
 | Migrations inside frameworks | [Alembic]{product=alembic} (SQLAlchemy), [Django migrations]{product=django-migrations}, [Entity Framework Core]{product=entity-framework-core} migrations | Generated from the application's models; tied to its language and mapper |
+
+: Market examples of database migration tools (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -753,6 +757,8 @@ peak season, eight weeks away.
 | New table for addresses, filled by a trigger | No change to existing readers | Rejected: hidden logic in the database, hard to test |
 | Expand and contract in five releases | Each step reversible, readers move at their own pace | Chosen |
 
+: Options considered for the address migration
+
 **Outcome.** The five steps ran over about six weeks.
 
 | Step | Change | Duration |
@@ -762,6 +768,8 @@ peak season, eight weeks away.
 | 3 Backfill | Parse old addresses in batches of 5,000 rows | 9 nights |
 | 4 Switch readers | Each reader moves to new columns | 3 weeks |
 | 5 Contract | Stop writing and drop the old column in one release, once the four listed readers had moved | 1 day |
+
+: The steps of the expand-and-contract migration
 
 ![Figure 3.6 — Five releases of the address change, the reader no list contained and the check added before writes stop (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch03-retailer-migration.png){#fig-3-6 width="25%"}
 

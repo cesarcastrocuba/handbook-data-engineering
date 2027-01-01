@@ -155,6 +155,8 @@ control together.
 | Release | Blue-green or shadow checks | Production inputs | Switch-over |
 | Post-release | Freshness, volumes, reconciliation | Production outputs | Triggers rollback |
 
+: Stages of the delivery pipeline
+
 **Example.** The retailer's margin model was changed to treat gift card sales differently. Unit
 tests passed. The comparison step showed that the change also moved margin for marketplace sales by
 1.8 %. Marketplace commissions had been joined through a column that the change renamed. The author
@@ -262,13 +264,13 @@ Cost tags per environment. Limits on size and lifetime.
 created by code can be destroyed and recreated in minutes. That makes it safe to give every change
 its own.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Branching for lakes and catalogs | [Apache Iceberg]{product=apache-iceberg} branches, [lakeFS]{product=lakefs}, [Project Nessie]{product=project-nessie} | Git-like branches over object storage or tables; merge for publication |
 | Clones in warehouses and lakehouses | [BigQuery]{product=google-bigquery} table clones, [Databricks]{product=databricks} Delta clones, [Snowflake]{product=snowflake} zero-copy cloning | Fast clones inside one platform; billed for changed data |
 | Branching for operational databases | [Neon]{product=neon} (Databricks), [PlanetScale]{product=planetscale} branching, [Xata]{product=xata} | Copies of databases for tests and previews; engine-specific |
+
+: Market examples of data environments and branching (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -278,6 +280,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Pull request environment | Branches of production, masked subsets | Only under production controls | Hours to days |
 | Staging | Masked subsets or clones | Only under production controls | Permanent |
 | Production | Real | Yes, by policy | Permanent |
+
+: Data environments
 
 **Example.** The retailer's analytics engineers developed against a shared development schema with a
 copy of production from the previous year. Tests passed there and failed in production on new
@@ -402,13 +406,13 @@ Critical path analysis for nightly batches.
 **Why it is needed.** When the morning report is late, the delay may sit in any of twenty upstream
 jobs. A trace shows which step took longer than usual. Without it, engineers check each job in turn.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open telemetry standards and backends | [Grafana]{product=grafana}, [OpenTelemetry]{product=opentelemetry}, [Prometheus]{product=prometheus} | Open formats, self-hosted or managed; dashboards and alerts to build |
 | Commercial observability platforms | [Datadog]{product=datadog}, [Dynatrace]{product=dynatrace}, [New Relic]{product=new-relic}, [Splunk Observability]{product=splunk-observability} | Broad integrations, managed; cost grows with data volume |
 | Data observability services | [Bigeye]{product=bigeye}, [Monte Carlo]{product=monte-carlo}, [Sifflet]{product=sifflet} | Data signals, lineage-aware alerts; complement infrastructure monitoring |
+
+: Market examples of pipeline observability (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -419,6 +423,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Duration | Job took 2 h vs 40 min usual | Trend | Diagnosis, capacity |
 | Consumer lag | 4 min behind | Above objective | Paging for streams |
 | Cost | 340 euros per run | Trend or spike | Cost review |
+
+: Signals of pipeline health
 
 **Example.** The retailer's data on-call engineer received about 60 alerts a night, mostly failed
 tasks that succeeded on retry. Real problems hid among them. The team moved to symptom-based
@@ -549,6 +555,8 @@ Measuring it and automating the worst breaks that loop.
 | 3 | Non-critical product late | Next working hours | Sample |
 | 4 | Breaker stopped bad data | Next working hours | Trend review |
 
+: Severity levels of pipeline incidents
+
 **Example.** In its first year with on-call for data, the retailer logged 46 data incidents. Reviews
 found that 14 shared one cause: source systems released changes without notice. That finding gave
 weight to the contracts of Chapter 12. Another nine came from the same three legacy file transfers.
@@ -676,6 +684,8 @@ questioned.
 | Query limits and budgets | Prevents spikes | Low | Platform settings |
 | Cost estimates in pull requests | Prevents growth | Medium | CI pipeline |
 
+: Cost levers and where they live in code
+
 **Example.** The retailer's data platform compute cost grew by about 30 % in a year while use grew
 by 10 %. Cost tags showed that 20 models caused 45 % of transformation cost. Eleven of them rebuilt
 full history every night. Converting them to incremental processing and adding auto-stop to
@@ -715,6 +725,8 @@ Consumers learned of most failures themselves.
 | Daily batch with the same manual process | Smaller batches | Rejected: manual effort would grow fivefold |
 | Continuous delivery per change with automated checks | Small, reversible changes | Chosen |
 
+: Options considered for releasing more often
+
 **Outcome.** Each pull request ran lint, unit tests and contract checks, then built changed models
 on a branch of production tables. A comparison summary appeared in the pull request. Merged changes
 deployed automatically. Customer-facing and finance tables used blue-green release with post-release
@@ -729,6 +741,8 @@ to symptom-based alerts. Cost estimates were added to pull requests in the secon
 | Time from merge to production | up to 7 days | ~20 minutes |
 | Failures found by consumers | most | ~1 in 5 |
 | Platform compute cost | baseline | ~22 % lower |
+
+: Releases before and after one year
 
 ![Figure 19.6 — The delivery pipeline after the change: automated gates, where a person still approves, and the macro change the branch build missed](../../assets/diagrams/rendered/ch19-retailer-dataops.png){#fig-19-6 width="62%"}
 

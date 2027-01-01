@@ -153,6 +153,8 @@ Conformed dimensions move that disagreement to the design table.
 | Returns | Yes | Yes | Yes | No |
 | Labor hours | Yes | No | No | No |
 
+: The bus matrix of conformed dimensions
+
 **Example.** The retailer's first bus matrix covered five processes and five dimensions; the table
 shows date and store in one column. It showed that online orders used a product dimension of their
 own, built by the online division. The two product dimensions disagreed on the category of about
@@ -313,6 +315,8 @@ to catch them early.
 | Type 2 with current column | Full plus current view | Moderate | Attributes reported both ways |
 | Bitemporal | Full, plus knowledge time | Highest | Prices, contracts, regulated data |
 
+: Techniques for keeping history
+
 **Example.** In the second year, the retailer reorganized its stores from six regions into eight.
 Finance wanted regional sales for the past three years in both structures. The store dimension
 already kept regions as type 2. A current-region column was added to every version. Reports chose
@@ -429,12 +433,12 @@ what vaults offer.
 need build three times as many tables as their questions require. Teams that need it and skip it
 rebuild their marts whenever a source changes.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source packages for transformation frameworks | [AutomateDV]{product=automatedv}, [datavault4dbt]{product=datavault4dbt} | Macros that generate hubs, links and satellites inside a dbt project |
 | Commercial automation tools | [VaultSpeed]{product=vaultspeed}, [WhereScape]{product=wherescape} | Generate models and loads from source metadata; licenses and their own designers |
+
+: Market examples of Data Vault automation (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -583,6 +587,8 @@ star as the governed core, and wide tables and aggregates as published views.
 | Consistency across tables | One dimension shared | Each table repeats attributes |
 | Change of an attribute | One row in a dimension | Many rows rewritten |
 | Query speed in columnar engines | Good | Often better |
+
+: Star schema and wide table compared
 
 **Why it is needed.** Teams that argue star against wide often want different things. Analysts want
 simplicity, and engineers want consistency. Both are available when wide tables are derived from a
@@ -756,6 +762,8 @@ of Chapter 15.
 | Data Vault, then marts | Full audit, flexible integration | Rejected for sales: few sources, stable keys; used for customers |
 | Star at sales-line grain with conformed dimensions | Clear grain, history, reuse | Chosen |
 
+: Options considered for the sales model
+
 **Outcome.** The star had one fact table and five dimensions. Wide tables for store managers were
 derived from it.
 
@@ -767,6 +775,8 @@ derived from it.
 | Product | Type 2 on category and brand | ~240,000 variants, ~410,000 versions |
 | Customer | Loyalty members only, pseudonymized key | ~4.6 million |
 | Promotion | Type 1 | ~38,000 |
+
+: Elements of the sales star schema
 
 ![Figure 4.6 — The sales star and its key choice, and the planning tool that stored keys a rebuild changed (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch04-retailer-star.png){#fig-4-6 width="100%"}
 

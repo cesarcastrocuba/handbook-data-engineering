@@ -236,6 +236,8 @@ Staging models are often views, marts tables and large facts incremental.
 | Ephemeral | None, inlined | In the consumer | As the consumer | Shared fragments |
 | Engine-maintained view | Managed by engine | Low | Near current | Aggregates, simple joins |
 
+: Materializations compared
+
 **Why it is needed.** Everything as a view makes dashboards slow and expensive. Everything as a
 table makes runs long. Choosing per model, by size and access, is one of the most effective cost
 levers in a platform.
@@ -288,13 +290,13 @@ hiring market and how models are stored. Plain files under version control are a
 **Why it is needed.** Frameworks hold years of business logic. Switching later means translating
 every model and macro. Criteria written down at the start keep the decision explainable.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source frameworks | [dbt Core]{product=dbt}, [SQLMesh]{product=sqlmesh} | Models as files; run anywhere; SQLMesh, now hosted by the Linux Foundation, tracks model versions and state natively |
 | Managed or commercial platforms | [Coalesce]{product=coalesce}, dbt platform (dbt Labs, merged with Fivetran in 2026), [Matillion]{product=matillion} | Hosted development, scheduling and governance features; licenses |
 | Declarative pipelines in data platforms | [Dataform]{product=google-cloud-dataform} (Google Cloud), Dynamic Tables (Snowflake), [Lakeflow Spark Declarative Pipelines]{product=lakeflow-spark-declarative-pipelines} (Databricks) | Integrated with one platform's engine and catalog |
+
+: Market examples of transformation frameworks (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -345,6 +347,8 @@ slices independently. Each engine supports some strategies better than others.
 | Delete and insert | Changed groups of rows | Clear grouping key | Short gaps during the step in some engines |
 | Insert overwrite of partitions | Facts partitioned by date | Complete data per partition | Partial input overwrites good data |
 | Microbatch by time slice | Event-time data with late arrivals | Event time on every row | Slices outside lookback never corrected |
+
+: Incremental strategies
 
 **Why it is needed.** The strategy decides whether reruns are safe and whether late data is handled.
 An append strategy on data that can be corrected produces duplicates. A partition overwrite with
@@ -728,6 +732,8 @@ model to within 0.1 % per category and month.
 | Rewrite as models in a framework, full rebuild nightly | Clean and simple | Rejected: rebuild estimated at four hours on the new platform |
 | Rewrite as layered models, incremental for large facts | Clean, fast | Chosen |
 
+: Options considered for rebuilding the margin model
+
 **Outcome.** The 140 scripts became 46 models in three layers, with 210 tests and documentation
 generated from code.
 
@@ -738,6 +744,8 @@ generated from code.
 | Failures per month | ~2 | ~0.2 |
 | Tests | None | 210 |
 | People able to change it | 2 | 9 |
+
+: The margin model before and after the rebuild
 
 ![Figure 6.6 — 140 scripts became 46 layered models, and supplier cost corrections arrived after the three-day lookback](../../assets/diagrams/rendered/ch06-retailer-margin.png){#fig-6-6 width="62%"}
 

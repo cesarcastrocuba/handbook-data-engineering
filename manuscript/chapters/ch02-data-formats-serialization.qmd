@@ -121,6 +121,8 @@ Arrow in memory.
 | Exchange between libraries | In-memory columnar | Arrow | No conversion |
 | Small configuration and reference | Text | JSON, YAML, CSV | Readable by people |
 
+: Layouts and formats by need
+
 **Why it is needed.** A single format for everything forces one access pattern to subsidize the
 others. Two or three formats, each where it fits, are simpler in practice than one that fits badly
 everywhere.
@@ -195,6 +197,8 @@ Parquet. The main reason to prefer one is support across the engines the team us
 | Nested data | Repetition and definition levels | Struct, list and map types |
 | Origin | Twitter and Cloudera, 2013 | Hortonworks and Facebook for Hive, 2013 |
 | Typical use today | Most lakehouse tables and engines | Hive heritage, some engines |
+
+: Parquet and ORC compared
 
 ### 2.2.3 Statistics and Predicate Pushdown
 
@@ -398,6 +402,8 @@ needs a written description of its dialect and a parser with tests for awkward c
 | JSON | Optional, [JSON Schema]{source=json-schema-2020-json-schema-specification} | Large | Informal | Interfaces, raw landing |
 | CSV | None | Medium | Breaks easily | Exchange with partners |
 
+: Row formats for exchange compared
+
 ### 2.3.6 Choosing a Format for Messages
 
 **Definition.** Choosing a message format means selecting how records are encoded on streams and
@@ -477,6 +483,8 @@ is recorded in the file, and readers must support it.
 | gzip | Slow | Good | Compatibility, archives of text |
 | Zstandard | Tunable | Good to very good | Modern default for files and streams |
 | Brotli | Slow to write | Very good | Web content, some file uses |
+
+: Compression codecs compared
 
 **Why it is needed.** For most analytical data, storage and network time cost more than
 decompression. Zstandard at a moderate level is a sensible default in many engines today. The exact
@@ -609,6 +617,8 @@ a type usually is not.
 | Full | Both directions | Add or delete optional fields | Any order |
 | None | No checks | Anything | Coordinated release |
 
+: Schema compatibility rules
+
 **Why it is needed.** Without rules, every schema change is a negotiation, and many are discovered
 only in production. Rules turn the question "will this break anyone?" into an automated check.
 
@@ -629,13 +639,13 @@ be read.
 consumer fails at night. It also documents what data flows where, which helps the catalog of Chapter
 14.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source registries run in house | [Apicurio Registry]{product=apicurio-registry}, [Karapace]{product=karapace} | Self-operated; Apicurio also stores interface definitions; Karapace offers an interface compatible with Confluent's |
 | Registries of streaming vendors | [Confluent Schema Registry]{product=confluent-schema-registry} | Source available or managed; the reference interface many tools expect |
 | Registries in cloud streaming services | [AWS Glue]{product=aws-glue} Schema Registry, [Azure Schema Registry]{product=azure-schema-registry} (Event Hubs) | Nothing to operate; tied to the provider's streams and identities |
+
+: Market examples of schema registries (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -710,6 +720,8 @@ not change the till systems.
 | Parquet with Snappy, partitioned by date | 7.1 GB | Rejected as final: little skipping within a date |
 | Parquet with Zstandard, partitioned by date, sorted by store and product | 4.2 GB | Chosen |
 
+: Options considered for shrinking the sales history
+
 **Outcome.** History was rewritten in the chosen layout. Raw files stayed in the raw zone for 13
 months, as required by the retention policy. The move of the analysis table to an open table format
 followed later, as Chapter 10 describes.
@@ -721,6 +733,8 @@ followed later, as Chapter 10 describes.
 | Bytes read by typical query | 54 GB | 1.3 GB |
 | Daily files in the table | 220 | 4 |
 | Storage cost of the table per year | ~4,100 EUR | ~310 EUR |
+
+: The sales history before and after the change of format
 
 ![Figure 2.6 — Till files to sorted columnar history, the rounding path that lost 1,184 euros and the test that caught it](../../assets/diagrams/rendered/ch02-retailer-sales.png){#fig-2-6 width="73%"}
 

@@ -156,6 +156,8 @@ behind.
 | Rebuild | Logic tangled or wrong | High | Higher, but improves quality |
 | Bridge | Consumers cannot move yet | Low to medium | Two paths to maintain |
 
+: Decisions for each legacy job
+
 **Example.** One wave of the retailer's Hadoop retirement took 46 jobs to the lakehouse. It started with an inventory.
 Lineage and access logs showed that 14 jobs fed outputs nobody had read in a year. They were retired
 after notice. Twenty-two were rehosted by translating their queries to the lakehouse engine. Ten
@@ -271,6 +273,8 @@ servers and its security exposure. Switching off is a deliberate act with a date
 | Extract | Metadata, lineage, documentation | Rules readable outside the tool |
 | Migrate | Waves of retire, rehost, rebuild | All used outputs on new platform |
 | Switch off | Shutdown, archive, license end | Tool gone from inventory |
+
+: Phases of switching off a legacy platform
 
 **Example.** The retailer's on-premises warehouse had been retired over fourteen months, as the
 *Data Architecture Handbook*, [Chapter 23 (Evolving Data Architectures)]({DA:23}), describes. Its
@@ -400,13 +404,13 @@ adjust rules.
 a given team is somewhere between and changes with each tool generation. Measuring it lets the team
 invest where agents help and stop where they do not.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Coding agents used for data code | [Claude Code]{product=claude-code}, [Cursor]{product=cursor}, [GitHub Copilot]{product=github-copilot}, [OpenAI Codex]{product=openai-codex} | Work in repositories and terminals; data context through tools and instructions |
 | Data agents in data platforms | [BigQuery]{product=google-bigquery} data agents (Google Cloud), [Databricks]{product=databricks} Genie, [Microsoft Fabric]{product=microsoft-fabric} data agents, [Snowflake]{product=snowflake} Intelligence | Close to the platform's catalog, metrics and permissions; tied to that platform |
 | Catalog and warehouse tool servers | [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol} servers from catalog and database vendors | Expose metadata and queries to any agent; permissions set per server |
+
+: Market examples of agents for data work (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -417,6 +421,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Diagnosing failures | Shorter incidents | Wrong diagnosis acted on | Human approval of actions |
 | Answering business questions | Wider access | Inconsistent or leaked data | Semantic layer, permissions |
 | Documentation | Coverage | Confident inaccuracies | Owner review |
+
+: Agent uses in data engineering
 
 **Example.** The retailer allowed coding agents for pipeline work in the second year, with rules.
 Agents worked in branches with masked data and read the catalog through a tool server. All changes
@@ -536,6 +542,8 @@ being avoided.
 | Guilds | Spread expertise | Participation, shared components |
 | Decision records | Explain past choices | Records per platform decision |
 | Career tracks | Retain experience | Attrition of senior engineers |
+
+: Practices for growing the team
 
 **Example.** When the retailer's domain teams grew from about 30 to about 45 data engineers in a
 year, onboarding became a bottleneck. New engineers took about five weeks to their first production
@@ -676,6 +684,8 @@ process does neither.
 | AI in every step | Tools and roles of engineers | Adopt with tests and guardrails |
 | Data sharing regulation | Interfaces, exports, switching | Build on open formats and interfaces |
 
+: Directions in data engineering and how to treat them
+
 **Example.** The retailer's platform team kept a technology radar reviewed twice a year. In the
 second year, it ran three experiments. An embedded analytical engine replaced a small cluster for
 120 nightly pipelines on data under 50 gigabytes, cutting their compute cost by about 70 %. A
@@ -716,6 +726,8 @@ eighteen months.
 | Rebuild all jobs by hand on the lakehouse | Clean result | Rejected: estimated at three years |
 | Inventory, retire unused, translate with agents and converters, rebuild critical jobs | Finite and fast | Chosen |
 
+: Options considered for retiring the old ETL tool
+
 **Outcome.** The inventory parsed the tool's metadata export and joined it with lineage and access
 logs. About 380 jobs had no read outputs in a year and were retired after notice. A freeze stopped
 new jobs. About 600 jobs were translated into transformation models by coding agents reading the
@@ -733,6 +745,8 @@ month-end closings.
 | Differences found in parallel runs | 214 (131 old bugs, 83 translation errors) |
 | Duration | 16 months |
 | License and server savings | ~380 k EUR/yr license, plus servers |
+
+: Results of retiring the old ETL tool
 
 ![Figure 23.6 — Retiring the old ETL tool: three routes for 1,150 jobs, the gates before switch-off, and the yearly job the usage window missed](../../assets/diagrams/rendered/ch23-retailer-etl.png){#fig-23-6 width="80%"}
 

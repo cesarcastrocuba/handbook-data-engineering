@@ -122,6 +122,8 @@ workloads with many engines, other formats are more common choices.
 | Strength | Engine neutrality, evolution | Ecosystem of its platforms, built-in maintenance | Frequent upserts, incremental reads |
 | Catalog | Catalogs, standard REST interface | Platform catalogs, file system | Metastore-compatible catalogs |
 
+: Iceberg, Delta Lake and Hudi compared
+
 ### 10.1.5 Commits and Concurrency
 
 **Definition.** A commit is the atomic step that makes a write part of the table. Concurrency
@@ -302,6 +304,8 @@ be checked. One owner for the maintenance policy.
 | Orphan file removal | Weekly | Deleting in-flight files | Threshold of several days |
 | Metadata rewrite | Daily | Little | Monitor planning time |
 | Statistics refresh | After large loads | Stale estimates | Automate after loads |
+
+: Table maintenance tasks
 
 **Why it is needed.** Maintenance that depends on someone remembering does not happen. Default
 policies, automated and monitored, keep thousands of tables healthy with little attention.
@@ -502,6 +506,8 @@ unsafe. Dropping a column is safe for the table and unsafe for its readers.
 | Narrow or change type | No | No | New column, migrate |
 | Drop column | Yes | No | Expand and contract |
 
+: Safe and unsafe schema changes in open tables
+
 **Why it is needed.** The table format makes many changes possible. The readers decide whether they
 are harmless. Contracts, described in Chapter 12, extend the classification to consumers.
 
@@ -689,13 +695,13 @@ its pointers, tables are hard to reconstruct.
 **Why it is needed.** The catalog becomes a single point of control for the lakehouse. A weak choice
 limits engines and security for years. A strong one makes engines interchangeable.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source catalogs | [Apache Polaris]{product=apache-polaris}, [Project Nessie]{product=project-nessie}, [Unity Catalog]{product=unity-catalog} (open source) | Run in house; Polaris and Nessie implement the Iceberg REST interface; Nessie versions the whole catalog |
 | Catalogs of cloud providers | [Amazon S3 Tables]{product=amazon-s3-tables}, [AWS Glue]{product=aws-glue} Data Catalog, [Google BigLake metastore]{product=google-biglake} | Native to one cloud's storage and identities; S3 Tables manages Iceberg tables and their maintenance |
 | Catalogs of data platforms | Databricks Unity Catalog, [Snowflake]{product=snowflake} Open Catalog | Governance, lineage and access across the platform; open interfaces for other engines |
+
+: Market examples of table catalogs (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -739,6 +745,8 @@ chosen open table format, with no disruption to readers.
 | Rewrite all history into a new table in one run | Clean layout | Rejected: one long run that blocks loads, one risky cutover |
 | Rewrite month by month into a new table, readers switched by view | Gradual, verifiable | Chosen |
 
+: Options considered for moving the sales history
+
 **Outcome.** History was rewritten in 84 monthly steps over three weekends, each compared with the
 source by counts and sums. Readers used a view that pointed first to the folders, then to the new
 table.
@@ -750,6 +758,8 @@ table.
 | Rollback of a bad load | Restore from backup | Minutes, by snapshot |
 | Typical store-month query | 40 s | 22 s, with clustering |
 | Engines reading the table | 4 | 4, through one catalog |
+
+: Sales history in folders of files and in an open table
 
 ![Figure 10.6 — Sales history moved into an open table, and orphan removal that deleted a running backfill's files](../../assets/diagrams/rendered/ch10-retailer-open-tables.png){#fig-10-6 width="58%"}
 

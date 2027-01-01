@@ -245,14 +245,14 @@ and data operations that call many services.
 processes, such as onboarding a new source with approvals and long waits, look more like business
 workflows. Durable execution handles them without a tangle of state tables.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source data orchestrators | [Apache Airflow]{product=apache-airflow}, [Dagster]{product=dagster}, [Prefect]{product=prefect} | Graphs in Python; Dagster centers on assets, and Airflow 3 added assets and versioned graphs; run in house or as a service |
 | Managed orchestration services | [Amazon Managed Workflows for Apache Airflow]{product=amazon-mwaa}, [Astronomer]{product=astronomer}, Dagster+, [Google Cloud Composer]{product=google-cloud-composer}, Prefect Cloud | Operated by a provider; upgrades and scaling handled |
 | Cloud workflow and integration services | [AWS Step Functions]{product=aws-step-functions}, [Azure Data Factory]{product=azure-data-factory}, [Google Cloud Workflows]{product=google-cloud-workflows} | State machines or visual pipelines native to one cloud |
 | Container workflows and durable execution | [Argo Workflows]{product=argo-workflows}, [Temporal]{product=temporal} | Steps as containers on Kubernetes; workflows that resume after failures |
+
+: Market examples of orchestrators (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -290,6 +290,8 @@ failure, shows more than a feature list.
 | Data awareness | Can a run start when data is ready? | Polling loops written by teams |
 | Multi-team | Can teams own graphs independently? | One shared repository and deployment |
 | Operation | Who runs it, and how are upgrades done? | No backup of run history |
+
+: Criteria for choosing an orchestrator
 
 **Why it is needed.** Orchestrators are hard to replace, because every pipeline is defined in their
 terms. A deliberate choice, tested with real pipelines, saves a painful migration later.
@@ -548,6 +550,8 @@ its deadline, based on progress. Reports of service level attainment to consumer
 | Available stock | 60 s after a sale | 95th percentile | Web shop, app |
 | Finance close extract | 3rd working day, 12:00 | 100 % | Finance |
 
+: Service levels for the main pipelines
+
 **Why it is needed.** Without service levels, every delay is a crisis or none is. With them, teams
 know which failures to fix at night and which can wait for the morning.
 
@@ -702,6 +706,8 @@ morning reports.
 | Recreate dependencies from interviews with job owners | Uses knowledge of people | Rejected as sole source: owners missing for 96 jobs |
 | Derive dependencies from the tables each job reads and writes, confirm with owners | Objective, complete | Chosen |
 
+: Options considered for untangling the nightly run
+
 **Outcome.** Query logs showed which tables each job read and wrote. From them, the team built a
 graph of 410 jobs and 1,180 dependencies, then confirmed it with owners. Jobs without owners or
 consumers were retired, as Chapter 1 described. The rest became 64 graphs with data dependencies.
@@ -713,6 +719,8 @@ consumers were retired, as Chapter 1 described. The rest became 64 graphs with d
 | Morning reports ready by 06:00 | ~85 % of days | ~98 % of days |
 | Manual reruns per month | ~40 | ~5 |
 | Time to rerun a past day | Hours, by hand | One command |
+
+: The nightly run before and after
 
 ![Figure 9.6 — 410 clock-chained jobs became 64 data-dependency graphs, and a backfill without a pool reached the warehouse](../../assets/diagrams/rendered/ch09-retailer-night.png){#fig-9-6 width="98%"}
 

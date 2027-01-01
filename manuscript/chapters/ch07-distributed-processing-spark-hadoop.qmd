@@ -150,6 +150,8 @@ every question.
 | Stream processor | Low latency, state | Continuous pipelines | Batch is secondary |
 | Single-machine columnar engine | Speed, simplicity | Data up to hundreds of gigabytes | One machine |
 
+: Distributed engines beyond Spark
+
 **Example.** The retailer's online division wrote its first recommendation jobs in MapReduce in
 2016. One job chained seven MapReduce steps and ran for six hours. Rewritten in Spark, it ran in 50
 minutes on the same cluster, mostly because intermediate results stayed in memory. Later, after the
@@ -362,6 +364,8 @@ Joining on columns with many nulls or one dominant value creates skew.
 | Shuffle hash join | Medium sides, unsorted | Both sides shuffled | Memory per partition |
 | Bucketed join | Tables pre-partitioned on the key | Nothing at join time | Bucketing must match |
 
+: Join strategies of distributed engines
+
 **Why it is needed.** A large fact joined to a small dimension with a sort-merge join shuffles the
 whole fact for nothing. A broadcast that turns out larger than expected crashes executors. Checking
 the chosen strategy in the plan prevents both.
@@ -562,6 +566,8 @@ for expensive jobs. Chapter 19 extends this to all pipelines.
 | Job clusters, autoscaling, spot | Medium to large on cost | Medium | Mostly cost, not speed |
 | Caching | Small to medium | Low | Only for reused data |
 
+: Levers for the cost per job
+
 **Why it is needed.** When nobody sees the cost of a job, nobody optimizes it. The most expensive
 jobs are often old, forgotten and simple to fix once someone looks.
 
@@ -632,16 +638,18 @@ policies map to the platform's identity and access controls.
 | Workflow scheduler | Job chains | Orchestrator | Make dependencies explicit |
 | HBase | Wide-column store | Managed wide-column or key-value store | Key design review |
 
+: Hadoop components and their modern equivalents
+
 **Why it is needed.** A component-by-component map reveals where effort lies. Data copying is
 mechanical. Rewriting jobs and translating security models take the time.
-
-**Market examples (as of December 2026).**
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source engines run in house | [Apache Hadoop]{product=apache-hadoop}, [Apache Spark]{product=apache-spark} (on Kubernetes or standalone) | Full control; the team operates clusters and upgrades |
 | Managed Spark and Hadoop services of cloud providers | [Amazon EMR]{product=amazon-emr}, [Azure HDInsight]{product=azure-hdinsight}, [Google Cloud Dataproc]{product=google-cloud-dataproc} | Clusters provisioned on demand; integrated with the provider's storage and identities |
 | Data platforms with Spark at their core | [Cloudera Data Platform]{product=cloudera-data-platform}, [Databricks]{product=databricks}, [Microsoft Fabric]{product=microsoft-fabric} | Workspaces, catalogs and governance around the engine; in cloud, on premises or both |
+
+: Market examples of Spark and Hadoop engines and services (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -749,6 +757,8 @@ showed yesterday's recommendations. Its compute cost was about 140,000 euros a y
 | Run weekly instead of nightly | Simple | Rejected: planning accepted it, the app did not |
 | Diagnose the slow stage and fix its cause | Lasting | Chosen |
 
+: Options considered for the nine-hour job
+
 **Outcome.** The stage view showed one stage taking seven of the nine hours, and within it one task.
 The online channel was represented as a single "store" in the sales data. Online receipts were far
 larger, and the online store had about 28 % of all lines. Partitioning by store put almost all
@@ -761,6 +771,8 @@ so each receipt stayed whole in one partition.
 | Salt the online store's rows over 64 partitions by receipt hash | 6 h 40 min to 1 h 30 min |
 | Broadcast the small product filter table | 1 h 30 min to 1 h 10 min |
 | Enable adaptive execution, remove copied settings | 1 h 10 min to 50 min |
+
+: Changes to the job and their effect on runtime
 
 ![Figure 7.6 — The basket job's one huge task, the four changes that took it to 50 minutes and the reset that brought it back (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch07-retailer-nine-hours.png){#fig-7-6 width="32%"}
 

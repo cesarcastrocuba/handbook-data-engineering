@@ -143,6 +143,8 @@ multiplies management. The choice is a design decision with security consequence
 | Model change | New index, re-embed all | Mixed vector spaces |
 | Tuning | Measured recall and latency | Fast but incomplete results |
 
+: Safe patterns for index operations
+
 **Example.** The retailer's product search index for the web shop was loaded by appending new
 vectors each night. After two months, about 18 % of records were duplicates of products whose
 descriptions had changed. Search results showed the same product two or three times. The team
@@ -286,8 +288,6 @@ Logging of original and rewritten queries for evaluation.
 Rewriting helps them meet. It also adds latency and can distort questions, so it is tested like any
 other step.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Vectors in existing databases | [MongoDB Atlas Vector Search]{product=mongodb-atlas-vector-search}, [Oracle AI Vector Search]{product=oracle-ai-vector-search}, [pgvector for PostgreSQL]{product=pgvector} | Vectors beside operational data; filters with joins; limits at very large scale |
@@ -295,6 +295,8 @@ other step.
 | Dedicated vector databases | [Chroma]{product=chroma}, [LanceDB]{product=lancedb}, [Milvus]{product=milvus}, [Pinecone]{product=pinecone}, [Qdrant]{product=qdrant}, [Weaviate]{product=weaviate} | Built for vectors at scale; filtering and hybrid support vary |
 | Managed vector storage and search services | [Amazon S3 Vectors]{product=amazon-s3-vectors}, [Azure AI Search]{product=azure-ai-search}, [Vector Search in Gemini Enterprise Agent Platform]{product=google-vector-search} (Google Cloud) | Managed, close to that cloud's storage and models |
 | Rerankers | [BGE reranker]{product=bge-reranker}, [Cohere Rerank]{product=cohere-rerank}, Voyage AI (MongoDB) rerankers | Service or open weights; added latency per query |
+
+: Market examples of vector stores (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -305,6 +307,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Hybrid with fusion | Both | Two queries, tuning | Default for documents |
 | Reranking | Precise order | Latency, cost | Final selection |
 | Query rewriting | Conversational questions | Can distort | Assistants with dialogue |
+
+: Retrieval methods
 
 **Example.** The retailer's store assistant began with vector search only. Questions with equipment
 error codes failed often: "what does E17 mean on the oven?" returned passages about other codes. The
@@ -423,6 +427,8 @@ worth it; some are not.
 | Switch alias | Minutes | n/a |
 | Keep old index for rollback | 1-2 weeks | No way back |
 
+: Steps of an embedding model change
+
 **Example.** A provider announced the retirement of the embedding model used by the retailer's
 product search, with six months' notice. The team tested two candidate models on 500 product search
 queries in five languages. One improved recall in four languages but was worse in Portuguese. The
@@ -535,13 +541,13 @@ and alerts as Chapter 19 describes.
 **Why it is needed.** Test sets age as the business changes. Production signals reveal new kinds of
 questions. Feeding them back into the test set keeps it representative.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source evaluation libraries | [DeepEval]{product=deepeval}, [Ragas]{product=ragas} | Retrieval and answer metrics in code; judges configured by the team |
 | Evaluation in observability platforms | [Arize Phoenix]{product=arize-phoenix}, [Langfuse]{product=langfuse} (ClickHouse), [LangSmith]{product=langsmith} | Traces, datasets and evaluations together; hosted or self-hosted |
 | Evaluation features of cloud AI platforms | Amazon Bedrock evaluations, Gen AI evaluation in [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform} (Google Cloud), [Microsoft Foundry evaluations]{product=microsoft-foundry-evaluations} | Integrated with that platform's models and indexes |
+
+: Market examples of retrieval evaluation (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -553,6 +559,8 @@ Examples, not recommendations; check the provider's current documentation.
 | nDCG | Ranking with graded relevance | Fine comparisons |
 | Answer correctness | Final answer quality | End-to-end value |
 | Faithfulness | Claims supported by passages | Hallucination risk |
+
+: Retrieval metrics
 
 **Example.** The retailer's test set began with 120 questions written before launch. After the first
 month, it added 180 questions sampled from real use, reviewed by four store operations experts. Each
@@ -670,6 +678,8 @@ after a model change double memory costs. Lifecycle rules remove them automatica
 | Cold tier for rare indexes | Memory | Latency | Usage logs |
 | Removing old indexes | Memory | Nothing | Inventory |
 
+: Cost levers for vector search
+
 **Example.** The retailer's product search index served about 9 million queries a month, rising to
 40 million in November. Memory for vectors and replicas was the largest cost. The team tested scalar
 quantization: memory fell by about 70 %, and recall at 10 fell from 0.91 to 0.90, which the product
@@ -709,6 +719,8 @@ was also below the 0.84 measured on the smaller launch set.
 | Re-embed in place, document by document | No second index | Rejected: mixed vectors for days, unpredictable results |
 | Test candidates, then blue-green with dual writes | Measured choice, no downtime, rollback | Chosen |
 
+: Options considered for changing the embedding model
+
 **Outcome.** The team tested three candidate models on the test set. One raised recall at 10 from
 0.78 to 0.86 overall, with the largest gains in the two weak languages. The new model also produced
 1,024-dimension vectors, so the index schema stayed the same. The team still built a new index
@@ -724,6 +736,8 @@ index. The alias switched on a Tuesday morning, and the old index was kept for t
 | Re-embedding time | n/a | ~5 h |
 | Downtime | n/a | 0 |
 | Rollback used | n/a | No |
+
+: The old and new embedding models compared
 
 ![Figure 22.6 — Changing the embedding model: test, build beside the live index, switch the alias, and the query instance that kept the old model. Dotted: evaluation input.](../../assets/diagrams/rendered/ch22-retailer-reindex.png){#fig-22-6 width="95%"}
 

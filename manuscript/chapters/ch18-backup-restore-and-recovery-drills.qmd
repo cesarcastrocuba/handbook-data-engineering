@@ -139,13 +139,13 @@ code does not cover. A restore drill includes rebuilding at least one system fro
 into nothing. Teams discover this when the primary environment is gone. Treating configuration as
 data to back up closes that gap.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Native and open-source database tools | [Barman]{product=barman}, [pgBackRest]{product=pgbackrest}, [Percona XtraBackup]{product=percona-xtrabackup}, [RMAN]{product=oracle-rman} (Oracle) | Engine-specific, fine control of logs and restores; operation is yours |
 | Backup services of cloud providers | [AWS Backup]{product=aws-backup}, [Azure Backup]{product=azure-backup}, [Google Cloud Backup and DR]{product=google-backup-and-dr} | Policies across services in that cloud; immutability options; limited beyond it |
 | Enterprise backup platforms | [Cohesity]{product=cohesity}, [Commvault]{product=commvault}, [Rubrik]{product=rubrik}, [Veeam]{product=veeam} | Many sources and clouds, immutable copies, ransomware features; license and agents |
+
+: Market examples of backup tools and services (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -156,6 +156,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Transaction logs | Minutes or continuous | With full, to a moment | Minutes |
 | Logical export | Weekly | Single objects, other versions | Time since export |
 | Vault copy | Daily | After a major attack | One day |
+
+: Backup layers of a database
 
 **Example.** The retailer's order database had daily physical backups and log archiving every five
 minutes, as configured by its team. A check of all 310 database instances found a different picture
@@ -295,6 +297,8 @@ Archiving makes that rebuild possible.
 | Table-level backup copy | Storage or table loss | Corruption copied before detection; same-account compromise | Medium |
 | Immutable vault copy | Ransomware, insider deletion | Data never copied | Higher |
 
+: Protections for lake tables and streams
+
 **Example.** The retailer classified its 2,400 lakehouse tables for backup. About 160 raw tables
 held data that sources no longer kept, such as old point-of-sale exports. They got table-level
 backups with 35-day retention and monthly copies kept a year. Sixty data product tables got the
@@ -423,6 +427,8 @@ when to stop and call someone.
 | Corrupted database | Point-in-time restore, switch over | No, unless replayed | Hours |
 | Deleted table in lake | Restore from table backup | No, unless replayed | Hours |
 | Region loss | Restore from replica or vault | Depends on lag | Hours to a day |
+
+: Recovery methods by case
 
 **Example.** A migration in the customer service database set the country field to null for about
 60,000 customers at 10:42 on a Tuesday. The team noticed at 11:30. They restored the database side
@@ -575,6 +581,8 @@ the next drill or the next incident.
 | Vault drill | Minimum viable company | Yearly | Recovery from isolated copies with escrowed keys |
 | Unannounced drill | A chosen team | Yearly | Readiness without preparation |
 
+: Kinds of restore drills
+
 **Example.** The retailer's first unannounced drill asked the loyalty team to restore its points
 database at 9 a.m. on a Wednesday. The team found the runbook, but it referred to a backup account
 that had been renamed. The engineer with access was on holiday. The restore began at 11:20 and
@@ -713,6 +721,8 @@ time.
 | Reconcile with sources | Prove completeness | Reconciliation tests |
 | Resume and monitor | Return to normal | Breakers, alerts |
 
+: Steps after a restore
+
 **Example.** When the customer service database was restored after a faulty upgrade, as Chapter 16
 told, its change data capture connector failed. Its stored log position belonged to a timeline that
 no longer existed. The team re-snapshotted the customer tables, which took 40 minutes. They then
@@ -755,6 +765,8 @@ twelve days earlier, in an isolated environment.
 | Lake tables only, by time travel | Quick | Rejected: tested snapshots, not backups |
 | Database and lake tables to the same moment, from backups | Realistic, tests consistency | Chosen |
 
+: Options considered for the quarterly restore drill
+
 **Outcome.** The order database (2.3 terabytes) was restored to the chosen moment and verified in 3
 hours 10 minutes, within its four-hour objective: 2 hours 30 minutes of restore and 40 minutes of checks.
 Verification passed: counts matched, and orders reconciled with payment references. Three of the
@@ -770,6 +782,8 @@ drill.
 | Lake tables restorable to day minus 12 | 5 of 5 | 3 of 5 |
 | Recomputation time for the two missing tables | n/a | ~9 h (estimated) |
 | Reconciliation orders vs payments | exact | exact after 40 min of matching |
+
+: Objectives and results of the quarterly drill
 
 ![Figure 18.6 — The quarterly drill: two restore paths measured against their objectives, the gap found, and the check that now blocks it. Dashed: the failure and the check added.](../../assets/diagrams/rendered/ch18-retailer-drill.png){#fig-18-6 width="100%"}
 

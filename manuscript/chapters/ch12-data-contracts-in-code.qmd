@@ -143,6 +143,8 @@ be masked by default wherever it appears.
 | Ownership | Team, person, channel | Catalog | Owning team |
 | Policy | Class, retention, region | Access and lifecycle tools | Governance |
 
+: Parts of a data contract
+
 **Example.** The retailer's first contract template had 42 fields to fill in. Teams found it heavy
 and filled in the schema only. The platform team cut the template to a required core: schema, grain,
 owner, freshness and classification. Other parts became optional, with defaults. Within a quarter,
@@ -313,6 +315,8 @@ imagined.
 | Consumer-driven test | Producer CI | Change breaks a named consumer | Merge |
 | Run-time validation | Production | Real data violates the contract | Publication |
 
+: Checks that enforce contracts
+
 **Example.** The retailer added contract checks to the build of its order pipeline. In the first
 month, they blocked four merges. One renamed a field used by the finance reconciliation. One made
 the delivery date nullable, which would have broken the carrier report. Two were harmless additions
@@ -429,6 +433,8 @@ stay.
 | Change grain | Yes | New data set or major version |
 | Change meaning, same name | Yes, silently | New field with new name, or new major version |
 | Deliver later | Yes, for service | Agree new service level first |
+
+: Field changes and safe approaches
 
 **Example.** The retailer's product team wanted to change prices from gross to net of tax in the
 product feed. Under the old habit, they would have changed the values on a Monday. Under the
@@ -549,6 +555,8 @@ partner must answer. It also gives the commercial team a clause to point at.
 | Report breaches | Openly, with cause | With evidence |
 | Review the contract | Yearly at least | Take part |
 
+: Duties of producers and consumers
+
 **Example.** The franchise stores sent weekly sales to the retailer in a file format agreed years
 before. Formats differed by franchise group, and about one file in twenty failed. The retailer
 published a contract for the file, with a validator that partners could run before sending. Rejected
@@ -612,13 +620,13 @@ registry holds the schema; the contract holds the rest.
 A registry does this with little code. Without one, a bad message is found only when a consumer
 fails to read it.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open contract standards and tools | [Data Contract CLI]{product=data-contract-cli}, [Open Data Contract Standard]{source=bitol-odcs-odps} (ODCS) | Vendor-neutral files; checks generated from the contract |
 | Contracts in transformation frameworks | [dbt]{product=dbt} model contracts, [SQLMesh]{product=sqlmesh} column types and audits | Enforced at build time for models; limited to tables |
 | Schema registries | [Apicurio Registry]{product=apicurio-registry}, [AWS Glue]{product=aws-glue} Schema Registry, [Azure Schema Registry]{product=azure-schema-registry}, [Confluent Schema Registry]{product=confluent-schema-registry} | Event schemas and compatibility; contracts beyond schema need other tools |
+
+: Market examples of contract standards and registries (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -674,6 +682,8 @@ mandate.
 | Products | Every data product | Full contract, block | Service levels met |
 | Partners | External files with failures | Reject on receipt | Failed files |
 
+: Steps for adopting contracts
+
 **Example.** The retailer chose an open contract standard after a two-week test of three formats.
 The deciding criteria were tool support, a schema section that mapped to its lakehouse tables and an
 active community. The platform team wrote a generator that produced pipeline checks and catalog
@@ -713,6 +723,8 @@ item amount. Margin reports overstated discounts for two weeks before anyone saw
 | Freeze the event format | Nothing breaks | Rejected: stores needed new fields for self-checkout |
 | Contract with registry, consumer declarations and versioning | Change stays possible and predictable | Chosen |
 
+: Options considered for the stock events contract
+
 **Outcome.** The point-of-sale team wrote a contract with the schema in the registry, semantics for
 every amount and a freshness promise. Freshness was set at 95 % of events within 30 seconds and all
 within 24 hours for offline stores. Each consumer declared the fields it used. Breaking changes
@@ -726,6 +738,8 @@ rejected incompatible schemas on the producer side.
 | Consumers with declared dependencies | 0 | 14 |
 | Mean time to answer "who uses this field" | days | minutes |
 | Incidents in sales-based reports | 7 | 2 |
+
+: Stock events before and after the contract
 
 ![Figure 12.6 — The store sales contract: the checks in the producer build, the versioned path for breaking changes, and the semantic change that passed them. Dashed: the fix after the failure.](../../assets/diagrams/rendered/ch12-retailer-contract.png){#fig-12-6 width="84%"}
 

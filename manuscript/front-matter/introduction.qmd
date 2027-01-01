@@ -194,7 +194,7 @@ discussion: in worked examples, the point where the failure entered or the fix t
 on. Figures are sized so that their text prints at 8 points or more.
 
 **Products.** The teaching text names categories, criteria and standards. Products appear only in
-tables headed *Market examples (as of December 2026)* at the end of a unit. They are listed
+tables captioned *Market examples of ... (December 2026)* at the end of a unit. They are listed
 alphabetically, with no scores, prices or rankings, and each name is cited in the references.
 
 **Cross-references.** References such as "Section 6.2" point within this handbook. References to the

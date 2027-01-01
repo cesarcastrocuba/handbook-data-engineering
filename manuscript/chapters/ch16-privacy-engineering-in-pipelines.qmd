@@ -141,13 +141,13 @@ decisions for audit.
 data, and false negatives leave personal data open. A short review by the owner settles each case
 and creates an auditable decision.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source detection libraries | [Microsoft Presidio]{product=microsoft-presidio}, [spaCy]{product=spacy} (named-entity models) | Run in house; rules and models adjustable; operation is yours |
 | Detection services of cloud providers | [Amazon Macie]{product=amazon-macie}, Google Cloud [Sensitive Data Protection]{product=google-sensitive-data-protection}, [Microsoft Purview]{product=microsoft-purview} | Scans storage in that cloud; managed classifiers |
 | Detection in catalogs and governance suites | [BigID]{product=bigid}, [Collibra]{product=collibra}, [Informatica]{product=informatica-idmc} | Detection tied to catalog and policy workflows; license cost |
+
+: Market examples of sensitive data detection (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -158,6 +158,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Dictionaries | Names, places | Rare names, other languages | Low |
 | Entity recognition models | Names in free text | Context-dependent data | Medium |
 | Language model review | Ambiguous columns | Large volumes, cost limits | Higher |
+
+: Detection methods for sensitive data
 
 **Example.** The retailer ran rule-based detection on the 2,400 lakehouse tables. It proposed 3,100
 personal columns. Owners confirmed 2,700 and rejected 400, mostly product codes that looked like
@@ -331,6 +333,8 @@ from a claim into a measurement.
 | Keyed hash | No (lookup needed) | Yes | Joins without re-identification |
 | Dynamic masking | Clear for allowed readers | Yes, for allowed readers | One copy, many readers |
 
+: De-identification techniques
+
 ### 16.2.7 Card Data and PCI DSS
 
 **Definition.** Card data is the card number and the authentication data of payment cards, protected
@@ -476,6 +480,8 @@ encrypted this way and not tokenized.
 | Joinable by value | Yes, if deterministic | Yes, with same key and tweak | Only if deterministic |
 | Small domains | Vault handles them | Weak | Weak if deterministic |
 | Complexity | Low to medium | Higher | Low |
+
+: Tokenization and encryption compared
 
 **Example.** The retailer's warehouse management system needed loyalty numbers in test environments.
 Its screens and interfaces required 13 digits with a check digit. Vault tokens would have needed a
@@ -640,6 +646,8 @@ can be told when and where deletion happened.
 | Operational tools | Delete through tool interface | Tool confirms |
 | Backups | Expire by retention; re-apply after restore | Retention passes |
 
+: Deletion in each location
+
 ### 16.4.7 Retention and Legal Holds in Code
 
 **Definition.** Retention in code is the scheduled expiry of data by its retention class, suspended
@@ -786,13 +794,13 @@ expiry of test data sets. Reporting of findings to owners and the privacy office
 **Why it is needed.** Policies without checks are broken quietly when a deadline looms. A scan that
 finds clear e-mails in a test schema and alerts its owner keeps the policy alive.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source synthetic data libraries | [Synthetic Data Vault]{product=synthetic-data-vault} (SDV), [Synthpop]{product=synthpop} | Run in house; fidelity and privacy checks partly yours |
 | Synthetic data and test data services | [MOSTLY AI]{product=mostly-ai}, [Tonic.ai]{product=tonic-ai} | Generators with fidelity and privacy reports; data or models processed by the service |
 | Test data management suites | [Delphix]{product=perforce-delphix} (Perforce), [K2view]{product=k2view} | Masked subsets and provisioning of environments; broader scope, heavier setup |
+
+: Market examples of synthetic and test data tools (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -802,6 +810,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Masked subset | High | Medium | Medium | Integration tests |
 | Synthetic data | Good, depends on generator | Low | Medium | Development, vendors, demos |
 | Hand-made fixtures | Exact for chosen cases | None | Low per case | Unit tests |
+
+: Methods for test data
 
 **Example.** A scan of the retailer's test environments found 41 schemas with clear customer data,
 some copied three years before. Two belonged to a vendor's project that had ended. The team deleted
@@ -844,6 +854,8 @@ operational tools fed by reverse ETL.
 | Delete only in sources and rebuild everything weekly | Simple rule | Rejected: some data sets were not rebuilt; weekly rebuilds too costly |
 | Deletion orchestrator with hooks, guided by lineage | Complete, provable, scales | Chosen |
 
+: Options considered for erasing a customer
+
 **Outcome.** The team built an orchestrator that received verified requests from the privacy
 office's tool. It resolved the customer's identifiers through the identity service. It used the
 classification index and lineage to list affected data sets. It called deletion hooks on each
@@ -858,6 +870,8 @@ Evidence was stored per request, with a hashed identifier.
 | Audit sample still present | 14 of 20 | 0 of 20 |
 | Requests near the deadline | ~6 a year | 0 |
 | Manual tickets per request | ~12 | 1, for a legacy system |
+
+: Erasure before and after one year
 
 ![Figure 16.6 — The erasure orchestrator: from a verified request to evidence, the places it reaches, and the restore that brought 43 customers back. Dashed: the fix added after the failure.](../../assets/diagrams/rendered/ch16-retailer-erase.png){#fig-16-6 width="95%"}
 

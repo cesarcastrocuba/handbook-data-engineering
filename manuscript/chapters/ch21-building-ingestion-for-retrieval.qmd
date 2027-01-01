@@ -137,13 +137,13 @@ copies. Reports to source owners about problem files.
 crowd out others in results. A corrupt scan produces gibberish passages. Cleaning at ingestion is
 cheaper than tuning retrieval around the mess.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Libraries run in house | [Apache Tika]{product=apache-tika}, [Docling]{product=docling}, [Unstructured]{product=unstructured} | Documents stay inside; layout and table quality depend on models and hardware |
 | Extraction services of cloud providers | [Amazon Textract]{product=amazon-textract}, [Azure Document Intelligence]{product=azure-document-intelligence}, [Google Document AI]{product=google-document-ai} | Managed layout and forms; pages leave for the service, paid per page |
 | Parsing services for retrieval | [LlamaParse]{product=llamaparse}, Unstructured (hosted) | Output tuned for chunking; documents processed by the vendor |
+
+: Market examples of document extraction and parsing (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -180,6 +180,8 @@ in a lower tier than the curated library.
 | Images and diagrams | Information lost | Vision descriptions plus original |
 | Duplicates and drafts | Crowded, outdated results | Hash, similarity, version rules |
 | Deleted files | Answers from removed documents | Delete detection |
+
+: Document elements and their treatment
 
 **Example.** The retailer's first extraction of store procedures used a basic text parser. A test
 with 50 questions found that 14 answers were wrong because of extraction. Steps were read out of
@@ -313,6 +315,8 @@ settles them in an afternoon. It also catches regressions when someone changes t
 | Context | Contextual header | Better matching; small cost |
 | Enrichment | Summaries, questions, keywords | Bridges vocabulary; model cost per passage |
 
+: Chunking choices and their effect
+
 **Example.** The retailer tested chunking variants with vector search on 120 questions written by
 store staff before launch. Recall at 10 was 0.64 for fixed 500-token chunks. Structure-aware chunks
 reached 0.71. Structure-aware chunks with contextual headers reached 0.77. Adding generated
@@ -444,6 +448,8 @@ cost of each kind of run lets teams avoid accidental full re-embeddings.
 | Model change | All | Rare, planned | New embedding model |
 | Recovery | Lost cache entries | After incidents | Restore |
 
+: Embedding runs and their drivers
+
 **Example.** The retailer's first full embedding of 410,000 passages took about nine hours with
 batched calls to a managed endpoint. A month later, an engineer changed the date format in the
 contextual headers. The content hash changed for every passage, and the next run re-embedded
@@ -573,13 +579,13 @@ queries and permission checks. Rate limits respected to avoid throttling live qu
 briefly appears twice. An index rebuilt in place answers from a half-built index for hours. Safe
 write patterns avoid both.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Search services with built-in indexers over storage | [Agent Search in Gemini Enterprise Agent Platform]{product=search-gemini-enterprise-agent-platform} (Google Cloud), [Amazon Bedrock Knowledge Bases]{product=amazon-bedrock-knowledge-bases}, [Azure AI Search]{product=azure-ai-search} indexers | Pull from that cloud's storage and some collaboration sources; built-in extraction and embedding steps |
 | Search engines with ingestion pipelines | [Elasticsearch]{product=elasticsearch} (ingest pipelines and connectors), [OpenSearch]{product=opensearch} (ingestion pipelines) | Push or connector-based; self-managed or managed; more control |
 | Ingestion frameworks in code | [Haystack]{product=haystack}, [LangChain]{product=langchain} document loaders, [LlamaIndex]{product=llamaindex} | Build push pipelines in code; any source and index; operation is yours |
+
+: Market examples of indexing services and pipelines (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -590,6 +596,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Extraction and chunking control | Limited to built-in steps | Full |
 | Portability | Tied to the service | Higher |
 | Operation | Mostly managed | Team runs the pipeline |
+
+: Pull with a built-in indexer and push from a pipeline compared
 
 **Example.** The retailer's first prototype of the store assistant used the built-in indexer of a
 cloud search service over a storage container. It was running in two days and good enough for a
@@ -725,6 +733,8 @@ can take days.
 | Completeness | 100 % of in-scope documents | Weekly reconciliation | Re-ingest missed documents |
 | Security | No unauthorized passages | Role-based tests | Fix permission fields |
 
+: Objectives for an index
+
 **Example.** Before launch, the retailer tested the store assistant with accounts for five roles. A
 store employee asked about staff discounts and received a passage from a human resources memo on
 salary bands. The memo sat in a folder whose permissions were inherited from a parent. The pipeline
@@ -764,6 +774,8 @@ on a typical day, and permissions change on about 50.
 | Nightly full rebuild by own pipeline | Simple to reason about | Rejected: could not meet 15 minutes; nine hours per run |
 | Incremental push pipeline with change feeds and permission sync | Fresh, permissioned, controllable | Chosen |
 
+: Options considered for feeding the store procedures index
+
 **Outcome.** The pipeline read change feeds from the drives and the document system every few
 minutes. It extracted changed documents with a layout-aware extractor and split them by structure
 with contextual headers. It embedded new or changed passages with a cached, versioned model. It
@@ -779,6 +791,8 @@ index with the sources. Lineage events recorded every run.
 | Changes within 15 minutes (content / permissions) | 97 % / 99 % |
 | Unauthorized passages in role tests | 0 (after fix) |
 | Recall at 10 on 120 pre-launch questions | 0.84 at launch |
+
+: Results of the store procedures ingestion
 
 ![Figure 21.6 — The procedures ingestion: from change feeds to a permission-aware index within 15 minutes, and the archive move that kept a withdrawn procedure live. Dotted: the weekly reconciliation.](../../assets/diagrams/rendered/ch21-retailer-procedures.png){#fig-21-6 width="90%"}
 

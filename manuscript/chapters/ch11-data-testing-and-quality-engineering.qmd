@@ -127,6 +127,8 @@ that runs daily ends many arguments before they begin.
 | Reconciliation | Daily or per period | Totals from both sides | Loss and duplication |
 | Freshness check | Continuously | Table timestamps | Stale outputs |
 
+: Kinds of data tests
+
 ### 11.1.6 Where Tests Run
 
 **Definition.** The placement of tests is the choice of the pipeline steps and environments in which
@@ -289,13 +291,13 @@ checks:
 reviews them, and nobody knows why one was disabled. Checks in the repository change with the
 pipeline and leave a history.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source check libraries | [Deequ]{product=deequ}, [Great Expectations]{product=great-expectations}, [Pandera]{product=pandera}, [Soda]{product=soda} Core | Run inside the pipeline; checks as code; the team operates them |
 | Checks in transformation frameworks | [dbt]{product=dbt} tests, [SQLMesh]{product=sqlmesh} audits | Live next to the models; limited to what SQL expresses |
 | Data observability services | [Anomalo]{product=anomalo}, [Bigeye]{product=bigeye}, [Monte Carlo]{product=monte-carlo}, Soda Cloud | Learned thresholds, lineage-aware alerts, dashboards; data or metadata leaves to the service |
+
+: Market examples of data quality checks (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -417,6 +419,8 @@ more than better detection does.
 | Forecast model | Handles trends and seasons | Less transparent | Key business metrics |
 | Multivariate detector | Finds hidden combinations | Needs tuning and feedback | Large estates with many tables |
 
+: Anomaly detection methods for alerts
+
 **Example.** The retailer turned on a learned detector for its 300 most used tables. The first week
 produced 410 alerts, and the engineers marked 360 as useless. Most fell on regional holidays in
 three countries. The team fed the shared calendar into the detector and grouped alerts by pipeline
@@ -534,6 +538,8 @@ disables. A written procedure keeps the protection in place when it is inconveni
 | Write-audit-publish | Each new version | Only audited versions | Staging, branches or snapshots |
 | Partial publication | Partitions | Passing parts, completeness flag | Checks per partition |
 
+: Controls that stop bad data
+
 **Example.** The retailer's loyalty points pipeline once credited points twice to 41,000 members
 after a source replayed a day. Members saw doubled balances in the app for a morning. After the fix,
 the pipeline wrote to a branch of the open table and compared total points issued with the loyalty
@@ -648,6 +654,8 @@ fault into a permanent protection.
 | Service level report | Owners and consumers | Objectives met, error budget | Monthly |
 | Quality review | Chief data officer | Critical data sets, incidents, trends | Quarterly |
 
+: Quality reports by audience
+
 **Example.** In its first quarter of reporting, the retailer found that consumers had discovered 64
 % of quality incidents. The figure surprised the platform team, which had believed its checks were
 thorough. Reviews showed that most missed faults were volume problems and late sources. The team
@@ -691,6 +699,8 @@ voucher. The cost was about 31,000 euros.
 | Manual approval of every price publication | Human judgment | Rejected: 96 publications a day, approval would become a click |
 | Distribution checks and a circuit breaker on publication | Catches unforeseen faults by their effect | Chosen, together with the uniqueness test |
 
+: Options considered after the price error
+
 **Outcome.** The pipeline gained a uniqueness check on product and country after each join. It
 gained a distribution check that compares each new price with the last published one. If more than 2
 % of prices move by more than 30 % in one run, the breaker opens. The web shop keeps the last good
@@ -704,6 +714,8 @@ calendar and raise the limit for their run.
 | Breaker openings | n/a | 8: 5 real faults, 2 campaigns, 1 launch |
 | Mean time to detect a price fault | ~2 h | under 15 min |
 | Planned campaigns blocked by mistake | n/a | 2, both missing from the calendar |
+
+: The price pipeline before and after one year
 
 ![Figure 11.6 — The price pipeline after the change: its checks, the breaker rule, the owner, and the launch fault. Dashed: fix path; dotted: optional input.](../../assets/diagrams/rendered/ch11-retailer-prices.png){#fig-11-6 width="100%"}
 

@@ -147,6 +147,8 @@ is recorded. Planned paths turn a bad night into a routine rerun.
 | Backfill | New source, new column, gap | Code that runs per period | Pipeline team |
 | Rollback of a table | Bad write detected | Table versions or backups | Pipeline team with owner |
 
+: Reverse paths: reprocessing, quarantine, backfill and rollback
+
 **Example.** A new engineer at the retailer drew the lifecycle for the margin report on a
 whiteboard. Generation had four sources, ingestion five jobs, transformation eleven models and
 serving two dashboards. Storage under them held 31 intermediate tables. The team asked which of the
@@ -247,6 +249,8 @@ prevents a team from building two pipelines that must give the same answer and n
 | Micro-batch | Seconds to minutes | Near-real-time tables, stock | State between runs |
 | Streaming | Below a few seconds | Alerts, fraud, live stock | Time, order and state |
 | Hybrid on open tables | Minutes, with full history | Tables used by both | Concurrent writes, maintenance |
+
+: Processing rhythms compared
 
 ### 1.2.5 Late and Out-of-Order Data
 
@@ -479,6 +483,8 @@ Data mesh, which Chapter 13 discusses, is a federated model with product ownersh
 | Embedded in domains | Speed, domain knowledge | Inconsistency, duplicated tooling | Mature domains, simple needs |
 | Federated with platform team | Speed with standards | Needs strong platform and agreed rules | Many domains, shared platform |
 
+: Team topologies for data engineering
+
 **Why it is needed.** Topology is often changed to solve a problem it cannot solve. A central team
 with a long queue does not get faster by being split. It gets faster when domains can build safely
 on their own, which needs a platform.
@@ -646,6 +652,8 @@ tools, and the same criteria apply.
 | Skills | Can we hire people who know it? | One expert in the team |
 | Exit | What would leaving cost? | No export, proprietary logic |
 
+: Criteria for choosing tools
+
 **Why it is needed.** Tools outlive the people who chose them. A tool chosen for one feature can
 lock a team into a format for a decade. Criteria written down at the start make the choice
 explainable later.
@@ -693,6 +701,8 @@ engineers.
 | Everybody in domains, no platform team | Close to the business | Rejected: four domains had built four ingestion frameworks |
 | Platform team for tools, domain engineers for pipelines | Speed with standards | Chosen |
 
+: Options considered for organizing the retailer's data team
+
 **Outcome.** The platform team was given four products: ingestion, orchestration, storage and the
 catalog. Domain engineers built pipelines on them. Each critical data set got an owner in a domain.
 
@@ -703,6 +713,8 @@ catalog. Domain engineers built pipelines on them. Each critical data set got an
 | Scheduled jobs without owner | 96 | 0 |
 | Pipelines with tests in continuous integration | 18 % | 71 % |
 | Incidents per month affecting reports | 9 | 4 |
+
+: The data team before and after one year
 
 ![Figure 1.6 — Platform products for domains, and the shared library that nobody owned (dashed arrows: the failure path; blue: where it entered)](../../assets/diagrams/rendered/ch01-retailer-team.png){#fig-1-6 width="82%"}
 

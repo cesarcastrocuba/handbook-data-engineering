@@ -133,13 +133,13 @@ a product in Chapter 13. Layers that can be rebuilt from the core.
 disagree on available stock. One core with thin loading pipelines keeps them aligned. It also makes
 each layer replaceable, since it can be rebuilt.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Real-time analytical stores | [Apache Druid]{product=apache-druid}, [Apache Pinot]{product=apache-pinot}, [ClickHouse]{product=clickhouse}, [StarRocks]{product=starrocks} | Fresh aggregates for many users; joins more limited than warehouses |
 | Low-latency key-value and document stores | [Amazon DynamoDB]{product=amazon-dynamodb}, [Azure Cosmos DB]{product=azure-cosmos-db}, [MongoDB]{product=mongodb}, [Redis]{product=redis} | Millisecond lookups by key; analytics stays elsewhere |
 | Warehouses and lakehouse engines | [Amazon Redshift]{product=amazon-redshift}, [Databricks]{product=databricks} SQL, [Google BigQuery]{product=google-bigquery}, [Microsoft Fabric]{product=microsoft-fabric}, [Snowflake]{product=snowflake}, [Trino]{product=trino} | Scans and aggregates over large history; latency in seconds |
+
+: Market examples of serving stores (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -150,6 +150,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Real-time online analytical processing (OLAP) | Fresh aggregates, many users | Sub-second | Seconds | Operational dashboards |
 | Search and vector | Relevance, similarity | Tens of milliseconds | Minutes | Search, assistants |
 | Reverse ETL | Records to tools | Minutes to hours | Hours | Marketing, sales, service |
+
+: Serving layers
 
 **Example.** During its first Black Friday with a new store dashboard, the retailer served 600 store
 and department managers from the warehouse. Queries queued, and the dashboard took up to two minutes
@@ -285,6 +287,8 @@ assistant cannot become a way around access control.
 | Generated from tables | Quick to offer | Limited behavior | Simple lookups |
 | Tools for assistants | Narrow and safe | One tool per use | Assistants and agents |
 
+: Interface styles for serving data
+
 **Example.** The retailer opened a supplier portal that showed each supplier its sales and stock.
 The first version gave the portal a database account on the analytical layer with a view per
 supplier. A test by the security team found that changing one parameter showed another supplier's
@@ -396,12 +400,12 @@ feed both from one core.
 e-mail sent today against the customer's will. Events serve such cases. Daily segments do not need
 them, and syncing them by event wastes effort.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Reverse ETL services | [Census]{product=census} (Fivetran), [Hightouch]{product=hightouch}, [RudderStack]{product=rudderstack} | Connectors to many tools, change detection, audiences; data passes through the service |
 | Customer data platforms reading the warehouse | [Adobe Real-Time CDP]{product=adobe-real-time-cdp}, [Salesforce Data 360]{product=salesforce-data-360}, [Twilio Segment]{product=twilio-segment} | Profiles and activation inside a marketing suite; the platform holds a copy of profiles |
+
+: Market examples of reverse ETL (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -412,6 +416,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Volume control | Diff and batch | Per event |
 | Failure handling | Retry batch, resync | Dead-letter and replay |
 | Main risk | Stale or wrong mapping | Ordering and duplicates |
+
+: Reverse ETL and events compared
 
 **Example.** The retailer's marketing team built customer segments in the platform and exported them
 weekly as files to the marketing tool. Exports took a day of an analyst's time and were often a week
@@ -556,14 +562,14 @@ Measure coverage: share of report views that use governed metrics.
 **Why it is needed.** Moving every metric at once is a project that never ends. Moving the ten most
 disputed metrics in a quarter ends most arguments. Success with those wins support for the rest.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Standalone semantic layers | [AtScale]{product=atscale}, [Cube]{product=cube} | Serve many tools through standard interfaces; another service to run |
 | Semantic layers in transformation frameworks | [dbt]{product=dbt} Semantic Layer (MetricFlow, open source) | Metrics next to models; tool support through integrations |
 | Semantic models in data platforms | [Databricks]{product=databricks} metric views, [Snowflake]{product=snowflake} semantic views | Defined inside one platform; used by its tools and assistants |
 | Semantic models in reporting tools | [Looker]{product=looker} (LookML), [Power BI]{product=microsoft-power-bi} semantic models, [Tableau]{product=tableau} semantic layer | Rich inside that tool; other tools reach them less easily |
+
+: Market examples of semantic layers (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -573,6 +579,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Most used reports | Top 50 reports | Share of views on governed metrics |
 | Assistants and APIs | Metric tools | Answers citing definitions |
 | All new reports | By default | New formulas outside the layer |
+
+: Steps for adopting a semantic layer
 
 **Example.** The retailer's finance team reconciled the semantic layer's net sales with the general
 ledger every month. In the third month, a difference of 0.6 % appeared for one country. The cause
@@ -691,6 +699,8 @@ policy. Including permissions in keys closes that hole.
 | Materialized aggregates | Common groupings | Incremental refresh | Drift from sources |
 | Storage cache | Repeated scans | Engine-managed | Cost of large nodes |
 
+: Cache levels for serving data
+
 **Example.** The retailer's morning sales dashboard was opened by about 900 people between 7 and 9
 a.m. Each opening ran eleven queries on the warehouse. The team added materialized aggregates by
 store, day and category, and a result cache in the semantic layer. The cache was invalidated when
@@ -731,6 +741,8 @@ minutes of reconciling numbers.
 | Align formulas in each report by hand | No new tools | Rejected: tried once before; drifted within a year |
 | A semantic layer with governed metrics, owned by finance | One definition, many tools | Chosen |
 
+: Options considered for metrics that agree
+
 **Outcome.** Finance owned the definition of net sales: after discounts, before returns, excluding
 tax, gift card sales and deposit lines, by business date. Returns became a separate metric, and "net
 sales after returns" a third. This is the retailer's own convention, because returns arrive weeks
@@ -746,6 +758,8 @@ through a metric tool.
 | Governed metrics in the semantic layer | 0 | ~120 |
 | Share of report views on governed metrics | 0 | 72 % |
 | Monthly reconciliation with ledger | none | within 0.05 % |
+
+: Metrics before and after one year
 
 ![Figure 15.6 — Net sales defined once by finance, checked against the ledger, served to every tool, and the formula that went around the layer. Dashed: failure and fix.](../../assets/diagrams/rendered/ch15-retailer-metrics.png){#fig-15-6 width="78%"}
 
