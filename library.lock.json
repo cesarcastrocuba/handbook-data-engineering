@@ -1,5 +1,5 @@
 {
-  "commit": "e54d6b0ac52759d16f3f7b7918e48002a0b17493",
+  "commit": "b45fd1e7a94f1621a096d5c1c14390ee804f8d7d",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "adobe-real-time-cdp": {
@@ -23,6 +23,7 @@
       "category": "data-catalogs",
       "licence": "proprietary",
       "name": "Alation",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.alation.com/"
     },
@@ -37,6 +38,7 @@
       "category": "retrieval-services",
       "licence": "proprietary cloud service",
       "name": "Amazon Bedrock Knowledge Bases",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/bedrock/knowledge-bases/"
     },
@@ -44,6 +46,7 @@
       "category": "databases",
       "licence": "proprietary cloud service",
       "name": "Amazon DynamoDB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/dynamodb/"
     },
@@ -51,6 +54,7 @@
       "category": "data-processing",
       "licence": "proprietary service",
       "name": "Amazon EMR",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/emr/"
     },
@@ -68,6 +72,7 @@
       "category": "data-discovery",
       "licence": "proprietary cloud service",
       "name": "Amazon Macie",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/macie/"
     },
@@ -190,6 +195,7 @@
       "category": "table-format",
       "licence": "Apache-2.0",
       "name": "Apache Iceberg",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://iceberg.apache.org/"
     },
@@ -290,6 +296,7 @@
       "category": "data-catalogs",
       "licence": "proprietary",
       "name": "Atlan",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://atlan.com/"
     },
@@ -321,6 +328,7 @@
       "category": "backup-and-recovery",
       "licence": "proprietary cloud service",
       "name": "AWS Backup",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/backup/"
     },
@@ -352,6 +360,7 @@
       "category": "key-management",
       "licence": "proprietary service",
       "name": "AWS Key Management Service",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://aws.amazon.com/kms/"
     },
@@ -363,9 +372,14 @@
       "url": "https://aws.amazon.com/step-functions/"
     },
     "azure-ai-search": {
+      "aliases": [
+        "Foundry IQ"
+      ],
       "category": "vector-search",
       "licence": "commercial service",
       "name": "Azure AI Search",
+      "notes": "Documentation titled \"Foundry IQ (Azure AI Search)\" in 2026.",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://learn.microsoft.com/azure/search/"
     },
@@ -373,6 +387,7 @@
       "category": "backup-and-recovery",
       "licence": "proprietary cloud service",
       "name": "Azure Backup",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://azure.microsoft.com/products/backup/"
     },
@@ -380,6 +395,7 @@
       "category": "databases",
       "licence": "proprietary cloud service",
       "name": "Azure Cosmos DB",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://azure.microsoft.com/products/cosmos-db/"
     },
@@ -422,6 +438,7 @@
       "category": "key-management",
       "licence": "proprietary service",
       "name": "Azure Key Vault",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://learn.microsoft.com/azure/key-vault/"
     },
