@@ -10,8 +10,7 @@ back. In production, the details decide everything. How are records updated with
 Which filters run before the similarity search and which after? What happens when the embedding
 model changes and every vector becomes obsolete? How does anyone know whether retrieval got better
 or worse after a change? The *AI Systems Architecture Handbook* ({AIS:6.2}) chooses retrieval
-designs and stores. The *Data Architecture Handbook*, [Chapter 9 (Vector Databases and
-Indexes)]({DA:9}), places vector and search stores among the other store families. This chapter
+designs and stores. The *Data Architecture Handbook*, [Chapter 9 (Vector Databases and Indexes)]({DA:9}), places vector and search stores among the other store families. This chapter
 covers the engineering work: writing to vector stores, queries with filters and hybrid search,
 re-indexing when embedding models change, testing retrieval and managing performance and cost. It
 closes with the retailer's change of embedding model for the store assistant.
@@ -237,6 +236,8 @@ permissions. Post-filtering searches everything and drops records afterwards, wh
 few results when filters are selective. Stores that integrate filtering into the index search.
 Performance testing of selective filters, such as a small store type. Permission filters always
 pre-filtered, as Chapter 21 requires.
+
+The query below is illustrative and follows no product's syntax.
 
 ```json
 {
@@ -486,7 +487,8 @@ top k, averaged over questions. Hit rate at k is the share of questions with a r
 the top k. Retrieval work often calls it recall, loosely. Precision at k: share of the top k that
 are relevant. Mean reciprocal rank: how high the first relevant result appears. Normalized
 discounted cumulative gain: quality of the whole ranking with graded relevance. Metrics per segment,
-such as language or role, to find weak spots.
+such as language or role, to find weak spots. The retailer's figures in this chapter are recall at 10
+as defined above, over one to three relevant passages per question.
 
 **Why it is needed.** One overall number hides problems. Recall may rise overall while it falls for
 Portuguese or for questions with codes. Metrics per segment show who a change helps and who it

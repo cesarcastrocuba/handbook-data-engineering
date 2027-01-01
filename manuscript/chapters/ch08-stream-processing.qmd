@@ -9,8 +9,7 @@ A batch job sees a finished day. A stream processor sees a day that never finish
 arriving, some late, some twice, some out of order. The processor must give answers that are correct
 enough now and correct in the end. That difference changes how engineers think about time, state and
 failure. A sale at 10:59 that arrives at 11:20 belongs to the hour that has already been reported. A
-process that crashes must remember exactly what it had counted. The *Software Architecture Handbook*
-({SW:14.4}) introduces event streams inside a system. This chapter builds pipelines on them. It
+process that crashes must remember exactly what it had counted. The *Software Architecture Handbook* ({SW:14.4}) introduces event streams inside a system. This chapter builds pipelines on them. It
 covers streams and topics, the engines that process them, windows, time and watermarks, exactly-once
 processing with state, and streaming into tables. The closing example builds live stock from store
 sales and finds that a store which goes quiet is not a store that sells nothing.
@@ -45,8 +44,7 @@ stream is an unbounded sequence of events.
 **What it includes.** An event carries a key, a value, an event time and metadata such as a source
 and identifier. Events state facts in the past tense: "sale recorded", "parcel delivered". They are
 never changed. A correction is a new event. Streams are produced by applications, change data
-capture, devices and other streams. The *Software Architecture Handbook* distinguishes notification,
-state transfer and event sourcing ({SW:14.3}), and each kind suits different consumers.
+capture, devices and other streams. The *Software Architecture Handbook* distinguishes notification, state transfer and event sourcing ({SW:14.3}), and each kind suits different consumers.
 
 **Why it is needed.** Treating events as mutable records, or sending commands disguised as events,
 confuses consumers. A clear event model, with immutable facts and explicit times, is the foundation
@@ -81,8 +79,7 @@ latest event for each key.
 Size-based retention deletes when a topic exceeds a size. Compacted topics keep the latest value per
 key indefinitely, which makes them act as a changelog of current state. Tiered storage moves older
 segments to object storage and makes long retention affordable. Retention is set per topic, from the
-needs of consumers and the policy of the *Data Governance Handbook*, [Chapter 16 (Retention
-Schedules and Legal Hold)]({DG:16}).
+needs of consumers and the policy of the *Data Governance Handbook*, [Chapter 16 (Retention Schedules and Legal Hold)]({DG:16}).
 
 **Why it is needed.** A consumer that falls behind by more than the retention loses events for good.
 A stream used to rebuild state must keep enough history or a compacted copy. Retention is a contract
@@ -288,8 +285,7 @@ checkpoint. Backpressure that propagates from a slow sink to the sources, raisin
 crashing. Autoscaling in some managed services, based on lag and processing time.
 
 **Why it is needed.** Peaks are where streaming pipelines fail. Black Friday raises the retailer's
-online orders about fivefold, as the *Data Architecture Handbook*, [Chapter 10 (Distributed Data
-Systems)]({DA:10}), notes. A job that cannot scale or that crashes under backpressure fails exactly
+online orders about fivefold, as the *Data Architecture Handbook*, [Chapter 10 (Distributed Data Systems)]({DA:10}), notes. A job that cannot scale or that crashes under backpressure fails exactly
 when its results matter most.
 
 **Example.** The retailer ran its first streaming pipelines on a library inside the services that

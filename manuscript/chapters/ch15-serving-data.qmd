@@ -10,8 +10,7 @@ transformation, tests and storage. Serving is the last step, and it is where the
 people and programs that judge it. A report that loads in thirty seconds undoes months of careful
 engineering. So do two dashboards that disagree on last week's sales, or a lookup that times out.
 Serving has many shapes. Analysts query tables, applications call interfaces, marketing tools
-receive audiences, and everyone wants the same metric to mean the same thing. The *Software
-Architecture Handbook* ({SW:10.4}) treats read models inside one system. This chapter treats serving
+receive audiences, and everyone wants the same metric to mean the same thing. The *Software Architecture Handbook* ({SW:10.4}) treats read models inside one system. This chapter treats serving
 across systems. It covers serving layers, interfaces over data, reverse ETL, semantic layers with
 metrics in code, and caching. It closes with the retailer's effort to make "net sales" mean one
 thing.
@@ -239,8 +238,7 @@ fields and records, and protection against abuse.
 
 **What it includes.** Client identities with credentials from a secret store. Scopes per endpoint.
 Row filters by client, such as a supplier seeing only its own products. Field masking for personal
-data. Protection against enumeration of identifiers. Logging of access for audit. The *Security
-Architecture Handbook* ({SEC:17}) treats application and interface security.
+data. Protection against enumeration of identifiers. Logging of access for audit. The *Security Architecture Handbook* ({SEC:17}) treats application and interface security.
 
 **Why it is needed.** Data interfaces expose platform data beyond its usual walls. A missing row
 filter can show one supplier the sales of another. Security belongs in the design of the interface,
@@ -272,8 +270,7 @@ language model applications to read data safely.
 **What it includes.** Narrow tools with clear descriptions, such as "get available stock for a
 product in a store". Parameters validated before execution. Results limited in size and stripped of
 fields the user may not see. The user's identity passed through, so that permissions apply. Logging
-of each call. Tool servers of the [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol} are one way to expose them. The *AI Systems
-Architecture Handbook* ({AIS:8.2}) treats tool design.
+of each call. Tool servers of the [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol} are one way to expose them. The *AI Systems Architecture Handbook* ({AIS:8.2}) treats tool design.
 
 **Why it is needed.** An assistant given a database connection can read anything and write expensive
 queries. A narrow tool gives it what it needs and nothing more. Permissions pass through, so the

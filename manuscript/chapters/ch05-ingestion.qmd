@@ -260,8 +260,7 @@ position, for re-snapshotting a table and for handling schema changes. Coordinat
 owners for failovers, upgrades and log settings.
 
 **Why it is needed.** A stopped capture reader is not harmless. One at the retailer let the order
-database's replication log grow until its disk reached 92 %. The *Data Architecture Handbook*,
-[Chapter 14 (Data Integration and Streaming)]({DA:14}), tells the story. Capture is a production
+database's replication log grow until its disk reached 92 %. The *Data Architecture Handbook*, [Chapter 14 (Data Integration and Streaming)]({DA:14}), tells the story. Capture is a production
 system attached to another production system, and it needs the same care.
 
 | Kind | Examples | What differs |
@@ -283,8 +282,7 @@ transaction as its data, from which they are published.
 
 **What it includes.** The application inserts an event row in an outbox table within its
 transaction. Capture or a relay reads the outbox and publishes events. Consumers receive events
-designed for them, such as "order placed", instead of raw row changes. The *Software Architecture
-Handbook* describes the pattern ({SW:15.3}). It requires the application team to design and maintain
+designed for them, such as "order placed", instead of raw row changes. The *Software Architecture Handbook* describes the pattern ({SW:15.3}). It requires the application team to design and maintain
 the events.
 
 **Why it is needed.** Row-level capture exposes the internal structure of a database. Every
@@ -467,8 +465,7 @@ any transformation.
 original file names or event batches. Write-once permissions for connectors. No changes after
 landing: corrections arrive as new data. Encryption and access restricted to ingestion and a few
 operators, because raw data is often the most sensitive. Retention set by policy, for example 13
-months at the retailer, as the *Data Governance Handbook*, [Chapter 16 (Retention Schedules and
-Legal Hold)]({DG:16}), decided.
+months at the retailer, as the *Data Governance Handbook*, [Chapter 16 (Retention Schedules and Legal Hold)]({DG:16}), decided.
 
 **Why it is needed.** When a parser has a bug, the landing zone allows the data to be parsed again.
 When a source disputes what it sent, the landing zone is the evidence. When a regulator asks what

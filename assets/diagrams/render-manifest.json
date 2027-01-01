@@ -21,9 +21,9 @@
       "styled_source_sha256": "6475bf90fd66055b4ea405986d17b05a10a90422bd3c6ffc580af438e7a7f891"
     },
     "ch01-toolbox": {
-      "png_sha256": "ed79d0e7acb75e8b6e7783207375b7872240afda12caccb89b6d63de016fa192",
-      "source_sha256": "ffd9127fc36edeb702d8cdba51b8b8b27c43e44d1c441e360ac88e3feeb10049",
-      "styled_source_sha256": "498e509461a42ddbf7c9c12197aa15cef66bd0d90f7ba39d5f2a007e50add6dc"
+      "png_sha256": "c653254b023602fc8a7ca1413a7a138e623918ba5a11b9715003007194057c8f",
+      "source_sha256": "4d2fe16d569981f8be6ae36bc527bab768b24743a37ec06897714e3d929ae194",
+      "styled_source_sha256": "7784dd172f9a322bd1f6dab0f0e4c11e82ca845a6985e51380277c84cf98e30c"
     },
     "ch01-undercurrents": {
       "png_sha256": "29bb308594547bca3e90fc88cd1dadee443b249e874f1a45a602d71522717c52",
@@ -261,9 +261,9 @@
       "styled_source_sha256": "10ddda15e116f52ba9d9ee74deb54c869bb36cfb8458359e482a6bd82daaa076"
     },
     "ch09-orchestrator": {
-      "png_sha256": "b405317ef712dc0935618c24e3b59e2d5e6a533296fee701581e9763877afe36",
-      "source_sha256": "9ba41a66feea1712348c302a5c0299f069bfac88d4ceb6decb7a64272038b4a9",
-      "styled_source_sha256": "adee53475c2ed9fd7b0b44ffa54684f034dc4cb9be1c52dce966323d38a9b22c"
+      "png_sha256": "8af7c7b621d6f6c8f81915ecf0be134c875220908227aee2842acc97223635d6",
+      "source_sha256": "0a217bc2cb275adb81c37f235cfc5ab3cd68e281784831b829d59827391d405b",
+      "styled_source_sha256": "34c403d749e493d047876ac0d9ee5e75eefefd95397fd4c3878a871b940cb5bc"
     },
     "ch09-retailer-night": {
       "png_sha256": "f084ce200630d9c20b33f6e8364593901c6085f0cee6b196c56cf727422714f1",
@@ -332,8 +332,8 @@
     },
     "ch12-breaking": {
       "png_sha256": "b8cbf4f16c6ed695353c1f85d9a940923737ca65785dc4939125455931b56414",
-      "source_sha256": "538f58508b0329eb1076ca9f049e00643ec6c6e2a371d66325d524710d05ee7b",
-      "styled_source_sha256": "1d466c3ffbd3ec1c1153a9ac3814e1e45a32a6ebd13b2b27f4ec153f466c5dfc"
+      "source_sha256": "0380ed8d4c9bfc8becf0b6504ccb95055058a6c950b8c8405c8e17263b7e37ac",
+      "styled_source_sha256": "dbf785960e85ebb383d2a97b2acafc6f8b8f69c85a978018b4425d71cd413682"
     },
     "ch12-contract-ci": {
       "png_sha256": "139185a000ec9454885be723db997062a8abd61c0cd58b498cd413665abc4357",
@@ -351,9 +351,9 @@
       "styled_source_sha256": "bcafbfe3221db9236473b7746e941f7da819e9cb672207ee682a0c5f516cead1"
     },
     "ch12-retailer-contract": {
-      "png_sha256": "501508d52b0691d06eb164f445165c128d51e718d4a3c925c32ea010b68680c5",
-      "source_sha256": "8a2686979f6e9c13f70797f97a67760c26d6b99b2ce6840c36a546a0fe8c8e3e",
-      "styled_source_sha256": "a6edbf3ecac64968748a1a3a125ac289449071ecffdf50d582107e8a77a6d2e9"
+      "png_sha256": "bf4f60c49c052bdc8d7125f2e70518bfc166556ef0615d3f51ddbae38b872085",
+      "source_sha256": "0763283d7747506e24911cfe18d475f78b3475a28cb404bc878591a84dee7812",
+      "styled_source_sha256": "9a7acc9220ff2b9759c7d188c900d490360cf2e938cad4cea4bf0b3df04fd777"
     },
     "ch12-tooling": {
       "png_sha256": "b70b80dd08eeee52dd548f59239c7454fc920774610be6897a5c7ec792b20e01",

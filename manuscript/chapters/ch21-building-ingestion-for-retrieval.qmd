@@ -11,8 +11,7 @@ PDF is read as a jumble of numbers. A procedure updated on Monday still answers 
 version on Friday. A document from the finance drive appears in answers to store staff who should
 never see it. Retrieval-augmented generation, usually called RAG, looks up passages and gives them
 to a model as context. The *AI Systems Architecture Handbook* ({AIS:6.1}) designs the retrieval
-architecture. The *Data Architecture Handbook*, [Chapter 21 (Retrieval over Enterprise
-Storage)]({DA:21}), places indexes and stores over storage. This chapter builds the pipeline that
+architecture. The *Data Architecture Handbook*, [Chapter 21 (Retrieval over Enterprise Storage)]({DA:21}), places indexes and stores over storage. This chapter builds the pipeline that
 turns files in storage into a fresh, permissioned index: extraction, chunking and enrichment,
 embedding at scale, indexers and push interfaces, and freshness with permissions. It closes with the
 ingestion of the retailer's store procedures.
@@ -355,8 +354,7 @@ provider's interface, a managed endpoint or the company's own infrastructure.
 
 **What it includes.** Provider interfaces called per batch, with passages sent outside. Managed
 endpoints in the company's cloud account. Open-weight models run on the company's hardware, with
-GPUs or CPUs. The model chosen by retrieval tests, as the *AI Systems Architecture Handbook*
-({AIS:6.2}) describes. Data rules from governance on which documents may leave the company.
+GPUs or CPUs. The model chosen by retrieval tests, as the *AI Systems Architecture Handbook* ({AIS:6.2}) describes. Data rules from governance on which documents may leave the company.
 
 **Why it is needed.** Sending confidential documents to an external interface may break policy.
 Running a model in house needs capacity. The choice follows data classification and volume, not

@@ -12,10 +12,8 @@ explaining a number that was never true. Orchestration exists to prevent that mo
 when their inputs are ready, in the right order, with retries for failures that pass and alerts for
 those that do not. It also reruns the past when the past was wrong. This chapter covers directed
 graphs and schedulers and the tools that run them. It then treats dependencies and backfills,
-failure handling and retries, and pipelines driven by events instead of clocks. The *Software
-Architecture Handbook* ({SW:15.4}) treats timeouts and retries between services. Here they apply to
-pipelines that run for hours. The *Data Architecture Handbook*, [Chapter 22 (Data Operations and
-Observability)]({DA:22}), places orchestration among the platform's operations. The closing example
+failure handling and retries, and pipelines driven by events instead of clocks. The *Software Architecture Handbook* ({SW:15.4}) treats timeouts and retries between services. Here they apply to
+pipelines that run for hours. The *Data Architecture Handbook*, [Chapter 22 (Data Operations and Observability)]({DA:22}), places orchestration among the platform's operations. The closing example
 untangles the retailer's night batch and shows what an unlimited backfill does to a warehouse.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
@@ -696,7 +694,7 @@ They were chained by start times: a job started at 01:40 because its input "usua
 01:30. Nobody had a complete map of dependencies. About twice a week, a late job caused a later one
 to run on incomplete data. Reports showed wrong numbers until someone noticed and reran by hand. The
 platform team had to move all jobs to the new orchestrator within a year, without disrupting the
-morning reports.
+morning reports, which had a target of 99 % of days by 06:00.
 
 **Alternatives considered.** Three approaches were discussed.
 

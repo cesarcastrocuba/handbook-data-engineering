@@ -11,8 +11,7 @@ for a test may outlive the customer's account by years. A deletion request answe
 system may leave the same customer in forty tables of the lakehouse. Privacy law sets the duties.
 Governance turns them into rules, and the *Data Governance Handbook*, Chapters 10 (Privacy
 Governance) and 11 (De-identification and Obfuscation), describes those rules: which classes of data
-exist, how long they are kept, when they must be masked. The *Security Architecture Handbook*
-({SEC:16}) describes privacy engineering as an architectural discipline. This chapter shows the
+exist, how long they are kept, when they must be masked. The *Security Architecture Handbook* ({SEC:16}) describes privacy engineering as an architectural discipline. This chapter shows the
 code. It covers detecting personal data, masking and tokenization, format-preserving encryption,
 deletion requests that reach every copy, and test data without personal data. It closes with the
 retailer's effort to erase a customer everywhere.
@@ -200,8 +199,7 @@ values at query time according to the reader's permissions.
 
 **What it includes.** Static masking writes a new table or file with values replaced, used for test
 environments and for exports. Dynamic masking keeps clear values in storage and applies masking
-functions in views or policies. The *Data Architecture Handbook*, [Chapter 16 (Data Security
-Architecture)]({DA:16}), designs it. Dynamic masking depends on the engine's policy features and on
+functions in views or policies. The *Data Architecture Handbook*, [Chapter 16 (Data Security Architecture)]({DA:16}), designs it. Dynamic masking depends on the engine's policy features and on
 correct classification. Static masking produces data that can leave the protected zone.
 
 **Why it is needed.** Using dynamic masking for a test copy leaves clear data in an environment with
@@ -353,9 +351,7 @@ Scanners with a check-digit test find card numbers in files, logs and free text 
 
 **Why it is needed.** Card numbers that reach the lake bring the whole lake into the assessment. The
 usual engineering answer is to keep them out: the payment provider returns a token, and pipelines
-carry only the token and the last four digits. The policy is set in the *Data Governance Handbook*,
-[Chapter 11 (De-identification and Obfuscation)]({DG:11}), and the security design in the *Security
-Architecture Handbook* ({SEC:14}).
+carry only the token and the last four digits. The policy is set in the *Data Governance Handbook*, [Chapter 11 (De-identification and Obfuscation)]({DG:11}), and the security design in the *Security Architecture Handbook* ({SEC:14}).
 
 **Example.** The retailer's analysts used the customer profile with clear e-mails, phones and
 addresses. About 410 people could read the full table. The privacy team and data engineers
@@ -684,8 +680,7 @@ FROM expiring;
 **Why it is needed.** Retention written in a policy but not in code does not happen, and data kept
 too long is a liability. Expiry that ignores holds is worse: it destroys evidence. An erasure
 request for held data is recorded and completed when the hold is released, as legal advises. The
-schedule and the holds are set in the *Data Governance Handbook*, [Chapter 16 (Retention Schedules
-and Legal Hold)]({DG:16}).
+schedule and the holds are set in the *Data Governance Handbook*, [Chapter 16 (Retention Schedules and Legal Hold)]({DG:16}).
 
 **Example.** The retailer's deletion orchestrator sends each request to 23 deletion hooks. Each hook
 returns a receipt with the data set, the rows removed and the time. A request closes when every hook

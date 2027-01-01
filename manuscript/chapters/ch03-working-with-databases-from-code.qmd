@@ -8,8 +8,7 @@ profile: standard
 Most data starts its life in a database, and most pipelines begin with a connection to one. The
 connection looks trivial: a host, a port, a user and a password. Behind it lie pools that run dry
 and transactions that hold locks for an hour. There are queries that read a whole table to return
-ten rows, and schema changes that stop a shop at lunchtime. The *Software Architecture Handbook*
-({SW:10.2}) treats persistence inside an application. This chapter takes the view of the engineer
+ten rows, and schema changes that stop a shop at lunchtime. The *Software Architecture Handbook* ({SW:10.2}) treats persistence inside an application. This chapter takes the view of the engineer
 who reads from and writes to databases owned by others, often at volumes no application ever sees.
 It covers connections and pools, well-written SQL, mappers and query builders, schema migrations,
 and bulk loading and extraction. The closing example splits a column of the order database without
@@ -391,8 +390,7 @@ Key-value stores read and write by key, and scans across keys are expensive or i
 Wide-column stores are designed around their query patterns, so extraction often needs a full scan
 or a change stream. Graph stores use their own query languages. Search engines accept documents
 through bulk indexing interfaces. Most offer change streams, which suit extraction better than
-repeated scans. The choice among these families is treated in the *Data Architecture Handbook*,
-[Chapter 3 (Choosing Data Stores)]({DA:3}).
+repeated scans. The choice among these families is treated in the *Data Architecture Handbook*, [Chapter 3 (Choosing Data Stores)]({DA:3}).
 
 **Why it is needed.** Some pipelines treat every store like a relational database. They scan a
 key-value store, or pull a document store into flat rows and lose its structure. Each family has a
@@ -466,8 +464,7 @@ edges.
 
 **Why it is needed.** A pipeline that walks an object graph one reference at a time sends millions
 of small reads. Flattening without stable identifiers breaks every later join. Node and edge tables
-keep the graph usable for analysis and let a graph be rebuilt elsewhere. The *Data Architecture
-Handbook*, [Chapter 7 (Graph, Object and Multi-Model Databases)]({DA:7}), treats when these stores
+keep the graph usable for analysis and let a graph be rebuilt elsewhere. The *Data Architecture Handbook*, [Chapter 7 (Graph, Object and Multi-Model Databases)]({DA:7}), treats when these stores
 fit.
 
 **Example.** The retailer's product catalog lived in a document store. The first export flattened

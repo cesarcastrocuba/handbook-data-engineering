@@ -7,8 +7,7 @@ profile: standard
 
 No data platform is finished. Sources change, tools age, teams grow and new ways of working arrive.
 The pipelines written in the first year will be migrated, rewritten or retired in the fifth. A
-platform that cannot change becomes the legacy that the next team must escape. The *Software
-Architecture Handbook* ({SW:23}) treats the evolution of software systems. The *Data Architecture
+platform that cannot change becomes the legacy that the next team must escape. The *Software Architecture Handbook* ({SW:23}) treats the evolution of software systems. The *Data Architecture
 Handbook*, [Chapter 23 (Evolving Data Architectures)]({DA:23}), plans the evolution of stores and
 platforms. This chapter treats the engineering of change: migrating pipelines, retiring legacy ETL,
 working with AI agents in data engineering, growing the team and watching the directions that will
@@ -572,7 +571,7 @@ Decide how the team grows its skills.
 Some changes now visible will shape data engineering over the next years. Watching them, testing a
 few and ignoring the rest is part of the job (Figure 23.5).
 
-![Figure 23.5 — Directions to watch and how to treat them, with the retailer's example](../../assets/diagrams/rendered/ch23-trends.png){#fig-23-5 width="100%"}
+![Figure 23.5 — The retailer's technology radar and its three experiments](../../assets/diagrams/rendered/ch23-trends.png){#fig-23-5 width="100%"}
 
 ### 23.5.1 Convergence of Open Table Formats
 
@@ -652,8 +651,7 @@ processing services, with switching charges phased out by January 2027. The Data
 rules for data intermediaries and data altruism. Common European data spaces create shared
 infrastructure for sectors. The [AI Act]{source=eu-regulation-2024-1689} sets data quality and documentation duties for high-risk AI
 systems, with obligations applying in phases. The 2026 amendment moved high-risk duties to 2
-December 2027 for Annex III systems and 2 August 2028 for Annex I systems. The *Data Governance
-Handbook*, [Chapter 20 (The Regulatory Landscape for Data)]({DG:20}), treats these laws; engineers
+December 2027 for Annex III systems and 2 August 2028 for Annex I systems. The *Data Governance Handbook*, [Chapter 20 (The Regulatory Landscape for Data)]({DG:20}), treats these laws; engineers
 build the interfaces and exports they require.
 
 **Why it is needed.** Portability and switching rules affect how platforms are built: data must
@@ -670,7 +668,7 @@ to try, adopt or ignore.
 **What it includes.** A short list of directions relevant to the company's problems. Small
 experiments with clear questions and time limits. Criteria for adoption: open formats, testability,
 skills, exit path and cost, as Chapter 1 describes. Decision records for adoptions and rejections. A
-yearly review of the platform's technology radar.
+review of the platform's technology radar at least once a year.
 
 **Why it is needed.** Every month brings a new tool that promises to change everything. A team that
 chases each one never finishes anything. A team that ignores all of them falls behind. A deliberate

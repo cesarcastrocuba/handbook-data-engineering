@@ -10,9 +10,7 @@ work behind a dependable model is data engineering: building features, keeping t
 consistent, versioning data so that results can be reproduced, collecting labels and watching the
 data a model receives. Data scientists design the model. Data engineers build the pipelines that
 make it work day after day. The *AI Systems Architecture Handbook* ({AIS:5}) designs data for AI
-systems at the solution level. The *Data Architecture Handbook*, [Chapter 20 (Data Architecture for
-AI)]({DA:20}), designs the platform for AI. The *Data Governance Handbook*, [Chapter 19 (Governing
-Data for AI)]({DG:19}), sets the rules for training data. The *AI Software Engineering Handbook*
+systems at the solution level. The *Data Architecture Handbook*, [Chapter 20 (Data Architecture for AI)]({DA:20}), designs the platform for AI. The *Data Governance Handbook*, [Chapter 19 (Governing Data for AI)]({DG:19}), sets the rules for training data. The *AI Software Engineering Handbook*
 treats the code of AI applications. This chapter covers the pipelines underneath: feature pipelines,
 feature stores in code, versioning of training data, labeling and annotation, and monitoring of
 model data. It closes with the features for the retailer's fresh-food forecast, which worked in

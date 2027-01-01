@@ -10,8 +10,7 @@ share the pager. Many data teams still release on Thursdays, after a manual chec
 Their pipelines fail at night and are fixed in the morning, and the cloud bill arrives as a surprise
 at the end of the month. DataOps applies the habits of continuous delivery and operations to data.
 It adds what is specific to data: tests that depend on the input, environments that need realistic
-data, failures that look like success and costs that grow with every query. The *Secure Software
-Delivery Handbook* ({SSD:15}) treats delivery pipelines and their controls. This chapter treats
+data, failures that look like success and costs that grow with every query. The *Secure Software Delivery Handbook* ({SSD:15}) treats delivery pipelines and their controls. This chapter treats
 their use for data: continuous integration and delivery, environments and test data, pipeline
 observability, incidents and on-call, and cost control in code. It closes with the retailer's move
 from weekly releases to daily.
@@ -690,8 +689,7 @@ questioned.
 by 10 %. Cost tags showed that 20 models caused 45 % of transformation cost. Eleven of them rebuilt
 full history every night. Converting them to incremental processing and adding auto-stop to
 interactive clusters cut platform compute cost by about 22 %. This saving was part of the reduction
-in analytics compute described in the *Data Architecture Handbook*, [Chapter 19 (Performance, Scale
-and Cost)]({DA:19}). A cost estimate in pull requests then flagged two new models that would have
+in analytics compute described in the *Data Architecture Handbook*, [Chapter 19 (Performance, Scale and Cost)]({DA:19}). A cost estimate in pull requests then flagged two new models that would have
 added 8 % back.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}

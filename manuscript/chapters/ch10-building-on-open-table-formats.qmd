@@ -10,8 +10,7 @@ can see some of today's files and none of yesterday's corrections. Deleting one 
 rewriting files by hand, and nobody can say what the folder contained last Tuesday. Open table
 formats turned folders of columnar files into tables with transactions, history and evolving
 schemas, readable by many engines. They are the foundation of the retailer's lakehouse. The
-*Enterprise Architecture Handbook* chose it, and the *Data Architecture Handbook*, [Chapter 13
-(Lakehouse and Open Table Formats)]({DA:13}), designs. This chapter is about building on them in
+*Enterprise Architecture Handbook* chose it, and the *Data Architecture Handbook*, [Chapter 13 (Lakehouse and Open Table Formats)]({DA:13}), designs. This chapter is about building on them in
 code. It compares Iceberg, Delta Lake and Hudi from the inside, then covers compaction and
 maintenance, time travel and rollback, schema and partition evolution, and catalogs. The closing
 example moves six billion sales lines into open tables and shows how a cleanup job can delete a
@@ -642,8 +641,7 @@ one place for all engines.
 **What it includes.** Grants on catalogs, namespaces, tables and views. Column masks and row
 filters, where the catalog and engines support them. Credential vending, so that engines receive
 only the storage access needed for an authorized query. Audit of access per table. The retailer
-reduced readers of clear customer data from about 410 to 38 this way. The *Data Architecture
-Handbook*, [Chapter 16 (Data Security Architecture)]({DA:16}), describes it.
+reduced readers of clear customer data from about 410 to 38 this way. The *Data Architecture Handbook*, [Chapter 16 (Data Security Architecture)]({DA:16}), describes it.
 
 **Why it is needed.** Permissions on storage folders are coarse and engine-agnostic: whoever can
 read the folder can read every column. Catalog-level control is finer and consistent across engines,
@@ -706,8 +704,7 @@ limits engines and security for years. A strong one makes engines interchangeabl
 Examples, not recommendations; check the provider's current documentation.
 
 **Example.** The retailer's three divisions had three catalogs: an old Hadoop metastore, a cloud
-catalog and a platform catalog. The *Data Architecture Handbook*, [Chapter 13 (Lakehouse and Open
-Table Formats)]({DA:13}), records the choice of one. The engineering work took four months: tables
+catalog and a platform catalog. The *Data Architecture Handbook*, [Chapter 13 (Lakehouse and Open Table Formats)]({DA:13}), records the choice of one. The engineering work took four months: tables
 were registered in the chosen catalog, engines pointed at it one by one and the old catalogs made
 read-only. Two engines could only use the old metastore interface, and a compatibility layer was
 kept for them for six months.

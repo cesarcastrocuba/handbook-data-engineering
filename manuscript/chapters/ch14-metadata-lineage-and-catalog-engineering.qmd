@@ -10,8 +10,7 @@ few hundred pipelines and a few dozen teams are enough. From then on, simple que
 Where does this number come from? Who reads this column? What breaks if this job fails? Which tables
 hold personal data? Metadata answers them, if it is collected as a by-product of the work rather
 than typed in afterwards. Lineage is the part of metadata that records how data flows. The catalog
-is where people and tools look it up. The *Data Governance Handbook*, [Chapter 5 (Inventory, Catalog
-and Metadata)]({DG:5}), sets the policy for metadata and decides what must be known about each data
+is where people and tools look it up. The *Data Governance Handbook*, [Chapter 5 (Inventory, Catalog and Metadata)]({DG:5}), sets the policy for metadata and decides what must be known about each data
 set. The *Data Architecture Handbook*, [Chapter 22 (Data Operations and Observability)]({DA:22}),
 designs the catalog as a platform. This chapter shows how engineers make pipelines emit metadata and
 lineage, connect them to a catalog and use them in daily operation. It closes with a search for
@@ -435,8 +434,7 @@ classifications and owners, to drive access control and data protection.
 **What it includes.** Classifications in the catalog read by policy engines to apply masking or row
 filters. Access requests routed to owners named in the catalog. Tags propagated through lineage, so
 that a column derived from personal data inherits its class. Deletion requests that use lineage to
-find every copy, as Chapter 16 describes. The *Data Architecture Handbook*, [Chapter 16 (Data
-Security Architecture)]({DA:16}), designs the policy enforcement points.
+find every copy, as Chapter 16 describes. The *Data Architecture Handbook*, [Chapter 16 (Data Security Architecture)]({DA:16}), designs the policy enforcement points.
 
 **Why it is needed.** A classification that nothing reads protects nothing. When access and masking
 follow catalog tags, a correct classification protects data everywhere it flows. Propagation through
@@ -453,8 +451,7 @@ safely.
 **What it includes.** Search over descriptions, glossary and lineage in natural language. Retrieval
 of table schemas and definitions as context for query generation. Tool interfaces, such as servers
 of the [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol}, that expose catalog search to assistants. Permissions applied per
-user, so an assistant never reveals assets the user cannot see. The *AI Systems Architecture
-Handbook* ({AIS:6.2}) treats retrieval design.
+user, so an assistant never reveals assets the user cannot see. The *AI Systems Architecture Handbook* ({AIS:6.2}) treats retrieval design.
 
 **Why it is needed.** An assistant that writes queries without metadata guesses table and column
 meanings, often wrongly. With certified definitions and lineage as context, its answers improve
@@ -718,8 +715,7 @@ assets that nobody uses.
 **What it includes.** Lists of tables with no readers for a defined period, such as 90 days. Lists
 of jobs that write only to unused tables. Lists of copies of personal data with no current purpose.
 A retirement process with notice to owners. Savings tracked per retirement. The retailer's storage
-review in the *Data Governance Handbook*, [Chapter 18 (Storage Strategy and Cost
-Governance)]({DG:18}), used such lists.
+review in the *Data Governance Handbook*, [Chapter 18 (Storage Strategy and Cost Governance)]({DG:18}), used such lists.
 
 **Why it is needed.** Platforms grow by addition. Nobody deletes a table that someone might need.
 Lineage shows who needs it. When the answer is nobody, the table can go, and its storage and risk go

@@ -10,8 +10,7 @@ join without asking. "One row per something, depending on the source" makes ever
 investigation. Data modeling decides those promises, and it is older than every tool in this book.
 Dimensional modeling dates from the 1990s, Data Vault from the early 2000s, and both are still in
 daily use because they solve real problems. Cheap storage and fast engines have added a third
-option: wide tables that repeat data to avoid joins. The *Software Architecture Handbook*
-({SW:10.1}) chooses data models for one system. This chapter builds models for analysis across many
+option: wide tables that repeat data to avoid joins. The *Software Architecture Handbook* ({SW:10.1}) chooses data models for one system. This chapter builds models for analysis across many
 systems, and shows how to build them in code. It covers dimensional models, slowly changing
 dimensions, Data Vault, wide tables and models for document and key-value stores. The closing
 example builds the retailer's sales star and shows what happens when surrogate keys are not stable.
@@ -548,8 +547,7 @@ materialized views or automatic aggregates. Semantic layers, described in Chapte
 queries to aggregates without users knowing.
 
 **Why it is needed.** A dashboard that sums two billion rows on each refresh is slow and costly. One
-such dashboard at the retailer consumed about 14 % of the analytics bill. The *Data Architecture
-Handbook*, [Chapter 19 (Performance, Scale and Cost)]({DA:19}), reports it. An aggregate refreshed
+such dashboard at the retailer consumed about 14 % of the analytics bill. The *Data Architecture Handbook*, [Chapter 19 (Performance, Scale and Cost)]({DA:19}), reports it. An aggregate refreshed
 hourly would have served it for a fraction.
 
 ### 4.4.5 Arrays, Structs and Nested Facts

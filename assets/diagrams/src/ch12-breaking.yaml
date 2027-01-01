@@ -1,5 +1,5 @@
 type: steps
-title: "A versioned change with an overlap period instead of a sudden break"
+title: "An additive change with an overlap period instead of a sudden break"
 alt: "Prices change from gross to net of tax in the product feed: a net price field is added beside the gross one; the change is announced with 90 days' notice and usage by consumer; eleven consumers move in eight weeks; the owner calls the two left on day 80, one an unused report that is retired; the gross field is removed on day 92."
 items:
   - {label: Add beside, text: "net price field next to the gross one"}

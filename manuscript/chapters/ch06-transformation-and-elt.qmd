@@ -33,7 +33,7 @@ Make incremental logic know how late its inputs can be, and build documentation 
 Most transformation in modern platforms is written in SQL and executed by the platform's engine.
 That simple fact changed who builds pipelines (Figure 6.1).
 
-![Figure 6.1 — From ETL on separate servers to ELT inside the platform, with the retailer's example](../../assets/diagrams/rendered/ch06-elt.png){#fig-6-1 width="100%"}
+![Figure 6.1 — A 1,900-line script split into 14 models inside the platform](../../assets/diagrams/rendered/ch06-elt.png){#fig-6-1 width="100%"}
 
 ### 6.1.1 ETL and ELT
 
@@ -540,8 +540,7 @@ what happens when a test fails.
 
 **What it includes.** Minimum tests per layer, enforced in continuous integration: every model has a
 key test, every fact has relationship tests. Severity levels such as warn and error, with thresholds
-for some tests. Critical data sets, named by the *Data Governance Handbook*, [Chapter 3 (Operating
-Model, Roles and Stewardship)]({DG:3}), have stricter coverage. Coverage is measured and reported
+for some tests. Critical data sets, named by the *Data Governance Handbook*, [Chapter 3 (Operating Model, Roles and Stewardship)]({DG:3}), have stricter coverage. Coverage is measured and reported
 per domain.
 
 **Why it is needed.** Without rules, tests accumulate where engineers are careful and are missing

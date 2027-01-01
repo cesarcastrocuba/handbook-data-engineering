@@ -40,8 +40,7 @@ for retrieval, vector and search stores, and the evolution of platforms.
 **Out of scope.** Data policy, regulation and ownership, which the *Data Governance Handbook*
 covers.
 The choice of stores and platforms and their resilience, which the *Data Architecture Handbook*
-covers. Data design inside one system, which the *Software Architecture Handbook* describes in
-{SW:10}. The training of models and the theory of machine learning. Tutorials for one tool, cloud or
+covers. Data design inside one system, which the *Software Architecture Handbook* describes in {SW:10}. The training of models and the theory of machine learning. Tutorials for one tool, cloud or
 framework, which are outdated before a book is printed.
 
 ## Data Engineering and the Four Trilogies
@@ -67,9 +66,7 @@ designs. This book turns them into pipelines, tests, jobs and drills, and return
 incidents and costs. Appendix C.9 lists the seams.
 
 Published books of the other trilogies already treat parts of the subject at their level. The
-*Solutions Architecture Handbook* places data in a solution ({SA:9}). The *Software Architecture
-Handbook* designs data inside one system ({SW:10}). The *Security Architecture Handbook* treats data
-security, cryptography and privacy ({SEC:14}, {SEC:15}, {SEC:16}) and cyber recovery ({SEC:21}). The
+*Solutions Architecture Handbook* places data in a solution ({SA:9}). The *Software Architecture Handbook* designs data inside one system ({SW:10}). The *Security Architecture Handbook* treats data security, cryptography and privacy ({SEC:14}, {SEC:15}, {SEC:16}) and cyber recovery ({SEC:21}). The
 *AI Systems Architecture Handbook* treats data for AI systems and retrieval ({AIS:5}, {AIS:6}). This
 book goes deeper at the level of code and links back rather than repeating.
 
