@@ -35,7 +35,7 @@ to wrong numbers.
 
 Every source has its own way of exposing data. Connectors translate those ways into a common one.
 
-![Figure 5.1 — Kinds of sources and the connectors that read them](../../assets/diagrams/rendered/ch05-sources.png){#fig-5-1 width="74%"}
+![Figure 5.1 — Kinds of sources and the connectors that read them](../../assets/diagrams/rendered/ch05-sources.png){#fig-5-1 width="100%"}
 
 ### 5.1.1 Kinds of Sources
 
@@ -317,7 +317,7 @@ Decide how changes are taken from an important database.
 
 Files and interfaces remain the most common sources. Each needs discipline to be reliable.
 
-![Figure 5.3 — Files and interfaces arrive differently and need different checks](../../assets/diagrams/rendered/ch05-filesapis.png){#fig-5-3 width="95%"}
+![Figure 5.3 — Files and interfaces arrive differently and need different checks](../../assets/diagrams/rendered/ch05-filesapis.png){#fig-5-3 width="100%"}
 
 ### 5.3.1 File Delivery Patterns
 
@@ -454,7 +454,7 @@ Decide how a partner delivers large daily data.
 The landing zone receives data exactly as it arrived. It is the platform's memory of what sources
 said.
 
-![Figure 5.4 — Raw data lands unchanged, then moves into cleaned layers](../../assets/diagrams/rendered/ch05-landing.png){#fig-5-4 width="95%"}
+![Figure 5.4 — Raw data lands unchanged, then moves into cleaned layers](../../assets/diagrams/rendered/ch05-landing.png){#fig-5-4 width="100%"}
 
 ### 5.4.1 Landing Zones
 
@@ -593,7 +593,7 @@ Decide how long raw data is kept.
 
 Every load will run twice one day. Idempotent loads make that harmless.
 
-![Figure 5.5 — An idempotent load produces the same result however often it runs](../../assets/diagrams/rendered/ch05-idem.png){#fig-5-5 width="58%"}
+![Figure 5.5 — An idempotent load produces the same result however often it runs](../../assets/diagrams/rendered/ch05-idem.png){#fig-5-5 width="100%"}
 
 ### 5.5.1 Idempotent Loads
 

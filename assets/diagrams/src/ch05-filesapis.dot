@@ -1,3 +1,9 @@
-digraph G { rankdir=LR;
- p [label="Partner file\n(push or pull)"]; m [label="Manifest and\nchecksum"]; a [label="Interface:\npages, limits,\ncursors"]; l [class="focal", label="Landing zone:\nas received\n+ metadata"]; c [label="Checks:\ncompleteness,\nduplicates"]; p -> m -> l; a -> l; l -> c;
+digraph G { rankdir=TB;
+ r [label="Review of 71 file feeds\l- 23 without a completeness marker\l- 9 overwrote yesterday's file\l- four decimal separators by server locale\l"];
+ p [class="titled", label="Standard for partner files\nimmutable names with dates,\nmanifest with counts and checksums,\nwritten dialect"];
+ a [class="titled", label="Interfaces\npages, limits, cursors"];
+ l [class="focal titled", label="Landing zone\nas received, with metadata"];
+ c [class="titled", label="Checks\ncompleteness, duplicates"];
+ f [class="titled", label="Load failures\nrose briefly, then about one a week"];
+ r -> p -> l; a -> l; l -> c -> f;
 }

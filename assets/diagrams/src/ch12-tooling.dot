@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- f [class="focal", label="Contract file\n(open standard)"]; t [label="CI checks and\nrun-time validation"]; r [label="Schema registry"]; c [label="Catalog and\ndocumentation"]; a [label="Access and\nmasking policies"]; f -> t; f -> r; f -> c; f -> a;
+digraph G { rankdir=TB;
+ s [class="titled", label="Open contract standard\nchosen after a two-week test of three formats"];
+ f [class="focal titled", label="Contract file"]; g [class="titled", label="Generator"];
+ t [class="titled", label="Pipeline checks\nCI and run time"]; c [class="titled", label="Catalog pages"]; r [label="Schema registry"]; a [class="titled", label="Access and\nmasking policies"];
+ y [class="titled", label="First year: 64 active contracts\nunannounced breaking changes\n11 the year before, 1 after"];
+ s -> f -> g -> {t c}; f -> {r a}; g -> y [style=invis]; c -> y [style=dashed, dir=none];
 }

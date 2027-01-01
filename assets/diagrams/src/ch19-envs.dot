@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- d [label="Developer sandbox\n(fixtures, synthetic)"]; c [label="CI environment\n(per pull request)"]; s [class="focal", label="Staging\n(masked or cloned)"]; p [label="Production"]; d -> c -> s -> p;
+digraph G { rankdir=TB;
+ b [class="titled", label="Before: shared development schema\nproduction copy a year old;\nfailed on new columns and stores"];
+ d [class="titled", label="Developer sandbox\nfixtures, synthetic"];
+ c [class="focal titled", label="Branch per pull request\ncloned from production catalog tables,\nproduction access, personal columns masked"];
+ p [label="Production"];
+ r [class="titled", label="Failed changes after release\nabout one in five to one in sixteen\nwithin six months"];
+ b -> c [style=dashed, label="replaced"]; d -> c -> p; p -> r [style=dashed, dir=none];
 }

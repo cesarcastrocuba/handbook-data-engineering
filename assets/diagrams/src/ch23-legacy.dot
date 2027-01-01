@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- t [label="Legacy ETL tool\n(jobs, mappings)"]; k [label="Extract logic:\nmetadata export,\ndocumentation"]; m [class="focal", label="Migrate in waves\n(retire, rehost,\nrebuild)"]; f [label="Freeze new\ndevelopment"]; o [label="Switch off,\narchive, end license"]; t -> k -> m -> o; f -> m [style=dashed];
+digraph G { rankdir=TB;
+ t [class="titled", label="Legacy ETL tool\nkept for finance and partner exports"];
+ k [class="titled", label="Metadata export\nabout 1,150 jobs parsed into sources,\ntargets, expressions; joined with lineage"];
+ q [class="focal titled", label="One query\nabout 380 jobs with no read output\nfor a year: a third less to migrate"];
+ m [class="titled", label="Migrate the rest in waves"]; o [class="titled", label="Switch off, archive,\nend licence"];
+ f [label="Freeze new development"];
+ t -> k -> q -> m -> o; f -> m [style=dashed];
 }

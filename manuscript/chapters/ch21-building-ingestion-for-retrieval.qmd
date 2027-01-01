@@ -209,7 +209,7 @@ Decide how documents are extracted.
 Models receive passages, not whole documents. Chunking cuts documents into passages; enrichment adds
 what each passage needs to be found and understood alone.
 
-![Figure 21.2 — Chunking by structure with context added to each passage](../../assets/diagrams/rendered/ch21-chunk.png){#fig-21-2 width="26%"}
+![Figure 21.2 — Chunking by structure with context added to each passage](../../assets/diagrams/rendered/ch21-chunk.png){#fig-21-2 width="100%"}
 
 ### 21.2.1 Why Chunk
 
@@ -344,7 +344,7 @@ Decide how documents are chunked.
 Embeddings turn passages into vectors that capture meaning. Computing them for hundreds of thousands
 of passages, and again when documents change, is a pipeline problem.
 
-![Figure 21.3 — Embedding passages in batches with caching and version tracking](../../assets/diagrams/rendered/ch21-embed.png){#fig-21-3 width="35%"}
+![Figure 21.3 — Embedding passages in batches with caching and version tracking](../../assets/diagrams/rendered/ch21-embed.png){#fig-21-3 width="100%"}
 
 ### 21.3.1 Choosing How to Run Embeddings
 
@@ -479,7 +479,7 @@ Decide where embeddings are computed.
 Passages and vectors must reach a search or vector index. Two patterns exist: the index service
 pulls from storage with its own indexer, or the pipeline pushes to the index.
 
-![Figure 21.4 — Pull with a service's indexer, or push from the team's pipeline](../../assets/diagrams/rendered/ch21-pullpush.png){#fig-21-4 width="67%"}
+![Figure 21.4 — Pull with a service's indexer, or push from the team's pipeline](../../assets/diagrams/rendered/ch21-pullpush.png){#fig-21-4 width="100%"}
 
 ### 21.4.1 Pull with Built-In Indexers
 
@@ -794,7 +794,7 @@ index with the sources. Lineage events recorded every run.
 
 : Results of the store procedures ingestion
 
-![Figure 21.6 — The procedures ingestion: from change feeds to a permission-aware index within 15 minutes, and the archive move that kept a withdrawn procedure live. Dotted: the weekly reconciliation.](../../assets/diagrams/rendered/ch21-retailer-procedures.png){#fig-21-6 width="90%"}
+![Figure 21.6 — The procedures ingestion: from change feeds to a permission-aware index within 15 minutes, and the archive move that kept a withdrawn procedure live. Dotted: the weekly reconciliation.](../../assets/diagrams/rendered/ch21-retailer-procedures.png){#fig-21-6 width="100%"}
 
 **Costs and measures.** Building the pipeline took ten weeks for two data engineers and a search
 specialist. Running costs were about 3,500 euros a month: extraction compute, embeddings for changed

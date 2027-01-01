@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- r [label="Raw data:\nsales, stock,\nweather, calendar"]; f [class="focal", label="Feature definitions\n(code)"]; b [label="Batch pipeline:\nhistory for training"]; s [label="Streaming or on-demand:\nfresh for serving"]; t [label="Training sets"]; p [label="Predictions"]; r -> f; f -> b -> t; f -> s -> p;
+ r [class="titled", label="Raw data\nsales, stock,\nweather, calendar"]; f [class="focal", label="Feature definitions\n(code)"]; b [class="titled", label="Batch pipeline\nhistory for training"]; s [class="titled", label="Streaming or on-demand\nfresh for serving"]; t [label="Training sets"]; p [label="Predictions"]; r -> f; f -> b -> t; f -> s -> p;
 }

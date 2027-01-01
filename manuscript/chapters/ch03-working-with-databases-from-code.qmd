@@ -34,7 +34,7 @@ small, reversible steps.
 A connection is an expensive resource on both sides. Managing it well prevents many incidents that
 look like database failures.
 
-![Figure 3.1 — Clients share a pool of connections instead of opening their own](../../assets/diagrams/rendered/ch03-pools.png){#fig-3-1 width="71%"}
+![Figure 3.1 — Clients share a pool of connections instead of opening their own](../../assets/diagrams/rendered/ch03-pools.png){#fig-3-1 width="100%"}
 
 ### 3.1.1 Database Connections
 
@@ -297,7 +297,7 @@ Decide where heavy transformation logic runs.
 Between raw SQL strings and full object mapping lies a range of tools. Each suits a different kind
 of data work.
 
-![Figure 3.3 — A range from raw SQL to full object mapping](../../assets/diagrams/rendered/ch03-mapping.png){#fig-3-3 width="75%"}
+![Figure 3.3 — A range from raw SQL to full object mapping](../../assets/diagrams/rendered/ch03-mapping.png){#fig-3-3 width="100%"}
 
 ### 3.3.1 Parameterized SQL
 
@@ -497,7 +497,7 @@ Decide how pipeline code talks to relational databases.
 A database schema changes as applications evolve. Migrations make those changes repeatable, reviewed
 and safe.
 
-![Figure 3.4 — A versioned migration moves the schema forward in small steps](../../assets/diagrams/rendered/ch03-migrations.png){#fig-3-4 width="100%"}
+![Figure 3.4 — Expand and contract splits a breaking migration into safe steps](../../assets/diagrams/rendered/ch03-migrations.png){#fig-3-4 width="100%"}
 
 ### 3.4.1 Versioned Migrations
 
@@ -618,7 +618,7 @@ Decide how breaking schema changes are released.
 Moving millions of rows through statements built for single records is slow. Databases offer bulk
 paths for bulk work.
 
-![Figure 3.5 — Bulk paths move data in large batches between files and databases](../../assets/diagrams/rendered/ch03-bulk.png){#fig-3-5 width="95%"}
+![Figure 3.5 — Bulk paths move data in large batches between files and databases](../../assets/diagrams/rendered/ch03-bulk.png){#fig-3-5 width="100%"}
 
 ### 3.5.1 Choosing the Unit of Movement
 
@@ -771,7 +771,7 @@ peak season, eight weeks away.
 
 : The steps of the expand-and-contract migration
 
-![Figure 3.6 — Five releases of the address change, the reader no list contained and the check added before writes stop (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch03-retailer-migration.png){#fig-3-6 width="25%"}
+![Figure 3.6 — Five releases of the address change, the reader no list contained and the check added before writes stop (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch03-retailer-migration.png){#fig-3-6 width="100%"}
 
 **Costs and measures.** The change took about 34 engineer-days across three teams. The backfill
 parsed 61 million addresses. About 1.4 % could not be parsed automatically and were left in a review

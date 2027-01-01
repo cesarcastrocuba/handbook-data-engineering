@@ -35,7 +35,7 @@ Continuous integration tests every change before it merges. Continuous delivery 
 merged change through automated steps. For data, both need tests on data and a safe way to deploy
 logic that rewrites tables.
 
-![Figure 19.1 — A delivery pipeline for data code, from pull request to production](../../assets/diagrams/rendered/ch19-cicd.png){#fig-19-1 width="23%"}
+![Figure 19.1 — A delivery pipeline for data code, from pull request to production](../../assets/diagrams/rendered/ch19-cicd.png){#fig-19-1 width="100%"}
 
 ### 19.1.1 Version Control for Everything
 
@@ -310,7 +310,7 @@ Decide how pull requests get test data.
 Observability means being able to tell, from outside, what a pipeline is doing and why. For data,
 that includes the data itself.
 
-![Figure 19.3 — Signals of pipeline observability and where they are used](../../assets/diagrams/rendered/ch19-observe.png){#fig-19-3 width="51%"}
+![Figure 19.3 — Signals of pipeline observability and where they are used](../../assets/diagrams/rendered/ch19-observe.png){#fig-19-3 width="100%"}
 
 ### 19.3.1 Signals of Pipelines
 
@@ -452,7 +452,7 @@ Decide what wakes the on-call engineer.
 Pipelines will fail. What matters is how quickly the right people know, how calmly they act and what
 the team learns.
 
-![Figure 19.4 — The data incident lifecycle: severity decides who acts and when, mitigation comes before the fix, and every review feeds a new check. Dotted: optional or parallel steps; dashed: the learning loop.](../../assets/diagrams/rendered/ch19-incident.png){#fig-19-4 width="85%"}
+![Figure 19.4 — The data incident lifecycle: severity decides who acts and when, mitigation comes before the fix, and every review feeds a new check. Dotted: optional or parallel steps; dashed: the learning loop.](../../assets/diagrams/rendered/ch19-incident.png){#fig-19-4 width="100%"}
 
 ### 19.4.1 What Makes a Data Incident
 
@@ -744,7 +744,7 @@ to symptom-based alerts. Cost estimates were added to pull requests in the secon
 
 : Releases before and after one year
 
-![Figure 19.6 — The delivery pipeline after the change: automated gates, where a person still approves, and the macro change the branch build missed](../../assets/diagrams/rendered/ch19-retailer-dataops.png){#fig-19-6 width="62%"}
+![Figure 19.6 — The delivery pipeline after the change: automated gates, where a person still approves, and the macro change the branch build missed](../../assets/diagrams/rendered/ch19-retailer-dataops.png){#fig-19-6 width="100%"}
 
 **Costs and measures.** The change took about five months for three platform engineers. Branch
 builds added compute cost of roughly 4,000 euros a month. Cost reductions from tags and guardrails,

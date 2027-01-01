@@ -1,3 +1,6 @@
-digraph G { rankdir=LR;
- c [label="Catalog:\npointer to current\nmetadata"]; m [class="focal", label="Metadata:\nsnapshots, schema,\npartition spec"]; f [label="Manifests or log:\nwhich files\nbelong"]; d [label="Data files\n(Parquet)"]; c -> m -> f -> d;
+digraph G { rankdir=TB;
+ c [class="titled", label="Catalog\npointer to current metadata"]; m [class="focal titled", label="Metadata\nsnapshots, schema, partition spec"];
+ f [class="titled", label="Manifests or log\nwhich files belong"]; d [class="titled", label="Data files\nParquet"];
+ t [class="titled", label="Engineering test suite: 40 scenarios\nconcurrent appends, merges, deletes,\nschema changes, reads from four engines;\ntwo failures settled the choice"];
+ c -> m -> f -> d; m -> t [style=invis]; {rank=same; m; t}
 }

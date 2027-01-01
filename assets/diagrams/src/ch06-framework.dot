@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- m1 [label="stg_orders"]; m2 [label="stg_order_lines"]; m3 [label="int_order_lines\n_enriched"]; m4 [class="focal", label="fct_sales_line"]; m5 [label="Tests and docs\nfrom the same code"]; m1 -> m3; m2 -> m3; m3 -> m4; m4 -> m5 [style=dashed];
+digraph G { rankdir=TB;
+ m1 [label="stg_orders"]; m2 [label="stg_order_lines"]; m3 [label="int_order_lines_enriched"]; m4 [class="focal", label="fct_sales_line"]; m5 [label="Tests and docs\nfrom the same code"];
+ m1 -> m3; m2 -> m3; m3 -> m4; m4 -> m5 [style=dashed];
+ c [class="titled", label="About 640 models in one project\nCI rebuilt everything: 70 minutes"];
+ d [class="titled", label="Deferral, changed models only\ntypical check six minutes;\nmedian pull request four files"];
+ c -> d; {rank=same; m1; c}
 }

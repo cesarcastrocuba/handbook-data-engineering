@@ -178,7 +178,7 @@ Decide which engine runs a new batch workload.
 A Spark program becomes jobs, stages and tasks running on executors. Each level explains a different
 kind of problem.
 
-![Figure 7.2 — From application to job, stages and tasks on executors](../../assets/diagrams/rendered/ch07-execution.png){#fig-7-2 width="24%"}
+![Figure 7.2 — From application to job, stages and tasks on executors](../../assets/diagrams/rendered/ch07-execution.png){#fig-7-2 width="100%"}
 
 ### 7.2.1 Driver and Executors
 
@@ -308,7 +308,7 @@ Decide how executors are sized.
 Data is processed in partitions and moved in shuffles. Uneven partitions, called skew, are the most
 common cause of slow jobs.
 
-![Figure 7.3 — A shuffle spreads keys over partitions, and one heavy key makes one task slow](../../assets/diagrams/rendered/ch07-skew.png){#fig-7-3 width="68%"}
+![Figure 7.3 — A shuffle spreads keys over partitions, and one heavy key makes one task slow](../../assets/diagrams/rendered/ch07-skew.png){#fig-7-3 width="100%"}
 
 ### 7.3.1 Partitions
 
@@ -464,7 +464,7 @@ Decide how to handle a skewed join.
 
 Tuning makes jobs faster, and cost control makes them cheaper. They overlap but are not the same.
 
-![Figure 7.4 — A tuning loop: measure, find the bottleneck, change one thing, measure again](../../assets/diagrams/rendered/ch07-tuning.png){#fig-7-4 width="97%"}
+![Figure 7.4 — A tuning loop: measure, find the bottleneck, change one thing, measure again](../../assets/diagrams/rendered/ch07-tuning.png){#fig-7-4 width="100%"}
 
 ### 7.4.1 A Method for Tuning
 
@@ -596,7 +596,7 @@ Decide how batch compute is provisioned.
 Many organizations still run Hadoop clusters. Most are moving their workloads to object storage,
 open tables and managed engines.
 
-![Figure 7.5 — Hadoop components and where their workloads move](../../assets/diagrams/rendered/ch07-hadoop.png){#fig-7-5 width="48%"}
+![Figure 7.5 — Hadoop components and where their workloads move](../../assets/diagrams/rendered/ch07-hadoop.png){#fig-7-5 width="100%"}
 
 ### 7.5.1 What Remains of Hadoop
 
@@ -774,7 +774,7 @@ so each receipt stayed whole in one partition.
 
 : Changes to the job and their effect on runtime
 
-![Figure 7.6 — The basket job's one huge task, the four changes that took it to 50 minutes and the reset that brought it back (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch07-retailer-nine-hours.png){#fig-7-6 width="32%"}
+![Figure 7.6 — The basket job's one huge task, the four changes that took it to 50 minutes and the reset that brought it back (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch07-retailer-nine-hours.png){#fig-7-6 width="100%"}
 
 **Costs and measures.** The diagnosis and changes took about eight engineer-days. Runtime fell from
 about nine hours to 50 minutes on a cluster of 20 machines. Annual compute cost for the job fell to

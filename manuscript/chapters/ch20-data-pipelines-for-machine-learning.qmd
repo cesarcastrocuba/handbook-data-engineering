@@ -329,7 +329,7 @@ Decide how features are managed.
 A model is the product of code, configuration and data. Code and configuration are versioned by
 habit. Data must be versioned too, or results cannot be reproduced.
 
-![Figure 20.3 — A model version linked to the versions of its code, data and features](../../assets/diagrams/rendered/ch20-version.png){#fig-20-3 width="49%"}
+![Figure 20.3 — A model version linked to the versions of its code, data and features](../../assets/diagrams/rendered/ch20-version.png){#fig-20-3 width="100%"}
 
 ### 20.3.1 Why Version Training Data
 
@@ -452,7 +452,7 @@ Decide how training data is versioned.
 Supervised models learn from labeled examples. Labels are data, and their pipelines need the same
 care as any other.
 
-![Figure 20.4 — A labeling pipeline with quality checks and feedback](../../assets/diagrams/rendered/ch20-labels.png){#fig-20-4 width="24%"}
+![Figure 20.4 — A labeling pipeline with quality checks and feedback](../../assets/diagrams/rendered/ch20-labels.png){#fig-20-4 width="100%"}
 
 ### 20.4.1 Sources of Labels
 
@@ -772,7 +772,7 @@ definition.
 
 : Forecast features before and after the fix
 
-![Figure 20.6 — The skewed feature: two definitions of last week's sales, the fix in the feature store, and the change in the world that no skew check sees. Dashed: the investigation that found the skew.](../../assets/diagrams/rendered/ch20-retailer-forecast.png){#fig-20-6 width="87%"}
+![Figure 20.6 — The skewed feature: two definitions of last week's sales, the fix in the feature store, and the change in the world that no skew check sees. Dashed: the investigation that found the skew.](../../assets/diagrams/rendered/ch20-retailer-forecast.png){#fig-20-6 width="100%"}
 
 **Costs and measures.** Logging and comparison took two weeks for one data engineer. Moving all six
 double-defined features into the feature store took another six weeks. Skew monitoring became a

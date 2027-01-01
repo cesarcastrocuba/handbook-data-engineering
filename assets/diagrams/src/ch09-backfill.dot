@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- r [label="Range:\n1 Jan .. 31 Mar"]; q [class="focal", label="Queue of runs,\nconcurrency limit,\npool per source"]; s [label="Source system"]; t [label="Target partitions\nreplaced"]; r -> q; q -> s [label="limited reads"]; q -> t;
+digraph G { rankdir=TB;
+ r [class="titled", label="Range\n18 months of history for the margin model"];
+ q [class="focal titled", label="Queue of runs\n78 weekly intervals, eight at a time,\nduring weekends"];
+ s [class="titled", label="Source system\nlimited reads"]; t [class="titled", label="Target partitions\nreplaced week by week"];
+ c [class="titled", label="Compare with the old model\ndifferences in five weeks,\nall known corrections"];
+ a [class="titled", label="Consumers told in advance\nwhich weeks change and when"];
+ r -> q; q -> s; q -> t; t -> c; a -> t [style=dashed];
 }

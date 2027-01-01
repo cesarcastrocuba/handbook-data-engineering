@@ -1,3 +1,8 @@
-digraph G { rankdir=TB;
- q [label="Quarantine: failed records\nwith reason, until reviewed"]; g [label="Generation\n(source systems)"]; i [label="Ingestion"]; t [class="focal", label="Transformation"]; s [label="Serving"]; st [label="Storage under every stage: raw zone, intermediate tables, served data", width=9]; {rank=same; g; i; t; s;} q -> t [style=dashed, dir=back, label=" quarantine"]; g -> i -> t -> s; g -> st [arrowhead=none, style=dotted]; i -> st [arrowhead=none, style=dotted]; t -> st [style=dashed, dir=back, label=" reprocess a past\n period from raw"]; s -> st [arrowhead=none, style=dotted];
+digraph G { rankdir=TB; newrank=true;
+ g [class="titled", label="Generation\nsource systems"]; i [label="Ingestion"]; t [class="focal", label="Transformation"]; s [label="Serving"];
+ q [class="titled", label="Quarantine\nfailed records with reason,\nuntil reviewed"];
+ st [class="titled", label="Storage under every stage\nraw zone, intermediate tables,\nserved data"];
+ g -> i -> t -> s; t -> q [style=dashed, label="failed\nrecords"];
+ {g i s} -> st [arrowhead=none, style=dotted]; st -> t [style=dashed, label="reprocess a past\nperiod from raw"];
+ {rank=same; i; st} {rank=same; t; q}
 }

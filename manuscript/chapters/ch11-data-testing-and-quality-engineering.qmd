@@ -173,7 +173,7 @@ Decide where a check runs.
 An expectation is a statement about data written so that a machine can check it. Good expectations
 are few, precise and owned.
 
-![Figure 11.2 — From a requirement to a checked expectation with a severity and an action](../../assets/diagrams/rendered/ch11-expectations.png){#fig-11-2 width="29%"}
+![Figure 11.2 — From a requirement to a checked expectation with a severity and an action](../../assets/diagrams/rendered/ch11-expectations.png){#fig-11-2 width="100%"}
 
 ### 11.2.1 Dimensions of Quality
 
@@ -567,7 +567,7 @@ Decide what happens when a publication check fails.
 Checks produce results. Reporting turns those results into a view of quality that owners, consumers
 and managers can act on.
 
-![Figure 11.5 — Check results flow into scores, reports and decisions](../../assets/diagrams/rendered/ch11-reporting.png){#fig-11-5 width="69%"}
+![Figure 11.5 — Check results flow into scores, reports and decisions](../../assets/diagrams/rendered/ch11-reporting.png){#fig-11-5 width="100%"}
 
 ### 11.5.1 Storing Check Results
 

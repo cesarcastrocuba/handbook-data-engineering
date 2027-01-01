@@ -186,7 +186,7 @@ Decide the default table format of a platform.
 Every commit adds files. Without maintenance, tables slow down and storage grows, even when data
 volume does not.
 
-![Figure 10.2 — Maintenance jobs that keep a table fast and small](../../assets/diagrams/rendered/ch10-maintenance.png){#fig-10-2 width="53%"}
+![Figure 10.2 — Maintenance jobs that keep a table fast and small](../../assets/diagrams/rendered/ch10-maintenance.png){#fig-10-2 width="100%"}
 
 ### 10.2.1 Why Tables Degrade
 
@@ -469,7 +469,7 @@ Decide how new data reaches readers.
 Tables change over their lives. Table formats let schemas and partitioning evolve without rewriting
 data.
 
-![Figure 10.4 — Schema and partition changes recorded in metadata, without rewriting files](../../assets/diagrams/rendered/ch10-evolution.png){#fig-10-4 width="73%"}
+![Figure 10.4 — Schema and partition changes recorded in metadata, without rewriting files](../../assets/diagrams/rendered/ch10-evolution.png){#fig-10-4 width="100%"}
 
 ### 10.4.1 Column Identifiers
 
@@ -600,7 +600,7 @@ Decide how curated tables evolve.
 A catalog says which tables exist and where their current state is. Engines and people find tables
 through it.
 
-![Figure 10.5 — One catalog shared by engines, with access control and discovery](../../assets/diagrams/rendered/ch10-catalog.png){#fig-10-5 width="75%"}
+![Figure 10.5 — One catalog shared by engines, with access control and discovery](../../assets/diagrams/rendered/ch10-catalog.png){#fig-10-5 width="100%"}
 
 ### 10.5.1 What a Table Catalog Does
 
@@ -761,7 +761,7 @@ table.
 
 : Sales history in folders of files and in an open table
 
-![Figure 10.6 — Sales history moved into an open table, and orphan removal that deleted a running backfill's files](../../assets/diagrams/rendered/ch10-retailer-open-tables.png){#fig-10-6 width="58%"}
+![Figure 10.6 — Sales history moved into an open table, and orphan removal that deleted a running backfill's files](../../assets/diagrams/rendered/ch10-retailer-open-tables.png){#fig-10-6 width="100%"}
 
 **Costs and measures.** The migration took about 30 engineer-days and about 9 hours of cluster time
 in total. Maintenance policies were set for the table: compaction after each nightly load, snapshot

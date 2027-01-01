@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- d [label="Definitions\nin code"]; s [class="focal", label="Scheduler"]; e [label="Executors and\nworkers"]; m [label="Metadata store:\nruns, states,\nlogs"]; u [label="Interface and\nalerts"]; d -> s -> e; s -> m; e -> m; m -> u;
+digraph G { rankdir=TB;
+ x [label="Before: three schedulers\l- old warehouse scheduler\l- cron server for Hadoop jobs\l- online division's cloud integration service\l"];
+ d [class="titled", label="Definitions in code"]; s [class="focal titled", label="One open-source orchestrator\nmanaged service; migration ten months"];
+ e [label="Executors and workers"]; m [class="titled", label="Metadata store\nruns, states, logs"]; u [label="Interface and alerts"];
+ k [class="titled", label="Integration service kept\nfor two file-moving pipelines"];
+ x -> s [label="consolidated"]; d -> s -> e; s -> m; e -> m; m -> u; x -> k [style=dashed];
 }

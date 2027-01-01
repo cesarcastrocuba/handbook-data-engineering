@@ -1,3 +1,3 @@
 digraph G { rankdir=LR;
- p [label="Plain value:\n6 digits"]; k [label="Key + tweak"]; f [class="focal", label="FPE (FF1)"]; c [label="Cipher value:\n6 digits"]; d [label="Decrypt with\nsame key + tweak"]; p -> f; k -> f; f -> c; c -> d [style=dashed];
+ p [class="titled", label="Plain value\n6 digits"]; k [label="Key + tweak"]; f [class="focal", label="FPE (FF1)"]; c [class="titled", label="Cipher value\n6 digits"]; d [label="Decrypt with\nsame key + tweak"]; p -> f; k -> f; f -> c; c -> d [style=dashed];
 }

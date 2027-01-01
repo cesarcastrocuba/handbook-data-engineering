@@ -1,3 +1,9 @@
-digraph G { rankdir=LR;
- h1 [label="Hub: customer\n(business key)"]; h2 [label="Hub: order"]; l [class="focal", label="Link:\ncustomer places order"]; s1 [label="Satellite:\ncustomer details\nby source"]; s2 [label="Satellite:\norder status"]; h1 -> l; h2 -> l; s1 -> h1; s2 -> h2;
+digraph G { rankdir=TB;
+ s1 [class="titled", label="Retailer's customer systems"]; s2 [class="titled", label="Acquired chain\nabout 1.4 million accounts"];
+ h [class="focal titled", label="Customer hub\nkeyed by loyalty number"];
+ a1 [class="titled", label="Satellite\nretailer source"]; a2 [class="titled", label="Satellite\nacquired source; e-mail an\nattribute, never the key"];
+ l [class="titled", label="Link\ncustomer places order"]; o [label="Order hub"];
+ b [class="titled", label="Business Vault\nwhich source wins; rules changed\ntwice in four months"];
+ m [class="titled", label="Mart rebuilt\nraw vault untouched"];
+ s1 -> a1; s2 -> a2; a1 -> h; a2 -> h; h -> l; o -> l; h -> b -> m;
 }

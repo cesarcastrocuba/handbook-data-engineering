@@ -1,3 +1,6 @@
-digraph G { rankdir=LR;
- hd [label="HDFS"]; hv [label="Hive tables\nand queries"]; mr [label="MapReduce\nand Pig jobs"]; o [class="focal", label="Object storage +\nopen table formats"]; e [label="Spark and SQL\nengines"]; hd -> o; hv -> o; hv -> e; mr -> e;
+digraph G { rankdir=TB;
+ hd [label="HDFS"]; hv [label="Hive tables\nand queries"]; mr [label="MapReduce\nand Pig jobs"];
+ o [class="focal titled", label="Object storage\nand open table formats"]; e [label="Spark and SQL engines"];
+ j [label="412 jobs found\l- 252 without a consumer: retired\l- 109 became SQL models\l- 51 became Spark jobs\ljob count -61 %, runtime about -70 %\l"];
+ hd -> o; hv -> o; hv -> e; mr -> e; mr -> j [style=dashed, dir=none];
 }

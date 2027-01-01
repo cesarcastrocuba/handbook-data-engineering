@@ -1,3 +1,6 @@
-digraph G { rankdir=LR;
- u [label="Usage:\nconsumers, queries"]; r [label="Reliability:\nservice levels met"]; c [label="Cost:\ncompute, storage,\npeople"]; v [class="focal", label="Product review:\ngrow, keep, retire"]; u -> v; r -> v; c -> v;
+digraph G { rankdir=TB;
+ u [class="titled", label="Usage\nconsumers, queries"]; r [class="titled", label="Reliability\nservice levels met"]; c [class="titled", label="Cost\ncompute, storage, people"];
+ v [class="focal titled", label="First product review\nnine live products"];
+ k [class="titled", label="Keep: seven\ngrowing use,\nobjectives met"]; g [class="titled", label="Fix: promotions summary\ntwo consumers, about 90,000 euros;\nincremental: two thirds cheaper"]; x [class="titled", label="Retire: one\nsole report unopened five\nmonths; 60-day notice"];
+ {u r c} -> v -> {k g x};
 }

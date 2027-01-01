@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- j [label="Job\n(stable identity)"]; r [class="focal", label="Run\n(one execution)"]; i [label="Input data sets"]; o [label="Output data sets"]; f [label="Facets:\nschema, quality,\ncolumn lineage"]; j -> r; i -> r -> o; f -> r [style=dashed]; f -> o [style=dashed];
+digraph G { rankdir=TB;
+ j [class="titled", label="Job\nstable identity"]; i [label="Input data sets"]; r [class="focal titled", label="Run\none execution"]; o [label="Output data sets"];
+ f [class="titled", label="Facets\nschema, quality, column lineage"];
+ a [class="titled", label="Framework manifest only\n1,800 tables; no ingestion,\nSpark jobs or reports"];
+ b [class="titled", label="With emitters in orchestrator and Spark\na month later: 2,400 tables, 900 pipelines;\n140 names joined by a naming rule"];
+ j -> r; i -> r -> o; f -> r [style=dashed]; a -> b [label="open lineage\nadded"];
+ o -> a [style=invis];
 }

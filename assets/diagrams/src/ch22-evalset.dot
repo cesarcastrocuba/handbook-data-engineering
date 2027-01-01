@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- q [label="Real questions\n(sampled, reviewed)"]; a [label="Relevant passages\n(judged by experts)"]; s [class="focal", label="Versioned\ntest set"]; r [label="Run retrieval\nvariant"]; m [label="Metrics:\nrecall@k, MRR,\nnDCG"]; q -> s; a -> s; s -> r -> m;
+digraph G { rankdir=TB;
+ q1 [class="titled", label="120 questions\nwritten before launch"]; q2 [class="titled", label="180 questions from real use\nreviewed by four store\noperations experts"];
+ s [class="focal titled", label="Versioned test set\n300 questions, five languages, five roles;\none to three relevant passages each"];
+ r [class="titled", label="Retrieval run in each pull request\nrecall at k, MRR, nDCG"];
+ x [class="titled", label="Second month: text cleaner change\nrecall at 10 from 0.80 to 0.75;\nfixed before merge"];
+ q1 -> s; q2 -> s; s -> r -> x;
 }

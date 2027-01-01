@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- e [label="Engineer:\ntask, review"]; a [class="focal", label="Coding agent:\nwrites models,\ntests, docs"]; c [label="Catalog and\nlineage (context)"]; s [label="Sandbox:\nbranch, masked data"]; p [label="Pull request\nand CI"]; e -> a; c -> a; a -> s -> p -> e;
+digraph G { rankdir=TB;
+ e [class="titled", label="Engineer\ntask and review"]; c [class="titled", label="Catalog\nthrough a tool server"];
+ a [class="focal titled", label="Coding agent\nmodels, tests, docs"];
+ s [class="titled", label="Branch with masked data"]; p [class="titled", label="Pull request and CI"];
+ r [label="After six months\l- about 40 % of merged changes had agent help\l- change failure rate about the same\l- review time per change about +15 %\l- models with tests 71 % to 89 %\l"];
+ e -> a; c -> a; a -> s -> p; p -> e [style=dashed]; p -> r [style=dashed, dir=none]; {rank=same; p; r}
 }

@@ -158,7 +158,7 @@ Decide whether a data set becomes a product.
 A port is a way to read a product. Different consumers need different ports, and each port is part
 of the contract.
 
-![Figure 13.2 — One data product with several output ports for different consumers](../../assets/diagrams/rendered/ch13-ports.png){#fig-13-2 width="84%"}
+![Figure 13.2 — One data product with several output ports for different consumers](../../assets/diagrams/rendered/ch13-ports.png){#fig-13-2 width="100%"}
 
 ### 13.2.1 Output Ports
 
@@ -287,7 +287,7 @@ Decide which ports a product offers first.
 A product is shipped as a unit. Its code, configuration, contract and infrastructure move together
 through one pipeline.
 
-![Figure 13.3 — A data product repository built and deployed as one unit](../../assets/diagrams/rendered/ch13-packaging.png){#fig-13-3 width="99%"}
+![Figure 13.3 — A data product repository built and deployed as one unit](../../assets/diagrams/rendered/ch13-packaging.png){#fig-13-3 width="100%"}
 
 ### 13.3.1 The Product Repository
 
@@ -543,7 +543,7 @@ Decide how access to a product is granted.
 A product without metrics cannot be improved or retired on evidence. Metrics show use, reliability
 and cost.
 
-![Figure 13.5 — Three families of product metrics feeding the yearly review](../../assets/diagrams/rendered/ch13-metrics.png){#fig-13-5 width="54%"}
+![Figure 13.5 — Three families of product metrics feeding the yearly review](../../assets/diagrams/rendered/ch13-metrics.png){#fig-13-5 width="100%"}
 
 ### 13.5.1 Usage Metrics
 
@@ -688,7 +688,7 @@ buffer set per category.
 
 : Available stock before and after six months
 
-![Figure 13.6 — The available-stock product: one definition, three ports for six consumers, its promises, and the uncontracted input that failed](../../assets/diagrams/rendered/ch13-retailer-stock.png){#fig-13-6 width="84%"}
+![Figure 13.6 — The available-stock product: one definition, three ports for six consumers, its promises, and the uncontracted input that failed](../../assets/diagrams/rendered/ch13-retailer-stock.png){#fig-13-6 width="100%"}
 
 **Costs and measures.** The product took five months with four engineers from Supply Chain and help
 from the platform team. Running costs were about 26,000 euros a month, mostly for stream processing

@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- o [label="Orchestrator:\nruns, schedules"]; e [class="focal", label="Engines:\ninputs, outputs,\ncolumns"]; t [label="Tests:\nresults"]; c [label="Collector"]; g [label="Catalog\nand graph"]; o -> c; e -> c; t -> c; c -> g;
+digraph G { rankdir=TB;
+ o [class="titled", label="Orchestrator\nruns, schedules"]; e [class="titled", label="Engines\ninputs, outputs, columns"]; t [class="titled", label="Tests\nresults"];
+ s [class="focal titled", label="320 scripts outside the orchestrator\nwrapped in the lineage context,\nabout ten minutes each"];
+ c [label="Collector"]; g [class="titled", label="Catalog and lineage graph"];
+ x [class="titled", label="27 sent customer data to partners\nthree partners without a contract:\nexports stopped that week"];
+ {o e t s} -> c -> g; g -> x [style=dashed];
 }

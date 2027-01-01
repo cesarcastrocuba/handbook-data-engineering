@@ -1,3 +1,9 @@
-digraph G { rankdir=LR;
- c [label="Clear value\n(protected zone)"]; m [label="Masking:\npartial or full"]; t [class="focal", label="Tokenization:\nstable token"]; v [label="Vault or key\n(re-identification)"]; a [label="Analysts:\njoin on tokens"]; c -> m; c -> t; t -> v [style=dashed]; t -> a;
+digraph G { rankdir=TB;
+ b [class="titled", label="Before: clear customer profile\nabout 410 readers"];
+ c [class="titled", label="Clear values in the customer domain\n38 readers through dynamic masking"];
+ t [class="focal titled", label="Protected analytics copy"];
+ r [label="e-mails: deterministic tokens\lphones: masked\laddresses: postcode area\ldates of birth: age bands\l"];
+ a [class="titled", label="Analysts\njourneys and segments on tokens"];
+ v [class="titled", label="Audited service\ntwo campaign analyses\nneeding re-identification"];
+ b -> c; b -> t; t -> r [dir=none]; t -> a; a -> v [style=dashed]; {rank=same; t; r}
 }

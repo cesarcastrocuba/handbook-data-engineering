@@ -1,0 +1,9 @@
+type: steps
+title: "Bringing pipelines back after a restore without duplicating or losing data"
+alt: "Steps after the customer service database was restored: pause dependent pipelines; the change data capture connector's stored log position belonged to a timeline that no longer existed, so take a fresh snapshot of the customer tables (40 minutes) and reset the connector; compare counts with the restored database; backfill downstream models for the twelve days since the backup; resume and monitor."
+items:
+  - {label: Pause, text: "dependent pipelines"}
+  - {label: Fresh snapshot, text: "old log position on a lost timeline; reset connector, 40 minutes", highlight: true}
+  - {label: Reconcile, text: "counts against the restored database"}
+  - {label: Backfill, text: "downstream models for the twelve days since the backup"}
+  - {label: Resume, text: "and monitor; step added to the runbook"}

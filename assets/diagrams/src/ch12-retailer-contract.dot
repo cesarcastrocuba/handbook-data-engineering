@@ -1,3 +1,17 @@
-digraph G { rankdir=LR;
- rankdir=TB; subgraph cluster_p {label="Point-of-sale team (producer)"; pos [label="Release\n(4 a year)"]; ct [label="Contract file:\nsemantics, owner,\n95 % of events < 30 s"];} reg [class="focal", shape=diamond, label="Registry:\nschema\ncompatible?"]; dec [shape=diamond, label="Declared fields\nstill served?"]; rej [label="Build fails,\nproducer fixes"]; maj [label="Major version: new topic,\n90-day overlap\n(~2,000 EUR each)"]; t1 [label="Topic v1"]; t2 [label="Topic v2"]; subgraph cluster_c {label="14 consumers"; decl [label="Declarations of\nfields used"]; cons [label="Stock, replenishment,\nfinance, loyalty, pricing,\nmargin model, 8 reports"];} rec [label="Reconciliation with\nPOS daily totals"]; gap [shape=note, label="Month 11: rounding moved\nto basket level; schema\nunchanged, margin -0.2 %"]; pos -> reg; ct -> reg; reg -> rej [label="no"]; reg -> dec [label="yes"]; decl -> dec; dec -> t1 [label="yes"]; dec -> maj [label="breaking"]; maj -> t2; t1 -> cons; t2 -> cons; gap -> rec [arrowhead=none]; rec -> ct [style=dashed, label="rounding rules\nadded"];
+digraph G { rankdir=TB; newrank=true;
+ pos [class="titled", label="Point-of-sale release\nfour a year"];
+ ct [class="titled", label="Contract file\nsemantics, owner,\n95 % of events < 30 s"];
+ reg [class="focal", shape=diamond, label="Registry:\nschema\ncompatible?"];
+ rej [label="Build fails,\nproducer fixes"];
+ dec [shape=diamond, label="Declared\nfields still\nserved?"];
+ decl [label="Consumers'\ndeclarations of\nfields used"];
+ t1 [label="Topic v1"];
+ maj [label="Major version:\nnew topic, 90-day\noverlap (~2,000 EUR)"];
+ cons [class="titled", label="14 consumers\nstock, replenishment, finance,\nloyalty, pricing, margin model,\neight reports"];
+ gap [shape=note, label="Eleventh month: rounding\nmoved to basket level;\nschema unchanged,\nmargin -0.2 %"];
+ rec [label="Reconciliation with POS\ndaily totals; rounding\nrules added to the contract"];
+ pos -> reg; ct -> reg; reg -> rej [label="no"]; reg -> dec [label="yes"]; decl -> dec [style=dashed];
+ dec -> t1 [label="yes"]; dec -> maj [label="breaking"]; t1 -> cons; maj -> cons;
+ cons -> rec [style=invis]; gap -> rec [arrowhead=none];
+ {rank=same; pos; ct} {rank=same; reg; rej} {rank=same; dec; decl} {rank=same; gap; rec}
 }

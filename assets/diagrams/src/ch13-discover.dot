@@ -1,3 +1,9 @@
-digraph G { rankdir=LR;
- s [label="Search\nin catalog"]; d [class="focal", label="Product page:\npurpose, contract,\nexamples, status"]; a [label="Access request"]; g [label="Approval by owner\nor policy"]; u [label="First query"]; s -> d -> a -> g -> u;
+digraph G { rankdir=TB;
+ b [class="titled", label="Before: \"stock\" returned 61 assets\ntwo thirds of analysts picked\nthe wrong one at least once"];
+ f [class="titled", label="Certified product, synonyms,\ndeprecated tables hidden"];
+ s [class="titled", label="Search in catalog\n\"stock\", \"inventory\", \"availability\""];
+ d [class="focal titled", label="Product page first\npurpose, contract, examples, status"];
+ a [label="Access request,\napproval, first query"];
+ r [class="titled", label="Questions to Supply Chain\nabout twelve a week to two"];
+ b -> f -> s -> d -> a; d -> r [style=dashed];
 }

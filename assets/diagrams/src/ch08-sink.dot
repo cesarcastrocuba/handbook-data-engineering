@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- s [label="Stream"]; w [class="focal", label="Writer:\nbatches, commits,\nupserts by key"]; t [label="Open table"]; c [label="Compaction and\nmaintenance"]; b [label="Batch readers\nand reconciliation"]; s -> w -> t; t -> c; t -> b;
+digraph G { rankdir=TB;
+ s [label="Stream"]; w [class="focal titled", label="Writer\nbatches, commits, upserts by key"];
+ t [class="titled", label="Open table\nupdated every few minutes"];
+ c [class="titled", label="Compaction\nsmall commits make small files"];
+ b [class="titled", label="Batch view\nreference to reconcile and\ncorrect stream results"];
+ p [class="titled", label="Pitfall\ncommits every few seconds:\nmillions of small files"];
+ s -> w -> t; t -> c; t -> b; w -> p [style=dashed, dir=none];
 }

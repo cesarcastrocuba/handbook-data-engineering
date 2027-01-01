@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- rankdir=TB; a [label="Application:\ndriver"]; j [label="Job:\none per action"]; s [class="focal", label="Stages:\nsplit at shuffles"]; t [label="Tasks:\none per partition"]; e [label="Executors:\ncores and memory"]; a -> j -> s -> t -> e;
+digraph G { rankdir=TB;
+ a [class="titled", label="Application\ndriver"]; j [class="titled", label="Job\none per action"]; s [class="focal titled", label="Stages\nsplit at shuffles"]; t [class="titled", label="Tasks\none per partition"]; e [class="titled", label="Executors\ncores and memory"];
+ a -> j -> s -> t -> e;
+ x [class="titled", label="Stage view on slow days\na few tasks spilled to disk:\npromotion days, one category heavy"];
+ f [class="titled", label="Adaptive execution enabled\nskewed partitions split;\nabout one hour every day"];
+ s -> x [style=dashed]; x -> f; {rank=same; s; x}
 }

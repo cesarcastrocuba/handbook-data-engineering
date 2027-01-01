@@ -1,3 +1,10 @@
-digraph G { rankdir=LR;
- s1 [label="Snapshot 101:\nMonday load"]; s2 [label="Snapshot 102:\nTuesday load"]; s3 [class="focal", label="Snapshot 103:\nbad write"]; r [label="Rollback:\ncurrent = 102"]; q [label="Query as of\nMonday"]; s1 -> s2 -> s3; s3 -> r [style=dashed]; q -> s1 [style=dashed];
+digraph G { rankdir=TB;
+ s1 [class="titled", label="Previous snapshot\nproduct table before the merge"];
+ s2 [class="focal titled", label="Bad merge\nreused variant code matched:\n180,000 old rows overwritten"];
+ t [class="titled", label="Data test on the next model\nfailed 20 minutes later"];
+ r [class="titled", label="Rollback to the previous snapshot\nkey fixed, merge rerun"];
+ d [class="titled", label="Downstream models rebuilt\nincident 50 minutes, no report affected"];
+ q [class="titled", label="Time travel\nquery any snapshot as of a time"];
+ s1 -> s2 -> t -> r -> d; r -> s1 [style=dashed, constraint=false]; q -> s1 [style=dashed];
+ {rank=same; s1; q}
 }

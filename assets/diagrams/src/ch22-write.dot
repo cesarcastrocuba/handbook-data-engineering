@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- r [class="focal", label="Record:\nid, vector,\ntext, metadata"]; i [label="Stable id\n(doc + position)"]; v [label="Vector\n(model version)"]; t [label="Passage text\n+ header"]; m [label="Metadata:\nfilters, permissions,\nversion"]; i -> r; v -> r; t -> r; m -> r;
+digraph G { rankdir=TB;
+ b [class="titled", label="Before: nightly appends\nafter two months about 18 % duplicates;\nsame product two or three times"];
+ r [class="focal titled", label="Record\nstable id, vector, text, metadata"];
+ u [class="titled", label="Upsert by product variant identifier\nplus a delete step for retired products"];
+ o [class="titled", label="One-time rebuild\nclick-through about +6 %"];
+ b -> u [label="changed to"]; u -> r; r -> o [style=dashed];
 }

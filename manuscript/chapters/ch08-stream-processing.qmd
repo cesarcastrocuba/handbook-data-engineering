@@ -33,7 +33,7 @@ recoverable, decide what happens to late events and reconcile with a batch view 
 A stream is an unbounded sequence of events. Topics on a broker store streams durably, so that many
 consumers can read them at their own pace.
 
-![Figure 8.1 — A topic split into partitions, read by consumer groups at their own offsets](../../assets/diagrams/rendered/ch08-topics.png){#fig-8-1 width="75%"}
+![Figure 8.1 — A topic split into partitions, read by consumer groups at their own offsets](../../assets/diagrams/rendered/ch08-topics.png){#fig-8-1 width="100%"}
 
 ### 8.1.1 Events and Streams
 
@@ -173,7 +173,7 @@ Decide how long a topic retains events.
 Engines read streams, transform them, keep state and write results. They differ in model, latency
 and operation.
 
-![Figure 8.2 — Three kinds of stream processing engines](../../assets/diagrams/rendered/ch08-engines.png){#fig-8-2 width="55%"}
+![Figure 8.2 — Three kinds of stream processing engines](../../assets/diagrams/rendered/ch08-engines.png){#fig-8-2 width="100%"}
 
 ### 8.2.1 Operators and Dataflow Graphs
 
@@ -467,7 +467,7 @@ Decide how late events are treated.
 Stream processors keep state across events. Recovering that state without losing or duplicating
 effects is the core difficulty.
 
-![Figure 8.4 — Checkpoints capture state and source positions together](../../assets/diagrams/rendered/ch08-state.png){#fig-8-4 width="84%"}
+![Figure 8.4 — Checkpoints capture state and source positions together](../../assets/diagrams/rendered/ch08-state.png){#fig-8-4 width="100%"}
 
 ### 8.4.1 Keyed State
 
@@ -600,7 +600,7 @@ Decide how strong the delivery guarantee must be.
 Most streams end in tables. Writing them well decides whether analysts and applications can use the
 results.
 
-![Figure 8.5 — Streams written into tables with commits, compaction and a batch view](../../assets/diagrams/rendered/ch08-sink.png){#fig-8-5 width="93%"}
+![Figure 8.5 — Streams written into tables with commits, compaction and a batch view](../../assets/diagrams/rendered/ch08-sink.png){#fig-8-5 width="100%"}
 
 ### 8.5.1 Appending Events to Tables
 
@@ -761,7 +761,7 @@ version, with keyed state, followed six weeks later.
 
 : Live stock before and after the stream
 
-![Figure 8.6 — Live store stock as keyed state, and the late sales that version one dropped (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch08-retailer-stock.png){#fig-8-6 width="72%"}
+![Figure 8.6 — Live store stock as keyed state, and the late sales that version one dropped (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch08-retailer-stock.png){#fig-8-6 width="100%"}
 
 **Costs and measures.** The stream pipeline took about 140 engineer-days in total, including the
 redesign. It runs on the shared stream engine with about 60 gigabytes of state. A nightly

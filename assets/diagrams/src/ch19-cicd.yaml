@@ -1,0 +1,9 @@
+type: steps
+title: "A delivery pipeline for data code, from pull request to production"
+alt: "Pull request, lint and unit tests, build in an isolated environment, comparison of outputs with production, release and post-release checks. A change to gift card margin passed its unit tests; the comparison showed marketplace margin moving by 1.8 % through a renamed column; the fix took an hour and a marketplace fixture was added."
+items:
+  - {label: Pull request, text: "gift card margin change"}
+  - {label: Lint and unit tests, text: "passed"}
+  - {label: Isolated build, text: "sample data"}
+  - {label: Compare with production, text: "marketplace margin moved 1.8 %: renamed join column", highlight: true}
+  - {label: Release and checks, text: "fixed in an hour; marketplace fixture added"}

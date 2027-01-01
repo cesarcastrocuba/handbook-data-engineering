@@ -1,3 +1,9 @@
-digraph G { rankdir=LR;
- rankdir=TB; r [label="Requirement\n(contract or owner)"]; e [class="focal", label="Expectation\n(rule + threshold)"]; c [label="Check\n(on each run)"]; a [label="Action:\nblock, warn, quarantine"]; o [label="Owner\nnotified"]; r -> e -> c -> a -> o;
+digraph G { rankdir=TB;
+ b [class="titled", label="First three months\n2,400 tables, about 19,000 checks;\na third were unread warnings"];
+ r [class="titled", label="Requirement\ncontract or owner"]; e [class="focal titled", label="Expectation\nnames owner, severity, requirement"];
+ c [class="titled", label="Check on each run"]; a [class="titled", label="Action\nblock, warn, quarantine"];
+ x [class="titled", label="Rules\nno requirement: deleted; warnings\nolder than 30 days: block or go"];
+ y [class="titled", label="A year later\n7,600 checks; every failure\nreaches a person"];
+ b -> x; r -> e -> c -> a; x -> e [style=dashed]; a -> y;
+ {rank=same; r; b}
 }

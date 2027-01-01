@@ -34,7 +34,7 @@ A contract is more than a schema. It records structure, meaning, quality, servic
 people behind them. The *Solutions Architecture Handbook* ({SA:9.3}) explains why contracts matter
 between systems. This section lists what goes into one.
 
-![Figure 12.1 — The parts of a data contract around the data set it describes](../../assets/diagrams/rendered/ch12-contract-parts.png){#fig-12-1 width="51%"}
+![Figure 12.1 — The parts of a data contract around the data set it describes](../../assets/diagrams/rendered/ch12-contract-parts.png){#fig-12-1 width="100%"}
 
 ### 12.1.1 Schema
 
@@ -585,7 +585,7 @@ Decide who drafts a new contract.
 Contracts need a format, a place and tools that read them. Open standards help, because contracts
 outlive any one tool.
 
-![Figure 12.5 — A contract file feeds checks, the catalog and access controls](../../assets/diagrams/rendered/ch12-tooling.png){#fig-12-5 width="51%"}
+![Figure 12.5 — A contract file feeds checks, the catalog and access controls](../../assets/diagrams/rendered/ch12-tooling.png){#fig-12-5 width="100%"}
 
 ### 12.5.1 Contract Formats
 
@@ -741,7 +741,7 @@ rejected incompatible schemas on the producer side.
 
 : Stock events before and after the contract
 
-![Figure 12.6 — The store sales contract: the checks in the producer build, the versioned path for breaking changes, and the semantic change that passed them. Dashed: the fix after the failure.](../../assets/diagrams/rendered/ch12-retailer-contract.png){#fig-12-6 width="84%"}
+![Figure 12.6 — The store sales contract: the checks in the producer build, the versioned path for breaking changes, and the semantic change that passed them.](../../assets/diagrams/rendered/ch12-retailer-contract.png){#fig-12-6 width="100%"}
 
 **Costs and measures.** Writing the contract took four weeks of the point-of-sale lead and a data
 engineer. Consumer declarations took about a day per consumer. Each versioned change cost the

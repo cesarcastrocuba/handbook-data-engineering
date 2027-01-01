@@ -1,3 +1,9 @@
-digraph G { rankdir=LR;
- c [label="Client:\napp or partner"]; g [label="Gateway:\nauth, limits"]; a [class="focal", label="Data API\n(contract)"]; k [label="Cache"]; s [label="Serving store"]; c -> g -> a; a -> k; a -> s;
+digraph G { rankdir=TB;
+ b [class="titled", label="First version: database account with a view\nper supplier; changing one parameter\nshowed another supplier's data"];
+ c [class="titled", label="Supplier portal\nsales and stock"]; g [class="titled", label="Gateway\nauthentication, limits"];
+ a [class="focal titled", label="Data API\nsupplier identity mapped to a row filter\nin the interface itself"];
+ s [class="titled", label="Real-time analytical store"];
+ t [class="titled", label="Security test repeated\nno way across suppliers"];
+ b -> a [label="replaced by", style=dashed]; c -> g -> a -> s; a -> t [style=dashed, dir=none];
+ {rank=same; b; c}
 }

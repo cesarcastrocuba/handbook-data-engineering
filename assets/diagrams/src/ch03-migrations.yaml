@@ -1,0 +1,19 @@
+type: before-after
+title: "Expand and contract turns one breaking migration into safe steps"
+alt: "Before: a product identifier changed from integer to text in one migration; the change data capture stream failed on the first record and the lakehouse table stopped updating for nine hours on a Saturday. After: expand and contract, with a new column, a new field in the stream, readers moved, a switch two weeks later and the old column dropped at the end."
+before:
+  label: "Before: one migration"
+  items:
+    - {label: Type changed in place, text: integer to text in the catalog database}
+    - {label: Change data capture failed, text: on the first record with the new type}
+    - {label: Lakehouse table stopped, text: nine hours on a Saturday}
+transition:
+  label: "The repair"
+  items:
+    - {label: Expand, text: new column and new field in the stream}
+after:
+  label: "After: expand and contract"
+  items:
+    - {label: Write both, text: backfill old rows}
+    - {label: Move readers, text: switch two weeks later}
+    - {label: Contract, text: stop writing and drop the old column}

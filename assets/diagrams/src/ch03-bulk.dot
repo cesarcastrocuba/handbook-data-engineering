@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- f [label="Files in\nobject storage"]; c [class="focal", label="Bulk load:\ncopy commands,\nloaders"]; d [label="Database\ntable"]; x [label="Bulk export:\nunload, dump,\nsnapshot"]; f -> c -> d; d -> x -> f;
+digraph G { rankdir=TB;
+ b [class="titled", label="Before: single-row inserts through a mapper\n240,000 product variants a night, 52 minutes"];
+ f [class="titled", label="File in object storage"]; c [class="focal titled", label="Copy command\ninto a staging table"]; m [class="titled", label="One merge\ninto the product dimension"];
+ r [label="70 seconds"];
+ x [class="titled", label="Bulk export\nunload, dump, snapshot"];
+ b -> f [label="replaced by"]; f -> c -> m -> r; x -> f [style=dashed, label="extraction\nwrites files"]; {rank=same; b; x}
 }

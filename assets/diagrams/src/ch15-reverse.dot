@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- c [class="focal", label="Modeled core:\naudiences, scores"]; s [label="Sync job:\ndiff, map, send"]; m [label="Marketing tool"]; r [label="Sales and\nservice tools"]; a [label="Ad platforms"]; c -> s; s -> m; s -> r; s -> a;
+digraph G { rankdir=TB;
+ b [class="titled", label="Before: weekly file exports\na day of analyst time, often a week old;\nabout 1,200 e-mails a month after withdrawal"];
+ c [class="focal titled", label="Modeled core\ncustomer segments"];
+ s [class="titled", label="Daily sync with consent filter\ndiff, map, send"];
+ w [class="titled", label="Consent withdrawals\nas events from the customer\nproduct's stream port"];
+ m [class="titled", label="Marketing tool\nconsent gap under a minute"];
+ b -> c [style=dashed, label="replaced"]; c -> s -> m; w -> m [style=dashed];
 }

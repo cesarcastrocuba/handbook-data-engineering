@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- d [label="Document ACL\n(users, groups)"]; p [class="focal", label="Passage with\npermission fields"]; q [label="Query with\nuser's groups"]; f [label="Filter: only\npermitted passages"]; m [label="Model sees only\nwhat user may see"]; d -> p; q -> f; p -> f -> m;
+digraph G { rankdir=TB;
+ d [class="titled", label="Document permissions\nown and inherited, resolved;\nnone at all: excluded"];
+ p [class="focal titled", label="Passage with permission fields"];
+ q [class="titled", label="Query with the user's groups"];
+ f [class="titled", label="Filter\nonly permitted passages"];
+ t [class="titled", label="Role tests with five accounts\nHR salary memo had inherited rights only;\nnow run at every release"];
+ d -> p -> f; q -> f; t -> d [style=dashed, label="found the gap"];
 }

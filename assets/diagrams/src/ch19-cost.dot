@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- t [label="Cost tags in\ninfrastructure code"]; m [label="Cost per pipeline,\nproduct, query"]; g [class="focal", label="Guardrails:\nlimits, budgets,\nauto-stop"]; o [label="Optimization:\nlayout, incremental,\nright-sizing"]; r [label="Review with\nowners"]; t -> m -> g; m -> o; g -> r; o -> r;
+digraph G { rankdir=TB;
+ g [class="titled", label="Compute cost about +30 % in a year\nuse +10 %"];
+ t [class="titled", label="Cost tags in infrastructure code\n20 models: 45 % of transformation cost"];
+ o [class="focal titled", label="Changes\neleven full-history models made incremental;\nauto-stop on interactive clusters"];
+ r [class="titled", label="Platform compute\nabout -22 %"];
+ p [class="titled", label="Cost estimate in pull requests\nflagged two models adding 8 % back"];
+ g -> t -> o -> r; r -> p [style=dashed, label="kept by"];
 }

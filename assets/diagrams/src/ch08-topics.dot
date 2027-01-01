@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- p [label="Producers"]; t [class="focal", label="Topic:\npartitions 0..n,\nordered by offset"]; g1 [label="Consumer group A:\nstock job"]; g2 [label="Consumer group B:\nlake sink"]; p -> t; t -> g1; t -> g2;
+digraph G { rankdir=TB;
+ p [class="titled", label="Producers\nstore till systems"];
+ t1 [class="titled", label="First topic keyed by store\nstock job reshuffled every event"];
+ t2 [class="focal titled", label="Topic keyed by product and store\npartitions ordered by offset"];
+ g1 [class="titled", label="Consumer group A\nstock job"]; g2 [class="titled", label="Consumer group B\nlake sink"];
+ p -> t1 [label="at first"]; t1 -> t2 [style=dashed, label="small job"]; p -> t2 [label="later, directly"]; t2 -> g1; t2 -> g2;
 }

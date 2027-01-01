@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- i [label="Input partitions"]; sh [label="Shuffle by key"]; p1 [label="Partition A:\n200 MB"]; p2 [label="Partition B:\n200 MB"]; p3 [class="focal", label="Partition C:\n40 GB\n(heavy key)"]; i -> sh; sh -> p1; sh -> p2; sh -> p3;
+digraph G { rankdir=TB;
+ i [class="titled", label="Returns joined to orders\nby order identifier"];
+ sh [label="Shuffle by key"];
+ p1 [label="Task"]; p2 [label="Task"]; p3 [class="focal titled", label="Task with all empty keys\nabout 3 % of returns: store returns\nwithout receipt; 70 minutes"];
+ o [class="titled", label="Other tasks\ntwo minutes"];
+ f [class="titled", label="Fix: filter empty keys out,\nhandle them in a separate step\nstage takes four minutes"];
+ i -> sh -> {p1 p2 p3}; p1 -> o [style=dashed, dir=none]; p2 -> o [style=dashed, dir=none]; p3 -> f;
 }

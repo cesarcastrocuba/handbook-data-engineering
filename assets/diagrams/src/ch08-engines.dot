@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- l [label="Libraries inside\napplications"]; e [class="focal", label="Distributed\nstream engines"]; d [label="Streaming databases\nand SQL services"]; o [label="Same tasks:\nfilter, join,\naggregate, state"]; l -> o; e -> o; d -> o;
+digraph G { rankdir=TB;
+ l [class="titled", label="Libraries inside services\nfirst pipelines; light ones stay:\nabout two thirds two years later"];
+ e [class="focal titled", label="Managed distributed engine\nshared pipelines, cross-domain joins,\nlarge state: about a third"];
+ d [class="titled", label="Streaming databases\nand SQL services"];
+ g [class="titled", label="Growth to 30 pipelines"];
+ o [class="titled", label="Same tasks\nfilter, join, aggregate, state"];
+ l -> g -> e; {l e d} -> o [style=dashed];
 }

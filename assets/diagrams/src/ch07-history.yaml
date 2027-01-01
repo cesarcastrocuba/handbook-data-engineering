@@ -1,0 +1,7 @@
+type: timeline
+title: "From MapReduce on disks to Spark in memory to engines on object storage"
+alt: "One recommendation job across three generations: seven chained MapReduce steps in 2016 ran for six hours; rewritten in Spark on the same cluster it ran in 50 minutes, because intermediate results stayed in memory; after the move to the lakehouse the same logic ran as SQL on a distributed SQL engine in 12 minutes."
+items:
+  - {label: "2016: MapReduce", text: "seven chained steps via disk, six hours"}
+  - {label: "Spark", text: "same cluster, results in memory: 50 minutes", highlight: true}
+  - {label: "Lakehouse", text: "SQL on a distributed engine: 12 minutes"}

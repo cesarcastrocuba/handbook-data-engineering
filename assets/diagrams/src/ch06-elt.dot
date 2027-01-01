@@ -1,3 +1,6 @@
-digraph G { rankdir=LR;
- e1 [label="ETL: extract"]; t1 [label="Transform on\nETL servers"]; l1 [label="Load into\nwarehouse"]; e2 [label="ELT: extract\nand load raw"]; t2 [class="focal", label="Transform inside\nthe platform (SQL)"]; e1 -> t1 -> l1; e2 -> t2;
+digraph G { rankdir=TB;
+ s [class="titled", label="Before: one 1,900-line script\ncleans three sources, applies promotions,\nconverts currencies, 31 measures"];
+ m [class="focal titled", label="After: 14 models in three layers\ninside the platform (SQL)"];
+ f [class="titled", label="Found on the way\ntwo currency conversions with\ndifferent rounding: up to 0.3 %\nbetween countries for three years"];
+ s -> m [label="split"]; m -> f [style=dashed];
 }

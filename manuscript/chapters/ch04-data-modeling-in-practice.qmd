@@ -34,7 +34,7 @@ and make history explicit. Such a model can be built in any engine and trusted b
 Dimensional models organize data into facts and dimensions. They are the most widely used analytical
 models because people understand them.
 
-![Figure 4.1 — A star schema: one fact table and the dimensions around it](../../assets/diagrams/rendered/ch04-star.png){#fig-4-1 width="45%"}
+![Figure 4.1 — A star schema: one fact table and the dimensions around it](../../assets/diagrams/rendered/ch04-star.png){#fig-4-1 width="100%"}
 
 ### 4.1.1 Facts and Grain
 
@@ -182,7 +182,7 @@ Decide how surrogate keys are generated.
 Dimension attributes change. Slowly changing dimensions decide whether facts see the old value, the
 new one or both.
 
-![Figure 4.2 — Three common ways to handle a changed attribute in a dimension](../../assets/diagrams/rendered/ch04-scd.png){#fig-4-2 width="46%"}
+![Figure 4.2 — Three common ways to handle a changed attribute in a dimension](../../assets/diagrams/rendered/ch04-scd.png){#fig-4-2 width="100%"}
 
 ### 4.2.1 Type 1: Overwrite
 
@@ -344,7 +344,7 @@ Decide how history is kept for an attribute.
 Data Vault is a modeling method for integrating many sources with full history before their meaning
 is settled. It sits between raw data and the models people query.
 
-![Figure 4.3 — Hubs, links and satellites in a Data Vault](../../assets/diagrams/rendered/ch04-vault.png){#fig-4-3 width="82%"}
+![Figure 4.3 — Hubs, links and satellites in a Data Vault](../../assets/diagrams/rendered/ch04-vault.png){#fig-4-3 width="100%"}
 
 ### 4.3.1 Hubs, Links and Satellites
 
@@ -485,7 +485,7 @@ Decide whether to add a Data Vault layer.
 Fast columnar engines make joins cheaper and repetition affordable. Wide tables exploit both, with
 their own costs.
 
-![Figure 4.4 — From a star to a wide table that repeats dimension attributes](../../assets/diagrams/rendered/ch04-wide.png){#fig-4-4 width="82%"}
+![Figure 4.4 — From a star to a wide table that repeats dimension attributes](../../assets/diagrams/rendered/ch04-wide.png){#fig-4-4 width="100%"}
 
 ### 4.4.1 Denormalized Wide Tables
 
@@ -621,7 +621,7 @@ Decide what users query directly.
 Not every model ends in an analytical table. Data engineers also design data for document and
 key-value stores that serve applications.
 
-![Figure 4.5 — Modeling for access patterns in a document or key-value store](../../assets/diagrams/rendered/ch04-access.png){#fig-4-5 width="81%"}
+![Figure 4.5 — Modeling for access patterns in a document or key-value store](../../assets/diagrams/rendered/ch04-access.png){#fig-4-5 width="100%"}
 
 ### 4.5.1 Modeling by Access Pattern
 

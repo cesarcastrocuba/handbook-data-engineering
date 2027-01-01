@@ -33,7 +33,7 @@ Make incremental logic know how late its inputs can be, and build documentation 
 Most transformation in modern platforms is written in SQL and executed by the platform's engine.
 That simple fact changed who builds pipelines.
 
-![Figure 6.1 — From ETL on separate servers to ELT inside the platform](../../assets/diagrams/rendered/ch06-elt.png){#fig-6-1 width="71%"}
+![Figure 6.1 — From ETL on separate servers to ELT inside the platform](../../assets/diagrams/rendered/ch06-elt.png){#fig-6-1 width="100%"}
 
 ### 6.1.1 ETL and ELT
 
@@ -326,7 +326,7 @@ Decide how transformation projects are organized.
 Full rebuilds stop fitting the night as data grows. Incremental models process only what is new, and
 must know what "new" means.
 
-![Figure 6.3 — An incremental model merges new and changed rows into an existing table](../../assets/diagrams/rendered/ch06-incremental.png){#fig-6-3 width="78%"}
+![Figure 6.3 — An incremental model merges new and changed rows into an existing table](../../assets/diagrams/rendered/ch06-incremental.png){#fig-6-3 width="100%"}
 
 ### 6.3.1 Incremental Strategies
 
@@ -482,7 +482,7 @@ Decide how an incremental model guards against drift.
 
 Transformations are code that produces data. Both the code and the data need tests.
 
-![Figure 6.4 — Tests at three levels around a transformation model](../../assets/diagrams/rendered/ch06-tests.png){#fig-6-4 width="65%"}
+![Figure 6.4 — Tests at three levels around a transformation model](../../assets/diagrams/rendered/ch06-tests.png){#fig-6-4 width="100%"}
 
 ### 6.4.1 Data Tests on Models
 
@@ -602,7 +602,7 @@ Decide what blocks a change from merging.
 Documentation that lives apart from code goes out of date. Documentation generated from code stays
 current.
 
-![Figure 6.5 — Documentation generated from the same files as the models](../../assets/diagrams/rendered/ch06-docs.png){#fig-6-5 width="72%"}
+![Figure 6.5 — Documentation generated from the same files as the models](../../assets/diagrams/rendered/ch06-docs.png){#fig-6-5 width="100%"}
 
 ### 6.5.1 Descriptions Next to Code
 
@@ -747,7 +747,7 @@ generated from code.
 
 : The margin model before and after the rebuild
 
-![Figure 6.6 — 140 scripts became 46 layered models, and supplier cost corrections arrived after the three-day lookback](../../assets/diagrams/rendered/ch06-retailer-margin.png){#fig-6-6 width="62%"}
+![Figure 6.6 — 140 scripts became 46 layered models, and supplier cost corrections arrived after the three-day lookback](../../assets/diagrams/rendered/ch06-retailer-margin.png){#fig-6-6 width="100%"}
 
 **Costs and measures.** The rebuild took about 95 engineer-days, including six weeks of parallel
 running. Comparison showed differences above 0.1 % in four categories. Three came from known defects

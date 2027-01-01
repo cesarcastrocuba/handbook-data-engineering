@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- r [label="Check results\n(every run)"]; s [class="focal", label="Quality scores\nper data set"]; d [label="Dashboards\nfor owners"]; c [label="Badges in\nthe catalog"]; m [label="Trends for\nmanagement"]; r -> s; s -> d; s -> c; s -> m;
+digraph G { rankdir=TB;
+ r [class="titled", label="Check results\nevery run"]; s [class="focal titled", label="Quality scores\nper data set"];
+ d [class="titled", label="Owners' dashboards\nand catalog badges"]; m [class="titled", label="Board report\nevery quarter"];
+ q1 [class="titled", label="First quarter\nconsumers found 64 % of incidents;\nmostly volume and late sources"];
+ f [class="titled", label="Volume bands and freshness checks\non the 60 critical data sets"];
+ q4 [class="titled", label="Four quarters later\nchecks found 81 % first"];
+ r -> s -> {d m}; m -> q1 [style=dashed, dir=none]; q1 -> f -> q4;
 }
