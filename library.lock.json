@@ -1,5 +1,5 @@
 {
-  "commit": "b45fd1e7a94f1621a096d5c1c14390ee804f8d7d",
+  "commit": "18f5d49acda3db245f57651306a7c695be8876e4",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "adobe-real-time-cdp": {
@@ -31,6 +31,7 @@
       "category": "schema-migration",
       "licence": "MIT",
       "name": "Alembic",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://alembic.sqlalchemy.org/"
     },
@@ -153,6 +154,7 @@
       "category": "workflow-engines",
       "licence": "Apache-2.0",
       "name": "Apache Airflow",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://airflow.apache.org/"
     },
@@ -160,6 +162,7 @@
       "category": "data-catalogs",
       "licence": "Apache-2.0",
       "name": "Apache Atlas",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://atlas.apache.org/"
     },
@@ -167,6 +170,7 @@
       "category": "data-processing",
       "licence": "Apache-2.0",
       "name": "Apache Beam",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://beam.apache.org/"
     },
@@ -174,6 +178,7 @@
       "category": "databases",
       "licence": "Apache-2.0",
       "name": "Apache Druid",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://druid.apache.org/"
     },
@@ -181,6 +186,7 @@
       "category": "data-processing",
       "licence": "Apache-2.0",
       "name": "Apache Flink",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://flink.apache.org/"
     },
@@ -188,6 +194,7 @@
       "category": "data-processing",
       "licence": "Apache-2.0",
       "name": "Apache Hadoop",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://hadoop.apache.org/"
     },
@@ -203,6 +210,7 @@
       "category": "event-streaming",
       "licence": "Apache-2.0",
       "name": "Apache Kafka",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://kafka.apache.org/"
     },
@@ -213,6 +221,7 @@
       "category": "data-processing",
       "licence": "Apache-2.0",
       "name": "Apache Kafka Streams",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://kafka.apache.org/documentation/streams/"
     },
@@ -220,6 +229,7 @@
       "category": "databases",
       "licence": "Apache-2.0",
       "name": "Apache Pinot",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://pinot.apache.org/"
     },
@@ -227,6 +237,7 @@
       "category": "table-catalogs",
       "licence": "Apache-2.0",
       "name": "Apache Polaris",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://polaris.apache.org/"
     },
@@ -234,6 +245,7 @@
       "category": "event-streaming",
       "licence": "Apache-2.0",
       "name": "Apache Pulsar",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://pulsar.apache.org/"
     },
@@ -244,6 +256,7 @@
       "category": "data-processing",
       "licence": "Apache-2.0",
       "name": "Apache Spark",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://spark.apache.org/"
     },
@@ -251,6 +264,7 @@
       "category": "document-extraction",
       "licence": "Apache-2.0",
       "name": "Apache Tika",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://tika.apache.org/"
     },
@@ -488,6 +502,7 @@
       "category": "data-discovery",
       "licence": "proprietary",
       "name": "BigID",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://bigid.com/"
     },
@@ -526,6 +541,7 @@
       "category": "data-processing",
       "licence": "proprietary",
       "name": "Cloudera Data Platform",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.cloudera.com/"
     },
@@ -550,6 +566,7 @@
       "category": "backup-and-recovery",
       "licence": "proprietary",
       "name": "Cohesity",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.cohesity.com/"
     },
@@ -557,6 +574,7 @@
       "category": "data-catalogs",
       "licence": "proprietary",
       "name": "Collibra",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.collibra.com/"
     },
@@ -564,6 +582,7 @@
       "category": "backup-and-recovery",
       "licence": "proprietary",
       "name": "Commvault",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.commvault.com/"
     },
@@ -641,6 +660,7 @@
       "category": "data-catalogs",
       "licence": "Apache-2.0 open source and commercial cloud",
       "name": "DataHub",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://datahub.com/"
     },
@@ -724,6 +744,7 @@
       "category": "search-engine",
       "licence": "AGPL-3.0",
       "name": "Elasticsearch",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.elastic.co/elasticsearch"
     },
@@ -800,6 +821,7 @@
       "category": "disaster-recovery",
       "licence": "proprietary service",
       "name": "Backup and DR Service",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://cloud.google.com/backup-disaster-recovery"
     },
@@ -856,9 +878,14 @@
       "url": "https://cloud.google.com/dataform"
     },
     "google-cloud-dataproc": {
+      "aliases": [
+        "Google Cloud Dataproc"
+      ],
       "category": "data-processing",
       "licence": "proprietary service",
-      "name": "Google Cloud Dataproc",
+      "name": "Google Cloud Managed Service for Apache Spark",
+      "notes": "Dataproc and Serverless for Apache Spark were unified as Managed Service for Apache Spark (formerly Dataproc) by 2026.",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://cloud.google.com/dataproc"
     },
@@ -877,8 +904,9 @@
       "category": "key-management",
       "licence": "proprietary service",
       "name": "Cloud KMS",
+      "reviewed": "2027-01-01",
       "status": "active",
-      "url": "https://cloud.google.com/kms/docs"
+      "url": "https://docs.cloud.google.com/kms/docs"
     },
     "google-cloud-knowledge-catalog": {
       "aliases": [
@@ -887,6 +915,7 @@
       "category": "data-catalogs",
       "licence": "proprietary cloud service",
       "name": "Google Cloud Knowledge Catalog",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://cloud.google.com/dataplex"
     },
@@ -921,6 +950,7 @@
       "category": "data-discovery",
       "licence": "proprietary cloud service",
       "name": "Google Sensitive Data Protection",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://cloud.google.com/security/products/sensitive-data-protection"
     },
@@ -960,6 +990,7 @@
       "category": "data-quality",
       "licence": "Apache-2.0 open source and commercial cloud",
       "name": "Great Expectations",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://greatexpectations.io/"
     },
@@ -999,6 +1030,8 @@
       "category": "integration-platforms",
       "licence": "proprietary service",
       "name": "Informatica Intelligent Data Management Cloud",
+      "notes": "Informatica is part of Salesforce (\"Informatica from Salesforce\") since 2025.",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.informatica.com/platform.html"
     },
@@ -1180,6 +1213,7 @@
       "category": "de-identification",
       "licence": "MIT",
       "name": "Microsoft Presidio",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://microsoft.github.io/presidio/"
     },
@@ -1199,6 +1233,7 @@
       "category": "vector-search",
       "licence": "Apache-2.0",
       "name": "Milvus",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://milvus.io/"
     },
@@ -1275,6 +1310,7 @@
       "category": "data-catalogs",
       "licence": "Apache-2.0",
       "name": "OpenMetadata",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://open-metadata.org/"
     },
@@ -1420,6 +1456,7 @@
       "category": "vector-search",
       "licence": "Apache-2.0",
       "name": "Qdrant",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://qdrant.tech/"
     },
@@ -1635,6 +1672,7 @@
       "category": "data-catalogs",
       "licence": "Apache-2.0 open source core; commercial in Databricks",
       "name": "Unity Catalog",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.unitycatalog.io/"
     },
@@ -1663,6 +1701,7 @@
       "category": "search-engine",
       "licence": "Apache-2.0",
       "name": "Vespa",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://vespa.ai/"
     },
@@ -1670,6 +1709,7 @@
       "category": "vector-search",
       "licence": "BSD-3-Clause",
       "name": "Weaviate",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://weaviate.io/"
     },

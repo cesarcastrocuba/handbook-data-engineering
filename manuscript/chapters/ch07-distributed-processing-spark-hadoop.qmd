@@ -646,7 +646,7 @@ mechanical. Rewriting jobs and translating security models take the time.
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source engines run in house | [Apache Hadoop]{product=apache-hadoop}, [Apache Spark]{product=apache-spark} (on Kubernetes or standalone) | Full control; the team operates clusters and upgrades |
-| Managed Spark and Hadoop services of cloud providers | [Amazon EMR]{product=amazon-emr}, [Azure HDInsight]{product=azure-hdinsight}, [Google Cloud Dataproc]{product=google-cloud-dataproc} | Clusters provisioned on demand; integrated with the provider's storage and identities |
+| Managed Spark and Hadoop services of cloud providers | [Amazon EMR]{product=amazon-emr}, [Azure HDInsight]{product=azure-hdinsight}, [Google Cloud Managed Service for Apache Spark]{product=google-cloud-dataproc} | Clusters provisioned on demand; integrated with the provider's storage and identities |
 | Data platforms with Spark at their core | [Cloudera Data Platform]{product=cloudera-data-platform}, [Databricks]{product=databricks}, [Microsoft Fabric]{product=microsoft-fabric} | Workspaces, catalogs and governance around the engine; in cloud, on premises or both |
 
 : Market examples of Spark and Hadoop engines and services (December 2026)
