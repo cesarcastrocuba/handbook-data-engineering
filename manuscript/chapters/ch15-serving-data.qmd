@@ -610,7 +610,7 @@ Decide where governed metrics are defined.
 Many consumers ask the same questions. Caching answers them once and serves the result many times,
 as long as the result is still true (Figure 15.5).
 
-![Figure 15.5 — Cache levels between consumers and engines](../../assets/diagrams/rendered/ch15-caching.png){#fig-15-5 width="100%"}
+![Figure 15.5 — Cache levels between consumers and engines, with the retailer's example](../../assets/diagrams/rendered/ch15-caching.png){#fig-15-5 width="100%"}
 
 ### 15.5.1 Why Cache
 

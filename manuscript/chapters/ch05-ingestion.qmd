@@ -177,7 +177,7 @@ Decide how a new software-as-a-service source is connected.
 Change data capture reads changes from a database's log instead of querying its tables. It is
 powerful and full of details (Figure 5.2).
 
-![Figure 5.2 — Change data capture from a database log to the platform](../../assets/diagrams/rendered/ch05-cdc.png){#fig-5-2 width="100%"}
+![Figure 5.2 — Change data capture from a database log to the platform, with the retailer's example](../../assets/diagrams/rendered/ch05-cdc.png){#fig-5-2 width="100%"}
 
 ### 5.2.1 Log-Based Capture
 
@@ -454,7 +454,7 @@ Decide how a partner delivers large daily data.
 The landing zone receives data exactly as it arrived. It is the platform's memory of what sources
 said (Figure 5.4).
 
-![Figure 5.4 — Raw data lands unchanged, then moves into cleaned layers](../../assets/diagrams/rendered/ch05-landing.png){#fig-5-4 width="100%"}
+![Figure 5.4 — Raw data lands unchanged, then moves into cleaned layers, with the retailer's example](../../assets/diagrams/rendered/ch05-landing.png){#fig-5-4 width="100%"}
 
 ### 5.4.1 Landing Zones
 

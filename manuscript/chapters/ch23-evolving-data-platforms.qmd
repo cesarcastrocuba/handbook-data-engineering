@@ -185,7 +185,7 @@ Decide how a pipeline is moved to a new platform.
 Legacy ETL tools hold years of business logic in a form few people can read. Retiring them is a
 project of its own, with knowledge, licenses and risk at stake (Figure 23.2).
 
-![Figure 23.2 — Retiring a legacy ETL tool: extract knowledge, move jobs, switch off](../../assets/diagrams/rendered/ch23-legacy.png){#fig-23-2 width="100%"}
+![Figure 23.2 — Retiring a legacy ETL tool: extract knowledge, move jobs, switch off, with the retailer's example](../../assets/diagrams/rendered/ch23-legacy.png){#fig-23-2 width="100%"}
 
 ### 23.2.1 Why Legacy ETL Lingers
 
@@ -452,7 +452,7 @@ Decide how far agents act on their own.
 Platforms evolve only as fast as the people who build them. Growing a data team means hiring,
 onboarding, spreading knowledge and keeping practices alive as people change (Figure 23.4).
 
-![Figure 23.4 — Growing a data team: paved paths, onboarding, guilds and career paths](../../assets/diagrams/rendered/ch23-team.png){#fig-23-4 width="100%"}
+![Figure 23.4 — Growing a data team: paved paths, onboarding, guilds and career paths, with the retailer's example](../../assets/diagrams/rendered/ch23-team.png){#fig-23-4 width="100%"}
 
 ### 23.4.1 Skills for the Next Years
 
@@ -572,7 +572,7 @@ Decide how the team grows its skills.
 Some changes now visible will shape data engineering over the next years. Watching them, testing a
 few and ignoring the rest is part of the job (Figure 23.5).
 
-![Figure 23.5 — Directions to watch and how to treat them](../../assets/diagrams/rendered/ch23-trends.png){#fig-23-5 width="100%"}
+![Figure 23.5 — Directions to watch and how to treat them, with the retailer's example](../../assets/diagrams/rendered/ch23-trends.png){#fig-23-5 width="100%"}
 
 ### 23.5.1 Convergence of Open Table Formats
 

@@ -34,7 +34,7 @@ small, reversible steps.
 A connection is an expensive resource on both sides. Managing it well prevents many incidents that
 look like database failures (Figure 3.1).
 
-![Figure 3.1 — Clients share a pool of connections instead of opening their own](../../assets/diagrams/rendered/ch03-pools.png){#fig-3-1 width="100%"}
+![Figure 3.1 — Clients share a pool of connections instead of opening their own, with the retailer's example](../../assets/diagrams/rendered/ch03-pools.png){#fig-3-1 width="100%"}
 
 ### 3.1.1 Database Connections
 
@@ -618,7 +618,7 @@ Decide how breaking schema changes are released.
 Moving millions of rows through statements built for single records is slow. Databases offer bulk
 paths for bulk work (Figure 3.5).
 
-![Figure 3.5 — Bulk paths move data in large batches between files and databases](../../assets/diagrams/rendered/ch03-bulk.png){#fig-3-5 width="100%"}
+![Figure 3.5 — Bulk paths move data in large batches between files and databases, with the retailer's example](../../assets/diagrams/rendered/ch03-bulk.png){#fig-3-5 width="100%"}
 
 ### 3.5.1 Choosing the Unit of Movement
 

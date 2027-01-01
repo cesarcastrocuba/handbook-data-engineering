@@ -36,7 +36,7 @@ take from shared systems.
 
 A pipeline is a graph of steps with dependencies. A scheduler decides when the graph runs (Figure 9.1).
 
-![Figure 9.1 — A directed acyclic graph of pipeline steps with a schedule and a sensor](../../assets/diagrams/rendered/ch09-dag.png){#fig-9-1 width="100%"}
+![Figure 9.1 — A directed acyclic graph of pipeline steps with a schedule and a sensor, with the retailer's example](../../assets/diagrams/rendered/ch09-dag.png){#fig-9-1 width="100%"}
 
 ### 9.1.1 Directed Acyclic Graphs
 

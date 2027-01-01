@@ -543,7 +543,7 @@ Decide how access to a product is granted.
 A product without metrics cannot be improved or retired on evidence. Metrics show use, reliability
 and cost (Figure 13.5).
 
-![Figure 13.5 — Three families of product metrics feeding the yearly review](../../assets/diagrams/rendered/ch13-metrics.png){#fig-13-5 width="100%"}
+![Figure 13.5 — Three families of product metrics feeding the yearly review, with the retailer's example](../../assets/diagrams/rendered/ch13-metrics.png){#fig-13-5 width="100%"}
 
 ### 13.5.1 Usage Metrics
 

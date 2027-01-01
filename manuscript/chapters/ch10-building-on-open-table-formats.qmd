@@ -186,7 +186,7 @@ Decide the default table format of a platform.
 Every commit adds files. Without maintenance, tables slow down and storage grows, even when data
 volume does not (Figure 10.2).
 
-![Figure 10.2 — Maintenance jobs that keep a table fast and small](../../assets/diagrams/rendered/ch10-maintenance.png){#fig-10-2 width="100%"}
+![Figure 10.2 — Maintenance jobs that keep a table fast and small, with the retailer's example](../../assets/diagrams/rendered/ch10-maintenance.png){#fig-10-2 width="100%"}
 
 ### 10.2.1 Why Tables Degrade
 
@@ -336,7 +336,7 @@ Decide how table maintenance runs.
 Table formats keep history as snapshots. Engineers use it to query the past, debug changes and undo
 bad writes (Figure 10.3).
 
-![Figure 10.3 — Snapshots let readers query the past and writers roll back](../../assets/diagrams/rendered/ch10-timetravel.png){#fig-10-3 width="100%"}
+![Figure 10.3 — Snapshots let readers query the past and writers roll back, with the retailer's example](../../assets/diagrams/rendered/ch10-timetravel.png){#fig-10-3 width="100%"}
 
 ### 10.3.1 Querying Past Versions
 
@@ -469,7 +469,7 @@ Decide how new data reaches readers.
 Tables change over their lives. Table formats let schemas and partitioning evolve without rewriting
 data (Figure 10.4).
 
-![Figure 10.4 — Schema and partition changes recorded in metadata, without rewriting files](../../assets/diagrams/rendered/ch10-evolution.png){#fig-10-4 width="100%"}
+![Figure 10.4 — Schema and partition changes recorded in metadata, without rewriting files, with the retailer's example](../../assets/diagrams/rendered/ch10-evolution.png){#fig-10-4 width="100%"}
 
 ### 10.4.1 Column Identifiers
 

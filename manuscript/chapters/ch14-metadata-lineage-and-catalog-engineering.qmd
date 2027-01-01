@@ -35,7 +35,7 @@ decays. Build lineage into the pipeline, not into a spreadsheet.
 Lineage was long locked inside each tool. Open standards let every engine, orchestrator and catalog
 speak the same language about runs, jobs and data sets (Figure 14.1).
 
-![Figure 14.1 — The core model of open lineage: runs of jobs that read and write data sets, with facets](../../assets/diagrams/rendered/ch14-lineage-model.png){#fig-14-1 width="100%"}
+![Figure 14.1 — The core model of open lineage: runs of jobs that read and write data sets, with facets, with the retailer's example](../../assets/diagrams/rendered/ch14-lineage-model.png){#fig-14-1 width="100%"}
 
 ### 14.1.1 Why Lineage Needs a Standard
 
@@ -197,7 +197,7 @@ Decide how lineage is collected.
 The best metadata is produced by the work itself. Pipelines know what they read, what they wrote and
 how it went. They should say so (Figure 14.2).
 
-![Figure 14.2 — Where metadata is emitted along a pipeline](../../assets/diagrams/rendered/ch14-emit.png){#fig-14-2 width="100%"}
+![Figure 14.2 — Where metadata is emitted along a pipeline, with the retailer's example](../../assets/diagrams/rendered/ch14-emit.png){#fig-14-2 width="100%"}
 
 ### 14.2.1 Integrations in Engines and Orchestrators
 

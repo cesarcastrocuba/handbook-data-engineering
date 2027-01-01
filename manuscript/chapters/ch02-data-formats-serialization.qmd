@@ -33,7 +33,7 @@ analysis, row formats serve records in motion, and every format needs a schema t
 Data can be laid out record by record or column by column. The choice decides which questions are
 cheap (Figure 2.1).
 
-![Figure 2.1 — The same table stored by rows and by columns](../../assets/diagrams/rendered/ch02-layouts.png){#fig-2-1 width="100%"}
+![Figure 2.1 — The same table stored by rows and by columns, with the retailer's example](../../assets/diagrams/rendered/ch02-layouts.png){#fig-2-1 width="100%"}
 
 ### 2.1.1 Row-Oriented Layout
 
@@ -290,7 +290,7 @@ Decide how columnar files are laid out.
 
 Records in motion need row formats. The three common ones differ in how they carry their schema (Figure 2.3).
 
-![Figure 2.3 — Three row formats and where each carries its schema](../../assets/diagrams/rendered/ch02-rowformats.png){#fig-2-3 width="100%"}
+![Figure 2.3 — Three row formats and where each carries its schema, with the retailer's example](../../assets/diagrams/rendered/ch02-rowformats.png){#fig-2-3 width="100%"}
 
 ### 2.3.1 Avro
 
@@ -445,7 +445,7 @@ Decide the encoding of internal events.
 Encoding exploits the structure of values, and compression removes remaining redundancy. Columnar
 formats use both (Figure 2.4).
 
-![Figure 2.4 — Values pass through encoding, then compression, before they reach storage](../../assets/diagrams/rendered/ch02-encoding.png){#fig-2-4 width="100%"}
+![Figure 2.4 — Values pass through encoding, then compression, before they reach storage, with the retailer's example](../../assets/diagrams/rendered/ch02-encoding.png){#fig-2-4 width="100%"}
 
 ### 2.4.1 Encodings
 

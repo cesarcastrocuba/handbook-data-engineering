@@ -318,7 +318,7 @@ Decide where a new stream pipeline runs.
 Streams never end, so aggregations need boundaries. Windows provide them, and watermarks decide when
 a window is complete enough (Figure 8.3).
 
-![Figure 8.3 — Event time, processing time and a watermark deciding when a window closes](../../assets/diagrams/rendered/ch08-windows.png){#fig-8-3 width="100%"}
+![Figure 8.3 — Event time, processing time and a watermark deciding when a window closes, with the retailer's example](../../assets/diagrams/rendered/ch08-windows.png){#fig-8-3 width="100%"}
 
 ### 8.3.1 Event Time and Processing Time
 

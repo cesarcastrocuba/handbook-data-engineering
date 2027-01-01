@@ -35,7 +35,7 @@ Each of the three steps needs code that runs in every pipeline, not a project th
 Personal data cannot be protected if nobody knows where it is. Detection finds it in columns, files
 and free text, and keeps finding it as new data arrives (Figure 16.1).
 
-![Figure 16.1 — Detection feeds classification, which drives protection](../../assets/diagrams/rendered/ch16-detect.png){#fig-16-1 width="100%"}
+![Figure 16.1 — Detection feeds classification, which drives protection, with the retailer's example](../../assets/diagrams/rendered/ch16-detect.png){#fig-16-1 width="100%"}
 
 ### 16.1.1 What Counts as Personal Data
 

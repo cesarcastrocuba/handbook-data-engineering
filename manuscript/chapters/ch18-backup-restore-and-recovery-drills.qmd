@@ -187,7 +187,7 @@ Decide how a database is backed up.
 Lakehouses hold huge volumes in object storage and keep history in table snapshots. Neither is a
 backup on its own (Figure 18.2).
 
-![Figure 18.2 — Protection layers for lakehouse tables in object storage](../../assets/diagrams/rendered/ch18-lake-backup.png){#fig-18-2 width="100%"}
+![Figure 18.2 — Protection layers for lakehouse tables in object storage, with the retailer's example](../../assets/diagrams/rendered/ch18-lake-backup.png){#fig-18-2 width="100%"}
 
 ### 18.2.1 Why Snapshots Are Not Backups
 
@@ -327,7 +327,7 @@ Many incidents are not disasters. They are bad writes: a job that deleted the wr
 migration that corrupted a column. Point-in-time recovery brings data back to just before the
 mistake (Figure 18.3).
 
-![Figure 18.3 — Point-in-time recovery restores to just before a bad change, then reconciles](../../assets/diagrams/rendered/ch18-pitr.png){#fig-18-3 width="100%"}
+![Figure 18.3 — Point-in-time recovery restores to just before a bad change, then reconciles, with the retailer's example](../../assets/diagrams/rendered/ch18-pitr.png){#fig-18-3 width="100%"}
 
 ### 18.3.1 Finding the Moment
 
