@@ -1,5 +1,5 @@
 digraph G { rankdir=TB;
- o [class="titled", label="File lands in\nobject storage"]; t [class="titled", label="Upstream table\nupdated"]; s [class="titled", label="Message on\na topic"];
+ o [label="File lands in\nobject storage"]; t [class="titled", label="Upstream table\nupdated"]; s [label="Message on\na topic"];
  trg [class="focal titled", label="Trigger\nstart a run for this data"]; d [class="titled", label="Deadline check\nfirst month: four partners had\nstopped delivering weeks earlier"];
  r [class="titled", label="71 file feeds on storage triggers\nmedian delay about three hours\nto eight minutes"];
  {o t s} -> trg -> r; d -> r [style=dashed];

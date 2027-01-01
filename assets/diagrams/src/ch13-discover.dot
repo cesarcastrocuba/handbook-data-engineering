@@ -1,6 +1,6 @@
 digraph G { rankdir=TB;
  b [class="titled", label="Before: \"stock\" returned 61 assets\ntwo thirds of analysts picked\nthe wrong one at least once"];
- f [class="titled", label="Certified product, synonyms,\ndeprecated tables hidden"];
+ f [label="Certified product, synonyms,\ndeprecated tables hidden"];
  s [class="titled", label="Search in catalog\n\"stock\", \"inventory\", \"availability\""];
  d [class="focal titled", label="Product page first\npurpose, contract, examples, status"];
  a [label="Access request,\napproval, first query"];

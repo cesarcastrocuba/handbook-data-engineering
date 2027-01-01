@@ -2,6 +2,6 @@ digraph G { rankdir=TB;
  s [label="Sources"]; l [class="focal titled", label="Landing zone\nas received, immutable,\nby source and date"];
  b [class="titled", label="Raw tables\ntyped, with metadata"]; c [label="Cleaned layer"]; q [label="Quarantine"];
  m [class="titled", label="First measure: 380 TB\nabout 40 % from four sources\nlanded daily as full copies"];
- f [class="titled", label="Incremental extraction, snapshots,\n13-month retention:\n140 TB in three months"];
+ f [label="Incremental extraction, snapshots,\n13-month retention:\n140 TB in three months"];
  s -> l -> b -> c; b -> q [style=dashed]; l -> m [style=dashed, dir=none]; m -> f;
 }

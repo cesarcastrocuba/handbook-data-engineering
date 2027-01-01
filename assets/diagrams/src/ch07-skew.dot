@@ -3,6 +3,6 @@ digraph G { rankdir=TB;
  sh [label="Shuffle by key"];
  p1 [label="Task"]; p2 [label="Task"]; p3 [class="focal titled", label="Task with all empty keys\nabout 3 % of returns: store returns\nwithout receipt; 70 minutes"];
  o [class="titled", label="Other tasks\ntwo minutes"];
- f [class="titled", label="Fix: filter empty keys out,\nhandle them in a separate step\nstage takes four minutes"];
+ f [label="Fix: filter empty keys out,\nhandle them in a separate step\nstage takes four minutes"];
  i -> sh -> {p1 p2 p3}; p1 -> o [style=dashed, dir=none]; p2 -> o [style=dashed, dir=none]; p3 -> f;
 }
