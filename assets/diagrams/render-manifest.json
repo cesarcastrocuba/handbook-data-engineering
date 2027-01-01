@@ -171,9 +171,9 @@
       "styled_source_sha256": "0f17dac52fbf27551fbfc9a333fdee362d27004e37e6473f370cc36da10121b9"
     },
     "ch06-retailer-margin": {
-      "png_sha256": "76ad4d9594f38e1f4651f7286498faf921841d91c2e636189482d5de77ac65f0",
-      "source_sha256": "d2fc8d2ccc320f41661a1bb3eed5a9ef7843c8e7a04c936cb6c1586b4178c1bd",
-      "styled_source_sha256": "fb51fe638f0cf6bd1c28d0e11fad8de2cbdb895f9aac65a3e46f915ce1f3c79b"
+      "png_sha256": "12aab07473c2d3d5652bbf3e97a99d0e3436bb9873e052425c01b38af34974dc",
+      "source_sha256": "37bf2d21444317e26aa869bf69854ea6734c933eb01bf1b78bb7f70fadf85d52",
+      "styled_source_sha256": "ea55f92a2aad4c8a3949b52c4a369a7818dab9a8a34f39bb896447673bec4483"
     },
     "ch06-tests": {
       "png_sha256": "fd8c13ded20c430410f9a5b69e2219315762ad85f0541bf33cfbe21be5c62b8a",

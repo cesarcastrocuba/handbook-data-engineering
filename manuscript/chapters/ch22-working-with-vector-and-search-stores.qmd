@@ -290,7 +290,7 @@ other step.
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Vectors in existing databases | [MongoDB Atlas Vector Search]{product=mongodb-atlas-vector-search}, [Oracle AI Vector Search]{product=oracle-ai-vector-search}, [pgvector for PostgreSQL]{product=pgvector} | Vectors beside operational data; filters with joins; limits at very large scale |
+| Vectors in existing databases | [MongoDB Vector Search]{product=mongodb-atlas-vector-search}, [Oracle AI Vector Search]{product=oracle-ai-vector-search}, [pgvector for PostgreSQL]{product=pgvector} | Vectors beside operational data; filters with joins; limits at very large scale |
 | Search engines with vectors | [Elasticsearch]{product=elasticsearch}, [OpenSearch]{product=opensearch}, [Vespa]{product=vespa} | Keyword and vector search in one engine; hybrid queries native |
 | Dedicated vector databases | [Chroma]{product=chroma}, [LanceDB]{product=lancedb}, [Milvus]{product=milvus}, [Pinecone]{product=pinecone}, [Qdrant]{product=qdrant}, [Weaviate]{product=weaviate} | Built for vectors at scale; filtering and hybrid support vary |
 | Managed vector storage and search services | [Amazon S3 Vectors]{product=amazon-s3-vectors}, [Azure AI Search]{product=azure-ai-search}, [Vector Search in Gemini Enterprise Agent Platform]{product=google-vector-search} (Google Cloud) | Managed, close to that cloud's storage and models |
