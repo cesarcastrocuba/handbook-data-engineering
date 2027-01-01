@@ -1,0 +1,259 @@
+# Patterns of Appendix E (HF-DEC-008). `section` lists where each pattern is discussed;
+# handbookforge checks that one of them names it (`match` overrides the name to look for).
+Patterns for Foundations:
+- name: Rhythm by need
+  problem: Streaming everywhere costs more than it returns
+  section: 1.2.6
+  solution: Choose batch, micro-batch or stream by the freshness consumers need
+  match: micro-batch
+- name: Owner per data set
+  problem: Nobody can approve a fix
+  section: 1.4.6
+  solution: A team and a person named for every shared table and job
+  match: team and a person
+- name: Columnar files for analysis
+  problem: Scans read far more than they need
+  section: 2.2.1, 2.2.4
+  solution: Parquet or ORC with sensible row groups and statistics
+  match: row groups
+- name: Decimal for money
+  problem: Floating point drifts in totals
+  section: 2.2.5
+  solution: Decimal types with declared precision from source to report
+  match: decimal
+- name: Schema with compatibility rule
+  problem: Producers break readers silently
+  section: 2.5.2, 2.5.3
+  solution: A registry that refuses incompatible versions
+  match: compatibility rule
+- name: Pool sized for parallel jobs
+  problem: Jobs exhaust database connections
+  section: 3.1.3
+  solution: Pool and parallelism sized together, with a limit per job
+  match: pool for parallel jobs
+- name: Expand and contract
+  problem: A schema change breaks readers
+  section: 3.4.2
+  solution: Add, migrate, switch readers, then remove
+- name: Declared grain
+  problem: Duplicates and wrong totals
+  section: 4.1.1
+  solution: State what one row means and test it
+- name: Type 2 history with validity
+  problem: Past reports change after updates
+  section: 4.2.2, 4.2.3
+  solution: New row per change with valid-from and valid-to
+  match: type 2
+- name: Access-pattern model
+  problem: A document store modeled like a relational one
+  section: 4.5.1, 4.5.2
+  solution: Design from the queries, embed or reference by use
+  match: access pattern
+Patterns for Building Pipelines:
+- name: Ingestion metadata on every record
+  problem: No one can trace a row to its delivery
+  section: 5.1.6
+  solution: Source, batch, arrival time and checksum stored with each row
+  match: ingestion metadata
+- name: Log-based capture or outbox
+  problem: Polling misses deletes and loads the source
+  section: 5.2.1, 5.2.6
+  solution: Read the change log, or publish events from an outbox
+  match: log-based capture
+- name: Completeness marker
+  problem: Jobs read half-delivered files
+  section: 5.3.2
+  solution: A manifest or marker file that lists what is complete
+- name: Immutable landing
+  problem: Corrections destroy evidence
+  section: 5.4.1
+  solution: Keep every delivery as received, new names for corrections
+  match: landing
+- name: Replace by period
+  problem: Reruns double the data
+  section: 5.5.1, 5.5.3
+  solution: Overwrite whole partitions or intervals instead of appending
+  match: replace a partition
+- name: Measured lookback
+  problem: Incremental runs miss late corrections
+  section: 6.3.2, 6.3.3
+  solution: Lookback set from the measured lateness of every input
+  match: lookback
+- name: Unit tests with fixed inputs
+  problem: Business rules break unnoticed
+  section: 6.4.2
+  solution: Small input tables and expected outputs in continuous integration
+- name: Salting hot keys
+  problem: One task runs for hours
+  section: 7.3.4, 7.3.5
+  solution: Split hot keys over several partitions and recombine
+  match: salting
+- name: Watermark with allowed lateness
+  problem: Late events vanish or windows never close
+  section: 8.3.3, 8.3.4
+  solution: Event-time windows that wait a measured time, then update
+  match: allowed lateness
+- name: Idempotent or transactional sink
+  problem: Restarts duplicate results
+  section: 8.4.4
+  solution: Sinks that commit with checkpoints or upsert by key
+  match: transactional sink
+- name: Data interval as parameter
+  problem: Reruns of a day give a different day
+  section: 9.1.2
+  solution: Every run receives the interval it processes
+  match: data interval
+- name: Pools for shared sources
+  problem: Backfills overload production systems
+  section: 9.3.5
+  solution: Concurrency limits per source, also for backfills
+  match: pools
+- name: Owned table maintenance
+  problem: Small files and old snapshots pile up
+  section: 10.2.6
+  solution: Compaction, expiry and orphan removal with owners and safe thresholds
+  match: table maintenance
+Patterns for Quality, Contracts and Products:
+- name: Expectations as code
+  problem: Quality rules live in heads
+  section: 11.2.6
+  solution: Declared rules in the repository, run with each load
+- name: Circuit breaker
+  problem: Bad data reaches dashboards
+  section: 11.4.2
+  solution: Stop publication when a critical rule fails
+- name: Write-audit-publish
+  problem: Readers see data before checks
+  section: 10.3.4, 11.4.3
+  solution: Write hidden, check, publish in one step
+- name: Contract file in the repository
+  problem: Promises are emails
+  section: 12.2.1
+  solution: Schema, meaning, quality and service levels in a versioned file
+  match: contracts as files
+- name: Compatibility check in CI
+  problem: Breaking changes reach production
+  section: 12.2.2
+  solution: Pull requests compared with the published contract
+  match: compatibility check
+- name: Parallel running
+  problem: Consumers cannot migrate in one day
+  section: 12.3.4
+  solution: Old and new versions published side by side for a stated time
+- name: Product template
+  problem: Every product is built differently
+  section: 13.3.2
+  solution: A template with ports, contract, checks and documentation
+- name: Lineage emitted by pipelines
+  problem: Lineage is drawn by hand and goes stale
+  section: 14.2.1
+  solution: Lineage events from engines and orchestrators
+  match: emit lineage
+- name: Column lineage in pull requests
+  problem: Changes break unknown consumers
+  section: 14.4.6
+  solution: Show affected columns and consumers before merging
+- name: Metrics as code
+  problem: Each tool computes revenue differently
+  section: 15.4.2, 15.4.5
+  solution: Shared definitions in a semantic layer, tested against finance
+Patterns for Protection and Operation:
+- name: Detection at landing
+  problem: Personal data spreads before it is found
+  section: 16.1.5
+  solution: Scan new sources and fields as they arrive
+  match: detection in pipelines
+- name: Protection by policy
+  problem: Masks are applied by hand and forgotten
+  section: 16.2.5
+  solution: Tags on columns drive masking and access
+- name: Orchestrated deletion
+  problem: Erasure misses copies
+  section: 16.4.6
+  solution: One workflow that deletes in every copy and records proof
+  match: orchestrating deletion
+- name: Test data without personal data
+  problem: Production copies leak in test
+  section: '16.5'
+  solution: Masked subsets, synthetic data or fixtures
+- name: Envelope encryption
+  problem: Keys spread with data
+  section: 17.2.3
+  solution: Data keys encrypted by keys in a key service
+- name: Workload identity
+  problem: Stored secrets leak
+  section: 17.3.3
+  solution: Jobs receive identities instead of passwords
+- name: Copies out of reach
+  problem: One compromised account deletes data and backups
+  section: 18.1.5
+  solution: Immutable copies in another account and region
+  match: immutable copies
+- name: Side-by-side restore
+  problem: Restores overwrite evidence
+  section: 18.3.2
+  solution: Restore to a new location, compare, then switch
+- name: Automated restore test
+  problem: Backups are never proven
+  section: 18.4.6
+  solution: Scheduled restores with checks on the restored data
+- name: Isolated build of changed models
+  problem: Changes are tested on all data or none
+  section: 19.1.3, 19.1.4
+  solution: Build only what changed, compare with production
+  match: changed models
+- name: Alerts on symptoms
+  problem: Alerts on every task failure tire on-call
+  section: 19.3.5
+  solution: Alert on freshness, volume and service levels
+  match: symptoms
+- name: Cost in pull requests
+  problem: Expensive changes reach production
+  section: 19.5.6
+  solution: Estimate cost of changed models before merging
+Patterns for Data for AI and Evolution:
+- name: Point-in-time join
+  problem: Training uses future data
+  section: 20.1.5
+  solution: Join features as known at each example's time
+- name: One definition for training and serving
+  problem: Features differ between training and inference
+  section: 20.2.3
+  solution: A feature store or shared code for both paths
+  match: training and serving
+- name: Training data as a snapshot
+  problem: Models cannot be reproduced
+  section: 20.3.2
+  solution: Table snapshots or versioned data sets per training run
+  match: snapshot
+- name: Structure-aware chunking
+  problem: Passages cut tables and sections apart
+  section: 21.2.2, 21.2.3
+  solution: Split by headings and structure, with contextual headers
+- name: Embedding cache by content hash
+  problem: Unchanged text is embedded again
+  section: 21.3.3
+  solution: Reuse vectors when content and model are unchanged
+  match: content hash
+- name: Permissions captured with documents
+  problem: Assistants show what readers may not see
+  section: 21.5.3, 21.5.4
+  solution: Access lists stored with passages and trimmed at query time
+  match: capturing permissions
+- name: Blue-green re-indexing
+  problem: A new embedding model breaks search
+  section: 22.3.2
+  solution: Build the new index beside the old, test, then switch
+- name: Retrieval test set
+  problem: Changes to search are judged by feeling
+  section: 22.4.1, 22.4.4
+  solution: Fixed questions with expected passages, run in CI
+- name: Equivalence checks in migration
+  problem: The new pipeline differs silently
+  section: 23.1.5
+  solution: Compare outputs of old and new before cutting over
+  match: compare outputs of old
+- name: Guardrails for agents
+  problem: Agents change production pipelines
+  section: 23.3.3
+  solution: Branches, reviews and limited rights for coding agents
