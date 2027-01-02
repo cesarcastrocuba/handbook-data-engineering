@@ -1,0 +1,779 @@
+← [3. Working with Databases from Code](ch03-working-with-databases-from-code.md) · [Contents](../../README.md) · [5. Ingestion](ch05-ingestion.md) →
+
+<a id="sec-data-modeling-in-practice"></a>
+
+# 4. Data Modeling in Practice
+
+A model is a promise about what a row means. “One row per sales line” lets anyone count, sum and join without asking. “One row per something, depending on the source” makes every query an investigation. Data modeling decides those promises, and it is older than every tool in this book. Dimensional modeling dates from the 1990s, Data Vault from the early 2000s, and both are still in daily use because they solve real problems. Cheap storage and fast engines have added a third option: wide tables that repeat data to avoid joins. The *Software Architecture Handbook* ([Section 10.1](https://github.com/cesarcastrocuba/handbook-software-architecture/blob/read/manuscript/chapters/ch10-data-design.md#sec-data-models)) chooses data models for one system. This chapter builds models for analysis across many systems, and shows how to build them in code. It covers dimensional models, slowly changing dimensions, Data Vault, wide tables and models for document and key-value stores. The closing example builds the retailer’s sales star and shows what happens when surrogate keys are not stable.
+
+> [!NOTE]
+>
+> ### When to Use This Chapter
+>
+> - You build tables that analysts and reports will query for years.
+> - Numbers differ between reports that should agree.
+> - History is lost when a store, product or customer changes.
+> - Many sources must be integrated before their meaning is settled.
+> - A team debates star schemas against wide tables without criteria.
+
+> [!TIP]
+>
+> ### Key Takeaway
+>
+> Choose the grain first, then the keys, then the history. Write down the grain, keep the keys stable and make history explicit. Such a model can be built in any engine and trusted by any reader.
+
+<a id="sec-dimensional-models-built"></a>
+
+## 4.1 Dimensional Models Built
+
+Dimensional models organize data into facts and dimensions. They are the most widely used analytical models because people understand them (<a href="#fig-4-1">Figure 4.1</a>).
+
+
+
+<a id="fig-4-1"></a>
+
+![A star schema: one fact table and the dimensions around it](../../assets/diagrams/rendered/ch04-star.png)
+
+*Figure 4.1: A star schema: one fact table and the dimensions around it*
+
+
+
+<a id="sec_4_1_1"></a>
+
+### 4.1.1 Facts and Grain
+
+**Definition.** A fact table records measurements of a business process at a declared grain, the level of detail of one row.
+
+**Purpose.** The grain tells every user what one row means and therefore what can be summed.
+
+**What it includes.** A fact table holds keys to dimensions and numeric measures, such as quantity, amount and discount. Its grain is stated in one sentence, for example “one row per sales line on a till receipt”. Facts come in three common kinds. Transaction facts record events. Periodic snapshots record states at regular intervals, such as stock at the end of each day. Accumulating snapshots follow a process with several milestones, such as an order from placement to delivery. Measures are additive, semi-additive or non-additive. Stock levels cannot be summed across days, and ratios cannot be summed at all.
+
+**Why it is needed.** Mixed grain is the most common source of wrong numbers in analysis. A table with order headers and order lines in the same rows doubles shipping costs when someone sums them. Declaring the grain, and testing it, prevents that error before anyone writes a report.
+
+<a id="sec_4_1_2"></a>
+
+### 4.1.2 Dimensions
+
+**Definition.** A dimension table holds the descriptive context of facts, such as products, stores, dates and customers.
+
+**Purpose.** It gives facts their meaning and provides the attributes for filtering and grouping.
+
+**What it includes.** Each dimension has a surrogate key, the natural key from the source and descriptive attributes. A product dimension holds names, brands, categories, sizes and the hierarchy from department to item. Dimensions are wide and relatively small. Hierarchies are often flattened into the same table. A date dimension, generated once, holds calendars, fiscal periods, holidays per country and weeks by the retailer’s own definition. Conformed dimensions are shared by several fact tables, so that sales and stock can be compared by the same product attributes.
+
+**Why it is needed.** Without dimensions, every query repeats the logic of categories, calendars and hierarchies, slightly differently each time. A good dimension is written once and reused by every fact. It is where the business vocabulary becomes concrete. One fact row can link to several members of a dimension, such as several promotions on one sales line. A bridge table then holds the pairs with a weight, so that totals are not counted twice.
+
+<a id="sec_4_1_3"></a>
+
+### 4.1.3 Surrogate Keys
+
+**Definition.** A surrogate key is an identifier generated by the data platform for each row of a dimension, independent of source keys.
+
+**Purpose.** It isolates the model from changes and collisions in source identifiers and makes history possible.
+
+**What it includes.** Source keys collide when two systems use the same numbers, as happens after an acquisition. They change when a source is replaced. They cannot distinguish two versions of the same product. Surrogate keys solve all three. Two ways to generate them exist. Sequences assign numbers in load order. Hashes of the natural key and source produce the same key on every run. Hash keys make loads parallel and rebuilds stable, at the price of longer keys and a small collision risk that must be assessed.
+
+**Why it is needed.** The way keys are generated decides whether a model can be rebuilt. Sequence keys change when history is reloaded in a different order, and everything that stored the old keys breaks. The closing example of this chapter shows that cost in practice.
+
+<a id="sec_4_1_4"></a>
+
+### 4.1.4 Building Facts in Code
+
+**Definition.** Building facts in code means implementing the load of a fact table as tested, repeatable transformations.
+
+**Purpose.** It turns the design of a star into a pipeline that produces the same result every time.
+
+**What it includes.** Steps follow a fixed order. Select the source events at the declared grain. Look up surrogate keys of each dimension as of the event’s time. Assign an “unknown” member when a dimension row is missing, rather than dropping the fact. Compute measures with explicit types. Write by partition, usually by date, so that a day can be replaced without touching others. Tests check the grain, the absence of unmatched keys beyond a threshold and totals against the source.
+
+**Why it is needed.** Facts that are built by hand or by one long query cannot be reprocessed safely. When a source correction arrives, nobody dares rebuild last month. Code that loads one partition at a time, with tests, makes corrections routine.
+
+<a id="sec_4_1_5"></a>
+
+### 4.1.5 Late-Arriving Facts and Dimensions
+
+**Definition.** Late-arriving data is a fact whose dimension row does not exist yet, or a fact that arrives after its period was loaded.
+
+**Purpose.** Handling it explicitly keeps facts complete and dimensions correct.
+
+**What it includes.** A sale of a new product may arrive before the product appears in the catalog feed. The fact then points to an “inferred” dimension member with only the natural key filled in. When the product record arrives, the inferred row is completed, not duplicated. Late facts are written into their own date partition, which is rebuilt or merged. Each case needs a counter, so that the team sees how often it happens and how long rows stay inferred.
+
+**Why it is needed.** Dropping facts with missing dimensions loses revenue in reports. Assigning them silently to “unknown” forever hides real problems in the catalog feed. Inferred members with monitoring keep the facts and expose the gap.
+
+<a id="sec_4_1_6"></a>
+
+### 4.1.6 Conformed Dimensions across Domains
+
+**Definition.** A conformed dimension is a dimension with the same keys and attribute meanings in every fact table that uses it.
+
+**Purpose.** It makes measures from different processes comparable.
+
+**What it includes.** A product dimension used by sales, stock and returns facts. A store dimension shared by sales, labor hours and energy. A bus matrix lists business processes in rows and dimensions in columns, showing which dimensions each process uses. In a platform with domain ownership, one domain owns each conformed dimension and publishes it as a data product, as Chapter 13 describes.
+
+**Why it is needed.** When each domain builds its own product dimension, sales per category and stock per category use different categories. The difference is noticed in a meeting, not in a test. Conformed dimensions move that disagreement to the design table.
+
+<a id="tbl-4-1"></a>
+
+
+
+Table 4.1: The bus matrix of conformed dimensions
+
+| Process         | Date and store        | Product | Customer        | Promotion |
+|:----------------|:----------------------|:--------|:----------------|:----------|
+| Store sales     | Yes                   | Yes     | Loyalty members | Yes       |
+| Online orders   | Yes, fulfilling store | Yes     | Yes             | Yes       |
+| Stock snapshots | Yes                   | Yes     | No              | No        |
+| Returns         | Yes                   | Yes     | Yes             | No        |
+| Labor hours     | Yes                   | No      | No              | No        |
+
+
+
+**Example.** The retailer’s first bus matrix covered five processes and five dimensions; the table shows date and store in one column. It showed that online orders used a product dimension of their own, built by the online division. The two product dimensions disagreed on the category of about 9,000 variants. Merchandising became owner of the single product dimension, and the online version was retired after three months of parallel running.
+
+> [!WARNING]
+>
+> ### Common Pitfall
+>
+> Grain by accident. A fact table built from a convenient source query inherits whatever grain that query had. Write the grain sentence before the first line of code, and test that the key columns are unique at that grain.
+
+> [!IMPORTANT]
+>
+> ### Decision & Trade-off
+>
+> Decide how surrogate keys are generated.
+>
+> | Option | Choose when | Consequences |
+> |:---|:---|:---|
+> | Hash of natural key, source and, for versioned rows, valid-from | Rebuilds, parallel loads, several sources | Stable across runs; longer keys, collision check |
+> | Sequence assigned at load | Single loader, rare rebuilds | Compact; keys change on reload |
+> | Natural key from the source | One stable source, no history | Simple; breaks on collisions and source changes |
+
+*Developed as a case:* [Bananas with the targets of a garden hose](https://cesarcastrocuba.github.io/docforge-data-engineering/site/keys-and-definitions/index.html).
+
+<a id="sec-slowly-changing-dimensions"></a>
+
+## 4.2 Slowly Changing Dimensions
+
+Dimension attributes change. Slowly changing dimensions decide whether facts see the old value, the new one or both (<a href="#fig-4-2">Figure 4.2</a>).
+
+
+
+<a id="fig-4-2"></a>
+
+![Three common ways to handle a changed attribute in a dimension](../../assets/diagrams/rendered/ch04-scd.png)
+
+*Figure 4.2: Three common ways to handle a changed attribute in a dimension*
+
+
+
+<a id="sec_4_2_1"></a>
+
+### 4.2.1 Type 1: Overwrite
+
+**Definition.** A type 1 slowly changing dimension overwrites the old attribute value with the new one.
+
+**Purpose.** It keeps the dimension simple when history of an attribute is not needed.
+
+**What it includes.** The dimension row is updated in place. All facts, past and present, now show the new value. Type 1 suits corrections of errors, such as a misspelled product name, and attributes whose history nobody analyses. It is cheap to build and easy to understand. It rewrites history silently, which is its purpose and its danger.
+
+**Why it is needed.** Using type 1 for an attribute that matters historically changes old reports. Last year’s sales by region shift when a store changes region. Sometimes that is wanted. It must be a decision, not a default.
+
+<a id="sec_4_2_2"></a>
+
+### 4.2.2 Type 2: New Row with Validity
+
+**Definition.** A type 2 slowly changing dimension adds a new row for each change and records when each version was valid.
+
+**Purpose.** It preserves history so that facts keep the attribute values that were true when they happened.
+
+**What it includes.** Each row has a surrogate key, the natural key, the attributes, a valid-from and a valid-to timestamp, and a current flag. When an attribute changes, the current row is closed and a new one opened. Facts are joined to the version valid at their event time. The comparison that detects changes covers only the attributes declared as historic. Others are overwritten as type 1 on all versions. Validity uses half-open intervals, so that no moment belongs to two versions.
+
+**Why it is needed.** Type 2 answers questions such as “sales by the region the store belonged to at the time”. It is the most used technique for history in analytics. It is also easy to build wrong: overlapping intervals, gaps and duplicate current rows are common defects that tests must catch.
+
+<a id="sec_4_2_3"></a>
+
+### 4.2.3 Implementing Type 2 in Code
+
+**Definition.** Implementing type 2 means writing a repeatable transformation that compares incoming records with current dimension rows and applies changes.
+
+**Purpose.** It turns the concept into a load that is correct on every run, including reruns.
+
+**What it includes.** The load stages the new snapshot of the source. It computes a hash of the historic attributes for each natural key. It compares the hash with the current row. New keys are inserted, changed keys close the current row and insert a new one, and unchanged keys are left alone. A merge statement can do this in one pass in many engines. Transformation frameworks offer snapshot features that implement the pattern. Tests check one current row per natural key, no overlapping intervals and no gaps.
+
+``` sql
+-- Close current rows whose historic attributes changed, then insert new versions.
+-- Run both statements in one transaction.
+MERGE INTO dim_store d
+USING stg_store s
+  ON d.store_nk = s.store_nk AND d.is_current
+WHEN MATCHED AND d.attr_hash <> s.attr_hash THEN
+  UPDATE SET valid_to = s.effective_at, is_current = FALSE;
+
+INSERT INTO dim_store (store_sk, store_nk, region, attr_hash, valid_from, valid_to, is_current)
+SELECT hash_key(s.source_system, s.store_nk, s.effective_at), s.store_nk, s.region, s.attr_hash,
+       s.effective_at, TIMESTAMP '9999-12-31', TRUE
+FROM stg_store s
+LEFT JOIN dim_store d ON d.store_nk = s.store_nk AND d.is_current
+WHERE d.store_nk IS NULL;
+```
+
+The initial load gives each store’s first version a valid_from of 1900-01-01, or the source’s effective date. Older facts then also find a version.
+
+**Why it is needed.** Hand-written type 2 logic often works on the first load. It fails on the first rerun, when the same change is applied twice. A load that is idempotent, with tests on intervals, survives reruns and backfills.
+
+<a id="sec_4_2_4"></a>
+
+### 4.2.4 Type 3 and Other Variants
+
+**Definition.** Type 3 keeps the previous value of an attribute in an extra column, and other variants combine types for specific needs.
+
+**Purpose.** They answer narrower questions about history at lower cost than full versioning.
+
+**What it includes.** Type 3 adds a “previous region” column, which supports comparisons between the old and new organization. Type 4 moves frequently changing attributes into a mini-dimension referenced from the fact. Type 6 combines types 1, 2 and 3, keeping full history while also showing the current value on every row. Each variant serves a question. Most teams need type 1 and type 2 and, occasionally, a current-value column on type 2 rows.
+
+**Why it is needed.** Variants are useful but multiply complexity. A dimension that mixes four techniques confuses its users. Choose per attribute, document the choice in the model and keep the number of techniques small.
+
+<a id="sec_4_2_5"></a>
+
+### 4.2.5 Effective Dating and Bitemporal Data
+
+**Definition.** Bitemporal data records two timelines: when something was true in the world and when the platform learned it.
+
+**Purpose.** It allows both correct history and reproducible reports of what was known at a past moment.
+
+**What it includes.** Valid time states when a fact held in reality, for example the day a price applied. Transaction time states when the row was recorded. A price corrected after the fact gets a new transaction time but keeps its valid time. Queries “as of” a valid time answer business questions. Queries “as known at” a transaction time reproduce an old report exactly. Open table formats, described in <a href="ch10-building-on-open-table-formats.md#sec-building-on-open-table-formats">Chapter 10</a>, provide transaction time through table versions.
+
+**Why it is needed.** Audit and finance ask what a report showed at the time, not what is true now. Machine learning needs features as they were known before the predicted event, as <a href="ch20-data-pipelines-for-machine-learning.md#sec-data-pipelines-machine-learning">Chapter 20</a> explains. Without transaction time, both questions have no answer.
+
+<a id="sec_4_2_6"></a>
+
+### 4.2.6 Testing History
+
+**Definition.** Testing history means checking that versioned dimensions are internally consistent and that facts join to the right versions.
+
+**Purpose.** It catches the defects that type 2 implementations commonly produce.
+
+**What it includes.** Tests for exactly one current row per natural key. Tests that intervals of one key neither overlap nor leave gaps. Tests that every fact finds exactly one dimension version at its event time. Tests that a rerun of the same load changes nothing. Small fixtures with deliberate changes on the boundary, such as a change at midnight, reveal off-by-one errors.
+
+**Why it is needed.** Errors in history are invisible in current reports. They appear when someone compares this year with last year and finds that last year changed. Tests are the only practical way to catch them early.
+
+<a id="tbl-4-2"></a>
+
+
+
+Table 4.2: Techniques for keeping history
+
+| Technique | History kept | Cost | Typical attribute |
+|:---|:---|:---|:---|
+| Type 1 overwrite | None | Lowest | Corrected spelling, contact details |
+| Type 2 new row | Full | Moderate | Region of a store, category of a product |
+| Type 3 previous column | One change | Low | Old and new organization side by side |
+| Type 2 with current column | Full plus current view | Moderate | Attributes reported both ways |
+| Bitemporal | Full, plus knowledge time | Highest | Prices, contracts, regulated data |
+
+
+
+**Example.** In the second year, the retailer reorganized its stores from six regions into eight. Finance wanted regional sales for the past three years in both structures. The store dimension already kept regions as type 2. A current-region column was added to every version. Reports chose between “region at the time” and “region today” with one field. The reorganization took one release instead of the three weeks of rework that the previous one had needed.
+
+> [!WARNING]
+>
+> ### Common Pitfall
+>
+> Type 2 on every column. Versioning every attribute creates a new row whenever a phone number or an opening hour changes. Dimensions grow tenfold, and analysts cannot find the versions that matter. Declare which attributes are historic, and treat the rest as type 1.
+
+> [!IMPORTANT]
+>
+> ### Decision & Trade-off
+>
+> Decide how history is kept for an attribute.
+>
+> | Option | Choose when | Consequences |
+> |:---|:---|:---|
+> | Type 1 | History irrelevant or a correction | Simple; old reports change |
+> | Type 2 | Facts must keep the value of their time | Correct history; larger dimensions, careful joins |
+> | Bitemporal | Reproducible reports and audits required | Complete; more complex queries and storage |
+
+*Developed as a case:* [Bananas with the targets of a garden hose](https://cesarcastrocuba.github.io/docforge-data-engineering/site/keys-and-definitions/index.html).
+
+<a id="sec-data-vault-built"></a>
+
+## 4.3 Data Vault Built
+
+Data Vault is a modeling method for integrating many sources with full history before their meaning is settled. It sits between raw data and the models people query (<a href="#fig-4-3">Figure 4.3</a>).
+
+
+
+<a id="fig-4-3"></a>
+
+![Hubs, links and satellites in a Data Vault](../../assets/diagrams/rendered/ch04-vault.png)
+
+*Figure 4.3: Hubs, links and satellites in a Data Vault*
+
+
+
+<a id="sec_4_3_1"></a>
+
+### 4.3.1 Hubs, Links and Satellites
+
+**Definition.** Hubs hold business keys, links hold relationships between business keys, and satellites hold descriptive attributes with their history.
+
+**Purpose.** The separation lets each part change independently and keeps every version of every source.
+
+**What it includes.** A hub has one row per business key, such as a customer number. The row holds a hash key, the load time and the record source. A link has one row per relationship, such as a customer placing an order, with hash keys of the hubs involved. A satellite holds attributes of a hub or link from one source, with a new row for each change. Raw Vault tables store source data with only these structural rules applied. Business Vault tables add derived data and business rules on top. Information marts, often dimensional, serve users.
+
+**Why it is needed.** When fifty sources describe customers differently, deciding the “true” customer upfront delays the platform for months. Data Vault loads everything first, keyed and historized, and defers the interpretation. It trades simple querying for flexibility in integration.
+
+<a id="sec_4_3_2"></a>
+
+### 4.3.2 Loading Patterns
+
+**Definition.** Data Vault loading patterns are standard transformations that insert new keys, relationships and changes in parallel.
+
+**Purpose.** They make loads predictable, parallel and easy to generate.
+
+**What it includes.** Hub loads insert business keys not yet present. Link loads insert relationships not yet present. Satellite loads insert rows whose attribute hash differs from the latest one for that key. All loads are insert-only. Hash keys computed from business keys let hubs, links and satellites load in parallel, without lookups between them. The patterns are repetitive enough to be generated from metadata.
+
+**Why it is needed.** Insert-only loads are simple to rerun and audit. Their regularity makes Data Vault popular for automation: hundreds of tables can be produced from a description of sources and keys.
+
+<a id="sec_4_3_3"></a>
+
+### 4.3.3 Business Keys and Hashing
+
+**Definition.** A business key is the identifier the business uses for an entity, and hashing turns it into a fixed-length key for joins.
+
+**Purpose.** Good business keys and consistent hashing decide whether the vault integrates sources or merely stores them side by side.
+
+**What it includes.** Business keys are chosen from what the business recognizes, such as a loyalty number or an order number. Internal database identifiers are not business keys. Keys from different sources that mean the same thing go into the same hub. Hashing standardizes keys first: trimming, casing and delimiter rules must be identical everywhere. The hashing algorithm and these rules are written down and implemented once, in a shared function.
+
+**Why it is needed.** Two loaders that hash ” 123” and “123” differently create two customers. The vault then integrates nothing. Hashing rules are trivial to write and painful to change after billions of rows.
+
+<a id="sec_4_3_4"></a>
+
+### 4.3.4 Point-in-Time and Bridge Tables
+
+**Definition.** Point-in-time tables record which satellite versions were valid at given moments, and bridge tables pre-join hubs and links for common paths.
+
+**Purpose.** They make querying a vault practical.
+
+**What it includes.** A point-in-time table has one row per key and snapshot date, with pointers to the valid row in each satellite. Queries then join by equality instead of by date ranges. Bridge tables flatten frequent paths through links, such as customer to order to product. Both are derived and can be rebuilt at any time.
+
+**Why it is needed.** Querying a raw vault directly means many joins with date-range conditions, which are slow and error-prone. Point-in-time and bridge tables pay the cost once, in the build, rather than in every query.
+
+<a id="sec_4_3_5"></a>
+
+### 4.3.5 When Data Vault Fits
+
+**Definition.** The fit of Data Vault is the set of conditions under which its benefits outweigh its cost.
+
+**Purpose.** It helps teams decide whether to add a vault layer at all.
+
+**What it includes.** It fits when sources are many and change often. It fits when every loaded value must be auditable, and when business rules are disputed or evolving. It fits less well with few sources, small teams and fast-moving analytical questions, where a direct dimensional model gives value sooner. Table formats with time travel and raw zones with full history cover part of what vaults offer.
+
+**Why it is needed.** A vault adds a layer of tables, tools and skills. Teams that adopt it without need build three times as many tables as their questions require. Teams that need it and skip it rebuild their marts whenever a source changes.
+
+<a id="tbl-4-3"></a>
+
+
+
+Table 4.3: Market examples of Data Vault automation (December 2026)
+
+| Kind | Examples | What differs |
+|:---|:---|:---|
+| Open-source packages for transformation frameworks | <span data-product="automatedv">AutomateDV</span>, <span data-product="datavault4dbt">datavault4dbt</span> | Macros that generate hubs, links and satellites inside a dbt project |
+| Commercial automation tools | <span data-product="vaultspeed">VaultSpeed</span>, <span data-product="wherescape">WhereScape</span> | Generate models and loads from source metadata; licenses and their own designers |
+
+
+
+Examples, not recommendations; check the provider’s current documentation.
+
+<a id="sec_4_3_6"></a>
+
+### 4.3.6 Building Marts on a Vault
+
+**Definition.** Building marts on a vault means deriving dimensional models from hubs, links, satellites and their helper tables.
+
+**Purpose.** It gives users simple models while the vault keeps the full history beneath.
+
+**What it includes.** Dimensions are built from hubs and their satellites, often through point-in-time tables. Facts are built from links and their satellites. Business rules, such as which source wins for a customer’s address, are applied in this step or in the Business Vault. Marts can be views or materialized tables, rebuilt whenever rules change.
+
+**Why it is needed.** Users should not query hubs and links. The vault serves integration and audit. Marts serve people. Keeping the two apart lets each be designed for its audience.
+
+**Example.** The acquired chain brought about 1.4 million customer accounts from its own systems. Many customers existed in both. The retailer’s team loaded both customer sources into one customer hub keyed by loyalty number, with one satellite per source. Accounts without a loyalty number were matched on normalized e-mail as an attribute, never as the key, because e-mails change and are personal data. Rules for which source won were applied in the Business Vault. When the rules changed twice in four months, only the mart was rebuilt. The raw vault stayed untouched.
+
+> [!WARNING]
+>
+> ### Common Pitfall
+>
+> Database keys as business keys. Loading internal identifiers into hubs is easy and wrong. Each source gets its own hub, nothing integrates, and the vault becomes an expensive copy of the sources. Choose keys the business recognizes, and agree them across sources.
+
+> [!IMPORTANT]
+>
+> ### Decision & Trade-off
+>
+> Decide whether to add a Data Vault layer.
+>
+> | Option | Choose when | Consequences |
+> |:---|:---|:---|
+> | Data Vault between raw and marts | Many changing sources, strong audit needs | Flexible integration; more tables and skills |
+> | Dimensional models directly on cleaned data | Few sources, stable rules | Faster value; rework when sources change |
+> | Raw history plus marts, no vault | Table formats with history, small team | Simple; integration logic in each mart |
+
+<a id="sec-wide-tables-obt"></a>
+
+## 4.4 Wide Tables and One Big Table
+
+Fast columnar engines make joins cheaper and repetition affordable. Wide tables exploit both, with their own costs (<a href="#fig-4-4">Figure 4.4</a>).
+
+
+
+<a id="fig-4-4"></a>
+
+![From a star to a wide table that repeats dimension attributes](../../assets/diagrams/rendered/ch04-wide.png)
+
+*Figure 4.4: From a star to a wide table that repeats dimension attributes*
+
+
+
+<a id="sec_4_4_1"></a>
+
+### 4.4.1 Denormalized Wide Tables
+
+**Definition.** A denormalized wide table stores facts together with the attributes of their dimensions in one table.
+
+**Purpose.** It removes joins from queries and makes self-service tools easier to use.
+
+**What it includes.** Each row holds the fact’s measures and dozens or hundreds of attribute columns: product category, store region, customer segment and more. Columnar storage keeps the cost of repeated values low, because they compress well and unread columns are not scanned. Some approaches build one big table for an entire subject. Others build a few wide tables, each for a family of questions.
+
+**Why it is needed.** Many users and tools struggle with joins. A wide table gives them one place to look. It also speeds up dashboards that would otherwise join large facts to several dimensions on every refresh.
+
+<a id="sec_4_4_2"></a>
+
+### 4.4.2 Costs of Wide Tables
+
+**Definition.** The costs of wide tables are the storage, rebuild effort and consistency problems that repetition creates.
+
+**Purpose.** Knowing them prevents wide tables from becoming the only model.
+
+**What it includes.** When a dimension attribute changes, every affected row must be rewritten, or the table must be rebuilt. Type 2 history becomes a choice made at build time: the table shows either the value at the time or the current value, unless both are stored. Several wide tables built from the same dimensions can drift apart. Very wide tables strain some tools and make documentation harder.
+
+**Why it is needed.** A category renamed in the product dimension must reach every wide table that repeats it. Without a dimensional layer underneath, each wide table holds its own version of the truth. The usual answer is to build wide tables from a star, not instead of it.
+
+<a id="sec_4_4_3"></a>
+
+### 4.4.3 Building Wide Tables from Stars
+
+**Definition.** Building wide tables from stars means deriving denormalized tables from facts and conformed dimensions in a final step.
+
+**Purpose.** It combines the consistency of a star with the convenience of a wide table.
+
+**What it includes.** The star remains the source of truth, with tests on grain and history. Wide tables are built by joining facts to dimensions, choosing for each attribute whether it reflects the time of the fact or today. They are rebuilt or incrementally updated on a schedule. Their lineage points back to the star, as <a href="ch14-metadata-lineage-and-catalog-engineering.md#sec-metadata-lineage-catalog-engineering">Chapter 14</a> describes.
+
+**Why it is needed.** This layering costs one more step and some storage. It saves the far larger cost of reconciling wide tables that were each built from raw data by different people.
+
+<a id="sec_4_4_4"></a>
+
+### 4.4.4 Aggregates and Summary Tables
+
+**Definition.** Aggregate tables store pre-computed summaries of facts at a coarser grain.
+
+**Purpose.** They make frequent queries fast and cheap.
+
+**What it includes.** Daily sales by store and category instead of every sales line. Weekly stock by region. Aggregates are built from the detailed facts and must agree with them. Some engines maintain materialized views or automatic aggregates. Semantic layers, described in <a href="ch15-serving-data.md#sec-serving-data">Chapter 15</a>, can route queries to aggregates without users knowing.
+
+**Why it is needed.** A dashboard that sums two billion rows on each refresh is slow and costly. One such dashboard at the retailer consumed about 14 % of the analytics bill. The *Data Architecture Handbook*, [Chapter 19 (Performance, Scale and Cost)](https://github.com/cesarcastrocuba/handbook-data-architecture/blob/read/manuscript/chapters/ch19-performance-scale-cost.md#sec-performance-scale-cost), reports it. An aggregate refreshed hourly would have served it for a fraction.
+
+<a id="sec_4_4_5"></a>
+
+### 4.4.5 Arrays, Structs and Nested Facts
+
+**Definition.** Nested facts store related detail, such as order lines, as arrays or structures inside a parent row.
+
+**Purpose.** They keep related data together without joins, in engines that support nested types well.
+
+**What it includes.** An order row holds an array of its lines, each a structure with product, quantity and amount. Queries unnest the array when they need line detail. Columnar formats store nested fields efficiently, as <a href="ch02-data-formats-serialization.md#sec-data-formats-serialization">Chapter 2</a> explains. Nesting works best when detail is usually read with its parent and rarely on its own.
+
+**Why it is needed.** Nesting can replace a join between headers and lines, which is common and costly. It also makes simple questions, such as “sales by product”, require unnesting. Choose it for data that is read together.
+
+<a id="sec_4_4_6"></a>
+
+### 4.4.6 Choosing Between Star and Wide
+
+**Definition.** Choosing between a star and a wide table means matching the model to its users and tools. The rate of change of its attributes matters too.
+
+**Purpose.** It avoids both join-heavy self-service and inconsistent copies.
+
+**What it includes.** Stars suit shared, governed models with history and several fact tables. Wide tables suit specific audiences, dashboards and tools that cannot join. Many platforms use both: a star as the governed core, and wide tables and aggregates as published views.
+
+<a id="tbl-4-4"></a>
+
+
+
+Table 4.4: Star schema and wide table compared
+
+| Criterion | Star schema | Wide table |
+|:---|:---|:---|
+| Ease for users | Needs joins | One table |
+| History of attributes | Natural with type 2 | Fixed at build time unless both stored |
+| Consistency across tables | One dimension shared | Each table repeats attributes |
+| Change of an attribute | One row in a dimension | Many rows rewritten |
+| Query speed in columnar engines | Good | Often better |
+
+
+
+**Why it is needed.** Teams that argue star against wide often want different things. Analysts want simplicity, and engineers want consistency. Both are available when wide tables are derived from a star.
+
+**Example.** The retailer’s store managers used a self-service tool that could not handle joins well. A wide table of daily sales per store, product and hour was built from the sales star, with 74 columns. It answered about 80 % of store managers’ questions. When the product hierarchy changed, the wide table was rebuilt overnight from the star, and the managers saw consistent categories the next morning.
+
+> [!WARNING]
+>
+> ### Common Pitfall
+>
+> One big table for everything. A single table with every attribute of every subject becomes impossible to document, slow to rebuild and full of nulls. Build a few wide tables, each for a family of questions, from a shared star.
+
+> [!IMPORTANT]
+>
+> ### Decision & Trade-off
+>
+> Decide what users query directly.
+>
+> | Option | Choose when | Consequences |
+> |:---|:---|:---|
+> | Star schema with a semantic layer | Analysts comfortable with models | Consistent; tool support needed |
+> | Wide tables derived from a star | Self-service tools, dashboards | Simple for users; rebuild cost |
+> | Wide tables built directly from sources | Single use, short-lived | Fast to build; inconsistent over time |
+
+<a id="sec-models-documents-kv"></a>
+
+## 4.5 Models for Documents and Key-Value Stores
+
+Not every model ends in an analytical table. Data engineers also design data for document and key-value stores that serve applications (<a href="#fig-4-5">Figure 4.5</a>).
+
+
+
+<a id="fig-4-5"></a>
+
+![Modeling for access patterns in a document or key-value store](../../assets/diagrams/rendered/ch04-access.png)
+
+*Figure 4.5: Modeling for access patterns in a document or key-value store*
+
+
+
+<a id="sec_4_5_1"></a>
+
+### 4.5.1 Modeling by Access Pattern
+
+**Definition.** Modeling by access pattern designs the shape and keys of data from the queries it must serve.
+
+**Purpose.** It makes reads fast in stores that do not join.
+
+**What it includes.** The design starts with a list of access patterns: “get a customer’s profile by customer number”, “list the last 20 orders of a customer”, “get the available stock of a product in a store”. For each pattern, a key and a document shape are chosen so that one read answers it. Data is duplicated when two patterns need different keys. The list of patterns is part of the design documentation and is reviewed when new needs appear.
+
+**Why it is needed.** Relational habits fail in these stores. A normalized design forces many reads and application-side joins. Designing from access patterns is the method that makes document and key-value stores perform as promised.
+
+<a id="sec_4_5_2"></a>
+
+### 4.5.2 Embedding and Referencing
+
+**Definition.** Embedding stores related data inside a document, and referencing stores an identifier that points to another document.
+
+**Purpose.** The choice balances read speed against duplication and document size.
+
+**What it includes.** Embed data that is read together and owned by the parent, such as the lines of an order. Reference data that is shared, large or changes independently, such as product details. Watch document size limits and the cost of rewriting large documents. Arrays that grow without bound, such as all events of a customer, belong in separate documents.
+
+**Why it is needed.** Over-embedding creates huge documents that are slow to update. Over-referencing turns the store into a slow relational database. The rule “embed what you read together” settles most cases.
+
+<a id="sec_4_5_3"></a>
+
+### 4.5.3 Key Design for Key-Value and Wide-Column Stores
+
+**Definition.** Key design chooses the partition and sort parts of keys so that data is spread evenly and read efficiently.
+
+**Purpose.** It avoids hot partitions and makes range reads possible.
+
+**What it includes.** The partition key spreads data and load across nodes. The sort key orders items within a partition and allows range queries. Keys such as “store#product” with a date as sort key support reads by store and product over time. Composite keys can serve several patterns in one table. Monotonic keys, such as timestamps alone, concentrate writes on one partition and must be avoided or salted.
+
+**Why it is needed.** A popular key can overload one partition while others stay idle. The online channel, recorded as one store, is a typical hot key in a table partitioned by store. Key design is the most important performance decision in these stores, and it is hard to change later.
+
+<a id="sec_4_5_4"></a>
+
+### 4.5.4 Feeding Serving Stores from the Platform
+
+**Definition.** Feeding serving stores means writing data prepared in the platform into stores that applications read.
+
+**Purpose.** It lets applications use analytical results, such as recommendations or available stock, at low latency.
+
+**What it includes.** Pipelines that compute results and write them in bulk or as a stream into key-value, document or search stores. Each write is idempotent and keyed. A version or timestamp on each item lets readers detect stale data. Large refreshes write to a new table and switch, so that readers never see a half-written state. <a href="ch15-serving-data.md#sec-serving-data">Chapter 15</a> treats serving in detail.
+
+**Why it is needed.** The platform computes many values that customers see: prices, stock and recommendations. If the serving store is fed carelessly, customers see half-updated or stale data. A designed feed is as important as the model behind it.
+
+<a id="sec_4_5_5"></a>
+
+### 4.5.5 Schema Evolution in Schemaless Stores
+
+**Definition.** Schema evolution in schemaless stores is the management of document shapes that change over time without a database-enforced schema.
+
+**Purpose.** It keeps readers working while documents of several shapes coexist.
+
+**What it includes.** A version field in each document. Readers that accept old and new shapes. Lazy migration that rewrites a document when it is next written. Background jobs that migrate old documents. Validation rules, where the store supports them, for required fields. Extraction pipelines that handle every version present.
+
+**Why it is needed.** “Schemaless” means the schema lives in code instead of the database. Without versions and validation, documents of a dozen shapes accumulate. Pipelines then fail on the oldest documents, which nobody remembered.
+
+<a id="sec_4_5_6"></a>
+
+### 4.5.6 Extracting Analytics from Application Stores
+
+**Definition.** Extracting analytics from application stores means turning documents and key-value items into analytical tables.
+
+**Purpose.** It makes application data available for analysis without burdening the store.
+
+**What it includes.** Change streams or exports, as Chapters <a href="ch03-working-with-databases-from-code.md#sec-working-with-databases-from-code">3</a> and <a href="ch05-ingestion.md#sec-ingestion">5</a> describe. Flattening of nested documents into fact and dimension tables, with arrays at their own grain. Handling of document versions. Reconstruction of entities that were split across items by key design. A mapping document that explains how each item type becomes rows.
+
+**Why it is needed.** Data designed for one access pattern rarely suits analysis directly. The extraction pipeline translates between the two worlds. It must know both the application’s key design and the analytical grain.
+
+**Example.** The available-stock product needed a store where the web shop could read stock by product and store in milliseconds. The team designed a key-value table with “product” as partition key and “store” as sort key. One read returned stock for all stores of a product, which the delivery promise needed. A second table keyed by store and product served store applications. Both were fed from the same stream, as <a href="ch08-stream-processing.md#sec-stream-processing">Chapter 8</a> shows.
+
+> [!WARNING]
+>
+> ### Common Pitfall
+>
+> Designing the store before the patterns. Teams create collections and keys first and discover access patterns later. Each new pattern then needs a scan or a costly migration. Write the patterns down first, then design keys to serve them.
+
+> [!IMPORTANT]
+>
+> ### Decision & Trade-off
+>
+> Decide how analytical results reach applications.
+>
+> | Option | Choose when | Consequences |
+> |:---|:---|:---|
+> | Bulk refresh into a serving store | Daily or hourly results | Simple; staleness between refreshes |
+> | Stream into a serving store | Freshness in seconds | Fresh; more operation |
+> | Application queries the analytical platform | Low traffic, internal use | No extra store; latency and load risk |
+
+<a id="sec-building-the-sales-star"></a>
+
+## 4.6 Worked Example — Building the Sales Star
+
+**Context and constraints.** The retailer had three versions of sales: the old warehouse, the online division’s Hadoop tables and the archived reports of the acquired chain. Each used different calendars, product hierarchies and store lists. The chief data officer asked for one sales model on the lakehouse within a quarter. It had to cover about 180 own stores, 40 from the acquired chain and 62 franchise stores. It also had to cover around 240,000 sellable variants, seven years of history and loyalty members. The model would feed finance, merchandising and store reports, and later the semantic layer of <a href="ch15-serving-data.md#sec-serving-data">Chapter 15</a>.
+
+**Alternatives considered.** Three designs were compared.
+
+<a id="tbl-4-5"></a>
+
+
+
+Table 4.5: Options considered for the sales model
+
+| Option | Advantage | Reason for the decision |
+|:---|:---|:---|
+| One wide table built from sources | Fast to deliver | Rejected: three sources, history of regions and categories needed |
+| Data Vault, then marts | Full audit, flexible integration | Rejected for sales: few sources, stable keys; used for customers |
+| Star at sales-line grain with conformed dimensions | Clear grain, history, reuse | Chosen |
+
+
+
+**Outcome.** The star had one fact table and five dimensions. Wide tables for store managers were derived from it.
+
+<a id="tbl-4-6"></a>
+
+
+
+Table 4.6: Elements of the sales star schema
+
+| Element | Design | Size |
+|:---|:---|:---|
+| Fact: sales line | One row per line on a receipt or online order | ~8.5 billion rows, 7 years |
+| Date | Generated, retail week, holidays per country | 10 years |
+| Store | Type 2 on region and format; own and franchise | ~300 rows, ~520 versions |
+| Product | Type 2 on category and brand | ~240,000 variants, ~410,000 versions |
+| Customer | Loyalty members only, pseudonymized key | ~4.6 million |
+| Promotion | Type 1 | ~38,000 |
+
+
+
+
+
+<a id="fig-4-6"></a>
+
+![The sales star and its key choice, and the planning tool that stored keys a rebuild changed (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch04-retailer-star.png)
+
+*Figure 4.6: The sales star and its key choice, and the planning tool that stored keys a rebuild changed (dashed arrows: the failure path)*
+
+
+
+**Costs and measures.** The model took 11 weeks with four engineers. Finance reconciled annual sales per country to within 0.01 % of the general ledger. The three old sales tables were retired over the following six months. Queries by store managers ran in a median of two seconds on the wide tables (<a href="#fig-4-6">Figure 4.6</a>).
+
+**Failure scenario.** In the fifth month, the team found an error in the product history. Some category changes had been loaded in the wrong order during the initial backfill. The fix was simple: rebuild the product dimension from the raw history, in the right order. The rebuild ran on a Sunday and passed every test.
+
+On Monday, merchandising planners opened their planning tool and found their category plans attached to the wrong products. Organic bananas carried the targets of a garden hose. The planning tool received a weekly extract of the product dimension and stored the surrogate keys in its own database. The product dimension used sequence keys assigned in load order. The rebuild had loaded versions in a different order, and about 70 % of keys now pointed to other products.
+
+The planners had entered six weeks of work against those keys. The team restored the old mapping from the previous extract and translated every plan through the natural keys. It took two days, and three planners re-entered changes they had made on Monday morning.
+
+The product dimension moved to hash keys computed from source, natural key and valid-from time. A rebuild now produces identical keys. A corrected valid-from time still changes a key, so such corrections go through the same review as a key change. The extract to the planning tool was changed to carry natural keys as well, and the tool’s integration matches on them. The team also wrote down a rule that had been implicit: surrogate keys are internal to the platform. Anything outside receives natural keys or a published identifier with a contract.
+
+> [!NOTE]
+>
+> ### Review Checklist — Data Modeling in Practice
+>
+> - □ Every fact table has a grain written in one sentence and tested for uniqueness.
+> - □ Dimensions are conformed across facts, each with one owning domain.
+> - □ Surrogate keys are stable across rebuilds.
+> - □ Facts with missing dimensions point to inferred members, which are monitored.
+> - □ Historic attributes are declared; others are overwritten.
+> - □ Type 2 dimensions are tested for one current row, no overlaps and no gaps.
+> - □ Data Vault is used only where sources are many and changing.
+> - □ Wide tables and aggregates are derived from a governed star.
+> - □ Document and key-value designs start from written access patterns.
+> - □ Systems outside the platform receive natural keys, not surrogate keys.
+
+*Developed as a case:* [Bananas with the targets of a garden hose](https://cesarcastrocuba.github.io/docforge-data-engineering/site/keys-and-definitions/index.html).
+
+<a id="sec_4_7"></a>
+
+## 4.7 Chapter Review
+
+<a id="sec_4_7_1"></a>
+
+### 4.7.1 Key Takeaways
+
+- Write the grain before the code, and test it.
+- Stable surrogate keys make rebuilds safe.
+- Declare which attributes keep history; overwrite the rest.
+- Data Vault pays when sources are many and meaning is unsettled.
+- Derive wide tables from a star instead of building them from sources.
+- Design document and key-value stores from access patterns.
+- Surrogate keys stay inside the platform.
+
+<a id="sec_4_7_2"></a>
+
+### 4.7.2 Review Questions
+
+1.  Why does mixed grain cause wrong totals (<a href="#sec-dimensional-models-built">Section 4.1</a>)?
+2.  How does a type 2 load stay correct when it is rerun (<a href="#sec-slowly-changing-dimensions">Section 4.2</a>)?
+3.  When does a Data Vault layer pay for itself (<a href="#sec-data-vault-built">Section 4.3</a>)?
+4.  What are the costs of wide tables, and how can they be limited (<a href="#sec-wide-tables-obt">Section 4.4</a>)?
+5.  Why did rebuilding the product dimension break the planning tool (<a href="#sec-building-the-sales-star">Section 4.6</a>)?
+
+<a id="sec_4_8"></a>
+
+## 4.8 Further Reading
+
+<!-- library:further-reading ch04 -->
+
+- Kimball, R. and Ross, M. *The Data Warehouse Toolkit*, 3rd ed. Wiley, 2013.
+- Linstedt, D. and Olschimke, M. *Building a Scalable Data Warehouse with Data Vault 2.0*. Morgan Kaufmann, 2015.
+- Adamson, C. *Star Schema: The Complete Reference*. McGraw-Hill, 2010.
+- Inmon, W. H. *Building the Data Warehouse*, 4th ed. Wiley, 2005.
+- Snodgrass, R. T. *Developing Time-Oriented Database Applications in SQL*. Morgan Kaufmann, 1999.
+- Johnston, T. *Bitemporal Data: Theory and Practice*. Morgan Kaufmann, 2014.
+- Serra, J. *Deciphering Data Architectures*. O’Reilly Media, 2024.
+- Amazon Web Services. *Amazon DynamoDB Developer Guide: Best Practices for Designing and Architecting*. docs.aws.amazon.com.
+- MongoDB. *Data Modeling*. mongodb.com/docs.
+- AutomateDV. *AutomateDV Documentation*. automate-dv.readthedocs.io.
+- Scalefree. *datavault4dbt*. github.com/ScalefreeCOM/datavault4dbt.
+- VaultSpeed. *VaultSpeed Documentation*. vaultspeed.com.
+- WhereScape. *WhereScape Data Vault Express*. wherescape.com.
+
+<!-- /library -->
+
+---
+
+← [3. Working with Databases from Code](ch03-working-with-databases-from-code.md) · [Contents](../../README.md) · [5. Ingestion](ch05-ingestion.md) →
