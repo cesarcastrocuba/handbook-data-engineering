@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- r1 [label="Run 1"]; r2 [label="Run 2\n(retry)"]; k [class="focal", label="Write by key\nor partition"]; t [label="Target:\nsame state"]; r1 -> k; r2 -> k; k -> t;
+digraph G { rankdir=TB;
+ n [class="titled", label="Night of network problems\ncollector retried 31 feeds"];
+ a [class="titled", label="Twelve feeds appended rows\nstore sales twice in raw tables"];
+ d [class="titled", label="Cleaned tables correct\ndedup by receipt identifier:\nsecond line of defense"];
+ k [class="focal titled", label="First line: replace by partition\nsame state however often it runs"];
+ n -> a -> d; a -> k [label="twelve loads\nchanged"];
 }

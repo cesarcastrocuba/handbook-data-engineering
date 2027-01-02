@@ -1,3 +1,10 @@
-digraph G { rankdir=LR;
- rankdir=TB; t [class="focal", label="Open table\n(snapshots)"]; v [label="Object versioning\n+ soft delete"]; r [label="Replication to\nother region"]; l [label="Object lock\n(immutable copy)"]; x [label="Recovery vault\n(critical tables)"]; t -> v -> r -> l -> x;
+digraph G { rankdir=TB;
+ t [class="titled", label="2,400 lakehouse tables\nclassified for backup"];
+ a [class="focal titled", label="About 160 raw tables\ndata sources no longer keep;\nbackups 35 days + monthly for a year"];
+ p [class="titled", label="Sixty data product tables\nthe same"];
+ c [class="titled", label="About 1,900 curated tables\nrecomputed: test rebuilt 50\nfrom raw in six hours"];
+ x [class="titled", label="The rest\ntemporary"];
+ r [class="titled", label="Backup storage about 40 % below\na plan to copy everything"];
+ l [label="Layers: table snapshots, object versioning,\lreplication, object lock, recovery vault\l"];
+ t -> {a p c x}; {a p} -> l [dir=none, style=dashed]; c -> r [style=invis]; l -> r [style=dashed];
 }

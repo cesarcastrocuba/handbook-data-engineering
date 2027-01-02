@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- c [label="Code tests\n(before release)"]; s [label="Source checks\n(on arrival)"]; t [class="focal", label="Transformation checks\n(after each model)"]; p [label="Publication gate\n(before serving)"]; r [label="Reconciliation\n(after serving)"]; c -> t [style=dashed]; s -> t -> p -> r;
+digraph G { rankdir=TB;
+ c [class="titled", label="Code tests\nbefore release"]; s [class="titled", label="Source checks on arrival\nno currency rate null or zero"];
+ t [class="focal titled", label="Transformation checks\nuniqueness on join keys"]; p [class="titled", label="Publication gate\nbefore serving"]; r [class="titled", label="Reconciliation\nafter serving"];
+ b [class="titled", label="Before: 140 checks, all at the end\none category at minus 300 %;\na day to find an empty rate"];
+ a [class="titled", label="After: 85 checks next to their causes\nnext failure named its step in minutes"];
+ c -> t [style=dashed]; s -> t -> p -> r; b -> s [style=dashed, label="moved"]; r -> a [style=dashed, dir=none]; {rank=same; b; s}
 }

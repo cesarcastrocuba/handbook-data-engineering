@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- q [label="Query text"]; p [label="Parser and\nrewriter"]; o [class="focal", label="Optimizer:\nstatistics,\nindexes, joins"]; e [label="Execution plan"]; r [label="Result"]; q -> p -> o -> e -> r;
+digraph G { rankdir=TB;
+ q [label="Query text"]; p [label="Parser and rewriter"]; o [class="focal titled", label="Optimizer\nstatistics, indexes, joins"]; e [label="Execution plan"];
+ j [class="titled", label="Join order lines to promotions\non product and date"];
+ x [class="titled", label="Two promotions on one day\nlines doubled; margin 1.8 % better\nfor a week in one country"];
+ t [class="titled", label="Row-count test around the join\nadded to every model joining promotions"];
+ q -> p -> o -> e -> j -> x -> t;
+ {rank=same; e; j}
 }

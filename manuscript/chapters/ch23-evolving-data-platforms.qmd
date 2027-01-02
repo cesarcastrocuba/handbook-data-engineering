@@ -7,8 +7,7 @@ profile: standard
 
 No data platform is finished. Sources change, tools age, teams grow and new ways of working arrive.
 The pipelines written in the first year will be migrated, rewritten or retired in the fifth. A
-platform that cannot change becomes the legacy that the next team must escape. The *Software
-Architecture Handbook* ({SW:23}) treats the evolution of software systems. The *Data Architecture
+platform that cannot change becomes the legacy that the next team must escape. The *Software Architecture Handbook* ({SW:23}) treats the evolution of software systems. The *Data Architecture
 Handbook*, [Chapter 23 (Evolving Data Architectures)]({DA:23}), plans the evolution of stores and
 platforms. This chapter treats the engineering of change: migrating pipelines, retiring legacy ETL,
 working with AI agents in data engineering, growing the team and watching the directions that will
@@ -31,9 +30,9 @@ Retire the old as deliberately as you build the new, or you will run both foreve
 ## 23.1 Migrating Pipelines {#sec-migrating-pipelines}
 
 Migrations move pipelines from one tool, engine or platform to another. Most fail not on technology
-but on the long tail of pipelines that nobody owns.
+but on the long tail of pipelines that nobody owns (Figure 23.1).
 
-![Figure 23.1 — A migration in waves with parallel running and equivalence checks](../../assets/diagrams/rendered/ch23-migrate.png){#fig-23-1 width="23%"}
+![Figure 23.1 — A migration in waves with parallel running and equivalence checks](../../assets/diagrams/rendered/ch23-migrate.png){#fig-23-1 width="100%"}
 
 ### 23.1.1 Inventory and Usage
 
@@ -156,6 +155,8 @@ behind.
 | Rebuild | Logic tangled or wrong | High | Higher, but improves quality |
 | Bridge | Consumers cannot move yet | Low to medium | Two paths to maintain |
 
+: Decisions for each legacy job
+
 **Example.** One wave of the retailer's Hadoop retirement took 46 jobs to the lakehouse. It started with an inventory.
 Lineage and access logs showed that 14 jobs fed outputs nobody had read in a year. They were retired
 after notice. Twenty-two were rehosted by translating their queries to the lakehouse engine. Ten
@@ -181,9 +182,9 @@ Decide how a pipeline is moved to a new platform.
 ## 23.2 Retiring Legacy ETL {#sec-retiring-legacy-etl}
 
 Legacy ETL tools hold years of business logic in a form few people can read. Retiring them is a
-project of its own, with knowledge, licenses and risk at stake.
+project of its own, with knowledge, licenses and risk at stake (Figure 23.2).
 
-![Figure 23.2 — Retiring a legacy ETL tool: extract knowledge, move jobs, switch off](../../assets/diagrams/rendered/ch23-legacy.png){#fig-23-2 width="100%"}
+![Figure 23.2 — Retiring a legacy ETL tool: extract knowledge, move jobs, switch off, with the retailer's example](../../assets/diagrams/rendered/ch23-legacy.png){#fig-23-2 width="100%"}
 
 ### 23.2.1 Why Legacy ETL Lingers
 
@@ -272,6 +273,8 @@ servers and its security exposure. Switching off is a deliberate act with a date
 | Migrate | Waves of retire, rehost, rebuild | All used outputs on new platform |
 | Switch off | Shutdown, archive, license end | Tool gone from inventory |
 
+: Phases of switching off a legacy platform
+
 **Example.** The retailer's on-premises warehouse had been retired over fourteen months, as the
 *Data Architecture Handbook*, [Chapter 23 (Evolving Data Architectures)]({DA:23}), describes. Its
 ETL tool remained, because it also fed finance and partner exports. The tool's metadata export
@@ -297,7 +300,7 @@ Decide how legacy jobs are translated.
 ## 23.3 Agents in Data Engineering {#sec-agents-in-data-engineering}
 
 AI agents now write SQL, build models, diagnose failures and answer questions about data. Used well,
-they speed up engineering. Used carelessly, they spread errors and expose data.
+they speed up engineering. Used carelessly, they spread errors and expose data (Figure 23.3).
 
 ![Figure 23.3 — Agents in the data engineering loop with human review and guardrails](../../assets/diagrams/rendered/ch23-agents.png){#fig-23-3 width="100%"}
 
@@ -400,13 +403,13 @@ adjust rules.
 a given team is somewhere between and changes with each tool generation. Measuring it lets the team
 invest where agents help and stop where they do not.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Coding agents used for data code | [Claude Code]{product=claude-code}, [Cursor]{product=cursor}, [GitHub Copilot]{product=github-copilot}, [OpenAI Codex]{product=openai-codex} | Work in repositories and terminals; data context through tools and instructions |
 | Data agents in data platforms | [BigQuery]{product=google-bigquery} data agents (Google Cloud), [Databricks]{product=databricks} Genie, [Microsoft Fabric]{product=microsoft-fabric} data agents, [Snowflake]{product=snowflake} Intelligence | Close to the platform's catalog, metrics and permissions; tied to that platform |
 | Catalog and warehouse tool servers | [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol} servers from catalog and database vendors | Expose metadata and queries to any agent; permissions set per server |
+
+: Market examples of agents for data work (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -417,6 +420,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Diagnosing failures | Shorter incidents | Wrong diagnosis acted on | Human approval of actions |
 | Answering business questions | Wider access | Inconsistent or leaked data | Semantic layer, permissions |
 | Documentation | Coverage | Confident inaccuracies | Owner review |
+
+: Agent uses in data engineering
 
 **Example.** The retailer allowed coding agents for pipeline work in the second year, with rules.
 Agents worked in branches with masked data and read the catalog through a tool server. All changes
@@ -444,9 +449,9 @@ Decide how far agents act on their own.
 ## 23.4 Growing the Team {#sec-growing-the-team}
 
 Platforms evolve only as fast as the people who build them. Growing a data team means hiring,
-onboarding, spreading knowledge and keeping practices alive as people change.
+onboarding, spreading knowledge and keeping practices alive as people change (Figure 23.4).
 
-![Figure 23.4 — Growing a data team: paved paths, onboarding, guilds and career paths](../../assets/diagrams/rendered/ch23-team.png){#fig-23-4 width="100%"}
+![Figure 23.4 — Growing a data team: paved paths, onboarding, guilds and career paths, with the retailer's example](../../assets/diagrams/rendered/ch23-team.png){#fig-23-4 width="100%"}
 
 ### 23.4.1 Skills for the Next Years
 
@@ -537,6 +542,8 @@ being avoided.
 | Decision records | Explain past choices | Records per platform decision |
 | Career tracks | Retain experience | Attrition of senior engineers |
 
+: Practices for growing the team
+
 **Example.** When the retailer's domain teams grew from about 30 to about 45 data engineers in a
 year, onboarding became a bottleneck. New engineers took about five weeks to their first production
 change. The platform team built an onboarding path: access by role on day one, a starter repository
@@ -562,9 +569,9 @@ Decide how the team grows its skills.
 ## 23.5 Emerging Directions {#sec-emerging-directions}
 
 Some changes now visible will shape data engineering over the next years. Watching them, testing a
-few and ignoring the rest is part of the job.
+few and ignoring the rest is part of the job (Figure 23.5).
 
-![Figure 23.5 — Directions to watch and how to treat them](../../assets/diagrams/rendered/ch23-trends.png){#fig-23-5 width="56%"}
+![Figure 23.5 — The retailer's technology radar and its three experiments](../../assets/diagrams/rendered/ch23-trends.png){#fig-23-5 width="100%"}
 
 ### 23.5.1 Convergence of Open Table Formats
 
@@ -644,8 +651,7 @@ processing services, with switching charges phased out by January 2027. The Data
 rules for data intermediaries and data altruism. Common European data spaces create shared
 infrastructure for sectors. The [AI Act]{source=eu-regulation-2024-1689} sets data quality and documentation duties for high-risk AI
 systems, with obligations applying in phases. The 2026 amendment moved high-risk duties to 2
-December 2027 for Annex III systems and 2 August 2028 for Annex I systems. The *Data Governance
-Handbook*, [Chapter 20 (The Regulatory Landscape for Data)]({DG:20}), treats these laws; engineers
+December 2027 for Annex III systems and 2 August 2028 for Annex I systems. The *Data Governance Handbook*, [Chapter 20 (The Regulatory Landscape for Data)]({DG:20}), treats these laws; engineers
 build the interfaces and exports they require.
 
 **Why it is needed.** Portability and switching rules affect how platforms are built: data must
@@ -662,7 +668,7 @@ to try, adopt or ignore.
 **What it includes.** A short list of directions relevant to the company's problems. Small
 experiments with clear questions and time limits. Criteria for adoption: open formats, testability,
 skills, exit path and cost, as Chapter 1 describes. Decision records for adoptions and rejections. A
-yearly review of the platform's technology radar.
+review of the platform's technology radar at least once a year.
 
 **Why it is needed.** Every month brings a new tool that promises to change everything. A team that
 chases each one never finishes anything. A team that ignores all of them falls behind. A deliberate
@@ -675,6 +681,8 @@ process does neither.
 | Fewer copies, zero-ETL | Fewer pipelines to maintain | Adopt where governance allows |
 | AI in every step | Tools and roles of engineers | Adopt with tests and guardrails |
 | Data sharing regulation | Interfaces, exports, switching | Build on open formats and interfaces |
+
+: Directions in data engineering and how to treat them
 
 **Example.** The retailer's platform team kept a technology radar reviewed twice a year. In the
 second year, it ran three experiments. An embedded analytical engine replaced a small cluster for
@@ -716,6 +724,8 @@ eighteen months.
 | Rebuild all jobs by hand on the lakehouse | Clean result | Rejected: estimated at three years |
 | Inventory, retire unused, translate with agents and converters, rebuild critical jobs | Finite and fast | Chosen |
 
+: Options considered for retiring the old ETL tool
+
 **Outcome.** The inventory parsed the tool's metadata export and joined it with lineage and access
 logs. About 380 jobs had no read outputs in a year and were retired after notice. A freeze stopped
 new jobs. About 600 jobs were translated into transformation models by coding agents reading the
@@ -734,14 +744,16 @@ month-end closings.
 | Duration | 16 months |
 | License and server savings | ~380 k EUR/yr license, plus servers |
 
-![Figure 23.6 — Retiring the old ETL tool: three routes for 1,150 jobs, the gates before switch-off, and the yearly job the usage window missed](../../assets/diagrams/rendered/ch23-retailer-etl.png){#fig-23-6 width="80%"}
+: Results of retiring the old ETL tool
+
+![Figure 23.6 — Retiring the old ETL tool: three routes for 1,150 jobs, the gates before switch-off, and the yearly job the usage window missed](../../assets/diagrams/rendered/ch23-retailer-etl.png){#fig-23-6 width="100%"}
 
 **Costs and measures.** The project used four engineers full time and the two specialists part time.
 Agent usage cost about 9,000 euros over the project. Parallel running added about 25,000 euros of
 compute. Equivalence checks found translation errors in about one agent-translated job in seven,
 about 83 jobs, mostly in date handling and null semantics. Engineers fixed each one, and none
 reached cut-over. The tool was switched off on a Sunday in the sixteenth month. On Monday, no
-consumer noticed anything.
+consumer noticed anything (Figure 23.6).
 
 **Failure scenario.** In the project's second May, a partner reported that an annual file had not
 arrived. The file was produced by a job that ran only once a year, at the end of May, for an annual

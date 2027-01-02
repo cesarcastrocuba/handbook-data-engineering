@@ -33,9 +33,9 @@ to wrong numbers.
 
 ## 5.1 Sources and Connectors {#sec-sources-connectors}
 
-Every source has its own way of exposing data. Connectors translate those ways into a common one.
+Every source has its own way of exposing data. Connectors translate those ways into a common one (Figure 5.1).
 
-![Figure 5.1 — Kinds of sources and the connectors that read them](../../assets/diagrams/rendered/ch05-sources.png){#fig-5-1 width="74%"}
+![Figure 5.1 — Kinds of sources and the connectors that read them](../../assets/diagrams/rendered/ch05-sources.png){#fig-5-1 width="100%"}
 
 ### 5.1.1 Kinds of Sources
 
@@ -108,13 +108,13 @@ location and exit.
 other companies' products. Teams that buy every connector find that some sources cannot be bought,
 and that costs grow with volume. A written rule avoids deciding from scratch each time.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source connector platforms and libraries | [Airbyte]{product=airbyte}, [dlt]{product=dlt}, [Kafka Connect]{product=kafka-connect}, [Meltano]{product=meltano} (Singer) | Run in house; connectors maintained by a community or written by the team |
 | Managed connector services | Airbyte Cloud, [Fivetran]{product=fivetran} | Nothing to operate; hundreds of ready connectors; billed by volume or rows |
 | Data movement in cloud platforms | [AWS Glue]{product=aws-glue}, [Azure Data Factory]{product=azure-data-factory}, [Google Cloud Data Fusion]{product=google-cloud-data-fusion} | Integrated with the provider's storage, identities and orchestration |
+
+: Market examples of connector platforms and services (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -175,9 +175,9 @@ Decide how a new software-as-a-service source is connected.
 ## 5.2 Change Data Capture in Practice {#sec-cdc-in-practice}
 
 Change data capture reads changes from a database's log instead of querying its tables. It is
-powerful and full of details.
+powerful and full of details (Figure 5.2).
 
-![Figure 5.2 — Change data capture from a database log to the platform](../../assets/diagrams/rendered/ch05-cdc.png){#fig-5-2 width="100%"}
+![Figure 5.2 — Change data capture from a database log to the platform, with the retailer's example](../../assets/diagrams/rendered/ch05-cdc.png){#fig-5-2 width="100%"}
 
 ### 5.2.1 Log-Based Capture
 
@@ -260,17 +260,16 @@ position, for re-snapshotting a table and for handling schema changes. Coordinat
 owners for failovers, upgrades and log settings.
 
 **Why it is needed.** A stopped capture reader is not harmless. One at the retailer let the order
-database's replication log grow until its disk reached 92 %. The *Data Architecture Handbook*,
-[Chapter 14 (Data Integration and Streaming)]({DA:14}), tells the story. Capture is a production
+database's replication log grow until its disk reached 92 %. The *Data Architecture Handbook*, [Chapter 14 (Data Integration and Streaming)]({DA:14}), tells the story. Capture is a production
 system attached to another production system, and it needs the same care.
-
-**Market examples (as of December 2026).**
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source capture | [Debezium]{product=debezium} | Runs on Kafka Connect or standalone; connectors for many databases; the team operates it |
 | Commercial replication products | [Oracle GoldenGate]{product=oracle-goldengate}, [Qlik Replicate]{product=qlik-replicate} | Broad database support, management consoles; licenses |
 | Cloud capture services | [AWS Database Migration Service]{product=aws-database-migration-service}, [Google Cloud Datastream]{product=google-cloud-datastream} | Managed; tied to the provider's targets and networks |
+
+: Market examples of change data capture (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -283,8 +282,7 @@ transaction as its data, from which they are published.
 
 **What it includes.** The application inserts an event row in an outbox table within its
 transaction. Capture or a relay reads the outbox and publishes events. Consumers receive events
-designed for them, such as "order placed", instead of raw row changes. The *Software Architecture
-Handbook* describes the pattern ({SW:15.3}). It requires the application team to design and maintain
+designed for them, such as "order placed", instead of raw row changes. The *Software Architecture Handbook* describes the pattern ({SW:15.3}). It requires the application team to design and maintain
 the events.
 
 **Why it is needed.** Row-level capture exposes the internal structure of a database. Every
@@ -315,9 +313,9 @@ Decide how changes are taken from an important database.
 
 ## 5.3 Files and APIs {#sec-files-and-apis}
 
-Files and interfaces remain the most common sources. Each needs discipline to be reliable.
+Files and interfaces remain the most common sources. Each needs discipline to be reliable (Figure 5.3).
 
-![Figure 5.3 — Files and interfaces arrive differently and need different checks](../../assets/diagrams/rendered/ch05-filesapis.png){#fig-5-3 width="95%"}
+![Figure 5.3 — Files and interfaces arrive differently and need different checks](../../assets/diagrams/rendered/ch05-filesapis.png){#fig-5-3 width="100%"}
 
 ### 5.3.1 File Delivery Patterns
 
@@ -393,6 +391,8 @@ example of this chapter shows the consequences.
 | Bulk export of all records | Volume moderate, no reliable increments | Volume large, frequent runs | Run weekly, compare with increments |
 | Webhook notifications plus fetch | Interface pushes events | Notifications lost | Periodic reconciliation |
 
+: Incremental patterns for interfaces and their safeguards
+
 ### 5.3.5 Partner Files and Dialects
 
 **Definition.** A file dialect is the set of conventions a sender uses: delimiters, quoting,
@@ -450,9 +450,9 @@ Decide how a partner delivers large daily data.
 ## 5.4 Landing Zones and Raw Storage {#sec-landing-zones-raw}
 
 The landing zone receives data exactly as it arrived. It is the platform's memory of what sources
-said.
+said (Figure 5.4).
 
-![Figure 5.4 — Raw data lands unchanged, then moves into cleaned layers](../../assets/diagrams/rendered/ch05-landing.png){#fig-5-4 width="95%"}
+![Figure 5.4 — Raw data lands unchanged, then moves into cleaned layers, with the retailer's example](../../assets/diagrams/rendered/ch05-landing.png){#fig-5-4 width="100%"}
 
 ### 5.4.1 Landing Zones
 
@@ -465,8 +465,7 @@ any transformation.
 original file names or event batches. Write-once permissions for connectors. No changes after
 landing: corrections arrive as new data. Encryption and access restricted to ingestion and a few
 operators, because raw data is often the most sensitive. Retention set by policy, for example 13
-months at the retailer, as the *Data Governance Handbook*, [Chapter 16 (Retention Schedules and
-Legal Hold)]({DG:16}), decided.
+months at the retailer, as the *Data Governance Handbook*, [Chapter 16 (Retention Schedules and Legal Hold)]({DG:16}), decided.
 
 **Why it is needed.** When a parser has a bug, the landing zone allows the data to be parsed again.
 When a source disputes what it sent, the landing zone is the evidence. When a regulator asks what
@@ -491,6 +490,8 @@ rules for each layer: what is allowed, who may read it and which tests apply.
 | Raw or bronze | Typed records with metadata | Append or replace whole partitions; no business rules | Data engineers |
 | Cleaned or silver | Deduplicated, conformed, tested | Contracts with producers | Engineers, some analysts |
 | Modeled or gold | Facts, dimensions, products | Contracts with consumers | Analysts, tools, applications |
+
+: Layers of ingested data
 
 **Why it is needed.** Without layers, every consumer starts from raw data and repeats the cleaning.
 With layers that have rules, cleaning happens once, and each layer can be trusted for what it
@@ -587,9 +588,9 @@ Decide how long raw data is kept.
 
 ## 5.5 Idempotency and Reprocessing {#sec-idempotency-reprocessing}
 
-Every load will run twice one day. Idempotent loads make that harmless.
+Every load will run twice one day. Idempotent loads make that harmless (Figure 5.5).
 
-![Figure 5.5 — An idempotent load produces the same result however often it runs](../../assets/diagrams/rendered/ch05-idem.png){#fig-5-5 width="58%"}
+![Figure 5.5 — An idempotent load produces the same result however often it runs](../../assets/diagrams/rendered/ch05-idem.png){#fig-5-5 width="100%"}
 
 ### 5.5.1 Idempotent Loads
 
@@ -740,6 +741,8 @@ owners' agreement, and no consumer should notice the move except through better 
 | Custom framework for everything | Full control | Rejected: 48 software-as-a-service tools to maintain |
 | One connector framework, with managed connectors for common tools and capture for databases | Standard pattern, bought where it pays | Chosen |
 
+: Options considered for ingesting two hundred sources
+
 **Outcome.** All sources were moved in 13 months. Each landed in the same structure with the same
 metadata and monitoring.
 
@@ -750,12 +753,14 @@ metadata and monitoring.
 | Interfaces and software-as-a-service | 48 | Connectors with overlap windows | 1 hour |
 | Event streams | 17 | Stream sinks with deduplication | 5 minutes |
 
+: Sources ingested by kind and method
+
 ![Figure 5.6 — About 200 sources in one landing structure, and the watermark that skipped late-indexed consent changes (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch05-retailer-ingestion.png){#fig-5-6 width="100%"}
 
 **Costs and measures.** The move took about 520 engineer-days. Managed connector costs rose by about
 90,000 euros a year. Retiring the four frameworks and their servers saved about 160,000 euros a
 year. Incidents caused by ingestion fell from about six a month to two. Every source got a freshness
-monitor and an owner contact.
+monitor and an owner contact (Figure 5.6).
 
 **Failure scenario.** In the tenth month, a customer complained to the data protection officer. They
 had withdrawn their consent to marketing e-mails in the app three weeks earlier and still received

@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- v [label="Column values"]; e [label="Encoding:\ndictionary, run length,\ndelta"]; c [class="focal", label="Compression:\nzstd, snappy,\ngzip, lz4"]; s [label="Pages in\nstorage"]; v -> e -> c -> s;
+digraph G { rankdir=TB;
+ v [class="titled", label="Column values\none week of order lines"]; e [class="titled", label="Encoding\ndictionary, run length, delta"];
+ c [class="focal titled", label="Compression codec"];
+ s1 [class="titled", label="Snappy\n41 GB"]; s2 [class="titled", label="Zstandard level 3\n29 GB; writes twice\nas fast as gzip"]; s3 [class="titled", label="gzip\n27 GB"];
+ o [class="titled", label="Sorted by store and date first\nZstandard: 19 GB"];
+ n [label="Query times within 5 %"];
+ v -> e -> c -> {s1 s2 s3}; s2 -> o; c -> n [style=dashed, dir=none];
 }

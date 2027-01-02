@@ -10,9 +10,7 @@ work behind a dependable model is data engineering: building features, keeping t
 consistent, versioning data so that results can be reproduced, collecting labels and watching the
 data a model receives. Data scientists design the model. Data engineers build the pipelines that
 make it work day after day. The *AI Systems Architecture Handbook* ({AIS:5}) designs data for AI
-systems at the solution level. The *Data Architecture Handbook*, [Chapter 20 (Data Architecture for
-AI)]({DA:20}), designs the platform for AI. The *Data Governance Handbook*, [Chapter 19 (Governing
-Data for AI)]({DG:19}), sets the rules for training data. The *AI Software Engineering Handbook*
+systems at the solution level. The *Data Architecture Handbook*, [Chapter 20 (Data Architecture for AI)]({DA:20}), designs the platform for AI. The *Data Governance Handbook*, [Chapter 19 (Governing Data for AI)]({DG:19}), sets the rules for training data. The *AI Software Engineering Handbook*
 treats the code of AI applications. This chapter covers the pipelines underneath: feature pipelines,
 feature stores in code, versioning of training data, labeling and annotation, and monitoring of
 model data. It closes with the features for the retailer's fresh-food forecast, which worked in
@@ -34,7 +32,7 @@ of models in production are failures of the data pipelines around them.
 ## 20.1 Feature Pipelines {#sec-feature-pipelines}
 
 A feature is an input to a model computed from raw data. Feature pipelines compute features
-reliably, at the freshness the model needs, for training and for prediction.
+reliably, at the freshness the model needs, for training and for prediction (Figure 20.1).
 
 ![Figure 20.1 — Feature pipelines feed both training and serving from the same definitions](../../assets/diagrams/rendered/ch20-features.png){#fig-20-1 width="100%"}
 
@@ -152,6 +150,8 @@ the start removes that gap.
 | On-demand | At request | Serving functions | Logged for training | Basket value now |
 | Embedding | Varies | Model inference | Vector or feature store | Product description vector |
 
+: Feature types
+
 **Example.** The retailer's data scientists each computed "sales in the last week" in their own
 notebooks. Three versions existed: calendar week, last seven days including today and last seven
 days excluding today. A promotion model trained on one and served with another produced uplift
@@ -178,7 +178,7 @@ Decide how fresh a feature must be.
 ## 20.2 Feature Stores in Code {#sec-feature-stores}
 
 A feature store manages feature definitions, their computation, their storage for training and
-serving, and their discovery.
+serving, and their discovery (Figure 20.2).
 
 ![Figure 20.2 — A feature store with offline and online stores fed from one definition](../../assets/diagrams/rendered/ch20-store.png){#fig-20-2 width="100%"}
 
@@ -280,13 +280,13 @@ drift, like other features.
 **Why it is needed.** A product embedding lets a forecast learn that a new yoghurt resembles an
 existing one. It is a feature like any other, with the extra need to track which model produced it.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source feature stores | [Feast]{product=feast}, [Hopsworks]{product=hopsworks} | Registry, offline and online stores, run in house or managed by a vendor |
 | Feature stores of data and cloud platforms | [Amazon SageMaker]{product=amazon-sagemaker-ai} Feature Store, [Databricks]{product=databricks} Feature Engineering in Unity Catalog, Feature Store on [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform} (Google Cloud) | Integrated with that platform's training and serving; less portable |
 | Commercial feature platforms | [Tecton]{product=tecton} (Databricks) | Streaming and real-time features managed; license and platform dependency |
+
+: Market examples of feature stores (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -297,6 +297,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Point-in-time joins | Hand-written per model | Built in |
 | Online serving | Custom per model | Standard lookups |
 | Lineage of features | Unknown | Registry and lineage |
+
+: Features without and with a feature store
 
 **Example.** The retailer first managed features as code: definitions in the transformation
 framework and point-in-time joins in a shared library. That served the six batch models of the first
@@ -323,9 +325,9 @@ Decide how features are managed.
 ## 20.3 Versioning Training Data {#sec-versioning-training-data}
 
 A model is the product of code, configuration and data. Code and configuration are versioned by
-habit. Data must be versioned too, or results cannot be reproduced.
+habit. Data must be versioned too, or results cannot be reproduced (Figure 20.3).
 
-![Figure 20.3 — A model version linked to the versions of its code, data and features](../../assets/diagrams/rendered/ch20-version.png){#fig-20-3 width="49%"}
+![Figure 20.3 — A model version linked to the versions of its code, data and features](../../assets/diagrams/rendered/ch20-version.png){#fig-20-3 width="100%"}
 
 ### 20.3.1 Why Version Training Data
 
@@ -419,6 +421,8 @@ test.
 | Labels | Versioned label tables | Life of the model plus audit period |
 | Evaluation sets | Versioned tables or files | Permanent, as benchmarks |
 
+: Versioned items for training
+
 **Example.** A store manager complained that the forecast for one store had been far too low for a
 month. The data scientists wanted to retrain the model version in use on its original data. The
 training job had recorded snapshot identifiers, but snapshot expiry had removed three of the eleven
@@ -444,9 +448,9 @@ Decide how training data is versioned.
 ## 20.4 Labeling and Annotation {#sec-labeling-and-annotation}
 
 Supervised models learn from labeled examples. Labels are data, and their pipelines need the same
-care as any other.
+care as any other (Figure 20.4).
 
-![Figure 20.4 — A labeling pipeline with quality checks and feedback](../../assets/diagrams/rendered/ch20-labels.png){#fig-20-4 width="24%"}
+![Figure 20.4 — A labeling pipeline with quality checks and feedback](../../assets/diagrams/rendered/ch20-labels.png){#fig-20-4 width="100%"}
 
 ### 20.4.1 Sources of Labels
 
@@ -542,13 +546,13 @@ Lineage from examples to labels to models.
 impossible to audit. Labels as data sets can be traced from a model back to the person or rule that
 produced them.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source annotation tools | [CVAT]{product=cvat}, [Label Studio]{product=label-studio} | Run in house; text, image and audio tasks; workforce is yours |
 | Annotation platforms and services | [Labelbox]{product=labelbox}, [Scale AI]{product=scale-ai}, [SuperAnnotate]{product=superannotate} | Tools plus managed workforces; data processed by the vendor |
 | Labeling in cloud ML platforms | [Amazon SageMaker]{product=amazon-sagemaker-ai} Ground Truth, [Azure Machine Learning]{product=azure-machine-learning} data labeling | Integrated with that platform's training; less portable |
+
+: Market examples of labeling tools (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -559,6 +563,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Human annotation | High | Depends on guidelines | Images, text, rare cases |
 | Model-proposed, human-checked | Medium | Measured agreement | Volume text and image tasks |
 | Weak rules | Very low | Noisy | Bootstrapping |
+
+: Sources of labels
 
 **Example.** The retailer wanted a model to classify customer service messages by topic. Agents had
 tagged messages for years, but tags were inconsistent: two agents agreed on only 61 % of a sample.
@@ -586,7 +592,7 @@ Decide how labels are produced for a new model.
 ## 20.5 Monitoring Model Data {#sec-monitoring-model-data}
 
 Models do not fail loudly. They drift. Monitoring the data that models receive and produce catches
-drift before the business does.
+drift before the business does (Figure 20.5).
 
 ![Figure 20.5 — Monitoring inputs, predictions and outcomes of a model in production](../../assets/diagrams/rendered/ch20-drift.png){#fig-20-5 width="100%"}
 
@@ -683,13 +689,13 @@ data, code and evaluation.
 evaluation can deploy a worse model. A pipeline with evaluation gates gives both freshness and
 safety.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source monitoring libraries | [Evidently]{product=evidently}, [NannyML]{product=nannyml} (Soda) | Drift and performance reports in house; dashboards and alerts to build |
 | Commercial model monitoring | [Arize]{product=arize-ax}, [Fiddler]{product=fiddler} | Managed drift, performance and explainability; data sent to the service |
 | Monitoring in cloud ML platforms | [Amazon SageMaker]{product=amazon-sagemaker-ai} Model Monitor, [Azure Machine Learning]{product=azure-machine-learning} model monitoring, Model monitoring in [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform} (Google Cloud) | Integrated with that platform's endpoints; less portable |
+
+: Market examples of model monitoring (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -700,6 +706,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Prediction drift | Minutes to hours | Sudden shifts | Investigate inputs |
 | Performance vs outcomes | Days to weeks | Real degradation | Retrain or redesign |
 | Feedback loop checks | Weeks | Self-confirming errors | Correct labels, explore |
+
+: Monitors for models and their data
 
 **Example.** The retailer's replenishment forecast for bakery products drifted in one region over a
 month. Error rose from 22 % to 31 %. Input checks were green, and drift on most features was small.
@@ -741,6 +749,8 @@ better than before.
 | Roll back to the old model | Safe | Kept as fallback; did not find the cause |
 | Log served features and compare with training features | Finds skew directly | Chosen |
 
+: Options considered for the forecast features
+
 **Outcome.** The team logged the features served to the model for every prediction for a week. It
 compared them with offline values for the same products, stores and dates. Most features matched.
 One did not: "sales in the last week". The ordering application had been built before the shared
@@ -758,13 +768,15 @@ definition.
 | Features defined in two places | unknown | 6 | 0 |
 | Waste in fresh produce (index) | n/a | 100 | 91 |
 
-![Figure 20.6 — The skewed feature: two definitions of last week's sales, the fix in the feature store, and the change in the world that no skew check sees. Dashed: the investigation that found the skew.](../../assets/diagrams/rendered/ch20-retailer-forecast.png){#fig-20-6 width="87%"}
+: Forecast features before and after the fix
+
+![Figure 20.6 — The skewed feature: two definitions of last week's sales, the fix in the feature store, and the change in the world that no skew check sees. Dashed: the investigation that found the skew.](../../assets/diagrams/rendered/ch20-retailer-forecast.png){#fig-20-6 width="100%"}
 
 **Costs and measures.** Logging and comparison took two weeks for one data engineer. Moving all six
 double-defined features into the feature store took another six weeks. Skew monitoring became a
 standard check on every model: served features are sampled daily and compared with offline values.
 Waste in fresh produce fell by about 9 % over the following quarter, which the commercial team
-valued well above the project's cost.
+valued well above the project's cost (Figure 20.6).
 
 **Failure scenario.** Three months later, error in ready meals rose again, to 29 %. Skew checks were
 green. Monitoring of outcomes by segment showed the rise in stores that had changed their ordering

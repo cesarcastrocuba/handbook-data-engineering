@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- sch [label="Schedule or\nevent trigger"]; s1 [label="Extract orders"]; s2 [label="Extract costs"]; t [class="focal", label="Build margin"]; p [label="Publish to\nreports"]; sch -> s1; sch -> s2; s1 -> t; s2 -> t; t -> p;
+digraph G { rankdir=TB;
+ b [class="titled", label="Before: 180 tasks\none per country and step; one store's\nfailure blocked all downstream steps"];
+ sch [label="Schedule or event trigger"];
+ s1 [label="Extract (all stores)"]; t [class="focal", label="Transform (all stores)"]; p [label="Publish to reports"];
+ q [class="titled", label="Quarantine\nstore-level failures"];
+ a [label="After: 12 tasks"];
+ b -> sch [label="restructured", style=dashed]; sch -> s1 -> t -> p -> a; t -> q [style=dashed];
 }

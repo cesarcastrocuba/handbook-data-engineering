@@ -32,7 +32,7 @@ every day.
 ## 1.1 The Data Engineering Lifecycle {#sec-de-lifecycle}
 
 Every pipeline, however small, passes through the same stages. Naming them helps a team see what it
-has built and what it has forgotten.
+has built and what it has forgotten (Figure 1.1).
 
 ![Figure 1.1 — The data engineering lifecycle from generation to serving, with storage under every stage and the reverse paths (dashed): quarantine and reprocessing](../../assets/diagrams/rendered/ch01-lifecycle.png){#fig-1-1 width="100%"}
 
@@ -147,6 +147,8 @@ is recorded. Planned paths turn a bad night into a routine rerun.
 | Backfill | New source, new column, gap | Code that runs per period | Pipeline team |
 | Rollback of a table | Bad write detected | Table versions or backups | Pipeline team with owner |
 
+: Reverse paths: reprocessing, quarantine, backfill and rollback
+
 **Example.** A new engineer at the retailer drew the lifecycle for the margin report on a
 whiteboard. Generation had four sources, ingestion five jobs, transformation eleven models and
 serving two dashboards. Storage under them held 31 intermediate tables. The team asked which of the
@@ -175,9 +177,9 @@ Decide where raw data is kept unchanged.
 ## 1.2 Batch, Micro-Batch and Streaming {#sec-batch-micro-batch-streaming}
 
 Data moves in three rhythms. The choice is about how fresh the result must be and what that
-freshness costs.
+freshness costs (Figure 1.2).
 
-![Figure 1.2 — Three processing rhythms and the freshness each delivers](../../assets/diagrams/rendered/ch01-rhythms.png){#fig-1-2 width="92%"}
+![Figure 1.2 — Three processing rhythms and the freshness each delivers](../../assets/diagrams/rendered/ch01-rhythms.png){#fig-1-2 width="100%"}
 
 ### 1.2.1 Batch Processing
 
@@ -248,6 +250,8 @@ prevents a team from building two pipelines that must give the same answer and n
 | Streaming | Below a few seconds | Alerts, fraud, live stock | Time, order and state |
 | Hybrid on open tables | Minutes, with full history | Tables used by both | Concurrent writes, maintenance |
 
+: Processing rhythms compared
+
 ### 1.2.5 Late and Out-of-Order Data
 
 **Definition.** Late data is data that arrives after the period it belongs to has already been
@@ -310,9 +314,9 @@ Decide the processing rhythm for a new data set.
 ## 1.3 Undercurrents across the Lifecycle {#sec-undercurrents}
 
 Some concerns do not belong to one stage. They run under all of them, and a pipeline is only as good
-as the weakest of them.
+as the weakest of them (Figure 1.3).
 
-![Figure 1.3 — Concerns that run under every stage of the lifecycle](../../assets/diagrams/rendered/ch01-undercurrents.png){#fig-1-3 width="54%"}
+![Figure 1.3 — Concerns that run under every stage of the lifecycle](../../assets/diagrams/rendered/ch01-undercurrents.png){#fig-1-3 width="100%"}
 
 ### 1.3.1 Security and Privacy
 
@@ -324,9 +328,7 @@ data.
 
 **What it includes.** Least privilege for pipeline identities and secrets outside code. Encryption
 at rest and in transit. Masking and tokenization of personal data, deletion on request and audit of
-access. Chapters 16 and 17 show the code. The policy behind it is set in the *Data Governance
-Handbook*, [Chapter 10 (Privacy Governance)]({DG:10}) and [Chapter 12 (Protection and Encryption
-Policy)]({DG:12}). The architecture of controls
+access. Chapters 16 and 17 show the code. The policy behind it is set in the *Data Governance Handbook*, [Chapter 10 (Privacy Governance)]({DG:10}) and [Chapter 12 (Protection and Encryption Policy)]({DG:12}). The architecture of controls
 is described in the *Security Architecture Handbook* ({SEC:14}).
 
 **Why it is needed.** A data platform concentrates data that was spread across many systems. A
@@ -415,7 +417,7 @@ Decide how undercurrents are enforced.
 
 ## 1.4 Roles and Team Topologies {#sec-roles-team-topologies}
 
-Data work is shared among several roles. The boundaries between them matter more than their titles.
+Data work is shared among several roles. The boundaries between them matter more than their titles (Figure 1.4).
 
 ![Figure 1.4 — Roles around the data lifecycle and where they overlap](../../assets/diagrams/rendered/ch01-roles.png){#fig-1-4 width="100%"}
 
@@ -479,6 +481,8 @@ Data mesh, which Chapter 13 discusses, is a federated model with product ownersh
 | Embedded in domains | Speed, domain knowledge | Inconsistency, duplicated tooling | Mature domains, simple needs |
 | Federated with platform team | Speed with standards | Needs strong platform and agreed rules | Many domains, shared platform |
 
+: Team topologies for data engineering
+
 **Why it is needed.** Topology is often changed to solve a problem it cannot solve. A central team
 with a long queue does not get faster by being split. It gets faster when domains can build safely
 on their own, which needs a platform.
@@ -509,8 +513,7 @@ breaking changes before they happen.
 
 **What it includes.** An owner for each critical data set, named in the catalog. Duties: keep the
 contract, fix incidents, approve changes and retire the data set when its time comes. The retailer
-has named owners for 60 critical data sets, following the *Data Governance Handbook*, [Chapter 3
-(Operating Model, Roles and Stewardship)]({DG:3}). Ownership of the pipeline and ownership of the
+has named owners for 60 critical data sets, following the *Data Governance Handbook*, [Chapter 3 (Operating Model, Roles and Stewardship)]({DG:3}). Ownership of the pipeline and ownership of the
 data may differ, and both must be written down.
 
 **Why it is needed.** Data sets without owners do not disappear. They keep running, cost money and
@@ -542,9 +545,9 @@ Decide where data engineers sit.
 ## 1.5 The Data Engineer's Toolbox {#sec-de-toolbox}
 
 A data engineer uses a small set of tool families every day. Knowing the families matters more than
-knowing any single product.
+knowing any single product (Figure 1.5).
 
-![Figure 1.5 — Families of tools that a data engineer uses](../../assets/diagrams/rendered/ch01-toolbox.png){#fig-1-5 width="70%"}
+![Figure 1.5 — Families of tools that a data engineer uses](../../assets/diagrams/rendered/ch01-toolbox.png){#fig-1-5 width="100%"}
 
 ### 1.5.1 Languages
 
@@ -571,8 +574,7 @@ thousands.
 **What it includes.** Database and warehouse engines that run SQL. Distributed engines such as Spark
 for large batch and streaming work, described in Chapter 7. Stream processors, described in Chapter
 8. Single-machine engines for data that fits in memory, which have become surprisingly capable. The
-choice of platform belongs to the *Data Architecture Handbook*, [Chapter 1 (Data Architecture
-Foundations)]({DA:1}). The engineer chooses how to use it.
+choice of platform belongs to the *Data Architecture Handbook*, [Chapter 1 (Data Architecture Foundations)]({DA:1}). The engineer chooses how to use it.
 
 **Why it is needed.** Many data sets are smaller than teams assume. Running a cluster for a gigabyte
 costs more and fails more often than one machine. Running one machine for ten terabytes simply
@@ -634,8 +636,7 @@ for years.
 
 **What it includes.** Criteria come in five groups. Open formats and standard interfaces. Support
 for version control and testing. Operational maturity. Community and skills in the market. License,
-total cost and an exit path. The *Data Architecture Handbook*, [Chapter 1 (Data Architecture
-Foundations)]({DA:1}), decides platforms. Teams still choose libraries, frameworks and development
+total cost and an exit path. The *Data Architecture Handbook*, [Chapter 1 (Data Architecture Foundations)]({DA:1}), decides platforms. Teams still choose libraries, frameworks and development
 tools, and the same criteria apply.
 
 | Criterion | Question to ask | Warning sign |
@@ -646,12 +647,14 @@ tools, and the same criteria apply.
 | Skills | Can we hire people who know it? | One expert in the team |
 | Exit | What would leaving cost? | No export, proprietary logic |
 
+: Criteria for choosing tools
+
 **Why it is needed.** Tools outlive the people who chose them. A tool chosen for one feature can
 lock a team into a format for a decade. Criteria written down at the start make the choice
 explainable later.
 
 **Example.** The retailer's analytics engineers wanted a new transformation framework. The platform
-team asked the five questions of the table. The framework passed four but stored models in its own
+team asked the five questions of Table 1.4. The framework passed four but stored models in its own
 repository format, outside version control. The team chose another framework with similar features
 and models as plain files. The decision record took one page. Two years later, the company
 considered a different reporting tool. Because models were plain files under version control, the
@@ -693,6 +696,8 @@ engineers.
 | Everybody in domains, no platform team | Close to the business | Rejected: four domains had built four ingestion frameworks |
 | Platform team for tools, domain engineers for pipelines | Speed with standards | Chosen |
 
+: Options considered for organizing the retailer's data team
+
 **Outcome.** The platform team was given four products: ingestion, orchestration, storage and the
 catalog. Domain engineers built pipelines on them. Each critical data set got an owner in a domain.
 
@@ -704,13 +709,15 @@ catalog. Domain engineers built pipelines on them. Each critical data set got an
 | Pipelines with tests in continuous integration | 18 % | 71 % |
 | Incidents per month affecting reports | 9 | 4 |
 
-![Figure 1.6 — Platform products for domains, and the shared library that nobody owned (dashed arrows: the failure path; blue: where it entered)](../../assets/diagrams/rendered/ch01-retailer-team.png){#fig-1-6 width="82%"}
+: The data team before and after one year
+
+![Figure 1.6 — Platform products for domains, and the shared library that nobody owned (dashed arrows: the failure path; blue: where it entered)](../../assets/diagrams/rendered/ch01-retailer-team.png){#fig-1-6 width="100%"}
 
 **Costs and measures.** The change took nine months. Two engineers moved from domains into the
 platform team, and three new ones were hired, which brought it to its present 14. The old ingestion
 frameworks were retired one by one, each after its last pipeline moved. Platform costs rose by about
 6 % in the first year, mainly for parallel running. They fell below the starting level in the second
-year.
+year (Figure 1.6).
 
 **Failure scenario.** In the eighth month, a pipeline in the Commerce domain began producing wrong
 currency conversions for Swiss stores. The domain engineer traced the cause to a shared library of

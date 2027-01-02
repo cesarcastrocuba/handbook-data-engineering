@@ -1,3 +1,4 @@
-digraph G { rankdir=LR;
- s [label="SQL strings\nwith parameters"]; q [class="focal", label="Query builders"]; m [label="Object-relational\nmappers"]; d [label="Data frame\nlibraries"]; s -> q -> m; q -> d [style=dashed];
+digraph G { rankdir=TB;
+ s [class="titled", label="SQL strings\nwith parameters"]; q [class="focal titled", label="Query builders"]; m [class="titled", label="Object-relational mappers\nfor applications"]; d [class="titled", label="Data frame libraries\nfor analysis"];
+ s -> q [label="more abstraction"]; q -> m; q -> d [style=dashed];
 }

@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- t [label="Existing table"]; n [label="New and changed\nsource rows\n(since watermark\nminus lookback)"]; m [class="focal", label="Merge or\nreplace partitions"]; r [label="Updated table"]; t -> m; n -> m; m -> r;
+digraph G { rankdir=TB;
+ b [class="titled", label="Before: full rebuild every night\n3 hours 40 minutes by the second year"];
+ n [class="titled", label="New and changed sales lines\ndaily time slices, three-day lookback\n(99.97 % arrive within it)"];
+ t [label="Existing sales-line fact"];
+ m [class="focal titled", label="Merge or replace partitions\nnightly run 18 minutes"];
+ w [class="titled", label="Weekly check\neight random days against a full\nrebuild: no drift since month one"];
+ b -> n [label="became"]; n -> m; t -> m; m -> w [style=dashed];
 }

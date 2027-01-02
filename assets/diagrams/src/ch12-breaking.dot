@@ -1,3 +1,0 @@
-digraph G { rankdir=LR;
- v1 [label="Version 1\n(published)"]; a [label="Announce change\n(notice period)"]; v2 [class="focal", label="Version 2\npublished beside v1"]; m [label="Consumers\nmigrate"]; r [label="Version 1\nretired"]; v1 -> a -> v2 -> m -> r;
-}

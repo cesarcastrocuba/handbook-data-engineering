@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- l [label="Logs"]; m [label="Metrics:\nduration, rows, lag"]; t [label="Traces:\nruns and steps"]; d [class="focal", label="Data signals:\nfreshness, volume,\nquality"]; o [label="Dashboards,\nalerts, incidents"]; l -> o; m -> o; t -> o; d -> o;
+digraph G { rankdir=TB;
+ b [class="titled", label="Before: about 60 alerts a night\nmostly failed tasks that passed on retry"];
+ s [class="focal titled", label="Symptom-based pages\nonly service levels of the 60 critical\ndata sets at risk"];
+ k [class="titled", label="Everything else\ntickets reviewed in the morning"];
+ l [label="Signals: logs, metrics, traces,\lfreshness, volume, quality\l"];
+ r [class="titled", label="About four pages a week\ntime to detect a breach\nabout 90 to 12 minutes"];
+ l -> s; l -> k; b -> s [style=dashed, label="moved to"]; s -> r;
 }

@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- t [label="Table after\nmany commits"]; c [label="Compaction:\nsmall files\ninto large"]; e [class="focal", label="Expire snapshots:\ndrop old versions"]; o [label="Remove orphan files:\nunreferenced data"]; m [label="Rewrite manifests\nor checkpoints"]; t -> c; t -> e; t -> o; t -> m;
+digraph G { rankdir=TB;
+ t [class="titled", label="2,400 lakehouse tables\nfour maintenance classes"];
+ cl [label="Classes\l- streaming tables: compacted every hour\l- batch facts: after each load\l- dimensions: daily\l- archives: monthly\l"];
+ j [class="focal titled", label="Maintenance jobs\ncompaction, expire snapshots,\nremove orphan files, rewrite manifests"];
+ d [class="titled", label="Morning dashboard\nten tables with most small files"];
+ r [class="titled", label="First quarter\nmedian planning 2.1 s to 0.4 s"];
+ t -> cl -> j -> r; d -> j [style=dashed]; {rank=same; cl; d}
 }

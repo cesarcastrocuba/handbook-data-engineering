@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- c [label="Model code\nand YAML"]; d [label="Descriptions,\nowners, tests"]; g [class="focal", label="Generated site:\nmodels, columns,\nlineage"]; k [label="Catalog\n(Chapter 14)"]; c -> g; d -> g; g -> k;
+digraph G { rankdir=TB;
+ q [class="titled", label="Support questions for one quarter\nsixty percent: what a column means,\nwhy two numbers differ"];
+ c [class="titled", label="Model code and YAML\ndescriptions, measure definitions,\nlimitations for the 40 most-used models"];
+ g [class="focal titled", label="Generated site\nmodels, columns, lineage"]; k [class="titled", label="Catalog\nChapter 14"];
+ r [class="titled", label="Next quarter\nquestions about those models\nfell by about half"];
+ q -> c -> g -> k; g -> r [style=dashed];
 }

@@ -32,7 +32,7 @@ or a plan that does more than the question needs.
 ## 7.1 From MapReduce to Spark {#sec-mapreduce-to-spark}
 
 Each generation of engines solved the main limit of the previous one. Knowing that history explains
-why the engines work as they do.
+why the engines work as they do (Figure 7.1).
 
 ![Figure 7.1 — From MapReduce on disks to Spark in memory to engines on object storage](../../assets/diagrams/rendered/ch07-history.png){#fig-7-1 width="100%"}
 
@@ -135,8 +135,7 @@ trade-offs.
 Stream processors built for continuous work, described in Chapter 8. Python-native frameworks that
 scale data frames and machine learning across machines. Single-machine engines that handle
 surprisingly large data through columnar processing. Engines that run Spark's interface on faster
-native code. The choice of platform belongs to the *Data Architecture Handbook*, [Chapter 12 (Data
-Lakes and the Hadoop Ecosystem)]({DA:12}).
+native code. The choice of platform belongs to the *Data Architecture Handbook*, [Chapter 12 (Data Lakes and the Hadoop Ecosystem)]({DA:12}).
 
 **Why it is needed.** Spark is often used for work that a SQL engine or a single machine would do
 faster and cheaper. Knowing the alternatives prevents a cluster from becoming the default answer to
@@ -149,6 +148,8 @@ every question.
 | Distributed SQL engine | Interactive queries | Analysis on lake and lakehouse | Long batch jobs |
 | Stream processor | Low latency, state | Continuous pipelines | Batch is secondary |
 | Single-machine columnar engine | Speed, simplicity | Data up to hundreds of gigabytes | One machine |
+
+: Distributed engines beyond Spark
 
 **Example.** The retailer's online division wrote its first recommendation jobs in MapReduce in
 2016. One job chained seven MapReduce steps and ran for six hours. Rewritten in Spark, it ran in 50
@@ -174,9 +175,9 @@ Decide which engine runs a new batch workload.
 ## 7.2 The Spark Execution Model {#sec-spark-execution-model}
 
 A Spark program becomes jobs, stages and tasks running on executors. Each level explains a different
-kind of problem.
+kind of problem (Figure 7.2).
 
-![Figure 7.2 — From application to job, stages and tasks on executors](../../assets/diagrams/rendered/ch07-execution.png){#fig-7-2 width="24%"}
+![Figure 7.2 — From application to job, stages and tasks on executors](../../assets/diagrams/rendered/ch07-execution.png){#fig-7-2 width="100%"}
 
 ### 7.2.1 Driver and Executors
 
@@ -304,9 +305,9 @@ Decide how executors are sized.
 ## 7.3 Partitions, Shuffles and Skew {#sec-partitions-shuffles-skew}
 
 Data is processed in partitions and moved in shuffles. Uneven partitions, called skew, are the most
-common cause of slow jobs.
+common cause of slow jobs (Figure 7.3).
 
-![Figure 7.3 — A shuffle spreads keys over partitions, and one heavy key makes one task slow](../../assets/diagrams/rendered/ch07-skew.png){#fig-7-3 width="68%"}
+![Figure 7.3 — A shuffle spreads keys over partitions, and one heavy key makes one task slow](../../assets/diagrams/rendered/ch07-skew.png){#fig-7-3 width="100%"}
 
 ### 7.3.1 Partitions
 
@@ -361,6 +362,8 @@ Joining on columns with many nulls or one dominant value creates skew.
 | Sort-merge join | Two large sides | Both sides shuffled and sorted | Skew on heavy keys |
 | Shuffle hash join | Medium sides, unsorted | Both sides shuffled | Memory per partition |
 | Bucketed join | Tables pre-partitioned on the key | Nothing at join time | Bucketing must match |
+
+: Join strategies of distributed engines
 
 **Why it is needed.** A large fact joined to a small dimension with a sort-merge join shuffles the
 whole fact for nothing. A broadcast that turns out larger than expected crashes executors. Checking
@@ -458,9 +461,9 @@ Decide how to handle a skewed join.
 
 ## 7.4 Tuning and Cost {#sec-tuning-and-cost}
 
-Tuning makes jobs faster, and cost control makes them cheaper. They overlap but are not the same.
+Tuning makes jobs faster, and cost control makes them cheaper. They overlap but are not the same (Figure 7.4).
 
-![Figure 7.4 — A tuning loop: measure, find the bottleneck, change one thing, measure again](../../assets/diagrams/rendered/ch07-tuning.png){#fig-7-4 width="97%"}
+![Figure 7.4 — A tuning loop: measure, find the bottleneck, change one thing, measure again](../../assets/diagrams/rendered/ch07-tuning.png){#fig-7-4 width="100%"}
 
 ### 7.4.1 A Method for Tuning
 
@@ -538,8 +541,7 @@ Preemptible or spot machines for fault-tolerant batch work, with on-demand machi
 Limits on maximum size to cap costs.
 
 **Why it is needed.** Long-running clusters sized for the peak are idle most of the day. Job
-clusters with autoscaling pay for what each job uses. The *Data Architecture Handbook*, [Chapter 19
-(Performance, Scale and Cost)]({DA:19}), reports that idle clusters were among the largest items in
+clusters with autoscaling pay for what each job uses. The *Data Architecture Handbook*, [Chapter 19 (Performance, Scale and Cost)]({DA:19}), reports that idle clusters were among the largest items in
 the retailer's analytics bill.
 
 ### 7.4.6 Cost per Job
@@ -561,6 +563,8 @@ for expensive jobs. Chapter 19 extends this to all pipelines.
 | Right-sizing shuffle partitions | Medium | Low | Adaptive execution helps |
 | Job clusters, autoscaling, spot | Medium to large on cost | Medium | Mostly cost, not speed |
 | Caching | Small to medium | Low | Only for reused data |
+
+: Levers for the cost per job
 
 **Why it is needed.** When nobody sees the cost of a job, nobody optimizes it. The most expensive
 jobs are often old, forgotten and simple to fix once someone looks.
@@ -588,9 +592,9 @@ Decide how batch compute is provisioned.
 ## 7.5 Hadoop Workloads Today {#sec-hadoop-workloads-today}
 
 Many organizations still run Hadoop clusters. Most are moving their workloads to object storage,
-open tables and managed engines.
+open tables and managed engines (Figure 7.5).
 
-![Figure 7.5 — Hadoop components and where their workloads move](../../assets/diagrams/rendered/ch07-hadoop.png){#fig-7-5 width="48%"}
+![Figure 7.5 — Hadoop components and where their workloads move](../../assets/diagrams/rendered/ch07-hadoop.png){#fig-7-5 width="100%"}
 
 ### 7.5.1 What Remains of Hadoop
 
@@ -632,16 +636,18 @@ policies map to the platform's identity and access controls.
 | Workflow scheduler | Job chains | Orchestrator | Make dependencies explicit |
 | HBase | Wide-column store | Managed wide-column or key-value store | Key design review |
 
+: Hadoop components and their modern equivalents
+
 **Why it is needed.** A component-by-component map reveals where effort lies. Data copying is
 mechanical. Rewriting jobs and translating security models take the time.
-
-**Market examples (as of December 2026).**
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source engines run in house | [Apache Hadoop]{product=apache-hadoop}, [Apache Spark]{product=apache-spark} (on Kubernetes or standalone) | Full control; the team operates clusters and upgrades |
-| Managed Spark and Hadoop services of cloud providers | [Amazon EMR]{product=amazon-emr}, [Azure HDInsight]{product=azure-hdinsight}, [Google Cloud Dataproc]{product=google-cloud-dataproc} | Clusters provisioned on demand; integrated with the provider's storage and identities |
+| Managed Spark and Hadoop services of cloud providers | [Amazon EMR]{product=amazon-emr}, [Azure HDInsight]{product=azure-hdinsight}, [Google Cloud Managed Service for Apache Spark]{product=google-cloud-dataproc} | Clusters provisioned on demand; integrated with the provider's storage and identities |
 | Data platforms with Spark at their core | [Cloudera Data Platform]{product=cloudera-data-platform}, [Databricks]{product=databricks}, [Microsoft Fabric]{product=microsoft-fabric} | Workspaces, catalogs and governance around the engine; in cloud, on premises or both |
+
+: Market examples of Spark and Hadoop engines and services (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -701,15 +707,13 @@ and the disposal of its hardware.
 
 **What it includes.** Confirm that no jobs run and no users connect, using logs over several weeks.
 Archive what retention requires. Delete the rest according to policy, with evidence. Wipe disks
-before disposal, following the sanitization rules that the *Security Architecture Handbook*
-describes ({SEC:16.4}). Update the inventory and catalog.
+before disposal, following the sanitization rules that the *Security Architecture Handbook* describes ({SEC:16.4}). Update the inventory and catalog.
 
 **Why it is needed.** Clusters "turned off" but not retired keep data on disks in a data center.
 Some are turned back on years later by someone who needed one old table. Retirement with evidence
 closes the chapter.
 
-**Example.** The *Data Architecture Handbook*, [Chapter 12 (Data Lakes and the Hadoop
-Ecosystem)]({DA:12}), describes the retirement of the retailer's Hadoop cluster from the
+**Example.** The *Data Architecture Handbook*, [Chapter 12 (Data Lakes and the Hadoop Ecosystem)]({DA:12}), describes the retirement of the retailer's Hadoop cluster from the
 architecture side: of 370 terabytes, about 150 moved to the lakehouse, 70 were archived and the rest
 deleted. On the engineering side, 412 jobs were found. Usage logs showed that 252 had no consumer.
 Of the remaining 160, 109 became SQL models and 51 became Spark jobs. The job count fell by 61 %,
@@ -749,6 +753,8 @@ showed yesterday's recommendations. Its compute cost was about 140,000 euros a y
 | Run weekly instead of nightly | Simple | Rejected: planning accepted it, the app did not |
 | Diagnose the slow stage and fix its cause | Lasting | Chosen |
 
+: Options considered for the nine-hour job
+
 **Outcome.** The stage view showed one stage taking seven of the nine hours, and within it one task.
 The online channel was represented as a single "store" in the sales data. Online receipts were far
 larger, and the online store had about 28 % of all lines. Partitioning by store put almost all
@@ -762,11 +768,13 @@ so each receipt stayed whole in one partition.
 | Broadcast the small product filter table | 1 h 30 min to 1 h 10 min |
 | Enable adaptive execution, remove copied settings | 1 h 10 min to 50 min |
 
-![Figure 7.6 — The basket job's one huge task, the four changes that took it to 50 minutes and the reset that brought it back (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch07-retailer-nine-hours.png){#fig-7-6 width="32%"}
+: Changes to the job and their effect on runtime
+
+![Figure 7.6 — The basket job's one huge task, the four changes that took it to 50 minutes and the reset that brought it back (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch07-retailer-nine-hours.png){#fig-7-6 width="100%"}
 
 **Costs and measures.** The diagnosis and changes took about eight engineer-days. Runtime fell from
 about nine hours to 50 minutes on a cluster of 20 machines. Annual compute cost for the job fell to
-about 7,000 euros. The app had fresh recommendations every morning from the first week.
+about 7,000 euros. The app had fresh recommendations every morning from the first week (Figure 7.6).
 
 **Failure scenario.** Five months later, the job was back at seven hours. Nothing in its code had
 changed. A platform engineer had upgraded the shared job template to a newer engine version. The

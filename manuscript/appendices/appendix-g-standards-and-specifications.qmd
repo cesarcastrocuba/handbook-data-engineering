@@ -17,17 +17,17 @@ a clause or a date.
 
 | Specification | Issuer and edition | Use in pipelines | See |
 | :--- | :--- | :--- | :--- |
-| Apache Parquet | Apache Software Foundation, format specification 2.x | Columnar files for analytical tables | 2, 10 |
-| Apache ORC | Apache Software Foundation, specification v1 | Columnar files, common in older Hadoop estates | 2, 7 |
-| Apache Avro | Apache Software Foundation, specification 1.12 | Row-oriented messages and files with schemas | 2, 12 |
-| Protocol Buffers | Open source specification, proto3 and editions | Compact messages between services and streams | 2 |
+| [Apache Parquet]{source=parquet-format-spec} | Apache Software Foundation, format specification 2.x | Columnar files for analytical tables | 2, 10 |
+| [Apache ORC]{source=orc-spec} | Apache Software Foundation, specification v1 | Columnar files, common in older Hadoop estates | 2, 7 |
+| [Apache Avro]{source=avro-spec} | Apache Software Foundation, specification 1.12 | Row-oriented messages and files with schemas | 2, 12 |
+| [Protocol Buffers]{source=google-protocol-buffers-documentation} | Open source specification, proto3 and editions | Compact messages between services and streams | 2 |
 | JSON | IETF [RFC 8259]{source=rfc-8259} | Exchange with interfaces and partners | 2, 5 |
 | JSON Lines | Open convention, one JSON value per line | Logs, exports and streaming files | 2, 5 |
 | [JSON Schema]{source=json-schema-2020-json-schema-specification} | Draft 2020-12 | Schemas for JSON messages and files | 2 |
 | Comma-separated values | IETF [RFC 4180]{source=rfc-4180} | Delimited files from partners | 2, 5 |
-| Apache Arrow | Apache Software Foundation, columnar format 1.x | In-memory exchange between engines and libraries | 2, 3 |
+| [Apache Arrow]{source=arrow-columnar-format} | Apache Software Foundation, columnar format 1.x | In-memory exchange between engines and libraries | 2, 3 |
 | Zstandard | IETF [RFC 8878]{source=rfc-8878} | Compression codec for files and messages | 2 |
-| ISO 8601* | ISO 8601-1:2019 and Amd 1:2022 | Text form of dates, times and offsets | 2, 4 |
+| [ISO 8601]{source=iso-8601-1}* | ISO 8601-1:2019 and Amd 1:2022 | Text form of dates, times and offsets | 2, 4 |
 
 : File and message formats
 
@@ -35,15 +35,15 @@ a clause or a date.
 
 | Specification | Issuer and edition | Use in pipelines | See |
 | :--- | :--- | :--- | :--- |
-| Apache Iceberg | Table specification, format versions 1 to 3 | Open tables with snapshots and hidden partitioning | 10, 18 |
-| Iceberg REST catalog | OpenAPI description in the Iceberg project | Common interface between engines and catalogs | 10, 13, 23 |
+| [Apache Iceberg]{source=iceberg-table-spec} | Table specification, format versions 1 to 3 | Open tables with snapshots and hidden partitioning | 10, 18 |
+| [Iceberg REST catalog]{source=iceberg-rest-catalog-spec} | OpenAPI description in the Iceberg project | Common interface between engines and catalogs | 10, 13, 23 |
 | Delta Lake | [Delta transaction log protocol]{source=delta-transaction-log-protocol}, Linux Foundation | Open tables with a transaction log | 10 |
-| Apache Hudi | Apache Software Foundation, table format | Open tables tuned for upserts and incremental reads | 10 |
-| Apache Paimon | Apache Software Foundation, table format | Open tables for streaming updates | 10 |
-| Arrow Database Connectivity | Apache Arrow project | Columnar access to databases from code | 3 |
-| SQL* | ISO/IEC 9075:2023 | Common core of query languages and dialects | 3, 6 |
+| [Apache Hudi]{source=apache-software-foundation-apache-hudi-documentation} | Apache Software Foundation, table format | Open tables tuned for upserts and incremental reads | 10 |
+| [Apache Paimon]{source=apache-software-foundation-apache-paimon-documentation} | Apache Software Foundation, table format | Open tables for streaming updates | 10 |
+| [Arrow Database Connectivity]{source=apache-software-foundation-arrow-database-connectivity} | Apache Arrow project | Columnar access to databases from code | 3 |
+| [SQL]{source=iso-iec-9075}* | ISO/IEC 9075:2023 | Common core of query languages and dialects | 3, 6 |
 | [GQL]{source=iso-iec-39075} | ISO/IEC 39075:2024 | Graph query language for extraction from graph stores | 3 |
-| OpenAPI Specification* | OpenAPI Initiative, version 3.2, 2025 | Description of data interfaces | 15 |
+| [OpenAPI Specification]{source=openapi-3-2}* | OpenAPI Initiative, version 3.2, 2025 | Description of data interfaces | 15 |
 | [AsyncAPI]{source=asyncapi-spec}* | AsyncAPI Initiative, version 3.1 | Description of event and stream interfaces | 8, 12 |
 | [CloudEvents]{source=cloudevents-cloudevents-specification}* | Cloud Native Computing Foundation, version 1.0 | Common envelope for events | 8, 9 |
 
@@ -60,7 +60,7 @@ a clause or a date.
 | [Semantic Versioning]{source=preston-werner-semantic-versioning} | Version 2.0.0 | Promise on the compatibility of a version | 12, 13 |
 | [PROV-O]{source=w3c-prov-o}* | W3C Recommendation, 2013 | Vocabulary for provenance | 14 |
 | [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol} | Agentic AI Foundation, specification of 2026-07-28 | Offering catalogs and queries to assistants and agents | 14, 15, 23 |
-| Croissant* | MLCommons, version 1.1 | Machine-readable description of data sets for learning | 20 |
+| [Croissant]{source=mlcommons-2026-croissant-1-1}* | MLCommons, version 1.1 | Machine-readable description of data sets for learning | 20 |
 
 : Contracts, metadata and lineage
 
@@ -78,7 +78,7 @@ a clause or a date.
 | Key management | [NIST SP 800-57 Part 1]{source=nist-sp-800-57p1} Rev. 5, 2020 (Rev. 6 draft, 2025) | Life of keys, crypto periods, rotation | 17 |
 | Media sanitization* | [NIST SP 800-88]{source=nist-sp-800-88r2} Rev. 2, 2025 | Proof that deleted data cannot be recovered | 16, 18 |
 | Information security management* | [ISO/IEC 27001:2022]{source=iso-iec-27001} | Controls that audits of data platforms expect | 16, 17 |
-| Sigstore | Open source project | Signing and verifying artifacts and pipeline code | 17 |
+| [Sigstore]{source=sigstore} | Open source project | Signing and verifying artifacts and pipeline code | 17 |
 | Post-quantum cryptography | NIST [FIPS 203]{source=fips-203}, 204 and 205, 2024; NIST IR 8547, 2026 | Algorithms and timetable for replacing public-key cryptography | 17 |
 | [Top 10 for LLM Applications]{source=ogsp-2026-owasp-top-10} | OWASP GenAI Security Project, 2026 | Risks such as prompt injection and poisoned data in retrieval | 21 |
 
@@ -103,15 +103,15 @@ they reach the code: deletion, minimization, evidence and recovery.
 
 | Framework | Issuer and edition | Use in pipelines | See |
 | :--- | :--- | :--- | :--- |
-| Dimensional modeling | Kimball and Ross, 3rd edition, 2013 | Facts, dimensions, slowly changing history | 4, 6 |
-| Data Vault 2.0 | Linstedt and Olschimke, 2015 | Hubs, links and satellites for integration | 4 |
-| Data Management Body of Knowledge | DAMA International, 2nd edition revised, 2024 | Shared vocabulary for data management | 14 |
-| Data quality model* | ISO/IEC 25012:2008 | Named dimensions of quality | 11 |
+| [Dimensional modeling]{source=kimball-2013-data-warehouse-toolkit} | Kimball and Ross, 3rd edition, 2013 | Facts, dimensions, slowly changing history | 4, 6 |
+| [Data Vault 2.0]{source=linstedt-2015-building-scalable-data} | Linstedt and Olschimke, 2015 | Hubs, links and satellites for integration | 4 |
+| [Data Management Body of Knowledge]{source=dama-dmbok-2r} | DAMA International, 2nd edition revised, 2024 | Shared vocabulary for data management | 14 |
+| [Data quality model]{source=iso-iec-25012}* | ISO/IEC 25012:2008 | Named dimensions of quality | 11 |
 | Data quality* | [ISO 8000]{source=iso-8000} series | Quality and portability of master data | 11 |
 | Data quality for analytics and machine learning* | [ISO/IEC 5259 series]{source=iso-iec-5259-series}, 2024–2025 | Quality measures and processes for training and analytical data | 11, 20 |
 | Privacy information management* | [ISO/IEC 27701:2025]{source=iso-iec-27701} | Privacy controls as a management system | 16 |
-| Datasheets for Datasets | Gebru and others, 2021 | Documentation of training data | 20 |
-| Data Cards | Pushkarna and others, 2022 | Documentation of data sets for AI | 20 |
+| [Datasheets for Datasets]{source=gebru-2021-datasheets-datasets} | Gebru and others, 2021 | Documentation of training data | 20 |
+| [Data Cards]{source=pushkarna-2022-data-cards-purposeful} | Pushkarna and others, 2022 | Documentation of data sets for AI | 20 |
 | Contingency planning | [NIST SP 800-34 Rev. 1]{source=nist-sp-800-34r1}, 2010 | Recovery planning and testing | 18 |
 
 : Frameworks, methods and bodies of knowledge

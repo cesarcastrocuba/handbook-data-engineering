@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- u [label="Consumers"]; c1 [label="Client or\ntool cache"]; c2 [class="focal", label="Result cache\n(semantic layer, API)"]; c3 [label="Materialized\naggregates"]; e [label="Engine"]; u -> c1 -> c2 -> c3 -> e;
+digraph G { rankdir=TB;
+ u [class="titled", label="Morning sales dashboard\nabout 900 people, 7 to 9 a.m.;\neleven queries per opening"];
+ c2 [class="focal titled", label="Result cache in the semantic layer\ninvalidated when nightly publication\ncompletes; key includes region filter"];
+ c3 [class="titled", label="Materialized aggregates\nstore, day, category"]; e [label="Warehouse"];
+ r [class="titled", label="Result\ncost about -85 %;\n14 s to under 2 s"];
+ u -> c2 -> c3 -> e; c2 -> r [style=dashed]; {rank=same; c2; r}
 }

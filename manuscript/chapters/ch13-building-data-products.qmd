@@ -9,8 +9,7 @@ A table becomes a product when someone outside its team can find it, understand 
 it without asking. That sounds simple. In practice, most tables fail at least one of those tests.
 They are hard to find, their meaning lives in one person's head, nobody promises when they refresh,
 and access takes a ticket and a week. The idea of data as a product comes from data mesh. It asks
-domain teams to treat the data they share as something they ship to customers. The *Enterprise
-Architecture Handbook* ({EA:10.3}) describes the operating model that makes domains own products.
+domain teams to treat the data they share as something they ship to customers. The *Enterprise Architecture Handbook* ({EA:10.3}) describes the operating model that makes domains own products.
 This chapter describes how engineers build one. It covers product thinking and the ports through
 which a product is read. It then treats packaging, documentation and the metrics that show whether a
 product is used. It closes with the retailer's first data product: available stock.
@@ -31,7 +30,7 @@ template, through a pipeline, with documentation and metrics that show who uses 
 ## 13.1 Product Thinking for Data {#sec-product-thinking-for-data}
 
 Product thinking starts with the consumer, not the source. It asks who needs the data, for what
-decision and with what promise.
+decision and with what promise (Figure 13.1).
 
 ![Figure 13.1 — From consumer needs to a data product and back through feedback](../../assets/diagrams/rendered/ch13-product-thinking.png){#fig-13-1 width="100%"}
 
@@ -128,6 +127,8 @@ portfolio honest.
 | Accessible | One or more ports for consumers | Port tests |
 | Secure | Access policies and classification | Policy checks |
 
+: Characteristics of a data product and how they are engineered
+
 **Example.** The retailer's Commerce domain listed 34 tables it considered products. The platform
 team checked them against the bar. Only five had a contract, and only nine were in the catalog with
 an owner. Twelve were intermediate tables that consumers had found and started to read. The domain
@@ -154,9 +155,9 @@ Decide whether a data set becomes a product.
 ## 13.2 Ports and Interfaces {#sec-ports-and-interfaces}
 
 A port is a way to read a product. Different consumers need different ports, and each port is part
-of the contract.
+of the contract (Figure 13.2).
 
-![Figure 13.2 — One data product with several output ports for different consumers](../../assets/diagrams/rendered/ch13-ports.png){#fig-13-2 width="84%"}
+![Figure 13.2 — One data product with several output ports for different consumers](../../assets/diagrams/rendered/ch13-ports.png){#fig-13-2 width="100%"}
 
 ### 13.2.1 Output Ports
 
@@ -218,8 +219,7 @@ customer, product, store and date.
 **What it includes.** An identifier per business entity, owned by one domain, such as the product
 number from the product information system. Mapping tables for legacy identifiers, published as
 products themselves. Standard formats for dates, currencies and countries. Rules in the contract
-that state which identifier each key uses. Master data management in the *Data Architecture
-Handbook*, [Chapter 2 (Data Modeling)]({DA:2}), designs the sources of these identifiers.
+that state which identifier each key uses. Master data management in the *Data Architecture Handbook*, [Chapter 2 (Data Modeling)]({DA:2}), designs the sources of these identifiers.
 
 **Why it is needed.** Products that cannot be joined are islands. The value of a product often comes
 from combining it with others, such as stock with sales. Shared identifiers make that combination a
@@ -241,12 +241,12 @@ the partner's obligations.
 Sharing protocols keep one copy, under the owner's control, with access that can be revoked. They
 also reduce the work of sending files every night.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open sharing protocols and catalog interfaces | [Delta Sharing]{product=delta-sharing}, Iceberg REST catalogs with credential vending | Readers on many engines; the owner keeps one copy |
 | Sharing within a platform | [BigQuery]{product=google-bigquery} sharing (Google Cloud), Databricks Delta Sharing, [Microsoft Fabric]{product=microsoft-fabric} external data sharing, [Snowflake]{product=snowflake} Secure Data Sharing | Simple inside that platform; readers outside need connectors or copies |
+
+: Market examples of data sharing protocols (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -256,6 +256,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Stream | Systems that react | Seconds after the event | Replays, ordering |
 | API | Applications, lookups | Milliseconds, high availability | Load spikes, caching |
 | Share or file | Partners | Daily or weekly | Copies outside control |
+
+: Output ports of a data product
 
 **Example.** The retailer's customer product started with a single table port. The marketing tool,
 the contact center and the app all wanted customer data in their own way. Each built an export from
@@ -281,9 +283,9 @@ Decide which ports a product offers first.
 ## 13.3 Packaging and Deployment {#sec-packaging-and-deployment}
 
 A product is shipped as a unit. Its code, configuration, contract and infrastructure move together
-through one pipeline.
+through one pipeline (Figure 13.3).
 
-![Figure 13.3 — A data product repository built and deployed as one unit](../../assets/diagrams/rendered/ch13-packaging.png){#fig-13-3 width="99%"}
+![Figure 13.3 — A data product repository built and deployed as one unit](../../assets/diagrams/rendered/ch13-packaging.png){#fig-13-3 width="100%"}
 
 ### 13.3.1 The Product Repository
 
@@ -389,6 +391,8 @@ Versioned releases with notes give it. They also make an incident easier to trac
 | Access policies | Product repository | Product owner | Governance for sensitive data |
 | Documentation | Product repository, rendered to catalog | Product team | Consumers |
 
+: Parts of a data product and who changes them
+
 **Example.** Before templates, the retailer's domains took about seven weeks to put a new product
 into production. Most of the time went into infrastructure requests, monitoring setup and catalog
 entries. The platform team built a template with all three. The next product, returns by reason,
@@ -414,7 +418,7 @@ Decide how products are structured in repositories.
 ## 13.4 Documentation and Discoverability {#sec-documentation-and-discoverability}
 
 A product nobody finds or understands is not used. Documentation and discoverability are part of the
-product, not an extra.
+product, not an extra (Figure 13.4).
 
 ![Figure 13.4 — How a consumer finds, understands and gets access to a product](../../assets/diagrams/rendered/ch13-discover.png){#fig-13-4 width="100%"}
 
@@ -493,8 +497,7 @@ permission to read a product.
 **What it includes.** A request button on the product page. Automatic approval for products
 classified as internal, under policy. Owner approval for confidential data and governance approval
 for personal data. Time-limited access with review. Access granted to groups or service identities,
-not individuals where possible. A record of every grant. Chapter 16 and the *Data Governance
-Handbook*, [Chapter 11 (De-identification and Obfuscation)]({DG:11}), set the rules.
+not individuals where possible. A record of every grant. Chapter 16 and the *Data Governance Handbook*, [Chapter 11 (De-identification and Obfuscation)]({DG:11}), set the rules.
 
 **Why it is needed.** If access takes weeks, consumers find ways around it, such as asking a
 colleague for an extract. A fast, recorded process keeps use inside the controls. Most requests for
@@ -508,6 +511,8 @@ internal data can be approved by policy in seconds.
 | Examples | Tested snippets in repository | Every release |
 | Lineage | Emitted by pipelines | Every run |
 | Usage | Access logs | Daily |
+
+: Elements of a product page
 
 **Example.** The retailer's catalog search for "stock" returned 61 assets. A survey showed that two
 thirds of analysts picked the wrong one at least once. The platform team certified the
@@ -533,9 +538,9 @@ Decide how access to a product is granted.
 ## 13.5 Product Metrics {#sec-product-metrics}
 
 A product without metrics cannot be improved or retired on evidence. Metrics show use, reliability
-and cost.
+and cost (Figure 13.5).
 
-![Figure 13.5 — Three families of product metrics feeding the yearly review](../../assets/diagrams/rendered/ch13-metrics.png){#fig-13-5 width="54%"}
+![Figure 13.5 — Three families of product metrics feeding the yearly review, with the retailer's example](../../assets/diagrams/rendered/ch13-metrics.png){#fig-13-5 width="100%"}
 
 ### 13.5.1 Usage Metrics
 
@@ -618,6 +623,8 @@ not of opinion.
 | Feedback | Recommendation score | Surveys, issues | Priorities |
 | Cost | Euros per month, per consumer | Cost tags | Simplify or retire |
 
+: Metric families for the product review
+
 **Example.** In its first product review, the retailer looked at nine live products. Seven had
 growing use and met their objectives. One, a weekly promotions summary, had two consumers and cost
 about 90,000 euros a year, mostly for a large daily rebuild. The owner changed it to incremental
@@ -659,6 +666,8 @@ missing stock.
 | Six feeds, each improved | No change for consumers | Rejected: six logics, six definitions of available |
 | One product with stream, table and API ports | One definition, ports for each consumer | Chosen |
 
+: Options considered for the available stock product
+
 **Outcome.** The product consumed sales, receipts, transfers and reservations as events. It computed
 available stock per product and location in a stream processor, as Chapter 8 describes. A stream
 port published changes. A table port in the lakehouse held the current state and history for
@@ -674,13 +683,15 @@ buffer set per category.
 | Web shop orders cancelled for missing stock | ~2 % | ~1.3 % |
 | Consumers on the product | 0 | 6 |
 
-![Figure 13.6 — The available-stock product: one definition, three ports for six consumers, its promises, and the uncontracted input that failed](../../assets/diagrams/rendered/ch13-retailer-stock.png){#fig-13-6 width="84%"}
+: Available stock before and after six months
+
+![Figure 13.6 — The available-stock product: one definition, three ports for six consumers, its promises, and the uncontracted input that failed](../../assets/diagrams/rendered/ch13-retailer-stock.png){#fig-13-6 width="100%"}
 
 **Costs and measures.** The product took five months with four engineers from Supply Chain and help
 from the platform team. Running costs were about 26,000 euros a month, mostly for stream processing
 and the key-value store. The six retired feeds had cost about 14,000 euros a month together. The
 difference was justified by cancelled orders. The fall from 2 % to 1.3 % kept about 0.7 % of web
-orders that would otherwise have been cancelled.
+orders that would otherwise have been cancelled (Figure 13.6).
 
 **Failure scenario.** In the fourth month, a warehouse management release changed how transfers
 between warehouses were reported. Transfers arrived as a single event at the destination instead of

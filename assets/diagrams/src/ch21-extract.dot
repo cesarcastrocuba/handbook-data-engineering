@@ -1,3 +1,9 @@
-digraph G { rankdir=LR;
- s [label="Storage:\nobject store, shares,\ncollaboration drives"]; l [label="Listing and\nchange detection"]; x [class="focal", label="Extraction:\ntext, layout,\ntables, images"]; m [label="Metadata:\nowner, version,\npermissions"]; o [label="Structured\ndocument (JSON\nor Markdown)"]; s -> l -> x -> o; l -> m -> o;
+digraph G { rankdir=TB;
+ s [class="titled", label="Storage\nobject store, shares, collaboration drives"];
+ l [class="titled", label="Listing and change detection"];
+ x [class="focal titled", label="Layout-aware extraction\nMarkdown with tables;\nhidden text stripped and recorded"];
+ o [class="titled", label="Structured document\nwith owner, version, permissions"];
+ t [class="titled", label="Test of 50 questions\nbasic parser: 14 wrong from extraction;\nlayout-aware: two (handwritten scans)"];
+ h [class="titled", label="Hidden-text test\nwhite text in a shared drive was repeated;\nshared drives now a lower tier"];
+ s -> l -> x -> o; t -> x [style=dashed]; h -> o [style=dashed]; {rank=same; t; l} {rank=same; h; x}
 }

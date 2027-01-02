@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- v1 [label="Schema v1:\nid, amount"]; v2 [label="Schema v2:\n+ currency"]; p1 [label="Partition by\nmonth"]; p2 [class="focal", label="Partition by\nday (new data)"]; r [label="Readers see one\ntable across both"]; v1 -> v2; p1 -> p2; v2 -> r; p2 -> r;
+digraph G { rankdir=TB;
+ a [class="titled", label="Clickstream at launch\nabout 40 million events a month,\npartitioned by month"];
+ b [class="titled", label="Two years later\n900 million a month; daily\nqueries read a whole month"];
+ p [class="focal titled", label="Partition spec evolved to daily\none metadata change, no rewrite"];
+ r [class="titled", label="Recent queries 25 times faster\nold monthly partitions left as they were"];
+ a -> b -> p -> r;
 }

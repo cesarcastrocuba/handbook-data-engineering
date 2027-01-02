@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- r [class="focal", label="Product repository:\ncode, contract,\ninfrastructure, docs"]; b [label="Build and tests"]; d [label="Deploy to\nenvironments"]; c [label="Register in\ncatalog"]; m [label="Monitoring\nand metrics"]; r -> b -> d -> c; d -> m;
+digraph G { rankdir=TB;
+ r [class="focal titled", label="Product template\ninfrastructure, monitoring, catalog entry"];
+ b [label="Build and tests"]; d [label="Deploy to environments"]; c [label="Register in catalog"]; m [label="Monitoring and metrics"];
+ t [class="titled", label="Time to production\nabout seven weeks before;\nreturns by reason: eleven days"];
+ g [class="titled", label="Gap: no cost tags on streaming\ntwo products a quarter unseen;\nfixed in the next version"];
+ r -> b -> d -> c; d -> m; r -> t [style=dashed, dir=none]; m -> g [style=dashed, dir=none];
 }

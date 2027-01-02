@@ -1,3 +1,0 @@
-digraph G { rankdir=LR;
- m [label="Measure:\nstage times,\nbytes, spills"]; b [class="focal", label="Find bottleneck:\nshuffle, skew,\nscan, memory"]; c [label="Change one thing"]; v [label="Verify result\nand cost"]; m -> b -> c -> v -> m;
-}

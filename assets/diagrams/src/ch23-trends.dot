@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- o [label="Open table formats\nconverge"]; s [label="Single-node engines\nfor smaller data"]; z [label="Fewer copies:\nsharing, zero-ETL"]; a [class="focal", label="AI in every step:\nagents, assistants"]; r [label="Regulation:\ndata sharing,\nportability"]; o -> a [style=dashed]; s -> a [style=dashed]; z -> a [style=dashed]; r -> a [style=dashed];
+digraph G { rankdir=TB;
+ r [class="focal titled", label="Technology radar\nreviewed twice a year"];
+ e1 [class="titled", label="Embedded analytical engine\n120 nightly pipelines\nunder 50 GB; compute\nabout -70 %"];
+ e2 [class="titled", label="Zero-ETL integration\norder database into\nthe lakehouse,\nreplacing a CDC\npipeline"];
+ e3 [class="titled", label="Data agent for buyers\npaused at 18 % wrong\nanswers; resumed on\ngoverned metrics only"];
+ r -> {e1 e2 e3};
 }

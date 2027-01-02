@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- s [label="Source offsets"]; o [label="Operator state:\ncounts, windows,\njoin buffers"]; c [class="focal", label="Checkpoint:\nconsistent snapshot\nin durable storage"]; k [label="Transactional sink:\ncommit with\ncheckpoint"]; s -> c; o -> c; c -> k;
+digraph G { rankdir=TB;
+ s [label="Source offsets"]; o [class="titled", label="Operator state\ncounts, windows, join buffers"];
+ c [class="focal titled", label="Checkpoint\nconsistent snapshot in durable storage"];
+ a [class="titled", label="Appending sink\nrestart replays the last interval:\ncounts above the nightly batch"];
+ k [class="titled", label="Upsert by window and key\ncounts match the batch"];
+ s -> c; o -> c; c -> a [label="before"]; c -> k [label="after"];
 }

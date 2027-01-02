@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- q [label="Access patterns:\nwho reads what,\nby which key"]; k [class="focal", label="Key design and\ndocument shape"]; d [label="Denormalized\ndocuments"]; i [label="Secondary indexes\nor duplicated views"]; q -> k; k -> d; k -> i;
+digraph G { rankdir=TB;
+ q [class="titled", label="Access patterns\nweb shop: stock by product, all stores\nstore apps: stock by store"];
+ k [class="focal titled", label="Key design"];
+ t1 [class="titled", label="Table 1\npartition key product, sort key store;\none read for the delivery promise"];
+ t2 [class="titled", label="Table 2\nkeyed by store and product\nfor store applications"];
+ s [label="Both fed from the same stream"];
+ q -> k -> {t1 t2}; s -> {t1 t2} [style=dashed];
 }

@@ -1,0 +1,8 @@
+type: cycle
+title: "A tuning loop: measure, find the bottleneck, change one thing, measure again"
+alt: "A loop of four steps: measure stage times, bytes and spills; find the bottleneck in shuffle, skew, scan or memory; change one thing; verify the result and its cost. At the retailer the ten most expensive jobs used 31 % of Spark compute; four read full history every night and cut their cost by 85 % by reading only recent partitions."
+items:
+  - {label: Measure, text: "owner per job; top ten jobs used 31 % of compute"}
+  - {label: Find the bottleneck, text: "four read full history every night", highlight: true}
+  - {label: Change one thing, text: "read only recent partitions"}
+  - {label: Verify, text: "cost -85 %; one job with no consumer switched off"}

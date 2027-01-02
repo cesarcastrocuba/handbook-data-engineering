@@ -10,8 +10,7 @@ transformation, tests and storage. Serving is the last step, and it is where the
 people and programs that judge it. A report that loads in thirty seconds undoes months of careful
 engineering. So do two dashboards that disagree on last week's sales, or a lookup that times out.
 Serving has many shapes. Analysts query tables, applications call interfaces, marketing tools
-receive audiences, and everyone wants the same metric to mean the same thing. The *Software
-Architecture Handbook* ({SW:10.4}) treats read models inside one system. This chapter treats serving
+receive audiences, and everyone wants the same metric to mean the same thing. The *Software Architecture Handbook* ({SW:10.4}) treats read models inside one system. This chapter treats serving
 across systems. It covers serving layers, interfaces over data, reverse ETL, semantic layers with
 metrics in code, and caching. It closes with the retailer's effort to make "net sales" mean one
 thing.
@@ -32,9 +31,9 @@ code. Two definitions of one metric will eventually produce two numbers.
 ## 15.1 Serving Layers {#sec-serving-layers}
 
 A serving layer is the store and interface from which consumers read. Different access patterns need
-different layers.
+different layers (Figure 15.1).
 
-![Figure 15.1 — Serving layers by access pattern, all fed from the modeled core](../../assets/diagrams/rendered/ch15-serving.png){#fig-15-1 width="54%"}
+![Figure 15.1 — Serving layers by access pattern, all fed from the modeled core](../../assets/diagrams/rendered/ch15-serving.png){#fig-15-1 width="100%"}
 
 ### 15.1.1 Access Patterns
 
@@ -133,13 +132,13 @@ a product in Chapter 13. Layers that can be rebuilt from the core.
 disagree on available stock. One core with thin loading pipelines keeps them aligned. It also makes
 each layer replaceable, since it can be rebuilt.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Real-time analytical stores | [Apache Druid]{product=apache-druid}, [Apache Pinot]{product=apache-pinot}, [ClickHouse]{product=clickhouse}, [StarRocks]{product=starrocks} | Fresh aggregates for many users; joins more limited than warehouses |
 | Low-latency key-value and document stores | [Amazon DynamoDB]{product=amazon-dynamodb}, [Azure Cosmos DB]{product=azure-cosmos-db}, [MongoDB]{product=mongodb}, [Redis]{product=redis} | Millisecond lookups by key; analytics stays elsewhere |
 | Warehouses and lakehouse engines | [Amazon Redshift]{product=amazon-redshift}, [Databricks]{product=databricks} SQL, [Google BigQuery]{product=google-bigquery}, [Microsoft Fabric]{product=microsoft-fabric}, [Snowflake]{product=snowflake}, [Trino]{product=trino} | Scans and aggregates over large history; latency in seconds |
+
+: Market examples of serving stores (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -150,6 +149,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Real-time online analytical processing (OLAP) | Fresh aggregates, many users | Sub-second | Seconds | Operational dashboards |
 | Search and vector | Relevance, similarity | Tens of milliseconds | Minutes | Search, assistants |
 | Reverse ETL | Records to tools | Minutes to hours | Hours | Marketing, sales, service |
+
+: Serving layers
 
 **Example.** During its first Black Friday with a new store dashboard, the retailer served 600 store
 and department managers from the warehouse. Queries queued, and the dashboard took up to two minutes
@@ -175,9 +176,9 @@ Decide the serving layer for a new consumer.
 ## 15.2 APIs over Data {#sec-apis-over-data}
 
 Applications and partners often need data through an interface rather than a table. An interface
-over data adds contracts, security and limits to the read path.
+over data adds contracts, security and limits to the read path (Figure 15.2).
 
-![Figure 15.2 — An interface over data with its controls](../../assets/diagrams/rendered/ch15-api.png){#fig-15-2 width="87%"}
+![Figure 15.2 — An interface over data with its controls](../../assets/diagrams/rendered/ch15-api.png){#fig-15-2 width="100%"}
 
 ### 15.2.1 Why an Interface over Data
 
@@ -237,8 +238,7 @@ fields and records, and protection against abuse.
 
 **What it includes.** Client identities with credentials from a secret store. Scopes per endpoint.
 Row filters by client, such as a supplier seeing only its own products. Field masking for personal
-data. Protection against enumeration of identifiers. Logging of access for audit. The *Security
-Architecture Handbook* ({SEC:17}) treats application and interface security.
+data. Protection against enumeration of identifiers. Logging of access for audit. The *Security Architecture Handbook* ({SEC:17}) treats application and interface security.
 
 **Why it is needed.** Data interfaces expose platform data beyond its usual walls. A missing row
 filter can show one supplier the sales of another. Security belongs in the design of the interface,
@@ -270,8 +270,7 @@ language model applications to read data safely.
 **What it includes.** Narrow tools with clear descriptions, such as "get available stock for a
 product in a store". Parameters validated before execution. Results limited in size and stripped of
 fields the user may not see. The user's identity passed through, so that permissions apply. Logging
-of each call. Tool servers of the [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol} are one way to expose them. The *AI Systems
-Architecture Handbook* ({AIS:8.2}) treats tool design.
+of each call. Tool servers of the [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol} are one way to expose them. The *AI Systems Architecture Handbook* ({AIS:8.2}) treats tool design.
 
 **Why it is needed.** An assistant given a database connection can read anything and write expensive
 queries. A narrow tool gives it what it needs and nothing more. Permissions pass through, so the
@@ -284,6 +283,8 @@ assistant cannot become a way around access control.
 | Remote procedure calls | Fast, typed | Less friendly to browsers | Service-to-service |
 | Generated from tables | Quick to offer | Limited behavior | Simple lookups |
 | Tools for assistants | Narrow and safe | One tool per use | Assistants and agents |
+
+: Interface styles for serving data
 
 **Example.** The retailer opened a supplier portal that showed each supplier its sales and stock.
 The first version gave the portal a database account on the analytical layer with a view per
@@ -311,9 +312,9 @@ Decide how an application reads platform data.
 ## 15.3 Reverse ETL {#sec-reverse-etl}
 
 Reverse ETL sends modeled data from the platform back into operational tools, so that the people who
-act on data see it where they work.
+act on data see it where they work (Figure 15.3).
 
-![Figure 15.3 — Reverse ETL from the modeled core to operational tools](../../assets/diagrams/rendered/ch15-reverse.png){#fig-15-3 width="75%"}
+![Figure 15.3 — Reverse ETL from the modeled core to operational tools](../../assets/diagrams/rendered/ch15-reverse.png){#fig-15-3 width="100%"}
 
 ### 15.3.1 What Reverse ETL Does
 
@@ -396,12 +397,12 @@ feed both from one core.
 e-mail sent today against the customer's will. Events serve such cases. Daily segments do not need
 them, and syncing them by event wastes effort.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Reverse ETL services | [Census]{product=census} (Fivetran), [Hightouch]{product=hightouch}, [RudderStack]{product=rudderstack} | Connectors to many tools, change detection, audiences; data passes through the service |
 | Customer data platforms reading the warehouse | [Adobe Real-Time CDP]{product=adobe-real-time-cdp}, [Salesforce Data 360]{product=salesforce-data-360}, [Twilio Segment]{product=twilio-segment} | Profiles and activation inside a marketing suite; the platform holds a copy of profiles |
+
+: Market examples of reverse ETL (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -412,6 +413,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Volume control | Diff and batch | Per event |
 | Failure handling | Retry batch, resync | Dead-letter and replay |
 | Main risk | Stale or wrong mapping | Ordering and duplicates |
+
+: Reverse ETL and events compared
 
 **Example.** The retailer's marketing team built customer segments in the platform and exported them
 weekly as files to the marketing tool. Exports took a day of an analyst's time and were often a week
@@ -439,9 +442,9 @@ Decide how data reaches an operational tool.
 ## 15.4 Semantic Layers and Metrics in Code {#sec-semantic-layers-metrics}
 
 A metric defined in five reports will have five values. A semantic layer defines metrics once, in
-code, and lets every tool use the same definition.
+code, and lets every tool use the same definition (Figure 15.4).
 
-![Figure 15.4 — A semantic layer between modeled tables and every consumer](../../assets/diagrams/rendered/ch15-semantic.png){#fig-15-4 width="76%"}
+![Figure 15.4 — A semantic layer between modeled tables and every consumer](../../assets/diagrams/rendered/ch15-semantic.png){#fig-15-4 width="100%"}
 
 ### 15.4.1 What a Semantic Layer Holds
 
@@ -556,14 +559,14 @@ Measure coverage: share of report views that use governed metrics.
 **Why it is needed.** Moving every metric at once is a project that never ends. Moving the ten most
 disputed metrics in a quarter ends most arguments. Success with those wins support for the rest.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Standalone semantic layers | [AtScale]{product=atscale}, [Cube]{product=cube} | Serve many tools through standard interfaces; another service to run |
 | Semantic layers in transformation frameworks | [dbt]{product=dbt} Semantic Layer (MetricFlow, open source) | Metrics next to models; tool support through integrations |
 | Semantic models in data platforms | [Databricks]{product=databricks} metric views, [Snowflake]{product=snowflake} semantic views | Defined inside one platform; used by its tools and assistants |
 | Semantic models in reporting tools | [Looker]{product=looker} (LookML), [Power BI]{product=microsoft-power-bi} semantic models, [Tableau]{product=tableau} semantic layer | Rich inside that tool; other tools reach them less easily |
+
+: Market examples of semantic layers (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -573,6 +576,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Most used reports | Top 50 reports | Share of views on governed metrics |
 | Assistants and APIs | Metric tools | Answers citing definitions |
 | All new reports | By default | New formulas outside the layer |
+
+: Steps for adopting a semantic layer
 
 **Example.** The retailer's finance team reconciled the semantic layer's net sales with the general
 ledger every month. In the third month, a difference of 0.6 % appeared for one country. The cause
@@ -600,9 +605,9 @@ Decide where governed metrics are defined.
 ## 15.5 Caching Results {#sec-caching-results}
 
 Many consumers ask the same questions. Caching answers them once and serves the result many times,
-as long as the result is still true.
+as long as the result is still true (Figure 15.5).
 
-![Figure 15.5 — Cache levels between consumers and engines](../../assets/diagrams/rendered/ch15-caching.png){#fig-15-5 width="100%"}
+![Figure 15.5 — Cache levels between consumers and engines, with the retailer's example](../../assets/diagrams/rendered/ch15-caching.png){#fig-15-5 width="100%"}
 
 ### 15.5.1 Why Cache
 
@@ -691,6 +696,8 @@ policy. Including permissions in keys closes that hole.
 | Materialized aggregates | Common groupings | Incremental refresh | Drift from sources |
 | Storage cache | Repeated scans | Engine-managed | Cost of large nodes |
 
+: Cache levels for serving data
+
 **Example.** The retailer's morning sales dashboard was opened by about 900 people between 7 and 9
 a.m. Each opening ran eleven queries on the warehouse. The team added materialized aggregates by
 store, day and category, and a result cache in the semantic layer. The cache was invalidated when
@@ -731,6 +738,8 @@ minutes of reconciling numbers.
 | Align formulas in each report by hand | No new tools | Rejected: tried once before; drifted within a year |
 | A semantic layer with governed metrics, owned by finance | One definition, many tools | Chosen |
 
+: Options considered for metrics that agree
+
 **Outcome.** Finance owned the definition of net sales: after discounts, before returns, excluding
 tax, gift card sales and deposit lines, by business date. Returns became a separate metric, and "net
 sales after returns" a third. This is the retailer's own convention, because returns arrive weeks
@@ -747,12 +756,14 @@ through a metric tool.
 | Share of report views on governed metrics | 0 | 72 % |
 | Monthly reconciliation with ledger | none | within 0.05 % |
 
-![Figure 15.6 — Net sales defined once by finance, checked against the ledger, served to every tool, and the formula that went around the layer. Dashed: failure and fix.](../../assets/diagrams/rendered/ch15-retailer-metrics.png){#fig-15-6 width="78%"}
+: Metrics before and after one year
+
+![Figure 15.6 — Net sales defined once by finance, checked against the ledger, served to every tool, and the formula that went around the layer. Dashed: failure and fix.](../../assets/diagrams/rendered/ch15-retailer-metrics.png){#fig-15-6 width="100%"}
 
 **Costs and measures.** The project took four months with two analytics engineers and a finance
 analyst. The hardest part was agreement, not code: three workshops settled the definitions.
 Rebuilding the three reports took six weeks. Cost of the semantic layer service was modest, and the
-result cache reduced warehouse cost for the reports by about a third.
+result cache reduced warehouse cost for the reports by about a third (Figure 15.6).
 
 **Failure scenario.** In the seventh month, the online team created a new dashboard for a
 marketplace launch. It needed net sales by seller, a dimension not yet in the semantic layer. An

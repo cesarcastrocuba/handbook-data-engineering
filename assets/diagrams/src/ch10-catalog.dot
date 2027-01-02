@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- c [class="focal", label="Catalog:\ntables, current\nmetadata, rights"]; e1 [label="SQL engine"]; e2 [label="Spark"]; e3 [label="Stream engine"]; d [label="Discovery and\nlineage (Ch. 14)"]; e1 -> c; e2 -> c; e3 -> c; c -> d;
+digraph G { rankdir=TB;
+ o [label="Three catalogs\l- old Hadoop metastore\l- cloud catalog\l- platform catalog\l"];
+ c [class="focal titled", label="One catalog\ntables, current metadata, rights"];
+ e1 [label="SQL engine"]; e2 [label="Spark"]; e3 [label="Stream engine"];
+ l [class="titled", label="Compatibility layer\nsix months for two engines\non the old metastore interface"];
+ d [class="titled", label="Discovery and lineage\nChapter 14"];
+ o -> c [label="four months: register,\nrepoint, old ones read-only"]; {e1 e2 e3} -> c; c -> d; o -> l [style=dashed];
 }

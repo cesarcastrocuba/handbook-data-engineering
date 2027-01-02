@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- h [label="Hiring:\nskills, roles"]; o [label="Onboarding:\nfirst pipeline\nin a week"]; p [class="focal", label="Paved paths:\ntemplates, docs,\nplatform"]; g [label="Guilds and\nreviews"]; c [label="Career paths"]; h -> o -> p; p -> g; g -> c;
+digraph G { rankdir=TB;
+ g [class="titled", label="Growth\nabout 30 to about 45\ndata engineers in a year"];
+ b [class="titled", label="Bottleneck\nabout five weeks to the\nfirst production change"];
+ p [class="focal titled", label="Onboarding path\naccess by role on day one,\nstarter repository, a buddy"];
+ r [class="titled", label="Second half of the year\nmedian six working days\n(target one week)"];
+ d [class="titled", label="23 documentation improvements\nfiled by new engineers, merged"];
+ g -> b -> p -> r; p -> d [style=dashed];
 }

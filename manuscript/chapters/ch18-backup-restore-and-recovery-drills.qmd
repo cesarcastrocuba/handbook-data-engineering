@@ -9,10 +9,8 @@ Every team says it has backups. Fewer can say how long a restore takes, which po
 reaches and what the pipelines do when the restored system rejoins them. Backups are not the goal.
 Restores are. A backup that has never been restored is a hope with a storage bill. The *Data
 Governance Handbook*, Chapter 17 (Backup, Recovery and Continuity Policy), sets recovery objectives
-per data set: how much data may be lost and how long recovery may take. The *Data Architecture
-Handbook*, [Chapter 18 (Backup, Restore and Disaster Recovery)]({DA:18}), designs the stores,
-replicas and vaults that make those objectives possible. The *Security Architecture Handbook*
-({SEC:21}) describes cyber resilience and the retailer's recovery vault. This chapter treats the
+per data set: how much data may be lost and how long recovery may take. The *Data Architecture Handbook*, [Chapter 18 (Backup, Restore and Disaster Recovery)]({DA:18}), designs the stores,
+replicas and vaults that make those objectives possible. The *Security Architecture Handbook* ({SEC:21}) describes cyber resilience and the retailer's recovery vault. This chapter treats the
 work of data engineers: backing up databases and lakes in code, recovering to a point in time,
 running restore drills and bringing pipelines back after an incident. It closes with the retailer's
 quarterly restore drill and the two tables that could not go back far enough.
@@ -33,9 +31,9 @@ rehearse what pipelines do when a restored system comes back.
 ## 18.1 Backing Up Databases {#sec-backing-up-databases}
 
 Databases change constantly and hold the records that matter most. Their backups need to be
-consistent, frequent and restorable to a chosen moment.
+consistent, frequent and restorable to a chosen moment (Figure 18.1).
 
-![Figure 18.1 — Full, incremental and log backups combine to restore a database to a point in time](../../assets/diagrams/rendered/ch18-db-backup.png){#fig-18-1 width="98%"}
+![Figure 18.1 — Full, incremental and log backups combine to restore a database to a point in time](../../assets/diagrams/rendered/ch18-db-backup.png){#fig-18-1 width="100%"}
 
 ### 18.1.1 Logical and Physical Backups
 
@@ -139,13 +137,13 @@ code does not cover. A restore drill includes rebuilding at least one system fro
 into nothing. Teams discover this when the primary environment is gone. Treating configuration as
 data to back up closes that gap.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Native and open-source database tools | [Barman]{product=barman}, [pgBackRest]{product=pgbackrest}, [Percona XtraBackup]{product=percona-xtrabackup}, [RMAN]{product=oracle-rman} (Oracle) | Engine-specific, fine control of logs and restores; operation is yours |
 | Backup services of cloud providers | [AWS Backup]{product=aws-backup}, [Azure Backup]{product=azure-backup}, [Google Cloud Backup and DR]{product=google-backup-and-dr} | Policies across services in that cloud; immutability options; limited beyond it |
 | Enterprise backup platforms | [Cohesity]{product=cohesity}, [Commvault]{product=commvault}, [Rubrik]{product=rubrik}, [Veeam]{product=veeam} | Many sources and clouds, immutable copies, ransomware features; license and agents |
+
+: Market examples of backup tools and services (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -156,6 +154,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Transaction logs | Minutes or continuous | With full, to a moment | Minutes |
 | Logical export | Weekly | Single objects, other versions | Time since export |
 | Vault copy | Daily | After a major attack | One day |
+
+: Backup layers of a database
 
 **Example.** The retailer's order database had daily physical backups and log archiving every five
 minutes, as configured by its team. A check of all 310 database instances found a different picture
@@ -183,9 +183,9 @@ Decide how a database is backed up.
 ## 18.2 Backing Up Lakes and Object Stores {#sec-backing-up-lakes}
 
 Lakehouses hold huge volumes in object storage and keep history in table snapshots. Neither is a
-backup on its own.
+backup on its own (Figure 18.2).
 
-![Figure 18.2 — Protection layers for lakehouse tables in object storage](../../assets/diagrams/rendered/ch18-lake-backup.png){#fig-18-2 width="23%"}
+![Figure 18.2 — Protection layers for lakehouse tables in object storage, with the retailer's example](../../assets/diagrams/rendered/ch18-lake-backup.png){#fig-18-2 width="100%"}
 
 ### 18.2.1 Why Snapshots Are Not Backups
 
@@ -295,6 +295,8 @@ Archiving makes that rebuild possible.
 | Table-level backup copy | Storage or table loss | Corruption copied before detection; same-account compromise | Medium |
 | Immutable vault copy | Ransomware, insider deletion | Data never copied | Higher |
 
+: Protections for lake tables and streams
+
 **Example.** The retailer classified its 2,400 lakehouse tables for backup. About 160 raw tables
 held data that sources no longer kept, such as old point-of-sale exports. They got table-level
 backups with 35-day retention and monthly copies kept a year. Sixty data product tables got the
@@ -321,9 +323,9 @@ Decide how a lakehouse table is protected.
 
 Many incidents are not disasters. They are bad writes: a job that deleted the wrong rows, a
 migration that corrupted a column. Point-in-time recovery brings data back to just before the
-mistake.
+mistake (Figure 18.3).
 
-![Figure 18.3 — Point-in-time recovery restores to just before a bad change, then reconciles](../../assets/diagrams/rendered/ch18-pitr.png){#fig-18-3 width="24%"}
+![Figure 18.3 — Point-in-time recovery restores to just before a bad change, then reconciles, with the retailer's example](../../assets/diagrams/rendered/ch18-pitr.png){#fig-18-3 width="100%"}
 
 ### 18.3.1 Finding the Moment
 
@@ -424,6 +426,8 @@ when to stop and call someone.
 | Deleted table in lake | Restore from table backup | No, unless replayed | Hours |
 | Region loss | Restore from replica or vault | Depends on lag | Hours to a day |
 
+: Recovery methods by case
+
 **Example.** A migration in the customer service database set the country field to null for about
 60,000 customers at 10:42 on a Tuesday. The team noticed at 11:30. They restored the database side
 by side to 10:41 and extracted country values for the affected rows. A reviewed script applied them
@@ -450,7 +454,7 @@ Decide how to recover from a bad write.
 ## 18.4 Restore Drills {#sec-restore-drills}
 
 A drill is a planned restore under realistic conditions, measured against its objectives. It is the
-only proof that recovery works.
+only proof that recovery works (Figure 18.4).
 
 ![Figure 18.4 — A restore drill: objectives from governance, a timed restore in isolation, verification beyond counts, and findings that the next drill re-tests. Dashed: findings re-tested; dotted: automated tests, run apart.](../../assets/diagrams/rendered/ch18-drill.png){#fig-18-4 width="100%"}
 
@@ -575,6 +579,8 @@ the next drill or the next incident.
 | Vault drill | Minimum viable company | Yearly | Recovery from isolated copies with escrowed keys |
 | Unannounced drill | A chosen team | Yearly | Readiness without preparation |
 
+: Kinds of restore drills
+
 **Example.** The retailer's first unannounced drill asked the loyalty team to restore its points
 database at 9 a.m. on a Wednesday. The team found the runbook, but it referred to a backup account
 that had been renamed. The engineer with access was on holiday. The restore began at 11:20 and
@@ -601,9 +607,9 @@ Decide the drill programme for critical data sets.
 ## 18.5 Recovering Pipelines after an Incident {#sec-recovering-pipelines}
 
 Restoring a system is half the work. Pipelines that read from it, write to it or depend on it must
-be paused, checked and resumed without creating new damage.
+be paused, checked and resumed without creating new damage (Figure 18.5).
 
-![Figure 18.5 — Bringing pipelines back after a restore without duplicating or losing data](../../assets/diagrams/rendered/ch18-pipelines.png){#fig-18-5 width="25%"}
+![Figure 18.5 — Bringing pipelines back after a restore without duplicating or losing data](../../assets/diagrams/rendered/ch18-pipelines.png){#fig-18-5 width="100%"}
 
 ### 18.5.1 Pausing Dependent Pipelines
 
@@ -713,6 +719,8 @@ time.
 | Reconcile with sources | Prove completeness | Reconciliation tests |
 | Resume and monitor | Return to normal | Breakers, alerts |
 
+: Steps after a restore
+
 **Example.** When the customer service database was restored after a faulty upgrade, as Chapter 16
 told, its change data capture connector failed. Its stored log position belonged to a timeline that
 no longer existed. The team re-snapshotted the customer tables, which took 40 minutes. They then
@@ -755,6 +763,8 @@ twelve days earlier, in an isolated environment.
 | Lake tables only, by time travel | Quick | Rejected: tested snapshots, not backups |
 | Database and lake tables to the same moment, from backups | Realistic, tests consistency | Chosen |
 
+: Options considered for the quarterly restore drill
+
 **Outcome.** The order database (2.3 terabytes) was restored to the chosen moment and verified in 3
 hours 10 minutes, within its four-hour objective: 2 hours 30 minutes of restore and 40 minutes of checks.
 Verification passed: counts matched, and orders reconciled with payment references. Three of the
@@ -771,6 +781,8 @@ drill.
 | Recomputation time for the two missing tables | n/a | ~9 h (estimated) |
 | Reconciliation orders vs payments | exact | exact after 40 min of matching |
 
+: Objectives and results of the quarterly drill
+
 ![Figure 18.6 — The quarterly drill: two restore paths measured against their objectives, the gap found, and the check that now blocks it. Dashed: the failure and the check added.](../../assets/diagrams/rendered/ch18-retailer-drill.png){#fig-18-6 width="100%"}
 
 **Costs and measures.** The drill took a day for six people from the data team, the order system
@@ -779,7 +791,7 @@ The findings led to two changes. Both curated tables were moved from recomputati
 backups with 35-day copy retention. Tables with personal data keep their 7-day snapshot expiry from
 Chapter 16 and meet the window with table backups instead. A rule followed: any table listed as
 critical in the governance register must have a backup promise of at least its recovery window,
-checked nightly.
+checked nightly (Figure 18.6).
 
 **Failure scenario.** The nightly check, once deployed, found 14 more tables in the register whose
 backup copy retention was shorter than their recovery window. All had been set to seven days by a

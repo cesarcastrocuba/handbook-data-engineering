@@ -12,10 +12,8 @@ explaining a number that was never true. Orchestration exists to prevent that mo
 when their inputs are ready, in the right order, with retries for failures that pass and alerts for
 those that do not. It also reruns the past when the past was wrong. This chapter covers directed
 graphs and schedulers and the tools that run them. It then treats dependencies and backfills,
-failure handling and retries, and pipelines driven by events instead of clocks. The *Software
-Architecture Handbook* ({SW:15.4}) treats timeouts and retries between services. Here they apply to
-pipelines that run for hours. The *Data Architecture Handbook*, [Chapter 22 (Data Operations and
-Observability)]({DA:22}), places orchestration among the platform's operations. The closing example
+failure handling and retries, and pipelines driven by events instead of clocks. The *Software Architecture Handbook* ({SW:15.4}) treats timeouts and retries between services. Here they apply to
+pipelines that run for hours. The *Data Architecture Handbook*, [Chapter 22 (Data Operations and Observability)]({DA:22}), places orchestration among the platform's operations. The closing example
 untangles the retailer's night batch and shows what an unlimited backfill does to a warehouse.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
@@ -34,9 +32,9 @@ take from shared systems.
 
 ## 9.1 Directed Graphs and Schedulers {#sec-directed-graphs-schedulers}
 
-A pipeline is a graph of steps with dependencies. A scheduler decides when the graph runs.
+A pipeline is a graph of steps with dependencies. A scheduler decides when the graph runs (Figure 9.1).
 
-![Figure 9.1 — A directed acyclic graph of pipeline steps with a schedule and a sensor](../../assets/diagrams/rendered/ch09-dag.png){#fig-9-1 width="89%"}
+![Figure 9.1 — A directed acyclic graph of pipeline steps with a schedule and a sensor, with the retailer's example](../../assets/diagrams/rendered/ch09-dag.png){#fig-9-1 width="100%"}
 
 ### 9.1.1 Directed Acyclic Graphs
 
@@ -178,7 +176,7 @@ Decide how pipelines are modeled in the orchestrator.
 ## 9.2 Orchestration Tools {#sec-orchestration-tools}
 
 Orchestrators differ in model, operation and integration. Most teams use one main orchestrator for
-data pipelines.
+data pipelines (Figure 9.2).
 
 ![Figure 9.2 — The parts of an orchestrator](../../assets/diagrams/rendered/ch09-orchestrator.png){#fig-9-2 width="100%"}
 
@@ -245,14 +243,14 @@ and data operations that call many services.
 processes, such as onboarding a new source with approvals and long waits, look more like business
 workflows. Durable execution handles them without a tangle of state tables.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source data orchestrators | [Apache Airflow]{product=apache-airflow}, [Dagster]{product=dagster}, [Prefect]{product=prefect} | Graphs in Python; Dagster centers on assets, and Airflow 3 added assets and versioned graphs; run in house or as a service |
 | Managed orchestration services | [Amazon Managed Workflows for Apache Airflow]{product=amazon-mwaa}, [Astronomer]{product=astronomer}, Dagster+, [Google Cloud Composer]{product=google-cloud-composer}, Prefect Cloud | Operated by a provider; upgrades and scaling handled |
 | Cloud workflow and integration services | [AWS Step Functions]{product=aws-step-functions}, [Azure Data Factory]{product=azure-data-factory}, [Google Cloud Workflows]{product=google-cloud-workflows} | State machines or visual pipelines native to one cloud |
 | Container workflows and durable execution | [Argo Workflows]{product=argo-workflows}, [Temporal]{product=temporal} | Steps as containers on Kubernetes; workflows that resume after failures |
+
+: Market examples of orchestrators (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -291,6 +289,8 @@ failure, shows more than a feature list.
 | Multi-team | Can teams own graphs independently? | One shared repository and deployment |
 | Operation | Who runs it, and how are upgrades done? | No backup of run history |
 
+: Criteria for choosing an orchestrator
+
 **Why it is needed.** Orchestrators are hard to replace, because every pipeline is defined in their
 terms. A deliberate choice, tested with real pipelines, saves a painful migration later.
 
@@ -317,9 +317,9 @@ Decide how the orchestrator is operated.
 ## 9.3 Dependencies and Backfills {#sec-dependencies-backfills}
 
 Dependencies decide when a step can run. Backfills rerun the past. Both need care with shared
-systems.
+systems (Figure 9.3).
 
-![Figure 9.3 — A backfill reruns past intervals with limited concurrency](../../assets/diagrams/rendered/ch09-backfill.png){#fig-9-3 width="92%"}
+![Figure 9.3 — A backfill reruns past intervals with limited concurrency](../../assets/diagrams/rendered/ch09-backfill.png){#fig-9-3 width="100%"}
 
 ### 9.3.1 Data Dependencies
 
@@ -451,9 +451,9 @@ Decide how cross-team pipelines wait for each other.
 ## 9.4 Failure Handling and Retries {#sec-failure-handling-retries}
 
 Pipelines fail. Good orchestration distinguishes failures that pass from failures that need people,
-and handles each accordingly.
+and handles each accordingly (Figure 9.4).
 
-![Figure 9.4 — From a failure to retry, alert or skip](../../assets/diagrams/rendered/ch09-failures.png){#fig-9-4 width="79%"}
+![Figure 9.4 — From a failure to retry, alert or skip](../../assets/diagrams/rendered/ch09-failures.png){#fig-9-4 width="100%"}
 
 ### 9.4.1 Transient and Permanent Failures
 
@@ -548,6 +548,8 @@ its deadline, based on progress. Reports of service level attainment to consumer
 | Available stock | 60 s after a sale | 95th percentile | Web shop, app |
 | Finance close extract | 3rd working day, 12:00 | 100 % | Finance |
 
+: Service levels for the main pipelines
+
 **Why it is needed.** Without service levels, every delay is a crisis or none is. With them, teams
 know which failures to fix at night and which can wait for the morning.
 
@@ -575,9 +577,9 @@ Decide what happens when a critical step fails at night.
 
 ## 9.5 Event-Driven Pipelines {#sec-event-driven-pipelines}
 
-Not every pipeline should wait for a clock. Events can start runs as soon as data arrives.
+Not every pipeline should wait for a clock. Events can start runs as soon as data arrives (Figure 9.5).
 
-![Figure 9.5 — Events from storage, streams and other pipelines start runs](../../assets/diagrams/rendered/ch09-events.png){#fig-9-5 width="67%"}
+![Figure 9.5 — Events from storage, streams and other pipelines start runs](../../assets/diagrams/rendered/ch09-events.png){#fig-9-5 width="100%"}
 
 ### 9.5.1 Triggers from Storage Events
 
@@ -692,7 +694,7 @@ They were chained by start times: a job started at 01:40 because its input "usua
 01:30. Nobody had a complete map of dependencies. About twice a week, a late job caused a later one
 to run on incomplete data. Reports showed wrong numbers until someone noticed and reran by hand. The
 platform team had to move all jobs to the new orchestrator within a year, without disrupting the
-morning reports.
+morning reports, which had a target of 99 % of days by 06:00.
 
 **Alternatives considered.** Three approaches were discussed.
 
@@ -701,6 +703,8 @@ morning reports.
 | Copy the jobs with their start times | Fast, no analysis | Rejected: would preserve the failures |
 | Recreate dependencies from interviews with job owners | Uses knowledge of people | Rejected as sole source: owners missing for 96 jobs |
 | Derive dependencies from the tables each job reads and writes, confirm with owners | Objective, complete | Chosen |
+
+: Options considered for untangling the nightly run
 
 **Outcome.** Query logs showed which tables each job read and wrote. From them, the team built a
 graph of 410 jobs and 1,180 dependencies, then confirmed it with owners. Jobs without owners or
@@ -714,10 +718,12 @@ consumers were retired, as Chapter 1 described. The rest became 64 graphs with d
 | Manual reruns per month | ~40 | ~5 |
 | Time to rerun a past day | Hours, by hand | One command |
 
-![Figure 9.6 — 410 clock-chained jobs became 64 data-dependency graphs, and a backfill without a pool reached the warehouse](../../assets/diagrams/rendered/ch09-retailer-night.png){#fig-9-6 width="98%"}
+: The nightly run before and after
+
+![Figure 9.6 — 410 clock-chained jobs became 64 data-dependency graphs, and a backfill without a pool reached the warehouse](../../assets/diagrams/rendered/ch09-retailer-night.png){#fig-9-6 width="100%"}
 
 The remaining gap to the 99 % target came mostly from late source files, which the team then took up
-with their owners.
+with their owners (Figure 9.6).
 
 **Costs and measures.** The migration took about 300 engineer-days over ten months. Graphs moved
 domain by domain, each with two weeks of parallel running and output comparison. The old scheduler

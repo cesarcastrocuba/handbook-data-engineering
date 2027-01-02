@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- p [label="Producer"]; h [label="Checksums\nper file"]; m [class="focal", label="Signed manifest:\nfiles, sizes, hashes"]; c [label="Consumer verifies\nbefore use"]; a [label="Audit trail"]; p -> h -> m -> c; m -> a [style=dashed];
+digraph G { rankdir=TB;
+ f [class="titled", label="Truncated supplier file\n4,000 products lost prices for a day"];
+ p [class="titled", label="120 suppliers\ndaily price files"]; m [class="focal titled", label="Manifest\nrow counts and SHA-256 hashes;\nsigned by twenty large suppliers"];
+ c [shape=diamond, label="Manifest\nmatches?"];
+ l [label="Load"]; r [class="titled", label="Refused, resend\n37 in the first year,\nbefore buyers noticed"];
+ f -> p [style=dashed, label="led to"]; p -> m -> c; c -> l [label="yes"]; c -> r [label="no"];
 }

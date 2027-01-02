@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- m [label="Memory:\nvectors, quantization"]; r [label="Replicas\nand shards"]; e [label="Query embedding\nand reranking"]; c [class="focal", label="Latency and\ncost per query"]; t [label="Tiering:\nhot and cold"]; m -> c; r -> c; e -> c; t -> c;
+digraph G { rankdir=TB;
+ l [class="titled", label="Product search index\nabout 9 million queries a month,\n40 million in November"];
+ c [class="titled", label="Largest cost\nmemory for vectors and replicas"];
+ q [class="focal titled", label="Scalar quantization\nmemory about -70 %;\nrecall at 10 from 0.91 to 0.90"];
+ r [class="titled", label="Rescore top 100 with full vectors\nloss recovered"];
+ o [class="titled", label="Result\nstore costs about -45 %,\npeak latency within budget"];
+ l -> c -> q -> r -> o;
 }

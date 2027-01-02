@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- a [label="Avro:\nschema in file\nor registry"]; p [label="Protocol Buffers:\nschema compiled\ninto code"]; j [label="JSON:\nschema optional,\noutside"]; c [class="focal", label="Consumer must\nknow the schema"]; a -> c; p -> c; j -> c;
+digraph G { rankdir=TB;
+ a [class="focal titled", label="Avro\nschema in file or registry"]; p [class="titled", label="Protocol Buffers\nschema compiled into code"]; j [class="titled", label="JSON\nschema optional, outside"];
+ c [label="Consumer must know the schema"];
+ x [class="titled", label="Store sales events moved from JSON to Avro\n1.9 KB per message, 60 % field names,\nto about 380 bytes"];
+ y [class="titled", label="Broker storage for seven days\nfell by 78 %; a class of type errors gone"];
+ {a p j} -> c; j -> x [style=dashed, label="moved"]; x -> y;
 }

@@ -32,9 +32,9 @@ before every release and change it only with notice.
 
 A contract is more than a schema. It records structure, meaning, quality, service levels and the
 people behind them. The *Solutions Architecture Handbook* ({SA:9.3}) explains why contracts matter
-between systems. This section lists what goes into one.
+between systems. This section lists what goes into one (Figure 12.1).
 
-![Figure 12.1 — The parts of a data contract around the data set it describes](../../assets/diagrams/rendered/ch12-contract-parts.png){#fig-12-1 width="51%"}
+![Figure 12.1 — The parts of a data contract around the data set it describes](../../assets/diagrams/rendered/ch12-contract-parts.png){#fig-12-1 width="100%"}
 
 ### 12.1.1 Schema
 
@@ -127,8 +127,7 @@ data.
 **What it includes.** Classification of the data set and of sensitive fields, such as personal or
 confidential. Retention period and deletion rule. Allowed regions of storage and processing. Masking
 rules for fields with personal data, which Chapter 16 implements. Legal basis or purpose where
-governance requires it. The values come from policies set in the *Data Governance Handbook*,
-[Chapter 4 (Policies, Standards and Controls)]({DG:4}); the contract records which apply.
+governance requires it. The values come from policies set in the *Data Governance Handbook*, [Chapter 4 (Policies, Standards and Controls)]({DG:4}); the contract records which apply.
 
 **Why it is needed.** Policy written only in documents is enforced by memory. Policy carried in the
 contract can be read by the pipeline, the catalog and the access system. A field marked personal can
@@ -142,6 +141,8 @@ be masked by default wherever it appears.
 | Service levels | Freshness, completeness | Monitoring | Agreement of both sides |
 | Ownership | Team, person, channel | Catalog | Owning team |
 | Policy | Class, retention, region | Access and lifecycle tools | Governance |
+
+: Parts of a data contract
 
 **Example.** The retailer's first contract template had 42 fields to fill in. Teams found it heavy
 and filled in the schema only. The platform team cut the template to a required core: schema, grain,
@@ -167,7 +168,7 @@ Decide how much a first contract must hold.
 ## 12.2 Contracts in Continuous Integration {#sec-contracts-in-ci}
 
 A contract that nobody checks becomes a wish. Continuous integration turns it into a gate that every
-change must pass.
+change must pass (Figure 12.2).
 
 ![Figure 12.2 — Contract checks in the producer's and consumers' pipelines](../../assets/diagrams/rendered/ch12-contract-ci.png){#fig-12-2 width="100%"}
 
@@ -313,6 +314,8 @@ imagined.
 | Consumer-driven test | Producer CI | Change breaks a named consumer | Merge |
 | Run-time validation | Production | Real data violates the contract | Publication |
 
+: Checks that enforce contracts
+
 **Example.** The retailer added contract checks to the build of its order pipeline. In the first
 month, they blocked four merges. One renamed a field used by the finance reconciliation. One made
 the delivery date nullable, which would have broken the carrier report. Two were harmless additions
@@ -338,9 +341,9 @@ Decide how strictly contracts are enforced at run time.
 ## 12.3 Breaking Changes {#sec-breaking-changes}
 
 Data sets must change. A contract does not forbid change; it makes change predictable for those who
-depend on the data.
+depend on the data (Figure 12.3).
 
-![Figure 12.3 — A versioned change with an overlap period instead of a sudden break](../../assets/diagrams/rendered/ch12-breaking.png){#fig-12-3 width="100%"}
+![Figure 12.3 — An additive change with an overlap period instead of a sudden break](../../assets/diagrams/rendered/ch12-breaking.png){#fig-12-3 width="100%"}
 
 ### 12.3.1 What Counts as Breaking
 
@@ -430,6 +433,8 @@ stay.
 | Change meaning, same name | Yes, silently | New field with new name, or new major version |
 | Deliver later | Yes, for service | Agree new service level first |
 
+: Field changes and safe approaches
+
 **Example.** The retailer's product team wanted to change prices from gross to net of tax in the
 product feed. Under the old habit, they would have changed the values on a Monday. Under the
 contract, they added a net price field beside the gross one. They announced the change with 90 days'
@@ -455,7 +460,7 @@ Decide how a breaking change is introduced.
 
 ## 12.4 Duties of Producers and Consumers {#sec-duties-producers-consumers}
 
-A contract binds two sides. Each side has duties, and the agreement fails when either neglects them.
+A contract binds two sides. Each side has duties, and the agreement fails when either neglects them (Figure 12.4).
 
 ![Figure 12.4 — Duties on each side of a data contract](../../assets/diagrams/rendered/ch12-duties.png){#fig-12-4 width="100%"}
 
@@ -533,8 +538,7 @@ partners, such as suppliers, franchisees or service providers.
 **What it includes.** The technical contract attached to a commercial or data-sharing agreement.
 Formats and schemas agreed with the partner. Validation on receipt, with rejection reports sent
 back. Notice periods written into the commercial agreement. Personal data and transfer rules set by
-governance and law. The *Data Governance Handbook*, [Chapter 13 (Sovereignty, Transfers and
-Sharing)]({DG:13}), treats data sharing agreements; this section treats their technical side.
+governance and law. The *Data Governance Handbook*, [Chapter 13 (Sovereignty, Transfers and Sharing)]({DG:13}), treats data sharing agreements; this section treats their technical side.
 
 **Why it is needed.** External partners change formats without warning more often than internal
 teams. A contract with validation on receipt turns a silent failure into a rejection report that the
@@ -548,6 +552,8 @@ partner must answer. It also gives the commercial team a clause to point at.
 | Migrate between versions | Keep old version available | Move within notice period |
 | Report breaches | Openly, with cause | With evidence |
 | Review the contract | Yearly at least | Take part |
+
+: Duties of producers and consumers
 
 **Example.** The franchise stores sent weekly sales to the retailer in a file format agreed years
 before. Formats differed by franchise group, and about one file in twenty failed. The retailer
@@ -575,9 +581,9 @@ Decide who drafts a new contract.
 ## 12.5 Contract Tooling {#sec-contract-tooling}
 
 Contracts need a format, a place and tools that read them. Open standards help, because contracts
-outlive any one tool.
+outlive any one tool (Figure 12.5).
 
-![Figure 12.5 — A contract file feeds checks, the catalog and access controls](../../assets/diagrams/rendered/ch12-tooling.png){#fig-12-5 width="51%"}
+![Figure 12.5 — A contract file feeds checks, the catalog and access controls](../../assets/diagrams/rendered/ch12-tooling.png){#fig-12-5 width="100%"}
 
 ### 12.5.1 Contract Formats
 
@@ -612,13 +618,13 @@ registry holds the schema; the contract holds the rest.
 A registry does this with little code. Without one, a bad message is found only when a consumer
 fails to read it.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open contract standards and tools | [Data Contract CLI]{product=data-contract-cli}, [Open Data Contract Standard]{source=bitol-odcs-odps} (ODCS) | Vendor-neutral files; checks generated from the contract |
 | Contracts in transformation frameworks | [dbt]{product=dbt} model contracts, [SQLMesh]{product=sqlmesh} column types and audits | Enforced at build time for models; limited to tables |
 | Schema registries | [Apicurio Registry]{product=apicurio-registry}, [AWS Glue]{product=aws-glue} Schema Registry, [Azure Schema Registry]{product=azure-schema-registry}, [Confluent Schema Registry]{product=confluent-schema-registry} | Event schemas and compatibility; contracts beyond schema need other tools |
+
+: Market examples of contract standards and registries (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -674,6 +680,8 @@ mandate.
 | Products | Every data product | Full contract, block | Service levels met |
 | Partners | External files with failures | Reject on receipt | Failed files |
 
+: Steps for adopting contracts
+
 **Example.** The retailer chose an open contract standard after a two-week test of three formats.
 The deciding criteria were tool support, a schema section that mapped to its lakehouse tables and an
 active community. The platform team wrote a generator that produced pipeline checks and catalog
@@ -713,6 +721,8 @@ item amount. Margin reports overstated discounts for two weeks before anyone saw
 | Freeze the event format | Nothing breaks | Rejected: stores needed new fields for self-checkout |
 | Contract with registry, consumer declarations and versioning | Change stays possible and predictable | Chosen |
 
+: Options considered for the store sales events contract
+
 **Outcome.** The point-of-sale team wrote a contract with the schema in the registry, semantics for
 every amount and a freshness promise. Freshness was set at 95 % of events within 30 seconds and all
 within 24 hours for offline stores. Each consumer declared the fields it used. Breaking changes
@@ -727,14 +737,16 @@ rejected incompatible schemas on the producer side.
 | Mean time to answer "who uses this field" | days | minutes |
 | Incidents in sales-based reports | 7 | 2 |
 
-![Figure 12.6 — The store sales contract: the checks in the producer build, the versioned path for breaking changes, and the semantic change that passed them. Dashed: the fix after the failure.](../../assets/diagrams/rendered/ch12-retailer-contract.png){#fig-12-6 width="84%"}
+: Store sales events before and after the contract
+
+![Figure 12.6 — The store sales contract: the checks in the producer build, the versioned path for breaking changes, and the semantic change that passed them.](../../assets/diagrams/rendered/ch12-retailer-contract.png){#fig-12-6 width="100%"}
 
 **Costs and measures.** Writing the contract took four weeks of the point-of-sale lead and a data
 engineer. Consumer declarations took about a day per consumer. Each versioned change cost the
 overlap: double storage and processing for the sales topic during 90 days, about 2,000 euros each
 time. The three versioned changes restructured the tender field for self-checkout and introduced a
 new tax structure for one country. The third republished the rounding change of the failure scenario
-as version 4.0.0.
+as version 4.0.0 (Figure 12.6).
 
 **Failure scenario.** In the eleventh month, a point-of-sale release changed the rounding of
 discounts from line level to basket level. Every field kept its name and type. The registry accepted

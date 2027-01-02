@@ -11,8 +11,7 @@ for a test may outlive the customer's account by years. A deletion request answe
 system may leave the same customer in forty tables of the lakehouse. Privacy law sets the duties.
 Governance turns them into rules, and the *Data Governance Handbook*, Chapters 10 (Privacy
 Governance) and 11 (De-identification and Obfuscation), describes those rules: which classes of data
-exist, how long they are kept, when they must be masked. The *Security Architecture Handbook*
-({SEC:16}) describes privacy engineering as an architectural discipline. This chapter shows the
+exist, how long they are kept, when they must be masked. The *Security Architecture Handbook* ({SEC:16}) describes privacy engineering as an architectural discipline. This chapter shows the
 code. It covers detecting personal data, masking and tokenization, format-preserving encryption,
 deletion requests that reach every copy, and test data without personal data. It closes with the
 retailer's effort to erase a customer everywhere.
@@ -33,9 +32,9 @@ Each of the three steps needs code that runs in every pipeline, not a project th
 ## 16.1 Detecting Personal Data {#sec-detecting-personal-data}
 
 Personal data cannot be protected if nobody knows where it is. Detection finds it in columns, files
-and free text, and keeps finding it as new data arrives.
+and free text, and keeps finding it as new data arrives (Figure 16.1).
 
-![Figure 16.1 — Detection feeds classification, which drives protection](../../assets/diagrams/rendered/ch16-detect.png){#fig-16-1 width="23%"}
+![Figure 16.1 — Detection feeds classification, which drives protection, with the retailer's example](../../assets/diagrams/rendered/ch16-detect.png){#fig-16-1 width="100%"}
 
 ### 16.1.1 What Counts as Personal Data
 
@@ -141,13 +140,13 @@ decisions for audit.
 data, and false negatives leave personal data open. A short review by the owner settles each case
 and creates an auditable decision.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source detection libraries | [Microsoft Presidio]{product=microsoft-presidio}, [spaCy]{product=spacy} (named-entity models) | Run in house; rules and models adjustable; operation is yours |
 | Detection services of cloud providers | [Amazon Macie]{product=amazon-macie}, Google Cloud [Sensitive Data Protection]{product=google-sensitive-data-protection}, [Microsoft Purview]{product=microsoft-purview} | Scans storage in that cloud; managed classifiers |
 | Detection in catalogs and governance suites | [BigID]{product=bigid}, [Collibra]{product=collibra}, [Informatica]{product=informatica-idmc} | Detection tied to catalog and policy workflows; license cost |
+
+: Market examples of sensitive data detection (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -158,6 +157,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Dictionaries | Names, places | Rare names, other languages | Low |
 | Entity recognition models | Names in free text | Context-dependent data | Medium |
 | Language model review | Ambiguous columns | Large volumes, cost limits | Higher |
+
+: Detection methods for sensitive data
 
 **Example.** The retailer ran rule-based detection on the 2,400 lakehouse tables. It proposed 3,100
 personal columns. Owners confirmed 2,700 and rejected 400, mostly product codes that looked like
@@ -185,9 +186,9 @@ Decide how personal data is detected.
 ## 16.2 Masking and Tokenization Implemented {#sec-masking-tokenization}
 
 Once personal data is found, most consumers should not see it in clear. Masking hides it;
-tokenization replaces it with a stand-in that can, under control, be reversed.
+tokenization replaces it with a stand-in that can, under control, be reversed (Figure 16.2).
 
-![Figure 16.2 — Masking for display, tokenization for joins, both applied by policy](../../assets/diagrams/rendered/ch16-protect.png){#fig-16-2 width="75%"}
+![Figure 16.2 — Masking for display, tokenization for joins, both applied by policy](../../assets/diagrams/rendered/ch16-protect.png){#fig-16-2 width="100%"}
 
 ### 16.2.1 Static and Dynamic Masking
 
@@ -198,8 +199,7 @@ values at query time according to the reader's permissions.
 
 **What it includes.** Static masking writes a new table or file with values replaced, used for test
 environments and for exports. Dynamic masking keeps clear values in storage and applies masking
-functions in views or policies. The *Data Architecture Handbook*, [Chapter 16 (Data Security
-Architecture)]({DA:16}), designs it. Dynamic masking depends on the engine's policy features and on
+functions in views or policies. The *Data Architecture Handbook*, [Chapter 16 (Data Security Architecture)]({DA:16}), designs it. Dynamic masking depends on the engine's policy features and on
 correct classification. Static masking produces data that can leave the protected zone.
 
 **Why it is needed.** Using dynamic masking for a test copy leaves clear data in an environment with
@@ -331,6 +331,8 @@ from a claim into a measurement.
 | Keyed hash | No (lookup needed) | Yes | Joins without re-identification |
 | Dynamic masking | Clear for allowed readers | Yes, for allowed readers | One copy, many readers |
 
+: De-identification techniques
+
 ### 16.2.7 Card Data and PCI DSS
 
 **Definition.** Card data is the card number and the authentication data of payment cards, protected
@@ -349,9 +351,7 @@ Scanners with a check-digit test find card numbers in files, logs and free text 
 
 **Why it is needed.** Card numbers that reach the lake bring the whole lake into the assessment. The
 usual engineering answer is to keep them out: the payment provider returns a token, and pipelines
-carry only the token and the last four digits. The policy is set in the *Data Governance Handbook*,
-[Chapter 11 (De-identification and Obfuscation)]({DG:11}), and the security design in the *Security
-Architecture Handbook* ({SEC:14}).
+carry only the token and the last four digits. The policy is set in the *Data Governance Handbook*, [Chapter 11 (De-identification and Obfuscation)]({DG:11}), and the security design in the *Security Architecture Handbook* ({SEC:14}).
 
 **Example.** The retailer's analysts used the customer profile with clear e-mails, phones and
 addresses. About 410 people could read the full table. The privacy team and data engineers
@@ -381,9 +381,9 @@ Decide how analysts receive customer data.
 
 Some systems require that a protected value keep the format of the original: a card-like number must
 still look like a card number, a phone number like a phone number. Format-preserving encryption
-meets that need.
+meets that need (Figure 16.3).
 
-![Figure 16.3 — Format-preserving encryption keeps length and alphabet of a value](../../assets/diagrams/rendered/ch16-fpe.png){#fig-16-3 width="95%"}
+![Figure 16.3 — Format-preserving encryption keeps length and alphabet of a value](../../assets/diagrams/rendered/ch16-fpe.png){#fig-16-3 width="100%"}
 
 ### 16.3.1 What Format-Preserving Encryption Is
 
@@ -477,6 +477,8 @@ encrypted this way and not tokenized.
 | Small domains | Vault handles them | Weak | Weak if deterministic |
 | Complexity | Low to medium | Higher | Low |
 
+: Tokenization and encryption compared
+
 **Example.** The retailer's warehouse management system needed loyalty numbers in test environments.
 Its screens and interfaces required 13 digits with a check digit. Vault tokens would have needed a
 format-aware token service and a lookup on every screen. The team used format-preserving encryption
@@ -503,7 +505,7 @@ Decide how to protect an identifier that must keep its format.
 ## 16.4 Deletion Requests in Pipelines {#sec-deletion-requests}
 
 A person may ask to be erased. Law sets a deadline, usually a month. Meeting it means finding every
-copy and removing it, including copies that pipelines made.
+copy and removing it, including copies that pipelines made (Figure 16.4).
 
 ![Figure 16.4 — A deletion request fanned out to every system and data set that holds the person](../../assets/diagrams/rendered/ch16-erase.png){#fig-16-4 width="100%"}
 
@@ -640,6 +642,8 @@ can be told when and where deletion happened.
 | Operational tools | Delete through tool interface | Tool confirms |
 | Backups | Expire by retention; re-apply after restore | Retention passes |
 
+: Deletion in each location
+
 ### 16.4.7 Retention and Legal Holds in Code
 
 **Definition.** Retention in code is the scheduled expiry of data by its retention class, suspended
@@ -676,8 +680,7 @@ FROM expiring;
 **Why it is needed.** Retention written in a policy but not in code does not happen, and data kept
 too long is a liability. Expiry that ignores holds is worse: it destroys evidence. An erasure
 request for held data is recorded and completed when the hold is released, as legal advises. The
-schedule and the holds are set in the *Data Governance Handbook*, [Chapter 16 (Retention Schedules
-and Legal Hold)]({DG:16}).
+schedule and the holds are set in the *Data Governance Handbook*, [Chapter 16 (Retention Schedules and Legal Hold)]({DG:16}).
 
 **Example.** The retailer's deletion orchestrator sends each request to 23 deletion hooks. Each hook
 returns a receipt with the data set, the rows removed and the time. A request closes when every hook
@@ -704,7 +707,7 @@ Decide how deletion reaches derived data.
 ## 16.5 Test Data without Personal Data {#sec-test-data}
 
 Developers need realistic data to build and test pipelines. Production copies give realism and risk.
-Better test data gives realism without the risk.
+Better test data gives realism without the risk (Figure 16.5).
 
 ![Figure 16.5 — Three ways to obtain test data, from riskiest to safest](../../assets/diagrams/rendered/ch16-testdata.png){#fig-16-5 width="100%"}
 
@@ -786,13 +789,13 @@ expiry of test data sets. Reporting of findings to owners and the privacy office
 **Why it is needed.** Policies without checks are broken quietly when a deadline looms. A scan that
 finds clear e-mails in a test schema and alerts its owner keeps the policy alive.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source synthetic data libraries | [Synthetic Data Vault]{product=synthetic-data-vault} (SDV), [Synthpop]{product=synthpop} | Run in house; fidelity and privacy checks partly yours |
 | Synthetic data and test data services | [MOSTLY AI]{product=mostly-ai}, [Tonic.ai]{product=tonic-ai} | Generators with fidelity and privacy reports; data or models processed by the service |
 | Test data management suites | [Delphix]{product=perforce-delphix} (Perforce), [K2view]{product=k2view} | Masked subsets and provisioning of environments; broader scope, heavier setup |
+
+: Market examples of synthetic and test data tools (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -802,6 +805,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Masked subset | High | Medium | Medium | Integration tests |
 | Synthetic data | Good, depends on generator | Low | Medium | Development, vendors, demos |
 | Hand-made fixtures | Exact for chosen cases | None | Low per case | Unit tests |
+
+: Methods for test data
 
 **Example.** A scan of the retailer's test environments found 41 schemas with clear customer data,
 some copied three years before. Two belonged to a vendor's project that had ended. The team deleted
@@ -844,6 +849,8 @@ operational tools fed by reverse ETL.
 | Delete only in sources and rebuild everything weekly | Simple rule | Rejected: some data sets were not rebuilt; weekly rebuilds too costly |
 | Deletion orchestrator with hooks, guided by lineage | Complete, provable, scales | Chosen |
 
+: Options considered for erasing a customer
+
 **Outcome.** The team built an orchestrator that received verified requests from the privacy
 office's tool. It resolved the customer's identifiers through the identity service. It used the
 classification index and lineage to list affected data sets. It called deletion hooks on each
@@ -859,12 +866,14 @@ Evidence was stored per request, with a hashed identifier.
 | Requests near the deadline | ~6 a year | 0 |
 | Manual tickets per request | ~12 | 1, for a legacy system |
 
-![Figure 16.6 — The erasure orchestrator: from a verified request to evidence, the places it reaches, and the restore that brought 43 customers back. Dashed: the fix added after the failure.](../../assets/diagrams/rendered/ch16-retailer-erase.png){#fig-16-6 width="95%"}
+: Erasure before and after one year
+
+![Figure 16.6 — The erasure orchestrator: from a verified request to evidence, the places it reaches, and the restore that brought 43 customers back. Dashed: the fix added after the failure.](../../assets/diagrams/rendered/ch16-retailer-erase.png){#fig-16-6 width="100%"}
 
 **Costs and measures.** Building the orchestrator and the first hooks took four months for three
 engineers. Each new data product got its hook from the product template of Chapter 13. One legacy
 system without an interface still needed a manual ticket. Daily batching of deletes in open tables
-kept compute costs low, at about 600 euros a month for rewrites and clean-up.
+kept compute costs low, at about 600 euros a month for rewrites and clean-up (Figure 16.6).
 
 **Failure scenario.** In the ninth month, the support desk restored a customer service database
 after a faulty upgrade. The upgrade had also corrupted the archived logs, so the last clean point

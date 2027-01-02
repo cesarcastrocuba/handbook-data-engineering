@@ -31,9 +31,9 @@ analysis, row formats serve records in motion, and every format needs a schema t
 ## 2.1 Row and Columnar Formats {#sec-row-columnar-formats}
 
 Data can be laid out record by record or column by column. The choice decides which questions are
-cheap.
+cheap (Figure 2.1).
 
-![Figure 2.1 — The same table stored by rows and by columns](../../assets/diagrams/rendered/ch02-layouts.png){#fig-2-1 width="80%"}
+![Figure 2.1 — The same table stored by rows and by columns, with the retailer's example](../../assets/diagrams/rendered/ch02-layouts.png){#fig-2-1 width="100%"}
 
 ### 2.1.1 Row-Oriented Layout
 
@@ -121,6 +121,8 @@ Arrow in memory.
 | Exchange between libraries | In-memory columnar | Arrow | No conversion |
 | Small configuration and reference | Text | JSON, YAML, CSV | Readable by people |
 
+: Layouts and formats by need
+
 **Why it is needed.** A single format for everything forces one access pattern to subsidize the
 others. Two or three formats, each where it fits, are simpler in practice than one that fits badly
 everywhere.
@@ -150,9 +152,9 @@ Decide the layout for a new analytical data set.
 ## 2.2 Parquet and ORC {#sec-parquet-orc}
 
 Parquet and ORC are the two common columnar file formats. Understanding their inside explains most
-tuning advice.
+tuning advice (Figure 2.2).
 
-![Figure 2.2 — Inside a Parquet file: row groups, column chunks, pages and the footer](../../assets/diagrams/rendered/ch02-parquet.png){#fig-2-2 width="36%"}
+![Figure 2.2 — Inside a Parquet file: row groups, column chunks, pages and the footer](../../assets/diagrams/rendered/ch02-parquet.png){#fig-2-2 width="100%"}
 
 ### 2.2.1 Parquet's Structure
 
@@ -195,6 +197,8 @@ Parquet. The main reason to prefer one is support across the engines the team us
 | Nested data | Repetition and definition levels | Struct, list and map types |
 | Origin | Twitter and Cloudera, 2013 | Hortonworks and Facebook for Hive, 2013 |
 | Typical use today | Most lakehouse tables and engines | Hive heritage, some engines |
+
+: Parquet and ORC compared
 
 ### 2.2.3 Statistics and Predicate Pushdown
 
@@ -284,9 +288,9 @@ Decide how columnar files are laid out.
 
 ## 2.3 Avro, Protocol Buffers and JSON {#sec-avro-protobuf-json}
 
-Records in motion need row formats. The three common ones differ in how they carry their schema.
+Records in motion need row formats. The three common ones differ in how they carry their schema (Figure 2.3).
 
-![Figure 2.3 — Three row formats and where each carries its schema](../../assets/diagrams/rendered/ch02-rowformats.png){#fig-2-3 width="52%"}
+![Figure 2.3 — Three row formats and where each carries its schema, with the retailer's example](../../assets/diagrams/rendered/ch02-rowformats.png){#fig-2-3 width="100%"}
 
 ### 2.3.1 Avro
 
@@ -398,6 +402,8 @@ needs a written description of its dialect and a parser with tests for awkward c
 | JSON | Optional, [JSON Schema]{source=json-schema-2020-json-schema-specification} | Large | Informal | Interfaces, raw landing |
 | CSV | None | Medium | Breaks easily | Exchange with partners |
 
+: Row formats for exchange compared
+
 ### 2.3.6 Choosing a Format for Messages
 
 **Definition.** Choosing a message format means selecting how records are encoded on streams and
@@ -437,9 +443,9 @@ Decide the encoding of internal events.
 ## 2.4 Compression and Encoding {#sec-compression-encoding}
 
 Encoding exploits the structure of values, and compression removes remaining redundancy. Columnar
-formats use both.
+formats use both (Figure 2.4).
 
-![Figure 2.4 — Values pass through encoding, then compression, before they reach storage](../../assets/diagrams/rendered/ch02-encoding.png){#fig-2-4 width="99%"}
+![Figure 2.4 — Values pass through encoding, then compression, before they reach storage, with the retailer's example](../../assets/diagrams/rendered/ch02-encoding.png){#fig-2-4 width="100%"}
 
 ### 2.4.1 Encodings
 
@@ -477,6 +483,8 @@ is recorded in the file, and readers must support it.
 | gzip | Slow | Good | Compatibility, archives of text |
 | Zstandard | Tunable | Good to very good | Modern default for files and streams |
 | Brotli | Slow to write | Very good | Web content, some file uses |
+
+: Compression codecs compared
 
 **Why it is needed.** For most analytical data, storage and network time cost more than
 decompression. Zstandard at a moderate level is a sensible default in many engines today. The exact
@@ -569,9 +577,9 @@ Decide the default codec for analytical files.
 ## 2.5 Schemas and Registries {#sec-schemas-registries}
 
 A schema says what data means and how it is encoded. A registry keeps schemas and enforces rules for
-changing them.
+changing them (Figure 2.5).
 
-![Figure 2.5 — A schema registry between producers and consumers](../../assets/diagrams/rendered/ch02-registry.png){#fig-2-5 width="37%"}
+![Figure 2.5 — A schema registry between producers and consumers](../../assets/diagrams/rendered/ch02-registry.png){#fig-2-5 width="100%"}
 
 ### 2.5.1 Schema on Write and Schema on Read
 
@@ -609,6 +617,8 @@ a type usually is not.
 | Full | Both directions | Add or delete optional fields | Any order |
 | None | No checks | Anything | Coordinated release |
 
+: Schema compatibility rules
+
 **Why it is needed.** Without rules, every schema change is a negotiation, and many are discovered
 only in production. Rules turn the question "will this break anyone?" into an automated check.
 
@@ -629,13 +639,13 @@ be read.
 consumer fails at night. It also documents what data flows where, which helps the catalog of Chapter
 14.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source registries run in house | [Apicurio Registry]{product=apicurio-registry}, [Karapace]{product=karapace} | Self-operated; Apicurio also stores interface definitions; Karapace offers an interface compatible with Confluent's |
 | Registries of streaming vendors | [Confluent Schema Registry]{product=confluent-schema-registry} | Source available or managed; the reference interface many tools expect |
 | Registries in cloud streaming services | [AWS Glue]{product=aws-glue} Schema Registry, [Azure Schema Registry]{product=azure-schema-registry} (Event Hubs) | Nothing to operate; tied to the provider's streams and identities |
+
+: Market examples of schema registries (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -698,8 +708,7 @@ Decide the default compatibility rule for event schemas.
 Each store's till system sent a daily semicolon-separated file at night. The platform stored them as
 received and converted them into a table of comma-separated files that analysts queried. Seven years
 of history occupied about 4.6 terabytes. A typical query on one month and a few stores ran for 12
-minutes. The storage review of the *Data Governance Handbook*, [Chapter 18 (Storage Strategy and
-Cost Governance)]({DG:18}), targeted a third less storage. The data team had three weeks and could
+minutes. The storage review of the *Data Governance Handbook*, [Chapter 18 (Storage Strategy and Cost Governance)]({DG:18}), targeted a third less storage. The data team had three weeks and could
 not change the till systems.
 
 **Alternatives considered.** The team compared three designs on one month of data.
@@ -709,6 +718,8 @@ not change the till systems.
 | Keep text, compress with gzip | 15 GB | Rejected: not splittable, no column skipping |
 | Parquet with Snappy, partitioned by date | 7.1 GB | Rejected as final: little skipping within a date |
 | Parquet with Zstandard, partitioned by date, sorted by store and product | 4.2 GB | Chosen |
+
+: Options considered for shrinking the sales history
 
 **Outcome.** History was rewritten in the chosen layout. Raw files stayed in the raw zone for 13
 months, as required by the retention policy. The move of the analysis table to an open table format
@@ -722,11 +733,13 @@ followed later, as Chapter 10 describes.
 | Daily files in the table | 220 | 4 |
 | Storage cost of the table per year | ~4,100 EUR | ~310 EUR |
 
-![Figure 2.6 — Till files to sorted columnar history, the rounding path that lost 1,184 euros and the test that caught it](../../assets/diagrams/rendered/ch02-retailer-sales.png){#fig-2-6 width="73%"}
+: The sales history before and after the change of format
+
+![Figure 2.6 — Till files to sorted columnar history, the rounding path that lost 1,184 euros, the reconciliation that found it and the test added after](../../assets/diagrams/rendered/ch02-retailer-sales.png){#fig-2-6 width="100%"}
 
 **Costs and measures.** The work took 13 engineer-days. Rewriting seven years of history took 31
 hours of cluster time. The parser for the till files received 42 tests for dialect cases, including
-quoted semicolons and a store whose system wrote decimal commas.
+quoted semicolons and a store whose system wrote decimal commas (Figure 2.6).
 
 **Failure scenario.** Two weeks after the switch, a finance analyst reconciled annual sales against
 the general ledger. The new table was 1,184 euros lower over seven years. The difference was tiny in

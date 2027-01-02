@@ -1,3 +1,6 @@
-digraph G { rankdir=LR;
- a [label="Application\nwrites"]; d [label="Database:\ntransaction log"]; c [class="focal", label="Capture process:\nreads log,\nkeeps position"]; s [label="Event stream:\ninserts, updates,\ndeletes"]; t [label="Target table:\nmerge by key"]; a -> d -> c -> s -> t;
+digraph G { rankdir=TB;
+ d [class="titled", label="64 captured databases\ntransaction logs"]; c [class="focal titled", label="Capture process\nreads the log, keeps position"];
+ s [class="titled", label="Event stream\ninserts, updates, deletes"]; t [class="titled", label="Target table\nmerge by key"];
+ i [label="First months: three incidents, each a runbook entry and an alert\l- loyalty failover changed the log position format:\l  capture restarted, 9 million duplicate events\l- returns schema change stopped a connector for a weekend\l- a reader on a test copy held a production slot two weeks\l"];
+ d -> c -> s -> t; c -> i [style=dashed, dir=none]; {rank=same; c; i}
 }

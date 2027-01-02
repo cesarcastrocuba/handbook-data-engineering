@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- w1 [label="Worker 1"]; w2 [label="Worker 2"]; w3 [label="Worker n"]; p [class="focal", label="Connection pool:\nlimit, timeouts,\nvalidation"]; d [label="Database:\nmax connections"]; w1 -> p; w2 -> p; w3 -> p; p -> d;
+digraph G { rankdir=TB;
+ b [class="titled", label="Before: 64 parallel tasks, own connection each\nfirst campaign Monday: connection limit reached,\ntills could not look up members for 14 minutes"];
+ w [class="titled", label="Loyalty extraction tasks"];
+ p [class="focal titled", label="Connection pool\nsix connections; limit, timeouts, validation"];
+ d [class="titled", label="Replica of the loyalty database\njob 20 % slower, primary untouched"];
+ b -> w [label="changed to"]; w -> p -> d;
 }

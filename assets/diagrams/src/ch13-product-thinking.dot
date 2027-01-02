@@ -1,3 +1,8 @@
-digraph G { rankdir=LR;
- c [label="Consumers\nand their decisions"]; n [label="Needs:\ngrain, freshness,\ninterface"]; p [class="focal", label="Data product\n(owner, contract)"]; u [label="Use and\nfeedback"]; c -> n -> p -> u -> c;
+digraph G { rankdir=TB;
+ c [class="titled", label="Commerce listed 34 tables as products\nfive had a contract, nine an owner\nin the catalog"];
+ p [class="focal titled", label="Six products\npromoted with contracts\nand documentation"];
+ i [class="titled", label="Twelve intermediate tables\nreaders moved, access closed"];
+ o [class="titled", label="The rest\ninternal assets"];
+ u [class="titled", label="Consumers' decisions\nneeds, use and feedback"];
+ c -> {p i o}; i -> p [style=dashed, label="readers"]; p -> u -> p [style=dashed];
 }

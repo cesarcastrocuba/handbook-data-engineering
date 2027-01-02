@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- t [label="Table:\norder, store,\ndate, amount"]; r [label="Row layout:\nwhole records\ntogether"]; c [class="focal", label="Columnar layout:\neach column\ntogether"]; w [label="Fast to write\nand fetch one record"]; a [label="Fast to scan\nfew columns"]; t -> r -> w; t -> c -> a;
+digraph G { rankdir=TB;
+ t [class="titled", label="Order lines\n58 columns, partitioned by date"];
+ r [class="titled", label="JSON Lines, one file per hour\nwhole records together"]; c [class="focal titled", label="Parquet\neach column together"];
+ w [class="titled", label="Monthly margin query\nread 410 GB, 47 minutes"]; a [class="titled", label="Same query\n7 of 58 columns, blocks skipped by date:\nread 22 GB, four minutes"];
+ k [class="titled", label="JSON kept in the raw zone\n90 days, then deleted"];
+ t -> r -> w; t -> c -> a; r -> k [style=dashed];
 }

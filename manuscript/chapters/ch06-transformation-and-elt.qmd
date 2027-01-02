@@ -31,9 +31,9 @@ Make incremental logic know how late its inputs can be, and build documentation 
 ## 6.1 SQL-Based Transformation {#sec-sql-based-transformation}
 
 Most transformation in modern platforms is written in SQL and executed by the platform's engine.
-That simple fact changed who builds pipelines.
+That simple fact changed who builds pipelines (Figure 6.1).
 
-![Figure 6.1 — From ETL on separate servers to ELT inside the platform](../../assets/diagrams/rendered/ch06-elt.png){#fig-6-1 width="71%"}
+![Figure 6.1 — A 1,900-line script split into 14 models inside the platform](../../assets/diagrams/rendered/ch06-elt.png){#fig-6-1 width="100%"}
 
 ### 6.1.1 ETL and ELT
 
@@ -179,7 +179,7 @@ Decide where a transformation runs.
 
 ## 6.2 Transformation Frameworks {#sec-transformation-frameworks}
 
-Frameworks turn a folder of SQL files into a tested, ordered and documented pipeline.
+Frameworks turn a folder of SQL files into a tested, ordered and documented pipeline (Figure 6.2).
 
 ![Figure 6.2 — A transformation framework builds a graph from references between models](../../assets/diagrams/rendered/ch06-framework.png){#fig-6-2 width="100%"}
 
@@ -236,6 +236,8 @@ Staging models are often views, marts tables and large facts incremental.
 | Ephemeral | None, inlined | In the consumer | As the consumer | Shared fragments |
 | Engine-maintained view | Managed by engine | Low | Near current | Aggregates, simple joins |
 
+: Materializations compared
+
 **Why it is needed.** Everything as a view makes dashboards slow and expensive. Everything as a
 table makes runs long. Choosing per model, by size and access, is one of the most effective cost
 levers in a platform.
@@ -288,13 +290,13 @@ hiring market and how models are stored. Plain files under version control are a
 **Why it is needed.** Frameworks hold years of business logic. Switching later means translating
 every model and macro. Criteria written down at the start keep the decision explainable.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source frameworks | [dbt Core]{product=dbt}, [SQLMesh]{product=sqlmesh} | Models as files; run anywhere; SQLMesh, now hosted by the Linux Foundation, tracks model versions and state natively |
 | Managed or commercial platforms | [Coalesce]{product=coalesce}, dbt platform (dbt Labs, merged with Fivetran in 2026), [Matillion]{product=matillion} | Hosted development, scheduling and governance features; licenses |
 | Declarative pipelines in data platforms | [Dataform]{product=google-cloud-dataform} (Google Cloud), Dynamic Tables (Snowflake), [Lakeflow Spark Declarative Pipelines]{product=lakeflow-spark-declarative-pipelines} (Databricks) | Integrated with one platform's engine and catalog |
+
+: Market examples of transformation frameworks (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -322,9 +324,9 @@ Decide how transformation projects are organized.
 ## 6.3 Incremental Models {#sec-incremental-models}
 
 Full rebuilds stop fitting the night as data grows. Incremental models process only what is new, and
-must know what "new" means.
+must know what "new" means (Figure 6.3).
 
-![Figure 6.3 — An incremental model merges new and changed rows into an existing table](../../assets/diagrams/rendered/ch06-incremental.png){#fig-6-3 width="78%"}
+![Figure 6.3 — An incremental model merges new and changed rows into an existing table, with the retailer's example](../../assets/diagrams/rendered/ch06-incremental.png){#fig-6-3 width="100%"}
 
 ### 6.3.1 Incremental Strategies
 
@@ -345,6 +347,8 @@ slices independently. Each engine supports some strategies better than others.
 | Delete and insert | Changed groups of rows | Clear grouping key | Short gaps during the step in some engines |
 | Insert overwrite of partitions | Facts partitioned by date | Complete data per partition | Partial input overwrites good data |
 | Microbatch by time slice | Event-time data with late arrivals | Event time on every row | Slices outside lookback never corrected |
+
+: Incremental strategies
 
 **Why it is needed.** The strategy decides whether reruns are safe and whether late data is handled.
 An append strategy on data that can be corrected produces duplicates. A partition overwrite with
@@ -476,9 +480,9 @@ Decide how an incremental model guards against drift.
 
 ## 6.4 Testing Transformations {#sec-testing-transformations}
 
-Transformations are code that produces data. Both the code and the data need tests.
+Transformations are code that produces data. Both the code and the data need tests (Figure 6.4).
 
-![Figure 6.4 — Tests at three levels around a transformation model](../../assets/diagrams/rendered/ch06-tests.png){#fig-6-4 width="65%"}
+![Figure 6.4 — Tests at three levels around a transformation model](../../assets/diagrams/rendered/ch06-tests.png){#fig-6-4 width="100%"}
 
 ### 6.4.1 Data Tests on Models
 
@@ -536,8 +540,7 @@ what happens when a test fails.
 
 **What it includes.** Minimum tests per layer, enforced in continuous integration: every model has a
 key test, every fact has relationship tests. Severity levels such as warn and error, with thresholds
-for some tests. Critical data sets, named by the *Data Governance Handbook*, [Chapter 3 (Operating
-Model, Roles and Stewardship)]({DG:3}), have stricter coverage. Coverage is measured and reported
+for some tests. Critical data sets, named by the *Data Governance Handbook*, [Chapter 3 (Operating Model, Roles and Stewardship)]({DG:3}), have stricter coverage. Coverage is measured and reported
 per domain.
 
 **Why it is needed.** Without rules, tests accumulate where engineers are careful and are missing
@@ -596,9 +599,9 @@ Decide what blocks a change from merging.
 ## 6.5 Documentation as Code {#sec-documentation-as-code}
 
 Documentation that lives apart from code goes out of date. Documentation generated from code stays
-current.
+current (Figure 6.5).
 
-![Figure 6.5 — Documentation generated from the same files as the models](../../assets/diagrams/rendered/ch06-docs.png){#fig-6-5 width="72%"}
+![Figure 6.5 — Documentation generated from the same files as the models, with the retailer's example](../../assets/diagrams/rendered/ch06-docs.png){#fig-6-5 width="100%"}
 
 ### 6.5.1 Descriptions Next to Code
 
@@ -728,6 +731,8 @@ model to within 0.1 % per category and month.
 | Rewrite as models in a framework, full rebuild nightly | Clean and simple | Rejected: rebuild estimated at four hours on the new platform |
 | Rewrite as layered models, incremental for large facts | Clean, fast | Chosen |
 
+: Options considered for rebuilding the margin model
+
 **Outcome.** The 140 scripts became 46 models in three layers, with 210 tests and documentation
 generated from code.
 
@@ -739,12 +744,14 @@ generated from code.
 | Tests | None | 210 |
 | People able to change it | 2 | 9 |
 
-![Figure 6.6 — 140 scripts became 46 layered models, and supplier cost corrections arrived after the three-day lookback](../../assets/diagrams/rendered/ch06-retailer-margin.png){#fig-6-6 width="62%"}
+: The margin model before and after the rebuild
+
+![Figure 6.6 — 140 scripts became 46 layered models, and supplier cost corrections arrived after the three-day lookback](../../assets/diagrams/rendered/ch06-retailer-margin.png){#fig-6-6 width="100%"}
 
 **Costs and measures.** The rebuild took about 95 engineer-days, including six weeks of parallel
 running. Comparison showed differences above 0.1 % in four categories. Three came from known defects
 in the old scripts, which finance accepted as corrections. One came from a rounding difference in
-the new code, which was fixed.
+the new code, which was fixed (Figure 6.6).
 
 **Failure scenario.** At the first quarterly close after go-live, finance compared margin from the
 model with margin from the general ledger. The model showed 0.6 % more margin for the quarter, about

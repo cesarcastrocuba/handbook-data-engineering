@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- st [label="Star:\nfacts + dimensions"]; w [class="focal", label="Wide table:\none row per fact,\nall attributes"]; u [label="Users and tools:\nno joins"]; r [label="Rebuild when\nattributes change"]; st -> w -> u; w -> r [style=dashed];
+digraph G { rankdir=TB;
+ st [class="titled", label="Sales star\nfacts and dimensions"];
+ w [class="focal titled", label="Wide table\ndaily sales per store, product and hour,\n74 columns"];
+ u [class="titled", label="Store managers' self-service tool\nno joins; about 80 % of questions"];
+ r [class="titled", label="Product hierarchy changed\nrebuilt overnight from the star"];
+ st -> w -> u; st -> r [style=dashed]; r -> w [style=dashed];
 }

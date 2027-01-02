@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- u [label="Unit tests:\nlogic on fixed\ninput rows"]; m [class="focal", label="Model"]; d [label="Data tests:\nkeys, nulls,\nrelationships"]; r [label="Regression tests:\ncompare with\nprevious output"]; u -> m; m -> d; m -> r;
+digraph G { rankdir=TB;
+ u [class="titled", label="Unit tests\nlogic on fixed input rows"]; m [class="focal", label="Model"];
+ d [class="titled", label="Data tests\nkeys, nulls, relationships"]; r [class="titled", label="Regression tests in CI\ncompare with previous output"];
+ x [class="titled", label="First month: a \"rename\" blocked\njoin moved from variant to product;\nmargin fell 4 % in one category"];
+ f [class="titled", label="Fixed in ten minutes\nnot in a board report"];
+ u -> m -> {d r}; r -> x -> f;
 }

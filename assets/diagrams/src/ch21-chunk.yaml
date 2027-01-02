@@ -1,0 +1,8 @@
+type: bars
+title: "Chunking by structure with context added to each passage"
+alt: "Recall at 10 on 120 store-staff questions: fixed 500-token chunks 0.64; structure-aware chunks 0.71; with contextual headers 0.77; with generated questions 0.79, at about 1,400 euros for 410,000 passages, so questions were generated only for the 2,000 most used procedures."
+bars:
+  - {label: Fixed chunks, text: "500 tokens", value: 0.64}
+  - {label: Structure-aware, text: "headings, paragraphs, tables", value: 0.71}
+  - {label: + contextual headers, text: "kept for all documents", value: 0.77, highlight: true}
+  - {label: + generated questions, text: "about 1,400 euros; only the 2,000 most used procedures", value: 0.79}

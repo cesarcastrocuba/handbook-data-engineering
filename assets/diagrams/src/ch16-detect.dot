@@ -1,3 +1,9 @@
-digraph G { rankdir=LR;
- rankdir=TB; s [label="New data:\ntables, files, text"]; d [class="focal", label="Detection:\nrules, dictionaries,\nmodels"]; r [label="Review by owner"]; c [label="Classification\nin catalog"]; p [label="Protection:\nmasking, access"]; s -> d -> r -> c -> p;
+digraph G { rankdir=TB;
+ s [class="titled", label="2,400 lakehouse tables"];
+ d [class="focal titled", label="Rule-based detection\nproposed 3,100 personal columns"];
+ r [class="titled", label="Review by owners\n2,700 confirmed, 400 rejected\n(product codes like phone numbers)"];
+ m [class="titled", label="Model scan of free text\n38 more columns: phone numbers,\ndoor codes, health remarks"];
+ c [class="titled", label="Classification in catalog\nservice notes sensitive"];
+ p [class="titled", label="Protection\naccess limited to the service domain"];
+ s -> d -> r -> c -> p; s -> m -> c;
 }

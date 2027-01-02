@@ -1,3 +1,9 @@
-digraph G { rankdir=LR;
- b [label="Batch:\nhours to a day"]; m [label="Micro-batch:\nminutes"]; s [class="focal", label="Streaming:\nseconds"]; c [label="Cost and\ncomplexity rise"]; b -> m -> s; s -> c [style=dashed];
+digraph G { rankdir=TB;
+ b [class="titled", label="Batch\nhours to a day"]; m [class="titled", label="Micro-batch\nminutes"]; s [class="focal titled", label="Streaming\nseconds"];
+ b -> m [label="fresher,\ncostlier"]; m -> s;
+ x1 [class="titled", label="Sales for buyers: hourly micro-batch\nbuyers change orders at nine and two;\nbuilt in three weeks, not four months"];
+ x2 [class="titled", label="Live stock for the web shop: streaming\na sale within 60 seconds"];
+ r [class="titled", label="A year later: attention per month\nsales pipeline about two hours,\nstock pipeline about two days"];
+ m -> x1 [style=dashed, dir=none]; s -> x2 [style=dashed, dir=none]; {x1 x2} -> r;
+ {rank=same; m; x1} {rank=same; s; x2}
 }

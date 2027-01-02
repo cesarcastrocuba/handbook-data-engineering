@@ -10,8 +10,7 @@ back. In production, the details decide everything. How are records updated with
 Which filters run before the similarity search and which after? What happens when the embedding
 model changes and every vector becomes obsolete? How does anyone know whether retrieval got better
 or worse after a change? The *AI Systems Architecture Handbook* ({AIS:6.2}) chooses retrieval
-designs and stores. The *Data Architecture Handbook*, [Chapter 9 (Vector Databases and
-Indexes)]({DA:9}), places vector and search stores among the other store families. This chapter
+designs and stores. The *Data Architecture Handbook*, [Chapter 9 (Vector Databases and Indexes)]({DA:9}), places vector and search stores among the other store families. This chapter
 covers the engineering work: writing to vector stores, queries with filters and hybrid search,
 re-indexing when embedding models change, testing retrieval and managing performance and cost. It
 closes with the retailer's change of embedding model for the store assistant.
@@ -32,9 +31,9 @@ question set, and replaced by switching aliases rather than edited in place.
 ## 22.1 Writing to Vector Stores {#sec-writing-to-vector-stores}
 
 Writing vectors is easy. Writing them so that the index stays correct through updates, deletions and
-failures takes the same discipline as writing any table.
+failures takes the same discipline as writing any table (Figure 22.1).
 
-![Figure 22.1 — Records in a vector store: identity, vector, text and metadata](../../assets/diagrams/rendered/ch22-write.png){#fig-22-1 width="50%"}
+![Figure 22.1 — Records in a vector store: identity, vector, text and metadata, with the retailer's example](../../assets/diagrams/rendered/ch22-write.png){#fig-22-1 width="100%"}
 
 ### 22.1.1 The Record
 
@@ -143,6 +142,8 @@ multiplies management. The choice is a design decision with security consequence
 | Model change | New index, re-embed all | Mixed vector spaces |
 | Tuning | Measured recall and latency | Fast but incomplete results |
 
+: Safe patterns for index operations
+
 **Example.** The retailer's product search index for the web shop was loaded by appending new
 vectors each night. After two months, about 18 % of records were duplicates of products whose
 descriptions had changed. Search results showed the same product two or three times. The team
@@ -167,9 +168,9 @@ Decide how separation between audiences is achieved.
 ## 22.2 Queries, Filters and Hybrid Search {#sec-queries-filters-hybrid}
 
 A retrieval query combines meaning, words and constraints. Getting the combination right matters
-more than the choice of store.
+more than the choice of store (Figure 22.2).
 
-![Figure 22.2 — Hybrid retrieval with filters, fusion and reranking](../../assets/diagrams/rendered/ch22-hybrid.png){#fig-22-2 width="46%"}
+![Figure 22.2 — Hybrid retrieval with filters, fusion and reranking](../../assets/diagrams/rendered/ch22-hybrid.png){#fig-22-2 width="100%"}
 
 ### 22.2.1 Similarity Search
 
@@ -236,6 +237,8 @@ few results when filters are selective. Stores that integrate filtering into the
 Performance testing of selective filters, such as a small store type. Permission filters always
 pre-filtered, as Chapter 21 requires.
 
+The query below is illustrative and follows no product's syntax.
+
 ```json
 {
   "search": "what does E17 mean on the oven",
@@ -286,15 +289,15 @@ Logging of original and rewritten queries for evaluation.
 Rewriting helps them meet. It also adds latency and can distort questions, so it is tested like any
 other step.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
-| Vectors in existing databases | [MongoDB Atlas Vector Search]{product=mongodb-atlas-vector-search}, [Oracle AI Vector Search]{product=oracle-ai-vector-search}, [pgvector for PostgreSQL]{product=pgvector} | Vectors beside operational data; filters with joins; limits at very large scale |
+| Vectors in existing databases | [MongoDB Vector Search]{product=mongodb-atlas-vector-search}, [Oracle AI Vector Search]{product=oracle-ai-vector-search}, [pgvector for PostgreSQL]{product=pgvector} | Vectors beside operational data; filters with joins; limits at very large scale |
 | Search engines with vectors | [Elasticsearch]{product=elasticsearch}, [OpenSearch]{product=opensearch}, [Vespa]{product=vespa} | Keyword and vector search in one engine; hybrid queries native |
 | Dedicated vector databases | [Chroma]{product=chroma}, [LanceDB]{product=lancedb}, [Milvus]{product=milvus}, [Pinecone]{product=pinecone}, [Qdrant]{product=qdrant}, [Weaviate]{product=weaviate} | Built for vectors at scale; filtering and hybrid support vary |
 | Managed vector storage and search services | [Amazon S3 Vectors]{product=amazon-s3-vectors}, [Azure AI Search]{product=azure-ai-search}, [Vector Search in Gemini Enterprise Agent Platform]{product=google-vector-search} (Google Cloud) | Managed, close to that cloud's storage and models |
 | Rerankers | [BGE reranker]{product=bge-reranker}, [Cohere Rerank]{product=cohere-rerank}, Voyage AI (MongoDB) rerankers | Service or open weights; added latency per query |
+
+: Market examples of vector stores (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -305,6 +308,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Hybrid with fusion | Both | Two queries, tuning | Default for documents |
 | Reranking | Precise order | Latency, cost | Final selection |
 | Query rewriting | Conversational questions | Can distort | Assistants with dialogue |
+
+: Retrieval methods
 
 **Example.** The retailer's store assistant began with vector search only. Questions with equipment
 error codes failed often: "what does E17 mean on the oven?" returned passages about other codes. The
@@ -331,7 +336,7 @@ Decide the retrieval method for a document index.
 ## 22.3 Re-Indexing and Embedding Model Changes {#sec-reindexing-model-changes}
 
 Embedding models improve, and providers retire old ones. Each change makes every stored vector
-obsolete. Re-indexing must be planned like a migration.
+obsolete. Re-indexing must be planned like a migration (Figure 22.3).
 
 ![Figure 22.3 — Blue-green re-indexing for an embedding model change](../../assets/diagrams/rendered/ch22-bluegreen.png){#fig-22-3 width="100%"}
 
@@ -423,6 +428,8 @@ worth it; some are not.
 | Switch alias | Minutes | n/a |
 | Keep old index for rollback | 1-2 weeks | No way back |
 
+: Steps of an embedding model change
+
 **Example.** A provider announced the retirement of the embedding model used by the retailer's
 product search, with six months' notice. The team tested two candidate models on 500 product search
 queries in five languages. One improved recall in four languages but was worse in Portuguese. The
@@ -447,9 +454,9 @@ Decide how an embedding model change is carried out.
 ## 22.4 Testing Retrieval {#sec-testing-retrieval}
 
 Retrieval quality must be measured, or every change is a guess. A fixed question set with known
-answers turns retrieval into something that can be tested like code.
+answers turns retrieval into something that can be tested like code (Figure 22.4).
 
-![Figure 22.4 — A retrieval test set and the metrics it produces](../../assets/diagrams/rendered/ch22-evalset.png){#fig-22-4 width="99%"}
+![Figure 22.4 — A retrieval test set and the metrics it produces, with the retailer's example](../../assets/diagrams/rendered/ch22-evalset.png){#fig-22-4 width="100%"}
 
 ### 22.4.1 Building a Test Set
 
@@ -480,7 +487,8 @@ top k, averaged over questions. Hit rate at k is the share of questions with a r
 the top k. Retrieval work often calls it recall, loosely. Precision at k: share of the top k that
 are relevant. Mean reciprocal rank: how high the first relevant result appears. Normalized
 discounted cumulative gain: quality of the whole ranking with graded relevance. Metrics per segment,
-such as language or role, to find weak spots.
+such as language or role, to find weak spots. The retailer's figures in this chapter are recall at 10
+as defined above, over one to three relevant passages per question.
 
 **Why it is needed.** One overall number hides problems. Recall may rise overall while it falls for
 Portuguese or for questions with codes. Metrics per segment show who a change helps and who it
@@ -535,13 +543,13 @@ and alerts as Chapter 19 describes.
 **Why it is needed.** Test sets age as the business changes. Production signals reveal new kinds of
 questions. Feeding them back into the test set keeps it representative.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source evaluation libraries | [DeepEval]{product=deepeval}, [Ragas]{product=ragas} | Retrieval and answer metrics in code; judges configured by the team |
 | Evaluation in observability platforms | [Arize Phoenix]{product=arize-phoenix}, [Langfuse]{product=langfuse} (ClickHouse), [LangSmith]{product=langsmith} | Traces, datasets and evaluations together; hosted or self-hosted |
 | Evaluation features of cloud AI platforms | Amazon Bedrock evaluations, Gen AI evaluation in [Gemini Enterprise Agent Platform]{product=gemini-enterprise-agent-platform} (Google Cloud), [Microsoft Foundry evaluations]{product=microsoft-foundry-evaluations} | Integrated with that platform's models and indexes |
+
+: Market examples of retrieval evaluation (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -553,6 +561,8 @@ Examples, not recommendations; check the provider's current documentation.
 | nDCG | Ranking with graded relevance | Fine comparisons |
 | Answer correctness | Final answer quality | End-to-end value |
 | Faithfulness | Claims supported by passages | Hallucination risk |
+
+: Retrieval metrics
 
 **Example.** The retailer's test set began with 120 questions written before launch. After the first
 month, it added 180 questions sampled from real use, reviewed by four store operations experts. Each
@@ -579,9 +589,9 @@ Decide how retrieval changes are evaluated.
 ## 22.5 Performance and Cost {#sec-performance-and-cost}
 
 Vector and search stores can become expensive. Memory, replicas, embedding calls and reranking add
-up. Performance and cost are managed together.
+up. Performance and cost are managed together (Figure 22.5).
 
-![Figure 22.5 — Levers on latency and cost of retrieval](../../assets/diagrams/rendered/ch22-perfcost.png){#fig-22-5 width="52%"}
+![Figure 22.5 — Levers on latency and cost of retrieval, with the retailer's example](../../assets/diagrams/rendered/ch22-perfcost.png){#fig-22-5 width="100%"}
 
 ### 22.5.1 Latency Budgets
 
@@ -670,6 +680,8 @@ after a model change double memory costs. Lifecycle rules remove them automatica
 | Cold tier for rare indexes | Memory | Latency | Usage logs |
 | Removing old indexes | Memory | Nothing | Inventory |
 
+: Cost levers for vector search
+
 **Example.** The retailer's product search index served about 9 million queries a month, rising to
 40 million in November. Memory for vectors and replicas was the largest cost. The team tested scalar
 quantization: memory fell by about 70 %, and recall at 10 fell from 0.91 to 0.90, which the product
@@ -709,6 +721,8 @@ was also below the 0.84 measured on the smaller launch set.
 | Re-embed in place, document by document | No second index | Rejected: mixed vectors for days, unpredictable results |
 | Test candidates, then blue-green with dual writes | Measured choice, no downtime, rollback | Chosen |
 
+: Options considered for changing the embedding model
+
 **Outcome.** The team tested three candidate models on the test set. One raised recall at 10 from
 0.78 to 0.86 overall, with the largest gains in the two weak languages. The new model also produced
 1,024-dimension vectors, so the index schema stayed the same. The team still built a new index
@@ -725,13 +739,15 @@ index. The alias switched on a Tuesday morning, and the old index was kept for t
 | Downtime | n/a | 0 |
 | Rollback used | n/a | No |
 
-![Figure 22.6 — Changing the embedding model: test, build beside the live index, switch the alias, and the query instance that kept the old model. Dotted: evaluation input.](../../assets/diagrams/rendered/ch22-retailer-reindex.png){#fig-22-6 width="95%"}
+: The old and new embedding models compared
+
+![Figure 22.6 — Changing the embedding model: test, build beside the live index, switch the alias, and the query instance that kept the old model. Dotted: evaluation input.](../../assets/diagrams/rendered/ch22-retailer-reindex.png){#fig-22-6 width="100%"}
 
 **Costs and measures.** The evaluation of candidates took a week of one engineer and two days of
 expert review. Re-embedding cost under 100 euros in interface fees; evaluation and expert review
 were the real cost. Running both indexes for two weeks and two days
 added about 900 euros. Store staff in the two weak languages rated answers higher in the next
-quarterly survey.
+quarterly survey (Figure 22.6).
 
 **Failure scenario.** On the second day after the switch, the assistant's query embedding service
 still used the old model for about 8 % of requests. One of four service instances had not picked up

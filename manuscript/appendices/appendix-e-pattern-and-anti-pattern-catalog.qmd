@@ -19,7 +19,7 @@ This catalog collects the patterns and anti-patterns that the chapters describe.
 | Type 2 history with validity | Past reports change after updates | New row per change with valid-from and valid-to | 4.2.2, 4.2.3 |
 | Access-pattern model | A document store modeled like a relational one | Design from the queries, embed or reference by use | 4.5.1, 4.5.2 |
 
-: Patterns for foundations
+: Patterns for Foundations
 
 ## E.2 Patterns for Building Pipelines
 
@@ -39,7 +39,7 @@ This catalog collects the patterns and anti-patterns that the chapters describe.
 | Pools for shared sources | Backfills overload production systems | Concurrency limits per source, also for backfills | 9.3.5 |
 | Owned table maintenance | Small files and old snapshots pile up | Compaction, expiry and orphan removal with owners and safe thresholds | 10.2.6 |
 
-: Patterns for building pipelines
+: Patterns for Building Pipelines
 
 ## E.3 Patterns for Quality, Contracts and Products
 
@@ -56,7 +56,7 @@ This catalog collects the patterns and anti-patterns that the chapters describe.
 | Column lineage in pull requests | Changes break unknown consumers | Show affected columns and consumers before merging | 14.4.6 |
 | Metrics as code | Each tool computes revenue differently | Shared definitions in a semantic layer, tested against finance | 15.4.2, 15.4.5 |
 
-: Patterns for quality, contracts and products
+: Patterns for Quality, Contracts and Products
 
 ## E.4 Patterns for Protection and Operation
 
@@ -75,7 +75,7 @@ This catalog collects the patterns and anti-patterns that the chapters describe.
 | Alerts on symptoms | Alerts on every task failure tire on-call | Alert on freshness, volume and service levels | 19.3.5 |
 | Cost in pull requests | Expensive changes reach production | Estimate cost of changed models before merging | 19.5.6 |
 
-: Patterns for protection and operation
+: Patterns for Protection and Operation
 
 ## E.5 Patterns for Data for AI and Evolution
 
@@ -92,157 +92,157 @@ This catalog collects the patterns and anti-patterns that the chapters describe.
 | Equivalence checks in migration | The new pipeline differs silently | Compare outputs of old and new before cutting over | 23.1.5 |
 | Guardrails for agents | Agents change production pipelines | Branches, reviews and limited rights for coding agents | 23.3.3 |
 
-: Patterns for data for AI and evolution
+: Patterns for Data for AI and Evolution
 
 ## E.6 Anti-Patterns in Part I — Foundations
 
-| Anti-pattern | What goes wrong | Better | Section |
-| :--- | :--- | :--- | :--- |
-| Drawing only the happy path | A lifecycle diagram with five boxes looks complete. It hides the reprocessing path, the quarantine for bad records and the late data from a store that was offline. | Draw those paths too, because they carry most of the operational work. | 1.1 |
-| "Real time" as a default | Streaming everything feels modern. It multiplies on-call load, state to recover and cost. | Ask for the number of seconds or minutes, and choose the slowest rhythm that meets it. | 1.2 |
-| Reviewing only the transformation | Code reviews often focus on the logic of a query. Credentials, missing tests and implicit schedules pass unnoticed. | Use a checklist that names the undercurrents, and review them in every change. | 1.3 |
-| Ownership by job title | "The data team owns it" names nobody. When an incident happens at night, a team does not wake up. | Name a team and a person for each critical data set, and review the names every quarter. | 1.4 |
-| Choosing by demonstration | A tool that impresses in a demonstration may fail at the second team, the tenth source or the first audit. | Test it with your own data, your own review process and one failure. | 1.5 |
-| Converting too early | Some teams convert files to a columnar format during ingestion and discard the original. When a parsing bug appears, the original is gone. | Keep raw data as received, then write columnar copies for use. | 2.1 |
-| Trusting the defaults | Writers choose row group sizes, encodings and timestamp types by default. Defaults differ between libraries and versions. | Set the important ones explicitly, and test that another engine reads the result as intended. | 2.2 |
-| Readable means debuggable | Teams keep JSON on streams because they can read messages in a console, and pay in storage and type errors. | Build a small tool that decodes binary messages with the registry. | 2.3 |
-| Maximum compression levels | The highest levels of a codec can multiply write time for a few percent of size. Writes then fall behind, and compaction jobs miss their windows. | Use moderate levels unless data is written once and archived. | 2.4 |
-| Disabling compatibility to ship | Under pressure, teams switch a subject to "none" to publish a change. They forget to switch it back. | Treat a change of compatibility mode as a change that needs approval and a record. | 2.5 |
-| Connections per task | Distributed engines create a connection in each task by default. A job with 200 partitions opens 200 connections. | Set the number of partitions for database reads explicitly, and agree it with the source's owner. | 3.1 |
-| Trusting a plausible number | The most dangerous SQL result is one that looks right. | Write down the expected grain and a control total for each query that feeds a report, and test both. | 3.2 |
-| One query per row through a mapper | Code that loads parent objects and then touches a relationship in a loop sends one query per parent. It works on test data and takes hours in production. | Watch the number of queries in tests, not only the results. | 3.3 |
-| Generated drops | Tools that compare schemas propose to drop whatever is missing from the desired state. A column added by another team for its own needs disappears with its data. | Review every generated drop as if it were a delete of production data, because it is. | 3.4 |
-| Huge transactions | Loading a billion rows in one transaction seems safe: all or nothing. It fills logs, blocks cleanup and fails after five hours with nothing to show. | Load in batches into a staging area, and make the final switch atomic. | 3.5 |
-| Grain by accident | A fact table built from a convenient source query inherits whatever grain that query had. | Write the grain sentence before the first line of code, and test that the key columns are unique at that grain. | 4.1 |
-| Type 2 on every column | Versioning every attribute creates a new row whenever a phone number or an opening hour changes. Dimensions grow tenfold, and analysts cannot find the versions that matter. | Declare which attributes are historic, and treat the rest as type 1. | 4.2 |
-| Database keys as business keys | Loading internal identifiers into hubs is easy and wrong. Each source gets its own hub, nothing integrates, and the vault becomes an expensive copy of the sources. | Choose keys the business recognizes, and agree them across sources. | 4.3 |
-| One big table for everything | A single table with every attribute of every subject becomes impossible to document, slow to rebuild and full of nulls. | Build a few wide tables, each for a family of questions, from a shared star. | 4.4 |
-| Designing the store before the patterns | Teams create collections and keys first and discover access patterns later. Each new pattern then needs a scan or a costly migration. | Write the patterns down first, then design keys to serve them. | 4.5 |
+| Anti-pattern | What goes wrong | Section |
+| :--- | :--- | :--- |
+| Drawing only the happy path | A lifecycle diagram with five boxes looks complete. | 1.1 |
+| "Real time" as a default | Streaming everything feels modern. | 1.2 |
+| Reviewing only the transformation | Code reviews often focus on the logic of a query. | 1.3 |
+| Ownership by job title | "The data team owns it" names nobody. | 1.4 |
+| Choosing by demonstration | A tool that impresses in a demonstration may fail at the second team, the tenth source or the first audit. | 1.5 |
+| Converting too early | Some teams convert files to a columnar format during ingestion and discard the original. | 2.1 |
+| Trusting the defaults | Writers choose row group sizes, encodings and timestamp types by default. | 2.2 |
+| Readable means debuggable | Teams keep JSON on streams because they can read messages in a console. | 2.3 |
+| Maximum compression levels | The highest levels of a codec can multiply write time for a few percent of size. | 2.4 |
+| Disabling compatibility to ship | Under pressure, teams switch a subject to "none" to publish a change. | 2.5 |
+| Connections per task | Distributed engines create a connection in each task by default. | 3.1 |
+| Trusting a plausible number | The most dangerous SQL result is one that looks right. | 3.2 |
+| One query per row through a mapper | Code that loads parent objects and then touches a relationship in a loop sends one query per parent. | 3.3 |
+| Generated drops | Tools that compare schemas propose to drop whatever is missing from the desired state. | 3.4 |
+| Huge transactions | Loading a billion rows in one transaction seems safe: all or nothing. | 3.5 |
+| Grain by accident | A fact table built from a convenient source query inherits whatever grain that query had. | 4.1 |
+| Type 2 on every column | Versioning every attribute creates a new row whenever a phone number or an opening hour changes. | 4.2 |
+| Database keys as business keys | Loading internal identifiers into hubs is easy and wrong. | 4.3 |
+| One big table for everything | A single table with every attribute of every subject becomes impossible to document, slow to rebuild and full of nulls. | 4.4 |
+| Designing the store before the patterns | Teams create collections and keys first and discover access patterns later. | 4.5 |
 
-: Anti-patterns in Part I
+: Anti-patterns from Chapters 1–4
 
 ## E.7 Anti-Patterns in Part II — Building Pipelines
 
-| Anti-pattern | What goes wrong | Better | Section |
-| :--- | :--- | :--- | :--- |
-| Extracting everything because it is possible | Ready-made connectors offer to sync every table and field of a source. The platform then stores personal data it does not need and pays for volumes nobody reads. | Select objects and fields deliberately, and record why each is needed. | 5.1 |
-| Capture without retention limits | A reader that stops forces the database to keep its log. | Set a limit on retained log size where the database supports it, and alert long before it is reached. Losing a few hours of capture is better than stopping the source. | 5.2 |
-| Overwritten files | A sender that corrects data by replacing yesterday's file destroys the evidence of what was first delivered. | Require new names for corrections, and keep every version in the landing zone. | 5.3 |
-| Business logic in the landing step | Converting currencies or filtering test stores while landing data seems efficient. It destroys the original. | Keep landing dumb and immutable, and put every rule in a later, versioned step. | 5.4 |
-| Watermarks set from results | Storing the maximum timestamp of returned rows as the next starting point loses records that become visible later. | Use an overlap, deduplicate by key and version, and reconcile periodically. | 5.5 |
-| Reading raw sources from marts | A mart that reads a raw table directly bypasses cleaning, tests and contracts. When the source changes, the mart breaks first and loudest. | Enforce layering rules with a check in continuous integration. | 6.1 |
-| One giant project | A single project for all domains eventually takes minutes just to compile, and every team waits for every other. | Split by domain when the project grows, with published models as interfaces between projects. | 6.2 |
-| Copying the lookback from an example | A lookback of one day is fine for clicks and wrong for supplier invoices. | Measure lateness for each source, and document why the lookback has its value. | 6.3 |
-| Tests that always pass | Tests with thresholds so loose that they never fail give false comfort. | Review failing and passing tests alike, and tighten thresholds as data stabilizes. | 6.4 |
-| Descriptions that repeat names | A column "net_sales" described as "the net sales" helps nobody. | Describe the rule: what is included, what is excluded and in which currency. | 6.5 |
-| A cluster for a gigabyte | Teams that start every job on a cluster pay start-up time and overhead for data that fits on a laptop. | Measure the data first. Below a few hundred gigabytes, a single-machine engine is often faster. | 7.1 |
-| Collecting to the driver | Calling collect or converting a large data frame to a local object pulls all data into one process. It works in tests and fails in production. | Write results to storage, or take an explicit sample. | 7.2 |
-| Joining on nulls and defaults | Rows with placeholder keys, or with null keys in outer joins, all hash to the same partition. They make one task huge and usually produce no matches anyway. | Filter them before the join, and handle them separately if they matter. | 7.3 |
-| Tuning without a target | Tuning can go on forever, with gains that no consumer needs. | Agree a runtime and cost target with consumers; stop when the job meets it. | 7.4 |
-| Migrating jobs before asking who uses them | Teams translate every job and only then discover that a third of the outputs are never read. | Check consumers first. A job with no consumer is not migrated. It is retired. | 7.5 |
-| Retention shorter than recovery | A consumer that is down for a long weekend comes back to find its events deleted. | Set retention longer than the longest plausible outage of any consumer, or give consumers a way to rebuild from the lake. | 8.1 |
-| One engine for every stream | A heavy distributed engine for a filter that one service could run adds a platform dependency and an on-call team for nothing. | Match the tool to the pipeline. | 8.2 |
-| Processing time by default | Many examples use processing time because it is simple. Results then depend on how fast the pipeline ran. | Use event time for anything that a person will compare with another report. | 8.3 |
-| State that never expires | A session job that keeps every visitor's state forever grows until it fails. | Set a time-to-live on every state, and monitor state size per operator. | 8.4 |
-| Commit intervals of seconds into tables | Very frequent commits create millions of small files and table versions. Queries slow down and maintenance cannot keep up. | Choose the interval from the freshness that table readers need, which is rarely seconds. | 8.5 |
-| Computing "yesterday" inside the code | A job that asks the clock for yesterday cannot be rerun for last Tuesday. | Pass the data interval as a parameter from the orchestrator, always. | 9.1 |
-| Heavy work inside the orchestrator | Running large transformations in the orchestrator's own workers makes it slow and fragile. | Keep it a coordinator, and send heavy work to engines built for it. | 9.2 |
-| Backfills without announcements | Changing history surprises consumers whose reports suddenly show different numbers for past periods. | Announce backfills to the owners of downstream assets, with the periods and the reason. | 9.3 |
-| Retrying bad data | A task that fails on a malformed file will fail on every retry, each time loading the source again. | Classify the error, and send data errors to quarantine and alerts instead of retries. | 9.4 |
-| Events without a deadline | An event-driven pipeline that receives no event does nothing and says nothing. | Add a scheduled deadline check to every event-driven pipeline that consumers depend on. | 9.5 |
-| Writing around the format | A job that drops files into a table's folder with a plain file writer bypasses the metadata. Readers ignore the files, or a later cleanup deletes them. | Always write through the format's libraries or engines. | 10.1 |
-| Relying on defaults of managed maintenance | Platforms that maintain tables automatically use generic settings. A streaming table may need far more frequent compaction, and a regulated table a longer snapshot retention. | Review the settings per class. | 10.2 |
-| Time travel as a backup | Snapshots live in the same storage, under the same permissions, as the table, and are lost with it. | Keep backups elsewhere, as Chapter 18 describes. | 10.3 |
-| Automatic schema merging on curated tables | A typo in an upstream column name becomes a new, permanent column in a table that many people read. | Enable merging only on raw tables, and evolve curated tables through reviewed changes. | 10.4 |
-| Catalog without backup | Teams back up data files and forget the catalog. If its database is lost, tables exist as files with no pointer to their current state. | Back up the catalog like the most important database of the platform. | 10.5 |
+| Anti-pattern | What goes wrong | Section |
+| :--- | :--- | :--- |
+| Extracting everything because it is possible | Ready-made connectors offer to sync every table and field of a source. | 5.1 |
+| Capture without retention limits | A reader that stops forces the database to keep its log. | 5.2 |
+| Overwritten files | A sender that corrects data by replacing yesterday's file destroys the evidence of what was first delivered. | 5.3 |
+| Business logic in the landing step | Converting currencies or filtering test stores while landing data seems efficient. | 5.4 |
+| Watermarks set from results | Storing the maximum timestamp of returned rows as the next starting point loses records that become visible later. | 5.5 |
+| Reading raw sources from marts | A mart that reads a raw table directly bypasses cleaning, tests and contracts. | 6.1 |
+| One giant project | A single project for all domains eventually takes minutes just to compile, and every team waits for every other. | 6.2 |
+| Copying the lookback from an example | A lookback of one day is fine for clicks and wrong for supplier invoices. | 6.3 |
+| Tests that always pass | Tests with thresholds so loose that they never fail give false comfort. | 6.4 |
+| Descriptions that repeat names | A column "net_sales" described as "the net sales" helps nobody. | 6.5 |
+| A cluster for a gigabyte | Teams that start every job on a cluster pay start-up time and overhead for data that fits on a laptop. | 7.1 |
+| Collecting to the driver | Calling collect or converting a large data frame to a local object pulls all data into one process. | 7.2 |
+| Joining on nulls and defaults | Rows with placeholder keys, or with null keys in outer joins, all hash to the same partition. | 7.3 |
+| Tuning without a target | Tuning can go on forever. | 7.4 |
+| Migrating jobs before asking who uses them | Teams translate every job and only then discover that a third of the outputs are never read. | 7.5 |
+| Retention shorter than recovery | A consumer that is down for a long weekend comes back to find its events deleted. | 8.1 |
+| One engine for every stream | A heavy distributed engine for a filter that one service could run adds a platform dependency and an on-call team for nothing. | 8.2 |
+| Processing time by default | Many examples use processing time because it is simple. | 8.3 |
+| State that never expires | A session job that keeps every visitor's state forever grows until it fails. | 8.4 |
+| Commit intervals of seconds into tables | Very frequent commits create millions of small files and table versions. | 8.5 |
+| Computing "yesterday" inside the code | A job that asks the clock for yesterday cannot be rerun for last Tuesday. | 9.1 |
+| Heavy work inside the orchestrator | Running large transformations in the orchestrator's own workers makes it slow and fragile. | 9.2 |
+| Backfills without announcements | Changing history surprises consumers whose reports suddenly show different numbers for past periods. | 9.3 |
+| Retrying bad data | A task that fails on a malformed file will fail on every retry, each time loading the source again. | 9.4 |
+| Events without a deadline | An event-driven pipeline that receives no event does nothing and says nothing. | 9.5 |
+| Writing around the format | A job that drops files into a table's folder with a plain file writer bypasses the metadata. | 10.1 |
+| Relying on defaults of managed maintenance | Platforms that maintain tables automatically use generic settings. | 10.2 |
+| Time travel as a backup | Snapshots live in the same storage, under the same permissions, as the table. | 10.3 |
+| Automatic schema merging on curated tables | A typo in an upstream column name becomes a new, permanent column in a table that many people read. | 10.4 |
+| Catalog without backup | Teams back up data files and forget the catalog. | 10.5 |
 
-: Anti-patterns in Part II
+: Anti-patterns from Chapters 5–10
 
 ## E.8 Anti-Patterns in Part III — Quality, Contracts and Products
 
-| Anti-pattern | What goes wrong | Better | Section |
-| :--- | :--- | :--- | :--- |
-| Testing only the happy sample | A test data set built once from a good month passes forever. Real months have store closures, a leap day, a new country and a price in a new currency. | Refresh test inputs from recent edge cases, and add a case for every incident. | 11.1 |
-| Hundreds of warnings | A warning that fires every day trains people to ignore all warnings. Make each check blocking, quarantining or deleted. | Keep warnings only for a short trial period with a date to decide. | 11.2 |
-| Turning detection on everywhere at once | Thousands of tables with untrained baselines produce a flood of alerts in the first week. | Start with the most used tables, give baselines time to learn, and add the calendar before widening the scope. | 11.3 |
-| Breakers without an owner | A breaker that opens at night and alerts a shared channel stays open until Monday. | Every breaker needs a named owner, a procedure and a time within which someone must decide. | 11.4 |
-| Scores as targets | When teams are judged by their score, some delete hard checks. | Publish scores with the number of checks and the share of incidents found by checks. A score rising while incidents stay level is a warning sign. | 11.5 |
-| A contract as a form | A long template filled once and never read is not a contract. | Start with the parts that machines check, keep the rest short, and review the contract when the data set changes. | 12.1 |
-| Checks only in the producer's build | If run-time data is never checked, a source system can break the contract without any code change. | Enforce the contract on real data too, at least in observe mode, and report violations to the producer. | 12.2 |
-| Changing meaning under the same name | A field that keeps its name and type while its meaning changes passes every check and breaks every consumer. | Give a field with a new meaning a new name. | 12.3 |
-| Consumers reading internal tables | When a consumer reads a producer's working table instead of the published data set, no contract protects either side. | Publish what consumers need, and close access to internal tables. | 12.4 |
-| Building a contract platform before writing contracts | Teams sometimes spend months on tooling and publish no contracts. | Write ten contracts in files first, check them with simple tests and build tooling for what proves painful. | 12.5 |
-| Product as a label | Renaming a folder "products" changes nothing for consumers. | Give a product a contract, an owner, ports, documentation and metrics; call the rest assets. | 13.1 |
-| One port for everything | Forcing applications to query an analytical table for lookups overloads it and gives slow answers. | Give applications an API or stream port fed from the same core. | 13.2 |
-| Templates that cannot evolve | A template copied once and never updated leaves early products behind. | Version the template, provide an upgrade path and track which products run old versions. | 13.3 |
-| Documentation written once | A product page written at launch and never updated misleads within months. | Generate pages from the repository and the monitoring, so that they change with the product. | 13.4 |
-| Counting queries as value | A product queried a million times by one automated job is not more valuable than one read daily by twenty buyers. | Count distinct consumers and use cases, not only calls. | 13.5 |
-| Lineage from one tool only | A graph built from the transformation framework shows a neat middle and nothing at the edges. | Emit lineage from ingestion, processing engines, orchestrators and serving too, and check that names match. | 14.1 |
-| Lineage that fails jobs | An emitter that throws an error when the collector is down will stop production pipelines and be disabled. | Emit asynchronously, buffer events and alert on gaps instead. | 14.2 |
-| A catalog filled by data entry | A team that asks stewards to describe 2,400 tables by hand will finish a third and see the rest decay. | Generate what can be generated, and ask people only for meanings that only they know. | 14.3 |
-| Trusting a complete-looking graph | Column lineage hides its gaps: a report that computes a field in the reporting tool simply has no edge. | List known gaps and test critical paths, especially for personal data. | 14.4 |
-| Lineage only for incidents | A graph consulted only when something breaks is rarely trusted, because nobody keeps it healthy. | Use it daily in pull requests, alert routing and clean-up, and its gaps get noticed and fixed. | 14.5 |
-| One engine for every pattern | Using the warehouse for application lookups and live dashboards works until the first peak. | Write down each access pattern with numbers and choose the layer that fits it. | 15.1 |
-| Direct database access for external consumers | Giving a partner or a portal a database account exposes the layout and makes row filtering fragile. | Put an interface with identity-based filters in front. | 15.2 |
-| Syncing everything to every tool | Reverse ETL makes it easy to send whole tables of customer data to many destinations. | Send only the fields each tool's purpose needs, filter by consent and record what was sent. | 15.3 |
-| A semantic layer that only one tool can read | Metrics defined inside one reporting tool help that tool's users. Notebooks, applications and assistants still compute their own. | Choose a layer that the main consumers can all reach. | 15.4 |
-| Caching without permissions in the key | A shared result cache can serve one user's filtered result to another with different rights. | Include the permission context in cache keys and test with two identities. | 15.5 |
+| Anti-pattern | What goes wrong | Section |
+| :--- | :--- | :--- |
+| Testing only the happy sample | A test data set built once from a good month passes forever. | 11.1 |
+| Hundreds of warnings | A warning that fires every day trains people to ignore all warnings. | 11.2 |
+| Turning detection on everywhere at once | Thousands of tables with untrained baselines produce a flood of alerts in the first week. | 11.3 |
+| Breakers without an owner | A breaker that opens at night and alerts a shared channel stays open until Monday. | 11.4 |
+| Scores as targets | When teams are judged by their score, some delete hard checks. | 11.5 |
+| A contract as a form | A long template filled once and never read is not a contract. | 12.1 |
+| Checks only in the producer's build | If run-time data is never checked, a source system can break the contract without any code change. | 12.2 |
+| Changing meaning under the same name | A field that keeps its name and type while its meaning changes passes every check and breaks every consumer. | 12.3 |
+| Consumers reading internal tables | When a consumer reads a producer's working table instead of the published data set, no contract protects either side. | 12.4 |
+| Building a contract platform before writing contracts | Teams sometimes spend months on tooling and publish no contracts. | 12.5 |
+| Product as a label | Renaming a folder "products" changes nothing. | 13.1 |
+| One port for everything | Forcing applications to query an analytical table for lookups overloads it and gives slow answers. | 13.2 |
+| Templates that cannot evolve | A template copied once and never updated leaves early products behind. | 13.3 |
+| Documentation written once | A product page written at launch and never updated misleads within months. | 13.4 |
+| Counting queries as value | A product queried a million times by one automated job is not more valuable than one read daily by twenty buyers. | 13.5 |
+| Lineage from one tool only | A graph built from the transformation framework shows a neat middle and nothing at the edges. | 14.1 |
+| Lineage that fails jobs | An emitter that throws an error when the collector is down will stop production pipelines and be disabled. | 14.2 |
+| A catalog filled by data entry | A team that asks stewards to describe 2,400 tables by hand will finish a third and see the rest decay. | 14.3 |
+| Trusting a complete-looking graph | Column lineage hides its gaps: a report that computes a field in the reporting tool simply has no edge. | 14.4 |
+| Lineage only for incidents | A graph consulted only when something breaks is rarely trusted, because nobody keeps it healthy. | 14.5 |
+| One engine for every pattern | Using the warehouse for application lookups and live dashboards works until the first peak. | 15.1 |
+| Direct database access for external consumers | Giving a partner or a portal a database account exposes the layout and makes row filtering fragile. | 15.2 |
+| Syncing everything to every tool | Reverse ETL makes it easy to send whole tables of customer data to many destinations. | 15.3 |
+| A semantic layer that only one tool can read | Metrics defined inside one reporting tool help that tool's users. | 15.4 |
+| Caching without permissions in the key | A shared result cache can serve one user's filtered result to another with different rights. | 15.5 |
 
-: Anti-patterns in Part III
+: Anti-patterns from Chapters 11–15
 
 ## E.9 Anti-Patterns in Part IV — Protection and Operation
 
-| Anti-pattern | What goes wrong | Better | Section |
-| :--- | :--- | :--- | :--- |
-| Scanning once | A detection project that classifies the estate and stops leaves every new source unclassified. | Put detection into ingestion and continuous integration, so that classification keeps pace with change. | 16.1 |
-| Unkeyed hashes as anonymization | Hashing an e-mail or phone number without a secret key is reversible by trying likely values. | Use keyed tokens, keep the key in a key service, and treat the result as personal data still. | 16.2 |
-| Encrypting small fields | Applying format-preserving encryption to birth years, short codes or flags protects nothing, because the few possible values can be enumerated. | Generalize or redact such fields instead. | 16.3 |
-| Deleting rows but keeping history | A delete in an open table hides the row while snapshots still hold it for weeks. | Set snapshot expiry and clean-up so that deleted data is physically gone within the legal deadline. | 16.4 |
-| Synthetic data without privacy checks | Generators can reproduce real records, especially rare ones. | Test generated data for records too close to real people before releasing it outside the protected zone. | 16.5 |
-| Disabling certificate checks | Drivers configured to accept any certificate turn TLS into encryption with an unknown party. | Enforce verification in shared connection settings and test that a wrong certificate fails. | 17.1 |
-| One key for everything | A single key used by every pipeline gives every pipeline access to every encrypted data set. | Split keys by domain and class, and make key policies as narrow as table permissions. | 17.2 |
-| Removing a secret from the latest commit only | The secret remains in repository history and in every clone. | Revoke it first, then clean history if needed. | 17.3 |
-| Checksums computed by the consumer | A hash computed after the file arrived proves only that it arrived as it is now. | The producer must compute and send it, so that the consumer can compare. | 17.4 |
-| Disabling the old key too early | Data keys still wrapped by the old version become unreadable. | Disable old versions only after an inventory shows that no data key depends on them, and keep escrowed copies for backups. | 17.5 |
-| Backups in the same account as production | An administrator credential that can delete the database can usually delete its backups. | Keep at least one immutable copy in a separate account or organization. | 18.1 |
-| Trusting replication as a backup | Replication that copies deletions spreads a mistake to the second region in seconds. | Disable delete replication or protect the target with versions and immutability. | 18.2 |
-| Restoring over the live system | A restore that overwrites production loses every good change since the restore point. | Restore side by side, compare and repair, and switch over only when the damage is too wide. | 18.3 |
-| Drills that only copy files | A drill that ends when the restore command finishes measures the easy part. | Include verification, reconciliation and reconnection of pipelines in the drill and in its timing. | 18.4 |
-| Resuming pipelines before resetting markers | Connectors and incremental models that resume with old positions create silent gaps or duplicates. | Reset offsets and watermarks to the restore point, then backfill. | 18.5 |
-| Testing only on fixtures | Unit tests on hand-made rows pass while the change breaks on real data shapes. | Build changed models on clones or masked subsets and compare outputs with production before merge. | 19.1 |
-| Long-lived development copies | A copy of production made once drifts in shape and holds personal data indefinitely. | Create test data per change from branches or masked subsets, and let it expire. | 19.2 |
-| Alerting on every failure | Pages for each failed task drown the few that matter. | Page on consumer-facing symptoms and send the rest to a queue. | 19.3 |
-| Fixing without telling | Correcting a wrong table silently leaves consumers with decisions taken on bad numbers. | Tell affected consumers what was wrong, for which period and when it was corrected. | 19.4 |
-| Optimizing without measuring | Teams tune the jobs they know instead of the jobs that cost most. | Tag costs first, rank pipelines by spend and optimize from the top. | 19.5 |
+| Anti-pattern | What goes wrong | Section |
+| :--- | :--- | :--- |
+| Scanning once | A detection project that classifies the estate and stops leaves every new source unclassified. | 16.1 |
+| Unkeyed hashes as anonymization | Hashing an e-mail or phone number without a secret key is reversible by trying likely values. | 16.2 |
+| Encrypting small fields | Applying format-preserving encryption to birth years, short codes or flags protects nothing, because the few possible values can be enumerated. | 16.3 |
+| Deleting rows but keeping history | A delete in an open table hides the row while snapshots still hold it for weeks. | 16.4 |
+| Synthetic data without privacy checks | Generators can reproduce real records, especially rare ones. | 16.5 |
+| Disabling certificate checks | Drivers configured to accept any certificate turn TLS into encryption with an unknown party. | 17.1 |
+| One key for everything | A single key used by every pipeline gives every pipeline access to every encrypted data set. | 17.2 |
+| Removing a secret from the latest commit only | The secret remains in repository history and in every clone. | 17.3 |
+| Checksums computed by the consumer | A hash computed after the file arrived proves only that it arrived as it is now. | 17.4 |
+| Disabling the old key too early | Data keys still wrapped by the old version become unreadable. | 17.5 |
+| Backups in the same account as production | An administrator credential that can delete the database can usually delete its backups. | 18.1 |
+| Trusting replication as a backup | Replication that copies deletions spreads a mistake to the second region in seconds. | 18.2 |
+| Restoring over the live system | A restore that overwrites production loses every good change since the restore point. | 18.3 |
+| Drills that only copy files | A drill that ends when the restore command finishes measures the easy part. | 18.4 |
+| Resuming pipelines before resetting markers | Connectors and incremental models that resume with old positions create silent gaps or duplicates. | 18.5 |
+| Testing only on fixtures | Unit tests on hand-made rows pass while the change breaks on real data shapes. | 19.1 |
+| Long-lived development copies | A copy of production made once drifts in shape and holds personal data indefinitely. | 19.2 |
+| Alerting on every failure | Pages for each failed task drown the few that matter. | 19.3 |
+| Fixing without telling | Correcting a wrong table silently leaves consumers with decisions taken on bad numbers. | 19.4 |
+| Optimizing without measuring | Teams tune the jobs they know instead of the jobs that cost most. | 19.5 |
 
-: Anti-patterns in Part IV
+: Anti-patterns from Chapters 16–19
 
 ## E.10 Anti-Patterns in Part V — Data for AI and Evolution
 
-| Anti-pattern | What goes wrong | Better | Section |
-| :--- | :--- | :--- | :--- |
-| Leaking the future | Joining labels to features without regard to time lets models learn from information that did not yet exist. | Join as of the event time and test training sets for timestamps after their examples. | 20.1 |
-| Two definitions of one feature | Writing a feature in SQL for training and again in application code for serving almost guarantees skew. | Use one definition for both, and log served values to check. | 20.2 |
-| Recording versions that expire | Logging a snapshot identifier is useless if expiry removes the snapshot. | Tag snapshots used for training and exempt them from expiry while the model is in use. | 20.3 |
-| Labels without guidelines | Annotators who interpret labels in their own way produce noise that no model can learn past. | Write guidelines with examples, measure agreement and fix the guidelines when agreement is low. | 20.4 |
-| Monitoring accuracy only | Outcomes arrive late, so accuracy shows problems weeks after they start. | Monitor inputs and predictions as well, so that broken pipelines and sudden shifts are caught the same day. | 20.5 |
-| Plain text from everything | Reading every document as flat text loses tables, order and images. | Test extraction on the hardest documents first and choose a layout-aware tool. | 21.1 |
-| Choosing chunk size by habit | A size copied from a tutorial may suit nothing in your documents. | Test variants on real questions, and keep the parameters versioned with the results. | 21.2 |
-| Changing headers without counting | A small change to the text that is embedded, such as a header format, invalidates every cached embedding. | Estimate the re-embedding a change causes before merging it. | 21.3 |
-| Rebuilding an index in place | Deleting and refilling the live index leaves users with partial answers for hours. | Build the new index beside the old one and switch an alias when checks pass. | 21.4 |
-| Treating missing permissions as public | A document whose permissions the pipeline cannot read is not open to everyone. | Resolve inherited permissions and exclude documents whose permissions are unknown. | 21.5 |
-| Append-only vector loads | Pipelines that only append create duplicates on every update and retry. | Use upserts by stable identifier and delete records whose sources are gone. | 22.1 |
-| Post-filtering permissions | Dropping unauthorized results after the search can return too few results and lets hidden records influence ranking and logs. | Apply permission filters inside the search. | 22.2 |
-| Re-embedding in place | Replacing vectors one by one in the live index mixes two vector spaces for hours or days. | Build a new index, dual-write changes, evaluate and switch. | 22.3 |
-| Testing with remembered questions | A handful of questions that the team knows by heart are not a test. | Build a versioned set from real questions, judged by experts, and run it on every change. | 22.4 |
-| Tuning cost without measuring recall | Quantization, smaller dimensions and fewer candidates all save money and can quietly harm results. | Run the test set after each change and accept losses only by decision. | 22.5 |
-| Migrating everything | Moving every job to the new platform carries dead pipelines and their costs along. | Check usage first, retire what nobody reads and migrate only what is used. | 23.1 |
-| Retirement without a freeze | Teams keep adding jobs to the old tool because it is familiar. | Freeze new development on a date, and report a job count that only falls. | 23.2 |
-| Agents with production access | An agent that can write to production tables or read personal data can cause damage at machine speed. | Give agents sandboxes, branches and masked data, and route every change through review. | 23.3 |
-| Knowledge in one head | A critical pipeline understood by one person is a risk that grows quietly. | Review across teams, write decision records and rotate engineers before that person leaves. | 23.4 |
-| Chasing every new tool | Adopting each promising technology spreads the team thin and leaves half-finished migrations. | Run small experiments with clear questions and adopt only what passes. | 23.5 |
+| Anti-pattern | What goes wrong | Section |
+| :--- | :--- | :--- |
+| Leaking the future | Joining labels to features without regard to time lets models learn from information that did not yet exist. | 20.1 |
+| Two definitions of one feature | Writing a feature in SQL for training and again in application code for serving almost guarantees skew. | 20.2 |
+| Recording versions that expire | Logging a snapshot identifier is useless if expiry removes the snapshot. | 20.3 |
+| Labels without guidelines | Annotators who interpret labels in their own way produce noise that no model can learn past. | 20.4 |
+| Monitoring accuracy only | Outcomes arrive late, so accuracy shows problems weeks after they start. | 20.5 |
+| Plain text from everything | Reading every document as flat text loses tables, order and images. | 21.1 |
+| Choosing chunk size by habit | A size copied from a tutorial may suit nothing in your documents. | 21.2 |
+| Changing headers without counting | A small change to the text that is embedded, such as a header format, invalidates every cached embedding. | 21.3 |
+| Rebuilding an index in place | Deleting and refilling the live index leaves users with partial answers for hours. | 21.4 |
+| Treating missing permissions as public | A document whose permissions the pipeline cannot read is not open to everyone. | 21.5 |
+| Append-only vector loads | Pipelines that only append create duplicates on every update and retry. | 22.1 |
+| Post-filtering permissions | Dropping unauthorized results after the search can return too few results and lets hidden records influence ranking and logs. | 22.2 |
+| Re-embedding in place | Replacing vectors one by one in the live index mixes two vector spaces for hours or days. | 22.3 |
+| Testing with remembered questions | A handful of questions that the team knows by heart are not a test. | 22.4 |
+| Tuning cost without measuring recall | Quantization, smaller dimensions and fewer candidates all save money and can quietly harm results. | 22.5 |
+| Migrating everything | Moving every job to the new platform carries dead pipelines and their costs along. | 23.1 |
+| Retirement without a freeze | Teams keep adding jobs to the old tool because it is familiar. | 23.2 |
+| Agents with production access | An agent that can write to production tables or read personal data can cause damage at machine speed. | 23.3 |
+| Knowledge in one head | A critical pipeline understood by one person is a risk that grows quietly. | 23.4 |
+| Chasing every new tool | Adopting each promising technology spreads the team thin and leaves half-finished migrations. | 23.5 |
 
-: Anti-patterns in Part V
+: Anti-patterns from Chapters 20–23
 
 ## E.11 Using the Catalog in Practice
 

@@ -10,8 +10,7 @@ join without asking. "One row per something, depending on the source" makes ever
 investigation. Data modeling decides those promises, and it is older than every tool in this book.
 Dimensional modeling dates from the 1990s, Data Vault from the early 2000s, and both are still in
 daily use because they solve real problems. Cheap storage and fast engines have added a third
-option: wide tables that repeat data to avoid joins. The *Software Architecture Handbook*
-({SW:10.1}) chooses data models for one system. This chapter builds models for analysis across many
+option: wide tables that repeat data to avoid joins. The *Software Architecture Handbook* ({SW:10.1}) chooses data models for one system. This chapter builds models for analysis across many
 systems, and shows how to build them in code. It covers dimensional models, slowly changing
 dimensions, Data Vault, wide tables and models for document and key-value stores. The closing
 example builds the retailer's sales star and shows what happens when surrogate keys are not stable.
@@ -32,9 +31,9 @@ and make history explicit. Such a model can be built in any engine and trusted b
 ## 4.1 Dimensional Models Built {#sec-dimensional-models-built}
 
 Dimensional models organize data into facts and dimensions. They are the most widely used analytical
-models because people understand them.
+models because people understand them (Figure 4.1).
 
-![Figure 4.1 — A star schema: one fact table and the dimensions around it](../../assets/diagrams/rendered/ch04-star.png){#fig-4-1 width="45%"}
+![Figure 4.1 — A star schema: one fact table and the dimensions around it](../../assets/diagrams/rendered/ch04-star.png){#fig-4-1 width="100%"}
 
 ### 4.1.1 Facts and Grain
 
@@ -153,6 +152,8 @@ Conformed dimensions move that disagreement to the design table.
 | Returns | Yes | Yes | Yes | No |
 | Labor hours | Yes | No | No | No |
 
+: The bus matrix of conformed dimensions
+
 **Example.** The retailer's first bus matrix covered five processes and five dimensions; the table
 shows date and store in one column. It showed that online orders used a product dimension of their
 own, built by the online division. The two product dimensions disagreed on the category of about
@@ -178,9 +179,9 @@ Decide how surrogate keys are generated.
 ## 4.2 Slowly Changing Dimensions {#sec-slowly-changing-dimensions}
 
 Dimension attributes change. Slowly changing dimensions decide whether facts see the old value, the
-new one or both.
+new one or both (Figure 4.2).
 
-![Figure 4.2 — Three common ways to handle a changed attribute in a dimension](../../assets/diagrams/rendered/ch04-scd.png){#fig-4-2 width="46%"}
+![Figure 4.2 — Three common ways to handle a changed attribute in a dimension](../../assets/diagrams/rendered/ch04-scd.png){#fig-4-2 width="100%"}
 
 ### 4.2.1 Type 1: Overwrite
 
@@ -313,6 +314,8 @@ to catch them early.
 | Type 2 with current column | Full plus current view | Moderate | Attributes reported both ways |
 | Bitemporal | Full, plus knowledge time | Highest | Prices, contracts, regulated data |
 
+: Techniques for keeping history
+
 **Example.** In the second year, the retailer reorganized its stores from six regions into eight.
 Finance wanted regional sales for the past three years in both structures. The store dimension
 already kept regions as type 2. A current-region column was added to every version. Reports chose
@@ -338,9 +341,9 @@ Decide how history is kept for an attribute.
 ## 4.3 Data Vault Built {#sec-data-vault-built}
 
 Data Vault is a modeling method for integrating many sources with full history before their meaning
-is settled. It sits between raw data and the models people query.
+is settled. It sits between raw data and the models people query (Figure 4.3).
 
-![Figure 4.3 — Hubs, links and satellites in a Data Vault](../../assets/diagrams/rendered/ch04-vault.png){#fig-4-3 width="82%"}
+![Figure 4.3 — Hubs, links and satellites in a Data Vault](../../assets/diagrams/rendered/ch04-vault.png){#fig-4-3 width="100%"}
 
 ### 4.3.1 Hubs, Links and Satellites
 
@@ -429,12 +432,12 @@ what vaults offer.
 need build three times as many tables as their questions require. Teams that need it and skip it
 rebuild their marts whenever a source changes.
 
-**Market examples (as of December 2026).**
-
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source packages for transformation frameworks | [AutomateDV]{product=automatedv}, [datavault4dbt]{product=datavault4dbt} | Macros that generate hubs, links and satellites inside a dbt project |
 | Commercial automation tools | [VaultSpeed]{product=vaultspeed}, [WhereScape]{product=wherescape} | Generate models and loads from source metadata; licenses and their own designers |
+
+: Market examples of Data Vault automation (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -479,9 +482,9 @@ Decide whether to add a Data Vault layer.
 ## 4.4 Wide Tables and One Big Table {#sec-wide-tables-obt}
 
 Fast columnar engines make joins cheaper and repetition affordable. Wide tables exploit both, with
-their own costs.
+their own costs (Figure 4.4).
 
-![Figure 4.4 — From a star to a wide table that repeats dimension attributes](../../assets/diagrams/rendered/ch04-wide.png){#fig-4-4 width="82%"}
+![Figure 4.4 — From a star to a wide table that repeats dimension attributes](../../assets/diagrams/rendered/ch04-wide.png){#fig-4-4 width="100%"}
 
 ### 4.4.1 Denormalized Wide Tables
 
@@ -544,8 +547,7 @@ materialized views or automatic aggregates. Semantic layers, described in Chapte
 queries to aggregates without users knowing.
 
 **Why it is needed.** A dashboard that sums two billion rows on each refresh is slow and costly. One
-such dashboard at the retailer consumed about 14 % of the analytics bill. The *Data Architecture
-Handbook*, [Chapter 19 (Performance, Scale and Cost)]({DA:19}), reports it. An aggregate refreshed
+such dashboard at the retailer consumed about 14 % of the analytics bill. The *Data Architecture Handbook*, [Chapter 19 (Performance, Scale and Cost)]({DA:19}), reports it. An aggregate refreshed
 hourly would have served it for a fraction.
 
 ### 4.4.5 Arrays, Structs and Nested Facts
@@ -584,6 +586,8 @@ star as the governed core, and wide tables and aggregates as published views.
 | Change of an attribute | One row in a dimension | Many rows rewritten |
 | Query speed in columnar engines | Good | Often better |
 
+: Star schema and wide table compared
+
 **Why it is needed.** Teams that argue star against wide often want different things. Analysts want
 simplicity, and engineers want consistency. Both are available when wide tables are derived from a
 star.
@@ -613,9 +617,9 @@ Decide what users query directly.
 ## 4.5 Models for Documents and Key-Value Stores {#sec-models-documents-kv}
 
 Not every model ends in an analytical table. Data engineers also design data for document and
-key-value stores that serve applications.
+key-value stores that serve applications (Figure 4.5).
 
-![Figure 4.5 — Modeling for access patterns in a document or key-value store](../../assets/diagrams/rendered/ch04-access.png){#fig-4-5 width="81%"}
+![Figure 4.5 — Modeling for access patterns in a document or key-value store](../../assets/diagrams/rendered/ch04-access.png){#fig-4-5 width="100%"}
 
 ### 4.5.1 Modeling by Access Pattern
 
@@ -756,6 +760,8 @@ of Chapter 15.
 | Data Vault, then marts | Full audit, flexible integration | Rejected for sales: few sources, stable keys; used for customers |
 | Star at sales-line grain with conformed dimensions | Clear grain, history, reuse | Chosen |
 
+: Options considered for the sales model
+
 **Outcome.** The star had one fact table and five dimensions. Wide tables for store managers were
 derived from it.
 
@@ -768,11 +774,13 @@ derived from it.
 | Customer | Loyalty members only, pseudonymized key | ~4.6 million |
 | Promotion | Type 1 | ~38,000 |
 
+: Elements of the sales star schema
+
 ![Figure 4.6 — The sales star and its key choice, and the planning tool that stored keys a rebuild changed (dashed arrows: the failure path)](../../assets/diagrams/rendered/ch04-retailer-star.png){#fig-4-6 width="100%"}
 
 **Costs and measures.** The model took 11 weeks with four engineers. Finance reconciled annual sales
 per country to within 0.01 % of the general ledger. The three old sales tables were retired over the
-following six months. Queries by store managers ran in a median of two seconds on the wide tables.
+following six months. Queries by store managers ran in a median of two seconds on the wide tables (Figure 4.6).
 
 **Failure scenario.** In the fifth month, the team found an error in the product history. Some
 category changes had been loaded in the wrong order during the initial backfill. The fix was simple:

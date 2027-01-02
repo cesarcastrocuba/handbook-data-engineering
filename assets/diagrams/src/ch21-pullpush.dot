@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- s [label="Storage:\nfiles"]; ix [label="Indexer of the\nsearch service\n(pull, built-in skills)"]; pp [class="focal", label="Own pipeline:\nextract, chunk,\nembed (push)"]; idx [label="Search or\nvector index"]; s -> ix -> idx; s -> pp -> idx;
+digraph G { rankdir=TB;
+ s [class="titled", label="Sources\nstorage container; 14 shared drives\nof the collaboration suite"];
+ ix [class="titled", label="Pull: built-in indexer\nprototype running in two days;\ndrives only partly, no headers"];
+ pp [class="focal titled", label="Push: own pipeline\npermissions, layout-aware extraction,\ncontextual headers"];
+ idx [class="titled", label="Same cloud search service\nas the index"];
+ s -> ix [label="prototype"]; s -> pp [label="production"]; ix -> idx [style=dashed]; pp -> idx;
 }

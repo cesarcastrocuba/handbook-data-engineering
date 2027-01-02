@@ -10,8 +10,7 @@ few hundred pipelines and a few dozen teams are enough. From then on, simple que
 Where does this number come from? Who reads this column? What breaks if this job fails? Which tables
 hold personal data? Metadata answers them, if it is collected as a by-product of the work rather
 than typed in afterwards. Lineage is the part of metadata that records how data flows. The catalog
-is where people and tools look it up. The *Data Governance Handbook*, [Chapter 5 (Inventory, Catalog
-and Metadata)]({DG:5}), sets the policy for metadata and decides what must be known about each data
+is where people and tools look it up. The *Data Governance Handbook*, [Chapter 5 (Inventory, Catalog and Metadata)]({DG:5}), sets the policy for metadata and decides what must be known about each data
 set. The *Data Architecture Handbook*, [Chapter 22 (Data Operations and Observability)]({DA:22}),
 designs the catalog as a platform. This chapter shows how engineers make pipelines emit metadata and
 lineage, connect them to a catalog and use them in daily operation. It closes with a search for
@@ -33,9 +32,9 @@ decays. Build lineage into the pipeline, not into a spreadsheet.
 ## 14.1 Open Lineage Standards {#sec-open-lineage-standards}
 
 Lineage was long locked inside each tool. Open standards let every engine, orchestrator and catalog
-speak the same language about runs, jobs and data sets.
+speak the same language about runs, jobs and data sets (Figure 14.1).
 
-![Figure 14.1 — The core model of open lineage: runs of jobs that read and write data sets, with facets](../../assets/diagrams/rendered/ch14-lineage-model.png){#fig-14-1 width="76%"}
+![Figure 14.1 — The core model of open lineage: runs of jobs that read and write data sets, with facets, with the retailer's example](../../assets/diagrams/rendered/ch14-lineage-model.png){#fig-14-1 width="100%"}
 
 ### 14.1.1 Why Lineage Needs a Standard
 
@@ -168,6 +167,8 @@ team that relies on one alone has blind spots exactly where it least expects the
 | Facet | Extra metadata | Schema, column lineage, quality results |
 | Namespace | Where names are unique | A database server, a bucket, an orchestrator |
 
+: Entities of the OpenLineage model
+
 **Example.** The retailer's first lineage graph used the transformation framework's manifest only.
 It showed 1,800 tables and their dependencies inside the framework. It showed no ingestion, no Spark
 jobs and no reports. The platform team added open lineage emitters to the orchestrator and the Spark
@@ -193,9 +194,9 @@ Decide how lineage is collected.
 ## 14.2 Emitting Metadata from Pipelines {#sec-emitting-metadata}
 
 The best metadata is produced by the work itself. Pipelines know what they read, what they wrote and
-how it went. They should say so.
+how it went. They should say so (Figure 14.2).
 
-![Figure 14.2 — Where metadata is emitted along a pipeline](../../assets/diagrams/rendered/ch14-emit.png){#fig-14-2 width="63%"}
+![Figure 14.2 — Where metadata is emitted along a pipeline, with the retailer's example](../../assets/diagrams/rendered/ch14-emit.png){#fig-14-2 width="100%"}
 
 ### 14.2.1 Integrations in Engines and Orchestrators
 
@@ -328,6 +329,8 @@ nobody trusts it.
 | Business | Repository, contracts | Owner, definition, class | Governance, discovery |
 | Quality results | Test frameworks | 23 checks passed | Trust, reporting |
 
+: Kinds of metadata and their use
+
 **Example.** The retailer had 320 scheduled scripts outside the main orchestrator, mostly file
 transfers and exports for partners. None appeared in the lineage graph. The platform team wrapped
 them in the shared library's lineage context, at about ten minutes per script. Among them, 27 read
@@ -352,9 +355,9 @@ Decide where business metadata is maintained.
 ## 14.3 Catalog Integration {#sec-catalog-integration}
 
 The catalog is where people and tools look up metadata. Integrating with it is an engineering task,
-not a data entry task.
+not a data entry task (Figure 14.3).
 
-![Figure 14.3 — A catalog fed by pipelines, repositories and platforms, read by people and tools](../../assets/diagrams/rendered/ch14-catalog.png){#fig-14-3 width="72%"}
+![Figure 14.3 — A catalog fed by pipelines, repositories and platforms, read by people and tools](../../assets/diagrams/rendered/ch14-catalog.png){#fig-14-3 width="100%"}
 
 ### 14.3.1 Technical and Business Catalogs
 
@@ -431,8 +434,7 @@ classifications and owners, to drive access control and data protection.
 **What it includes.** Classifications in the catalog read by policy engines to apply masking or row
 filters. Access requests routed to owners named in the catalog. Tags propagated through lineage, so
 that a column derived from personal data inherits its class. Deletion requests that use lineage to
-find every copy, as Chapter 16 describes. The *Data Architecture Handbook*, [Chapter 16 (Data
-Security Architecture)]({DA:16}), designs the policy enforcement points.
+find every copy, as Chapter 16 describes. The *Data Architecture Handbook*, [Chapter 16 (Data Security Architecture)]({DA:16}), designs the policy enforcement points.
 
 **Why it is needed.** A classification that nothing reads protects nothing. When access and masking
 follow catalog tags, a correct classification protects data everywhere it flows. Propagation through
@@ -449,20 +451,19 @@ safely.
 **What it includes.** Search over descriptions, glossary and lineage in natural language. Retrieval
 of table schemas and definitions as context for query generation. Tool interfaces, such as servers
 of the [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol}, that expose catalog search to assistants. Permissions applied per
-user, so an assistant never reveals assets the user cannot see. The *AI Systems Architecture
-Handbook* ({AIS:6.2}) treats retrieval design.
+user, so an assistant never reveals assets the user cannot see. The *AI Systems Architecture Handbook* ({AIS:6.2}) treats retrieval design.
 
 **Why it is needed.** An assistant that writes queries without metadata guesses table and column
 meanings, often wrongly. With certified definitions and lineage as context, its answers improve
 sharply. The catalog becomes the memory that keeps assistants honest about data.
-
-**Market examples (as of December 2026).**
 
 | Kind | Examples | What differs |
 | :--- | :--- | :--- |
 | Open-source catalogs and lineage | [Apache Atlas]{product=apache-atlas}, [DataHub]{product=datahub}, [Marquez]{product=marquez}, [OpenMetadata]{product=openmetadata} | Run in house; open lineage support varies; the team operates them |
 | Commercial business catalogs | [Alation]{product=alation}, [Atlan]{product=atlan}, [Collibra]{product=collibra} | Search, governance workflows, many connectors; license per user or asset |
 | Catalogs of cloud and data platforms | [AWS Glue]{product=aws-glue} Data Catalog, [Databricks Unity Catalog]{product=unity-catalog}, [Google Cloud Knowledge Catalog]{product=google-cloud-knowledge-catalog}, [Microsoft Purview]{product=microsoft-purview}, [Snowflake Horizon Catalog]{product=snowflake-horizon-catalog} | Close to the platform's engines and policies; weaker beyond it |
+
+: Market examples of catalogs and lineage tools (December 2026)
 
 Examples, not recommendations; check the provider's current documentation.
 
@@ -473,6 +474,8 @@ Examples, not recommendations; check the provider's current documentation.
 | Schema crawl | Pull | Daily | Databases, legacy systems |
 | Access policies from tags | Catalog to enforcement | Minutes | Policy engines |
 | Assistant search | Catalog to assistants | Live | Tool interfaces |
+
+: Integrations between pipelines and the catalog
 
 **Example.** The retailer's analysts started using an assistant to write queries. In its first
 month, about a third of its queries used the wrong table, often an old copy of sales. The platform
@@ -500,9 +503,9 @@ Decide what the business catalog is built on.
 ## 14.4 Column-Level Lineage {#sec-column-level-lineage}
 
 Table lineage tells which tables feed which. Column lineage tells which fields feed which. Many
-important questions need the finer grain.
+important questions need the finer grain (Figure 14.4).
 
-![Figure 14.4 — Table lineage shows a link; column lineage shows which fields carry the data](../../assets/diagrams/rendered/ch14-column.png){#fig-14-4 width="90%"}
+![Figure 14.4 — Table lineage shows a link; column lineage shows which fields carry the data](../../assets/diagrams/rendered/ch14-column.png){#fig-14-4 width="100%"}
 
 ### 14.4.1 Why Column Lineage Matters
 
@@ -609,6 +612,8 @@ Chapter 12.
 | Manual declaration | Custom code, scripts | Whatever is not declared | Effort per job |
 | Reporting tool integration | Fields in reports | Calculated fields in some tools | Varies by tool |
 
+: Methods for column lineage
+
 **Example.** Before a migration, the retailer wanted to change the format of product codes. Table
 lineage showed 140 downstream tables. Column lineage showed that only 52 used the product code
 itself. The others joined on an internal key. The team changed the 52 with expand and contract and
@@ -633,7 +638,7 @@ Decide how column lineage is obtained.
 ## 14.5 Lineage in Operations {#sec-lineage-in-operations}
 
 Lineage pays for itself in daily operation. It speeds up incidents, guides changes and supports
-audits.
+audits (Figure 14.5).
 
 ![Figure 14.5 — Lineage used for incidents: upstream to find the cause, downstream to find the impact](../../assets/diagrams/rendered/ch14-ops.png){#fig-14-5 width="100%"}
 
@@ -710,8 +715,7 @@ assets that nobody uses.
 **What it includes.** Lists of tables with no readers for a defined period, such as 90 days. Lists
 of jobs that write only to unused tables. Lists of copies of personal data with no current purpose.
 A retirement process with notice to owners. Savings tracked per retirement. The retailer's storage
-review in the *Data Governance Handbook*, [Chapter 18 (Storage Strategy and Cost
-Governance)]({DG:18}), used such lists.
+review in the *Data Governance Handbook*, [Chapter 18 (Storage Strategy and Cost Governance)]({DG:18}), used such lists.
 
 **Why it is needed.** Platforms grow by addition. Nobody deletes a table that someone might need.
 Lineage shows who needs it. When the answer is nobody, the table can go, and its storage and risk go
@@ -724,6 +728,8 @@ with it.
 | Alert routing | Downstream | Failed check | Notified consumers |
 | Audit | Both | Regulated figure or personal field | Evidence subgraph |
 | Clean-up | Downstream, with usage | All assets | Unused assets to retire |
+
+: Uses of lineage
 
 **Example.** The retailer ran its first clean-up from lineage and access logs in the second year. It
 found 610 tables with no reader in 90 days and 140 jobs that wrote only to them. After notices to
@@ -765,6 +771,8 @@ data protection officer.
 | Ask all teams to report their uses | Covers manual copies | Kept as a complement; answers were incomplete alone |
 | Column lineage with propagation, plus checks for gaps | Finds derived fields and copies | Chosen |
 
+: Options considered for finding who reads the field
+
 **Outcome.** The team enabled column lineage from SQL parsing and from engine listeners on the Spark
 jobs. It traced the date of birth through every derived column. Column lineage found 63 downstream
 assets. Twenty-nine copied the field directly, 21 derived an age or age band, and 13 used it only in
@@ -781,12 +789,14 @@ the full date, with access limited to their service identities.
 | Time to produce the list | 1 hour | 3 days (first time), 5 minutes after |
 | Assets changed | n/a | 54 |
 
+: Table lineage and column lineage compared
+
 ![Figure 14.6 — Where the date of birth flowed: what table and column lineage found, what each group became, and the gap outside the graph. Dotted: table lineage, incomplete; dashed: the path lineage missed.](../../assets/diagrams/rendered/ch14-retailer-birthdate.png){#fig-14-6 width="100%"}
 
 **Costs and measures.** Enabling column lineage took three weeks for two engineers, mostly to
 install listeners and fix naming mismatches. The changes to the 54 assets took two months across six
 teams. The list of affected assets became a saved query. When a second field, the customer's phone
-number, came under review, the list took five minutes.
+number, came under review, the list took five minutes (Figure 14.6).
 
 **Failure scenario.** A month after the change, the marketing team's birthday campaign still used
 full dates. The privacy office found it during a routine check of campaign data. The campaign tool

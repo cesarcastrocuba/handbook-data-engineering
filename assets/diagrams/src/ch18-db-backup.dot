@@ -1,3 +1,7 @@
-digraph G { rankdir=LR;
- f [label="Full backup\n(weekly)"]; i [label="Incremental\n(daily)"]; l [class="focal", label="Transaction log\n(continuous)"]; v [label="Copies: other region\n+ recovery vault"]; r [label="Restore to\nany moment"]; f -> i -> l -> r; f -> v [style=dashed]; l -> v [style=dashed];
+digraph G { rankdir=TB;
+ o [class="focal titled", label="Order database\ndaily physical backups,\nlog archiving every five minutes"];
+ k [label="Check of all 310 instances\l- forty-one without log archiving:\l  recovery point the previous night\l- nine with backups in one account and region\l- three development copies of production,\l  no backups\l"];
+ d [class="titled", label="Backup settings in the database module\nof infrastructure code"];
+ n [class="titled", label="Nightly check\neach instance against its objectives"];
+ o -> k [style=dashed, label="elsewhere"]; k -> d -> n; {rank=same; o; k}
 }

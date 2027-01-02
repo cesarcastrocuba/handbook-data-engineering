@@ -1,0 +1,9 @@
+type: steps
+title: "A migration in waves with parallel running and equivalence checks"
+alt: "One wave of 46 Hadoop jobs: an inventory from lineage and access logs; 14 retired after notice because nobody read their outputs in a year; 22 rehosted by translating queries and 10 rebuilt on the modeled core; one month of parallel running found 31 differences, 19 bugs in the old jobs accepted by owners and 12 translation errors fixed before cut-over."
+items:
+  - {label: Inventory, text: "46 jobs; lineage and access logs"}
+  - {label: Retire, text: "14 unread for a year, after notice"}
+  - {label: Rehost or rebuild, text: "22 translated, 10 rebuilt on the modeled core"}
+  - {label: Parallel run, text: "one month: 31 differences; 19 old bugs accepted, 12 fixed", highlight: true}
+  - {label: Cut over, text: "consumers moved, old jobs retired"}
